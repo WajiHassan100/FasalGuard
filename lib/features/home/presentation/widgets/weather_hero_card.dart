@@ -1,0 +1,351 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/l10n/generated/app_localizations.dart';
+import '../../../../core/l10n/l10n_ext.dart';
+import '../../../../core/l10n/locale_provider.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_tokens.dart';
+import '../../../weather/domain/karachi_time.dart';
+import '../../../weather/domain/spray_advisor.dart';
+import '../../../weather/domain/weather_condition.dart';
+import '../../../weather/domain/weather_forecast.dart';
+import '../../../weather/presentation/weather_date_formatter.dart';
+
+/// High-craft weather hero card showing live conditions, metrics, and spray banner.
+class WeatherHeroCard extends StatelessWidget {
+  const WeatherHeroCard({
+    super.key,
+    required this.forecast,
+    required this.spraySuitability,
+    required this.activeLanguage,
+  });
+
+  final WeatherForecast forecast;
+  final SpraySuitability? spraySuitability;
+  final AppLanguage activeLanguage;
+
+  List<Color> _gradientFor(WeatherCategory category) {
+    return switch (category) {
+      WeatherCategory.clear || WeatherCategory.partlyCloudy => const [
+          Color(0xFF1976D2),
+          Color(0xFF2E7D32),
+        ],
+      WeatherCategory.thunderstorm => const [
+          Color(0xFF263238),
+          Color(0xFF37474F),
+        ],
+      WeatherCategory.rain ||
+      WeatherCategory.heavyRain ||
+      WeatherCategory.drizzle ||
+      WeatherCategory.cloudy ||
+      WeatherCategory.fog ||
+      WeatherCategory.snow =>
+        const [
+          Color(0xFF455A64),
+          Color(0xFF1E88E5),
+        ],
+      WeatherCategory.unknown => const [
+          Color(0xFF1B5E20),
+          Color(0xFF33691E),
+        ],
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final current = forecast.current;
+    final condition = current.condition;
+    final todayDaily = forecast.daily.isNotEmpty ? forecast.daily.first : null;
+    final rainProbToday = todayDaily?.precipitationProbabilityMax ?? 0;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: _gradientFor(condition.category),
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
+            ),
+            borderRadius: BorderRadius.circular(AppTokens.cardRadius),
+            boxShadow: AppTokens.cardShadow,
+          ),
+          padding: const EdgeInsets.all(AppTokens.spaceLg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            WeatherDateFormatter.conditionLabel(
+                              condition.category,
+                              l10n,
+                            ),
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: AppTokens.spaceSm),
+                        Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Text(
+                            '${current.temperatureC.round()}°C',
+                            style: theme.textTheme.headlineLarge?.copyWith(
+                              fontSize: 52,
+                              height: 1.05,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    width: 68,
+                    height: 68,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.18),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      condition.icon,
+                      size: 42,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppTokens.spaceMd),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTokens.spaceMd,
+                  vertical: 12,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Wrap(
+                  spacing: AppTokens.spaceMd,
+                  runSpacing: AppTokens.spaceSm,
+                  alignment: WrapAlignment.spaceBetween,
+                  children: [
+                    _HeroMetric(
+                      icon: Icons.water_drop_rounded,
+                      label: l10n.weatherRainChanceLabel,
+                      value: '$rainProbToday%',
+                    ),
+                    _HeroMetric(
+                      icon: Icons.air_rounded,
+                      label: l10n.weatherWindLabel,
+                      value: '${current.windSpeedKmh.round()} km/h',
+                    ),
+                    _HeroMetric(
+                      icon: Icons.opacity_rounded,
+                      label: l10n.weatherHumidityLabel,
+                      value: '${current.relativeHumidity}%',
+                    ),
+                  ],
+                ),
+              ),
+              if (forecast.isFromCache) ...[
+                const SizedBox(height: AppTokens.spaceSm + 4),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.cloud_off_rounded,
+                      size: 16,
+                      color: Colors.white.withValues(alpha: 0.9),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        l10n.weatherLastUpdatedOffline(
+                          KarachiTime.formatWallClock12h(forecast.fetchedAt),
+                        ),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: Colors.white.withValues(alpha: 0.92),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (spraySuitability != null) ...[
+          const SizedBox(height: AppTokens.spaceSm + 4),
+          _SprayStatusBanner(
+            suitability: spraySuitability!,
+            forecast: forecast,
+            activeLanguage: activeLanguage,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _HeroMetric extends StatelessWidget {
+  const _HeroMetric({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 18, color: Colors.white.withValues(alpha: 0.9)),
+        const SizedBox(width: 6),
+        Text(
+          '$label: $value',
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: Colors.white,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SprayStatusBanner extends StatelessWidget {
+  const _SprayStatusBanner({
+    required this.suitability,
+    required this.forecast,
+    required this.activeLanguage,
+  });
+
+  final SpraySuitability suitability;
+  final WeatherForecast forecast;
+  final AppLanguage activeLanguage;
+
+  String _reasonText(SprayReason reason, AppLocalizations l10n) {
+    return switch (reason) {
+      SprayReason.rainExpected => l10n.sprayReasonRain,
+      SprayReason.tooWindy => l10n.sprayReasonWind,
+      SprayReason.tooHot => l10n.sprayReasonHeat,
+      SprayReason.noDataAvailable => l10n.sprayReasonNoData,
+    };
+  }
+
+  String _buildMessage(AppLocalizations l10n) {
+    switch (suitability.level) {
+      case SpraySuitabilityLevel.good:
+        final isMorning = suitability.bestWindow?.isMorning ?? true;
+        return isMorning ? l10n.spraySafeMorning : l10n.spraySafeEvening;
+      case SpraySuitabilityLevel.caution:
+        final reasons =
+            suitability.reasons.map((r) => _reasonText(r, l10n)).join(', ');
+        return l10n.sprayCautionPrefix(reasons);
+      case SpraySuitabilityLevel.avoid:
+        if (suitability.reasons.contains(SprayReason.rainExpected) &&
+            forecast.daily.isNotEmpty) {
+          final dayName = WeatherDateFormatter.fullDayName(
+            forecast.daily.first.date,
+            activeLanguage,
+            l10n,
+          );
+          return l10n.sprayAvoidRain(dayName);
+        }
+        final reasons =
+            suitability.reasons.map((r) => _reasonText(r, l10n)).join(', ');
+        return l10n.sprayAvoidGeneral(reasons);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final isRainAvoid = suitability.level == SpraySuitabilityLevel.avoid &&
+        suitability.reasons.contains(SprayReason.rainExpected);
+
+    final (bgColor, borderColor, fgColor, icon) = switch (suitability.level) {
+      SpraySuitabilityLevel.good => (
+          AppColors.successSoft,
+          AppColors.success,
+          AppColors.primaryDark,
+          Icons.check_circle_rounded,
+        ),
+      SpraySuitabilityLevel.caution => (
+          AppColors.accentSoft,
+          AppColors.accent,
+          AppColors.textPrimary,
+          Icons.warning_amber_rounded,
+        ),
+      SpraySuitabilityLevel.avoid => isRainAvoid
+          ? (
+              AppColors.rainSoft,
+              AppColors.rainBlue,
+              const Color(0xFF0D47A1),
+              Icons.umbrella_rounded,
+            )
+          : (
+              AppColors.warningSoft,
+              AppColors.warningRed,
+              AppColors.warningRed,
+              Icons.block_rounded,
+            ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppTokens.spaceMd,
+        vertical: 12,
+      ),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor.withValues(alpha: 0.55)),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, color: fgColor, size: 24),
+          const SizedBox(width: AppTokens.spaceSm + 4),
+          Expanded(
+            child: Text(
+              _buildMessage(l10n),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: fgColor,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

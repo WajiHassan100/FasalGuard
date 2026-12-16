@@ -244,4 +244,145 @@ class AppLocalizationsEn extends AppLocalizations {
   String comingInModule(int module) {
     return 'Coming in Module $module';
   }
+
+  @override
+  String greetingFirstName(String name) {
+    return 'Assalam o Alaikum, $name';
+  }
+
+  @override
+  String get todayLabel => 'Today';
+
+  @override
+  String get fiveDayForecastTitle => '5-Day Forecast';
+
+  @override
+  String get weatherRainChanceLabel => 'Rain';
+
+  @override
+  String get weatherWindLabel => 'Wind';
+
+  @override
+  String get weatherHumidityLabel => 'Humidity';
+
+  @override
+  String weatherLastUpdatedOffline(String time) {
+    return 'Last updated $time (offline)';
+  }
+
+  @override
+  String get weatherUnavailableTitle =>
+      'Weather unavailable. Check your internet connection.';
+
+  @override
+  String get weatherTimeoutTitle =>
+      'Weather request timed out. Please try again.';
+
+  @override
+  String get retryLabel => 'Retry';
+
+  @override
+  String get weatherClear => 'Clear Sky';
+
+  @override
+  String get weatherPartlyCloudy => 'Partly Cloudy';
+
+  @override
+  String get weatherCloudy => 'Cloudy';
+
+  @override
+  String get weatherFog => 'Fog';
+
+  @override
+  String get weatherDrizzle => 'Drizzle';
+
+  @override
+  String get weatherRain => 'Rain';
+
+  @override
+  String get weatherHeavyRain => 'Heavy Rain';
+
+  @override
+  String get weatherThunderstorm => 'Thunderstorm';
+
+  @override
+  String get weatherSnow => 'Snow';
+
+  @override
+  String get weatherUnknown => 'Unknown Weather';
+
+  @override
+  String get spraySafeMorning => 'Safe to spray today (best time 6–10 AM)';
+
+  @override
+  String get spraySafeEvening => 'Safe to spray today (best time 4–7 PM)';
+
+  @override
+  String sprayCautionPrefix(String reasons) {
+    return 'Be careful: $reasons';
+  }
+
+  @override
+  String sprayAvoidRain(String day) {
+    return 'Rain expected $day: avoid spraying';
+  }
+
+  @override
+  String sprayAvoidGeneral(String reasons) {
+    return 'Avoid spraying today: $reasons';
+  }
+
+  @override
+  String get sprayReasonRain => 'rain chance';
+
+  @override
+  String get sprayReasonWind => 'wind';
+
+  @override
+  String get sprayReasonHeat => 'heat';
+
+  @override
+  String get sprayReasonNoData => 'hourly forecast unavailable';
+
+  @override
+  String get weekdayMonShort => 'Mon';
+
+  @override
+  String get weekdayTueShort => 'Tue';
+
+  @override
+  String get weekdayWedShort => 'Wed';
+
+  @override
+  String get weekdayThuShort => 'Thu';
+
+  @override
+  String get weekdayFriShort => 'Fri';
+
+  @override
+  String get weekdaySatShort => 'Sat';
+
+  @override
+  String get weekdaySunShort => 'Sun';
+
+  @override
+  String get weekdayMonFull => 'Monday';
+
+  @override
+  String get weekdayTueFull => 'Tuesday';
+
+  @override
+  String get weekdayWedFull => 'Wednesday';
+
+  @override
+  String get weekdayThuFull => 'Thursday';
+
+  @override
+  String get weekdayFriFull => 'Friday';
+
+  @override
+  String get weekdaySatFull => 'Saturday';
+
+  @override
+  String get weekdaySunFull => 'Sunday';
 }

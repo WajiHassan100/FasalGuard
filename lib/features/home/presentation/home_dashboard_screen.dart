@@ -1,0 +1,204 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/l10n_ext.dart';
+import '../../../core/l10n/locale_provider.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_tokens.dart';
+import '../../../shared/widgets/shared_widgets.dart';
+import '../../auth/presentation/auth_session_provider.dart';
+import '../../onboarding/presentation/onboarding_providers.dart';
+import '../../profile/domain/pakistan_cities.dart';
+import '../../profile/presentation/farm_profile_provider.dart';
+import '../../weather/presentation/weather_date_formatter.dart';
+import '../../weather/presentation/weather_providers.dart';
+import 'widgets/forecast_day_chip.dart';
+import 'widgets/weather_hero_card.dart';
+import 'widgets/weather_state_cards.dart';
+
+/// Screen 5: Farmer Home Dashboard displaying live weather, forecast, and spray guidance.
+class HomeDashboardScreen extends ConsumerWidget {
+  const HomeDashboardScreen({super.key});
+
+  String _firstNameOf(String fullName) {
+    final trimmed = fullName.trim();
+    if (trimmed.isEmpty) return '';
+    return trimmed.split(RegExp(r'\s+')).first;
+  }
+
+  Future<void> _resetOnboarding(BuildContext context, WidgetRef ref) async {
+    await ref.read(authSessionProvider.notifier).clearSession();
+    await ref.read(farmProfileProvider.notifier).clearProfile();
+    await ref.read(languageChosenProvider.notifier).reset();
+    if (context.mounted) {
+      context.go(AppRoutes.language);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final activeLanguage = ref.watch(localeControllerProvider);
+    final profile = ref.watch(farmProfileProvider);
+    final weatherAsync = ref.watch(weatherForecastProvider);
+    final spraySuitability = ref.watch(todaySprayProvider);
+
+    final firstName = _firstNameOf(profile?.fullName ?? '');
+    final cityName = profile != null
+        ? (PakistanCities.findById(profile.cityId)?.localizedName(
+              activeLanguage,
+            ) ??
+            profile.cityId)
+        : '';
+    final avatarInitial =
+        firstName.isNotEmpty ? firstName.characters.first.toUpperCase() : 'F';
+    final headerDate = WeatherDateFormatter.formatHeaderDate(
+      weatherAsync.asData?.value.daily.firstOrNull?.date ?? DateTime.now(),
+      activeLanguage,
+      l10n,
+    );
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: RefreshIndicator(
+          color: AppColors.primary,
+          onRefresh: () => ref.read(weatherForecastProvider.notifier).refresh(),
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.spaceMd,
+              AppTokens.spaceMd,
+              AppTokens.spaceMd,
+              96,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.greetingFirstName(firstName),
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              color: AppColors.primaryDark,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.location_on_outlined,
+                                size: 18,
+                                color: AppColors.textSecondary,
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  cityName.isEmpty
+                                      ? headerDate
+                                      : '$cityName • $headerDate',
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: AppTokens.spaceSm),
+                    CircleAvatar(
+                      radius: 24,
+                      backgroundColor: AppColors.primary,
+                      child: Text(
+                        avatarInitial,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppTokens.spaceLg),
+                weatherAsync.when(
+                  loading: () => const WeatherLoadingSkeleton(),
+                  error: (error, _) => WeatherErrorCard(
+                    error: error,
+                    onRetry: () =>
+                        ref.read(weatherForecastProvider.notifier).refresh(),
+                  ),
+                  data: (forecast) {
+                    final fiveDays = forecast.daily.take(5).toList();
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        WeatherHeroCard(
+                          forecast: forecast,
+                          spraySuitability: spraySuitability,
+                          activeLanguage: activeLanguage,
+                        ),
+                        const SizedBox(height: AppTokens.spaceLg),
+                        SectionHeader(title: l10n.fiveDayForecastTitle),
+                        const SizedBox(height: AppTokens.spaceSm),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (var i = 0; i < fiveDays.length; i++) ...[
+                                  ForecastDayChip(
+                                    day: fiveDays[i],
+                                    isToday: i == 0,
+                                    activeLanguage: activeLanguage,
+                                  ),
+                                  if (i < fiveDays.length - 1)
+                                    const SizedBox(width: 10),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                if (kDebugMode) ...[
+                  const SizedBox(height: AppTokens.spaceLg),
+                  Wrap(
+                    spacing: AppTokens.spaceSm,
+                    runSpacing: AppTokens.spaceSm,
+                    children: [
+                      OutlinedButton.icon(
+                        key: const ValueKey('reset_onboarding_btn'),
+                        onPressed: () => _resetOnboarding(context, ref),
+                        icon: const Icon(Icons.restart_alt_rounded),
+                        label: Text(l10n.resetOnboardingLabel),
+                      ),
+                      OutlinedButton.icon(
+                        key: const ValueKey('debug_data_btn'),
+                        onPressed: () => context.push(AppRoutes.debugData),
+                        icon: const Icon(Icons.dataset_outlined),
+                        label: const Text('Debug seed data'),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

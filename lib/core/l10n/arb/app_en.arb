@@ -110,5 +110,83 @@
         "type": "int"
       }
     }
-  }
+  },
+  "greetingFirstName": "Assalam o Alaikum, {name}",
+  "@greetingFirstName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayLabel": "Today",
+  "fiveDayForecastTitle": "5-Day Forecast",
+  "weatherRainChanceLabel": "Rain",
+  "weatherWindLabel": "Wind",
+  "weatherHumidityLabel": "Humidity",
+  "weatherLastUpdatedOffline": "Last updated {time} (offline)",
+  "@weatherLastUpdatedOffline": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherUnavailableTitle": "Weather unavailable. Check your internet connection.",
+  "weatherTimeoutTitle": "Weather request timed out. Please try again.",
+  "retryLabel": "Retry",
+  "weatherClear": "Clear Sky",
+  "weatherPartlyCloudy": "Partly Cloudy",
+  "weatherCloudy": "Cloudy",
+  "weatherFog": "Fog",
+  "weatherDrizzle": "Drizzle",
+  "weatherRain": "Rain",
+  "weatherHeavyRain": "Heavy Rain",
+  "weatherThunderstorm": "Thunderstorm",
+  "weatherSnow": "Snow",
+  "weatherUnknown": "Unknown Weather",
+  "spraySafeMorning": "Safe to spray today (best time 6–10 AM)",
+  "spraySafeEvening": "Safe to spray today (best time 4–7 PM)",
+  "sprayCautionPrefix": "Be careful: {reasons}",
+  "@sprayCautionPrefix": {
+    "placeholders": {
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "sprayAvoidRain": "Rain expected {day}: avoid spraying",
+  "@sprayAvoidRain": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sprayAvoidGeneral": "Avoid spraying today: {reasons}",
+  "@sprayAvoidGeneral": {
+    "placeholders": {
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "sprayReasonRain": "rain chance",
+  "sprayReasonWind": "wind",
+  "sprayReasonHeat": "heat",
+  "sprayReasonNoData": "hourly forecast unavailable",
+  "weekdayMonShort": "Mon",
+  "weekdayTueShort": "Tue",
+  "weekdayWedShort": "Wed",
+  "weekdayThuShort": "Thu",
+  "weekdayFriShort": "Fri",
+  "weekdaySatShort": "Sat",
+  "weekdaySunShort": "Sun",
+  "weekdayMonFull": "Monday",
+  "weekdayTueFull": "Tuesday",
+  "weekdayWedFull": "Wednesday",
+  "weekdayThuFull": "Thursday",
+  "weekdayFriFull": "Friday",
+  "weekdaySatFull": "Saturday",
+  "weekdaySunFull": "Sunday"
 }

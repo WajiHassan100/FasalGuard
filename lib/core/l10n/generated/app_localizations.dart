@@ -536,6 +536,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming in Module {module}'**
   String comingInModule(int module);
+
+  /// No description provided for @greetingFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam o Alaikum, {name}'**
+  String greetingFirstName(String name);
+
+  /// No description provided for @todayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todayLabel;
+
+  /// No description provided for @fiveDayForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5-Day Forecast'**
+  String get fiveDayForecastTitle;
+
+  /// No description provided for @weatherRainChanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get weatherRainChanceLabel;
+
+  /// No description provided for @weatherWindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind'**
+  String get weatherWindLabel;
+
+  /// No description provided for @weatherHumidityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity'**
+  String get weatherHumidityLabel;
+
+  /// No description provided for @weatherLastUpdatedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated {time} (offline)'**
+  String weatherLastUpdatedOffline(String time);
+
+  /// No description provided for @weatherUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather unavailable. Check your internet connection.'**
+  String get weatherUnavailableTitle;
+
+  /// No description provided for @weatherTimeoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather request timed out. Please try again.'**
+  String get weatherTimeoutTitle;
+
+  /// No description provided for @retryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retryLabel;
+
+  /// No description provided for @weatherClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Sky'**
+  String get weatherClear;
+
+  /// No description provided for @weatherPartlyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly Cloudy'**
+  String get weatherPartlyCloudy;
+
+  /// No description provided for @weatherCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudy'**
+  String get weatherCloudy;
+
+  /// No description provided for @weatherFog.
+  ///
+  /// In en, this message translates to:
+  /// **'Fog'**
+  String get weatherFog;
+
+  /// No description provided for @weatherDrizzle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drizzle'**
+  String get weatherDrizzle;
+
+  /// No description provided for @weatherRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get weatherRain;
+
+  /// No description provided for @weatherHeavyRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy Rain'**
+  String get weatherHeavyRain;
+
+  /// No description provided for @weatherThunderstorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Thunderstorm'**
+  String get weatherThunderstorm;
+
+  /// No description provided for @weatherSnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow'**
+  String get weatherSnow;
+
+  /// No description provided for @weatherUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Weather'**
+  String get weatherUnknown;
+
+  /// No description provided for @spraySafeMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe to spray today (best time 6–10 AM)'**
+  String get spraySafeMorning;
+
+  /// No description provided for @spraySafeEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe to spray today (best time 4–7 PM)'**
+  String get spraySafeEvening;
+
+  /// No description provided for @sprayCautionPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Be careful: {reasons}'**
+  String sprayCautionPrefix(String reasons);
+
+  /// No description provided for @sprayAvoidRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain expected {day}: avoid spraying'**
+  String sprayAvoidRain(String day);
+
+  /// No description provided for @sprayAvoidGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid spraying today: {reasons}'**
+  String sprayAvoidGeneral(String reasons);
+
+  /// No description provided for @sprayReasonRain.
+  ///
+  /// In en, this message translates to:
+  /// **'rain chance'**
+  String get sprayReasonRain;
+
+  /// No description provided for @sprayReasonWind.
+  ///
+  /// In en, this message translates to:
+  /// **'wind'**
+  String get sprayReasonWind;
+
+  /// No description provided for @sprayReasonHeat.
+  ///
+  /// In en, this message translates to:
+  /// **'heat'**
+  String get sprayReasonHeat;
+
+  /// No description provided for @sprayReasonNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'hourly forecast unavailable'**
+  String get sprayReasonNoData;
+
+  /// No description provided for @weekdayMonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get weekdayMonShort;
+
+  /// No description provided for @weekdayTueShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get weekdayTueShort;
+
+  /// No description provided for @weekdayWedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get weekdayWedShort;
+
+  /// No description provided for @weekdayThuShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get weekdayThuShort;
+
+  /// No description provided for @weekdayFriShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get weekdayFriShort;
+
+  /// No description provided for @weekdaySatShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get weekdaySatShort;
+
+  /// No description provided for @weekdaySunShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get weekdaySunShort;
+
+  /// No description provided for @weekdayMonFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get weekdayMonFull;
+
+  /// No description provided for @weekdayTueFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get weekdayTueFull;
+
+  /// No description provided for @weekdayWedFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get weekdayWedFull;
+
+  /// No description provided for @weekdayThuFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get weekdayThuFull;
+
+  /// No description provided for @weekdayFriFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get weekdayFriFull;
+
+  /// No description provided for @weekdaySatFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get weekdaySatFull;
+
+  /// No description provided for @weekdaySunFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get weekdaySunFull;
 }
 
 class _AppLocalizationsDelegate

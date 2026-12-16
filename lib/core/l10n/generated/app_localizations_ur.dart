@@ -243,6 +243,149 @@ class AppLocalizationsUr extends AppLocalizations {
   String comingInModule(int module) {
     return 'ماڈیول $module میں دستیاب ہوگا';
   }
+
+  @override
+  String greetingFirstName(String name) {
+    return 'السلام علیکم، $name';
+  }
+
+  @override
+  String get todayLabel => 'آج';
+
+  @override
+  String get fiveDayForecastTitle => '5 دن کا موسم';
+
+  @override
+  String get weatherRainChanceLabel => 'بارش';
+
+  @override
+  String get weatherWindLabel => 'ہوا';
+
+  @override
+  String get weatherHumidityLabel => 'نمی';
+
+  @override
+  String weatherLastUpdatedOffline(String time) {
+    return 'آخری اپڈیٹ $time (آف لائن)';
+  }
+
+  @override
+  String get weatherUnavailableTitle =>
+      'موسم دستیاب نہیں۔ اپنا انٹرنیٹ کنکشن چیک کریں۔';
+
+  @override
+  String get weatherTimeoutTitle =>
+      'موسم کی معلومات میں تاخیر ہو رہی ہے۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get retryLabel => 'دوبارہ کوشش کریں';
+
+  @override
+  String get weatherClear => 'صاف آسمان';
+
+  @override
+  String get weatherPartlyCloudy => 'جزوی ابر آلود';
+
+  @override
+  String get weatherCloudy => 'ابر آلود';
+
+  @override
+  String get weatherFog => 'دھند';
+
+  @override
+  String get weatherDrizzle => 'ہلکی بوندا باندی';
+
+  @override
+  String get weatherRain => 'بارش';
+
+  @override
+  String get weatherHeavyRain => 'تیز بارش';
+
+  @override
+  String get weatherThunderstorm => 'آندھی اور گرج چمک';
+
+  @override
+  String get weatherSnow => 'برف باری';
+
+  @override
+  String get weatherUnknown => 'نامعلوم موسم';
+
+  @override
+  String get spraySafeMorning =>
+      'آج اسپرے محفوظ ہے (بہترین وقت صبح 6 تا 10 بجے)';
+
+  @override
+  String get spraySafeEvening =>
+      'آج اسپرے محفوظ ہے (بہترین وقت شام 4 تا 7 بجے)';
+
+  @override
+  String sprayCautionPrefix(String reasons) {
+    return 'احتیاط کریں: $reasons';
+  }
+
+  @override
+  String sprayAvoidRain(String day) {
+    return '$day کو بارش متوقع ہے: اسپرے نہ کریں';
+  }
+
+  @override
+  String sprayAvoidGeneral(String reasons) {
+    return 'آج اسپرے نہ کریں: $reasons';
+  }
+
+  @override
+  String get sprayReasonRain => 'بارش کا امکان';
+
+  @override
+  String get sprayReasonWind => 'تیز ہوا';
+
+  @override
+  String get sprayReasonHeat => 'تیز گرمی';
+
+  @override
+  String get sprayReasonNoData => 'گھنٹوں کا موسم دستیاب نہیں';
+
+  @override
+  String get weekdayMonShort => 'پیر';
+
+  @override
+  String get weekdayTueShort => 'منگل';
+
+  @override
+  String get weekdayWedShort => 'بدھ';
+
+  @override
+  String get weekdayThuShort => 'جمعرات';
+
+  @override
+  String get weekdayFriShort => 'جمعہ';
+
+  @override
+  String get weekdaySatShort => 'ہفتہ';
+
+  @override
+  String get weekdaySunShort => 'اتوار';
+
+  @override
+  String get weekdayMonFull => 'پیر';
+
+  @override
+  String get weekdayTueFull => 'منگل';
+
+  @override
+  String get weekdayWedFull => 'بدھ';
+
+  @override
+  String get weekdayThuFull => 'جمعرات';
+
+  @override
+  String get weekdayFriFull => 'جمعہ';
+
+  @override
+  String get weekdaySatFull => 'ہفتہ';
+
+  @override
+  String get weekdaySunFull => 'اتوار';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -484,4 +627,147 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String comingInModule(int module) {
     return 'Module $module mein shamil hoga';
   }
+
+  @override
+  String greetingFirstName(String name) {
+    return 'Assalam o Alaikum, $name';
+  }
+
+  @override
+  String get todayLabel => 'Aaj';
+
+  @override
+  String get fiveDayForecastTitle => '5 Din ka Mausam';
+
+  @override
+  String get weatherRainChanceLabel => 'Barish';
+
+  @override
+  String get weatherWindLabel => 'Hawa';
+
+  @override
+  String get weatherHumidityLabel => 'Nami';
+
+  @override
+  String weatherLastUpdatedOffline(String time) {
+    return 'Aakhri update $time (offline)';
+  }
+
+  @override
+  String get weatherUnavailableTitle =>
+      'Mausam dastiyab nahi. Apna internet check karein.';
+
+  @override
+  String get weatherTimeoutTitle =>
+      'Mausam load hone mein dair ho rahi hai. Dobara koshish karein.';
+
+  @override
+  String get retryLabel => 'Dobara Koshish';
+
+  @override
+  String get weatherClear => 'Saaf Aasman';
+
+  @override
+  String get weatherPartlyCloudy => 'Halkay Baadal';
+
+  @override
+  String get weatherCloudy => 'Baadal';
+
+  @override
+  String get weatherFog => 'Dhund';
+
+  @override
+  String get weatherDrizzle => 'Boonda Baandi';
+
+  @override
+  String get weatherRain => 'Barish';
+
+  @override
+  String get weatherHeavyRain => 'Tez Barish';
+
+  @override
+  String get weatherThunderstorm => 'Garaj Chamak aur Toofan';
+
+  @override
+  String get weatherSnow => 'Baraf Bari';
+
+  @override
+  String get weatherUnknown => 'Na-maloom Mausam';
+
+  @override
+  String get spraySafeMorning =>
+      'Aaj spray mehfooz hai (behtar waqt subah 6–10 baje)';
+
+  @override
+  String get spraySafeEvening =>
+      'Aaj spray mehfooz hai (behtar waqt shaam 4–7 baje)';
+
+  @override
+  String sprayCautionPrefix(String reasons) {
+    return 'Ehtiyat karein: $reasons';
+  }
+
+  @override
+  String sprayAvoidRain(String day) {
+    return '$day ko barish ka imkan hai: spray na karein';
+  }
+
+  @override
+  String sprayAvoidGeneral(String reasons) {
+    return 'Aaj spray na karein: $reasons';
+  }
+
+  @override
+  String get sprayReasonRain => 'barish ka imkan';
+
+  @override
+  String get sprayReasonWind => 'tez hawa';
+
+  @override
+  String get sprayReasonHeat => 'tez garmi';
+
+  @override
+  String get sprayReasonNoData => 'mausam ka data mojood nahi';
+
+  @override
+  String get weekdayMonShort => 'Peer';
+
+  @override
+  String get weekdayTueShort => 'Mangal';
+
+  @override
+  String get weekdayWedShort => 'Budh';
+
+  @override
+  String get weekdayThuShort => 'Jumme';
+
+  @override
+  String get weekdayFriShort => 'Jummah';
+
+  @override
+  String get weekdaySatShort => 'Hafta';
+
+  @override
+  String get weekdaySunShort => 'Itwar';
+
+  @override
+  String get weekdayMonFull => 'Peer';
+
+  @override
+  String get weekdayTueFull => 'Mangal';
+
+  @override
+  String get weekdayWedFull => 'Budh';
+
+  @override
+  String get weekdayThuFull => 'Jummerat';
+
+  @override
+  String get weekdayFriFull => 'Jummah';
+
+  @override
+  String get weekdaySatFull => 'Hafta';
+
+  @override
+  String get weekdaySunFull => 'Itwar';
 }

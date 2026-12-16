@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/home/presentation/debug_data_screen.dart';
-import '../../features/home/presentation/foundation_check_screen.dart';
+import '../../features/home/presentation/home_dashboard_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_providers.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
@@ -63,7 +63,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.home,
-                builder: (context, state) => const FoundationCheckScreen(),
+                builder: (context, state) => const HomeDashboardScreen(),
               ),
             ],
           ),
