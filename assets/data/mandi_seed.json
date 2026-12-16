@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "isDemo": true,
+  "generatedNote": "Demo mandi base prices and city multipliers for deterministic simulation. Not live market rates.",
+  "items": [
+    {
+      "cropId": "wheat",
+      "basePricePkr": 3650,
+      "volatility": 0.045,
+      "trendBias": 0.015,
+      "cityMultipliers": {
+        "multan": 0.99,
+        "lahore": 1.03,
+        "faisalabad": 1.01,
+        "sahiwal": 0.98,
+        "bahawalpur": 0.97,
+        "sargodha": 0.99,
+        "gujranwala": 1.02,
+        "hyderabad": 0.98,
+        "karachi": 1.04,
+        "peshawar": 1.02
+      },
+      "isDemo": true
+    },
+    {
+      "cropId": "rice",
+      "basePricePkr": 3800,
+      "volatility": 0.055,
+      "trendBias": 0.02,
+      "cityMultipliers": {
+        "multan": 0.99,
+        "lahore": 1.03,
+        "faisalabad": 1.01,
+        "sahiwal": 0.98,
+        "bahawalpur": 0.97,
+        "sargodha": 1.00,
+        "gujranwala": 1.04,
+        "hyderabad": 0.98,
+        "karachi": 1.03,
+        "peshawar": 1.01
+      },
+      "isDemo": true
+    },
+    {
+      "cropId": "cotton",
+      "basePricePkr": 8100,
+      "volatility": 0.065,
+      "trendBias": 0.02,
+      "cityMultipliers": {
+        "multan": 1.03,
+        "lahore": 1.01,
+        "faisalabad": 1.02,
+        "sahiwal": 1.00,
+        "bahawalpur": 1.02,
+        "sargodha": 0.98,
+        "gujranwala": 0.97,
+        "hyderabad": 0.99,
+        "karachi": 1.04,
+        "peshawar": 0.96
+      },
+      "isDemo": true
+    },
+    {
+      "cropId": "sugarcane",
+      "basePricePkr": 450,
+      "volatility": 0.04,
+      "trendBias": 0.01,
+      "cityMultipliers": {
+        "multan": 0.99,
+        "lahore": 1.01,
+        "faisalabad": 1.02,
+        "sahiwal": 1.00,
+        "bahawalpur": 0.98,
+        "sargodha": 1.01,
+        "gujranwala": 1.00,
+        "hyderabad": 0.97,
+        "karachi": 1.03,
+        "peshawar": 0.99
+      },
+      "isDemo": true
+    },
+    {
+      "cropId": "maize",
+      "basePricePkr": 2400,
+      "volatility": 0.05,
+      "trendBias": 0.015,
+      "cityMultipliers": {
+        "multan": 0.99,
+        "lahore": 1.02,
+        "faisalabad": 1.03,
+        "sahiwal": 1.01,
+        "bahawalpur": 0.97,
+        "sargodha": 1.00,
+        "gujranwala": 1.01,
+        "hyderabad": 0.98,
+        "karachi": 1.04,
+        "peshawar": 1.00
+      },
+      "isDemo": true
+    }
+  ]
+}
