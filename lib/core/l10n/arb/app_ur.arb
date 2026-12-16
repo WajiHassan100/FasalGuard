@@ -1,0 +1,22 @@
+{
+  "@@locale": "ur",
+  "appName": "فصل گارڈ",
+  "appTagline": "آپ کی فصل کا ذہین اے آئی مشیر",
+  "langEnglish": "English",
+  "langUrdu": "اردو",
+  "langRomanUrdu": "Roman Urdu",
+  "continueLabel": "آگے بڑھیں",
+  "selectLanguageTitle": "زبان منتخب کریں",
+  "sharedWidgetsSection": "یو آئی اجزاء",
+  "sampleCardTitle": "گندم کے پتے کا معائنہ",
+  "sampleCardSubtitle": "کل صبح اسپرے کے لیے محفوظ وقت موجود ہے",
+  "statusHealthy": "صحت مند",
+  "statusAttention": "توجہ درکار",
+  "statusWarning": "انتباہ",
+  "sponsoredPartner": "تصدیق شدہ اسپانسر پارٹنر",
+  "demoDataBadge": "ڈیمو ڈیٹا (لائیو نہیں)",
+  "firebaseStatusLabel": "سسٹم کی صورتحال",
+  "firebaseConnectedSignedIn": "فائر بیس: منسلک / گمنام صارف لاگ ان ہے",
+  "firebaseOffline": "فائر بیس: دستیاب نہیں یا آف لائن",
+  "foundationReadyMessage": "بنیادی جانچ مکمل ہے!"
+}

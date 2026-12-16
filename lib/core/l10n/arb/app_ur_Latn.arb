@@ -1,0 +1,22 @@
+{
+  "@@locale": "ur_Latn",
+  "appName": "FasalGuard",
+  "appTagline": "Aap ki fasal ka zaheen AI mashwara",
+  "langEnglish": "English",
+  "langUrdu": "اردو",
+  "langRomanUrdu": "Roman Urdu",
+  "continueLabel": "Aagay Barhein",
+  "selectLanguageTitle": "Zuban Chunein",
+  "sharedWidgetsSection": "UI Components",
+  "sampleCardTitle": "Gandum ke Pattay ka Muaina",
+  "sampleCardSubtitle": "Kal subah spray ke liye mehfooz waqt mojood hai",
+  "statusHealthy": "Sehatmand",
+  "statusAttention": "Tawajjoh Zaroori",
+  "statusWarning": "Khatra / Alert",
+  "sponsoredPartner": "Sponsored / Verified Partner",
+  "demoDataBadge": "Demo Data (Live Nahi)",
+  "firebaseStatusLabel": "System Status",
+  "firebaseConnectedSignedIn": "Firebase: connected / anonymous user signed in",
+  "firebaseOffline": "Firebase: offline ya connected nahi",
+  "foundationReadyMessage": "Foundation check tayyar hai!"
+}

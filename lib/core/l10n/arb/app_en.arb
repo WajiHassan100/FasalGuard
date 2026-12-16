@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "appName": "FasalGuard",
+  "appTagline": "Your Smart AI Crop Advisor",
+  "langEnglish": "English",
+  "langUrdu": "اردو",
+  "langRomanUrdu": "Roman Urdu",
+  "continueLabel": "Continue",
+  "selectLanguageTitle": "Choose Language",
+  "sharedWidgetsSection": "UI Components",
+  "sampleCardTitle": "Wheat Leaf Check",
+  "sampleCardSubtitle": "Safe spray window ready for tomorrow morning",
+  "statusHealthy": "Healthy",
+  "statusAttention": "Attention",
+  "statusWarning": "Warning",
+  "sponsoredPartner": "Sponsored / Verified Partner",
+  "demoDataBadge": "Demo Data (Not Live)",
+  "firebaseStatusLabel": "System Status",
+  "firebaseConnectedSignedIn": "Firebase: connected / anonymous user signed in",
+  "firebaseOffline": "Firebase: unavailable or offline",
+  "foundationReadyMessage": "Foundation check ready!"
+}
