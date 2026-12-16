@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "isDemo": true,
+  "generatedNote": "Demo crop reference data for Pakistan major crops. Not live agronomic feed.",
+  "items": [
+    {
+      "id": "wheat",
+      "names": {
+        "en": "Wheat",
+        "ur": "گندم",
+        "ur_Latn": "Gandum"
+      },
+      "typicalSeason": {
+        "en": "Rabi (Nov – Apr)",
+        "ur": "ربیع (نومبر تا اپریل)",
+        "ur_Latn": "Rabi (November se April)"
+      },
+      "mandiUnit": "maund",
+      "mandiUnitKg": 40,
+      "iconKey": "wheat",
+      "isDemo": true
+    },
+    {
+      "id": "rice",
+      "names": {
+        "en": "Rice",
+        "ur": "چاول",
+        "ur_Latn": "Chawal"
+      },
+      "typicalSeason": {
+        "en": "Kharif (May – Nov)",
+        "ur": "خریف (مئی تا نومبر)",
+        "ur_Latn": "Kharif (May se November)"
+      },
+      "mandiUnit": "maund",
+      "mandiUnitKg": 40,
+      "iconKey": "rice",
+      "isDemo": true
+    },
+    {
+      "id": "cotton",
+      "names": {
+        "en": "Cotton",
+        "ur": "کپاس",
+        "ur_Latn": "Kapas"
+      },
+      "typicalSeason": {
+        "en": "Kharif (Apr – Nov)",
+        "ur": "خریف (اپریل تا نومبر)",
+        "ur_Latn": "Kharif (April se November)"
+      },
+      "mandiUnit": "maund",
+      "mandiUnitKg": 40,
+      "iconKey": "cotton",
+      "isDemo": true
+    },
+    {
+      "id": "sugarcane",
+      "names": {
+        "en": "Sugarcane",
+        "ur": "گنا",
+        "ur_Latn": "Ganna"
+      },
+      "typicalSeason": {
+        "en": "Spring / Autumn (12–14 months)",
+        "ur": "بہاریہ / خزاں (12 تا 14 ماہ)",
+        "ur_Latn": "Bahariya / Khazan (12 se 14 mah)"
+      },
+      "mandiUnit": "maund",
+      "mandiUnitKg": 40,
+      "iconKey": "sugarcane",
+      "isDemo": true
+    },
+    {
+      "id": "maize",
+      "names": {
+        "en": "Maize",
+        "ur": "مکئی",
+        "ur_Latn": "Makai"
+      },
+      "typicalSeason": {
+        "en": "Spring & Autumn (Feb–May / Jul–Nov)",
+        "ur": "بہاریہ اور خریف (فروری تا نومبر)",
+        "ur_Latn": "Bahariya aur Kharif (Feb se Nov)"
+      },
+      "mandiUnit": "maund",
+      "mandiUnitKg": 40,
+      "iconKey": "maize",
+      "isDemo": true
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "isDemo": true,
+  "generatedNote": "Demo disease and pest catalog with closed AI labels. Verify guidance with local extension officers.",
+  "items": [
+    {
+      "id": "wheat_leaf_rust",
+      "cropId": "wheat",
+      "aiLabel": "wheat_leaf_rust",
+      "names": {
+        "en": "Wheat Leaf Rust",
+        "ur": "گندم کی بھوری کنگی",
+        "ur_Latn": "Gandum ki Bhoori Kungi"
+      },
+      "symptoms": [
+        {
+          "en": "Small round orange-brown powdery spots scattered on upper leaf surface",
+          "ur": "پتے کے اوپر چھوٹے نارنجی بھورے سفوف جیسے دھبے",
+          "ur_Latn": "Pattay ke upar chhote narangi bhoore powder jaise daane"
+        },
+        {
+          "en": "Yellow halo may appear around rusty pustules",
+          "ur": "دھبوں کے گرد پیلا حلقہ بن جانا",
+          "ur_Latn": "Dhabbon ke gird peela ghera ban jana"
+        },
+        {
+          "en": "Leaves dry early and grain filling shrinks",
+          "ur": "پتے وقت سے پہلے سوکھنا اور دانہ کمزور رہنا",
+          "ur_Latn": "Pattay waqt se pehle sookhna aur dana kamzor rehna"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": true,
+      "isDemo": true
+    },
+    {
+      "id": "wheat_yellow_rust",
+      "cropId": "wheat",
+      "aiLabel": "wheat_yellow_rust",
+      "names": {
+        "en": "Wheat Yellow (Stripe) Rust",
+        "ur": "گندم کی زرد کنگی",
+        "ur_Latn": "Gandum ki Zard Kungi"
+      },
+      "symptoms": [
+        {
+          "en": "Bright yellow powder arranged in straight stripes along leaf veins",
+          "ur": "پتے پر رگوں کے ساتھ سیدھی قطاروں میں پیلا سفوف",
+          "ur_Latn": "Pattay par seedhi line mein peela powder"
+        },
+        {
+          "en": "Yellow dust rubs off onto fingers when leaf is touched",
+          "ur": "چھونے پر انگلیوں پر پیلا رنگ لگ جانا",
+          "ur_Latn": "Chhoone par ungliyon par peela rang lag jana"
+        },
+        {
+          "en": "Rapid yellowing in cool humid weather across patches",
+          "ur": "ٹھنڈے مرطوب موسم میں فصل میں پیلے دھبے پھیلنا",
+          "ur_Latn": "Thande aur nami wale mausam mein tezi se phelna"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": true,
+      "isDemo": true
+    },
+    {
+      "id": "wheat_powdery_mildew",
+      "cropId": "wheat",
+      "aiLabel": "wheat_powdery_mildew",
+      "names": {
+        "en": "Wheat Powdery Mildew",
+        "ur": "گندم کی سفید پھپھوندی",
+        "ur_Latn": "Gandum ki Sufaid Phaphoondi"
+      },
+      "symptoms": [
+        {
+          "en": "White or greyish flour-like patches on lower leaves and stems",
+          "ur": "نچلے پتوں اور تنے پر سفید آٹے جیسی تہہ",
+          "ur_Latn": "Nichlay patton aur tanay par sufaid aatay jaisi teh"
+        },
+        {
+          "en": "Patches turn dull grey with tiny black specks over time",
+          "ur": "وقت کے ساتھ دھبے سرمئی ہو کر کالے نقطے بنانا",
+          "ur_Latn": "Waqt ke saath dhabbay gray ho kar kaale nuqtay banana"
+        },
+        {
+          "en": "Leaves curl, yellow, and drop prematurely",
+          "ur": "پتے مڑ کر پیلے پڑنا اور سوکھ جانا",
+          "ur_Latn": "Pattay mur kar peele parna aur sookh jana"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": true,
+      "isDemo": true
+    },
+    {
+      "id": "rice_blast",
+      "cropId": "rice",
+      "aiLabel": "rice_blast",
+      "names": {
+        "en": "Rice Blast",
+        "ur": "دھان کا بلاسٹ (گردن توڑ)",
+        "ur_Latn": "Dhan ka Blast (Gardan Tor)"
+      },
+      "symptoms": [
+        {
+          "en": "Diamond or spindle-shaped spots with grey centers and brown edges on leaves",
+          "ur": "پتوں پر بیضوی دھبے جن کا درمیان سرمئی اور کنارے بھورے ہوں",
+          "ur_Latn": "Patton par darmiyan se gray aur kinaray se bhoore dhabbay"
+        },
+        {
+          "en": "Dark rotting lesions below the panicle causing broken necks",
+          "ur": "خوشے کی گردن کالا ہو کر ٹوٹ جانا",
+          "ur_Latn": "Sittay ki gardan kaali ho kar toot jana"
+        },
+        {
+          "en": "Chaffy or empty grains in affected panicles",
+          "ur": "متاثرہ خوشوں میں خالی یا ادھورے دانے",
+          "ur_Latn": "Mutasira sitton mein khali ya adhoore danay"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": true,
+      "isDemo": true
+    },
+    {
+      "id": "rice_brown_spot",
+      "cropId": "rice",
+      "aiLabel": "rice_brown_spot",
+      "names": {
+        "en": "Rice Brown Spot",
+        "ur": "دھان کے بھورے دھبے",
+        "ur_Latn": "Dhan ke Bhoore Dhabbay"
+      },
+      "symptoms": [
+        {
+          "en": "Oval dark brown spots with yellow margins across leaves",
+          "ur": "پتوں پر گہرے بھورے بیضوی دھبے جن کے گرد پیلا کنارا ہو",
+          "ur_Latn": "Patton par gehre bhoore dhabbay aur peela kinarah"
+        },
+        {
+          "en": "Spots appear on grain husks causing discolored rice kernels",
+          "ur": "دانوں کے چھلکے پر بھورے نشانات اور چاول کا داغدار ہونا",
+          "ur_Latn": "Danon ke chhilkay par bhoore nishan aur chawal kharab hona"
+        },
+        {
+          "en": "Often worsens in nutrient-deficient or stressed fields",
+          "ur": "کمزور یا کھاد کی کمی والی زمین میں بیماری بڑھ جانا",
+          "ur_Latn": "Kamzor ya khad ki kami wali zameen mein zyada hona"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": true,
+      "isDemo": true
+    },
+    {
+      "id": "rice_bacterial_leaf_blight",
+      "cropId": "rice",
+      "aiLabel": "rice_bacterial_leaf_blight",
+      "names": {
+        "en": "Rice Bacterial Leaf Blight",
+        "ur": "دھان کے پتوں کا بیکٹیریل جھلساؤ",
+        "ur_Latn": "Dhan ke Patton ka Bacterial Jhulsaao"
+      },
+      "symptoms": [
+        {
+          "en": "Water-soaked yellow streaks starting from leaf tips and margins",
+          "ur": "پتے کے سرے اور کناروں سے پیلی اور گیلی لکیریں شروع ہونا",
+          "ur_Latn": "Pattay ke kinaron se peeli aur geeli lakeerein shuru hona"
+        },
+        {
+          "en": "Wavy yellow-white drying edges spreading downward along the blade",
+          "ur": "پتوں کے کنارے لہردار سفید پیلے ہو کر نیچے تک سوکھنا",
+          "ur_Latn": "Pattay ke kinaray lehrdar sufaid peele ho kar sookhna"
+        },
+        {
+          "en": "Milky bacterial ooze droplets visible in humid morning dew",
+          "ur": "صبح شبنم میں پتوں پر دودھیا قطرے نظر آنا",
+          "ur_Latn": "Subah shabnam mein patton par doodhiya qatray nazar aana"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": false,
+      "isDemo": true
+    },
+    {
+      "id": "cotton_leaf_curl_virus",
+      "cropId": "cotton",
+      "aiLabel": "cotton_leaf_curl_virus",
+      "names": {
+        "en": "Cotton Leaf Curl Virus (CLCuV)",
+        "ur": "کپاس کے پتے مڑنے کا وائرس",
+        "ur_Latn": "Kapas Patta Maror Virus"
+      },
+      "symptoms": [
+        {
+          "en": "Upward or downward cupping and curling of young leaves",
+          "ur": "نئے پتوں کا اوپر یا نیچے کی طرف مڑ جانا",
+          "ur_Latn": "Naye patton ka upar ya neeche ki taraf mur jana"
+        },
+        {
+          "en": "Dark green thickened veins on the underside of leaves",
+          "ur": "پتے کی نچلی جانب رگوں کا موٹا اور گہرا سبز ہو جانا",
+          "ur_Latn": "Pattay ke neeche ragon ka mota aur gehra sabz hona"
+        },
+        {
+          "en": "Small leaf-like outgrowths (enations) and stunted plant growth",
+          "ur": "رگوں پر چھوٹے پتے جیسے ابھار اور پودے کا قد رک جانا",
+          "ur_Latn": "Ragon par chhote ubhar aur pauday ka qad ruk jana"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": false,
+      "isDemo": true
+    },
+    {
+      "id": "cotton_whitefly",
+      "cropId": "cotton",
+      "aiLabel": "cotton_whitefly",
+      "names": {
+        "en": "Cotton Whitefly Infestation",
+        "ur": "کپاس پر سفید مکھی کا حملہ",
+        "ur_Latn": "Kapas par Sufaid Makhi ka Hamla"
+      },
+      "symptoms": [
+        {
+          "en": "Clouds of tiny white flies flutter when leaves are shaken",
+          "ur": "پودا ہلانے پر چھوٹی سفید مکھیاں اڑتی نظر آنا",
+          "ur_Latn": "Pauda hilanay par chhoti sufaid makhiyan urti nazar aana"
+        },
+        {
+          "en": "Sticky honeydew and black sooty mold coating upper leaf surfaces",
+          "ur": "پتوں پر چپچپا لیس اور کالی پھپھوندی جم جانا",
+          "ur_Latn": "Patton par chipchipa lais aur kaali teh jam jana"
+        },
+        {
+          "en": "Yellowing, wilting leaves and risk of spreading CLCuV",
+          "ur": "پتوں کا پیلا پڑنا اور پتے مڑنے کا وائرس پھیلنا",
+          "ur_Latn": "Pattay peele parna aur maror virus phelne ka khatra"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": true,
+      "isDemo": true
+    },
+    {
+      "id": "cotton_bollworm",
+      "cropId": "cotton",
+      "aiLabel": "cotton_bollworm",
+      "names": {
+        "en": "Cotton Bollworm",
+        "ur": "کپاس کی ٹنڈے کی سنڈی",
+        "ur_Latn": "Kapas ki Tinde ki Sundi"
+      },
+      "symptoms": [
+        {
+          "en": "Small round bore holes in squares, flowers, and green bolls",
+          "ur": "کلیوں، پھولوں اور ٹنڈوں میں چھوٹے گول سوراخ",
+          "ur_Latn": "Kaliyon, phoolon aur tindon mein chhote gol soorakh"
+        },
+        {
+          "en": "Flared bracts and premature dropping of buds and young bolls",
+          "ur": "پھول اور چھوٹے ٹنڈوں کا گر جانا",
+          "ur_Latn": "Phool aur chhote tindon ka gir jana"
+        },
+        {
+          "en": "Damaged lint and caterpillars visible inside cut bolls",
+          "ur": "ٹنڈا کاٹنے پر اندر سنڈی اور خراب روئی نظر آنا",
+          "ur_Latn": "Tinda kaatnay par andar sundi aur kharab rui nazar aana"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": true,
+      "isDemo": true
+    },
+    {
+      "id": "sugarcane_red_rot",
+      "cropId": "sugarcane",
+      "aiLabel": "sugarcane_red_rot",
+      "names": {
+        "en": "Sugarcane Red Rot",
+        "ur": "گنے کی سرخ سڑن (رتہ روگ)",
+        "ur_Latn": "Ganne ki Surkh Saran (Ratta Rog)"
+      },
+      "symptoms": [
+        {
+          "en": "Third or fourth upper leaf yellows and dries from margins inward",
+          "ur": "اوپری تیسرے یا چوتھے پتے کا کناروں سے پیلا ہو کر سوکھنا",
+          "ur_Latn": "Upar wale patton ka kinaron se peela ho kar sookhna"
+        },
+        {
+          "en": "Split cane stalk shows dull red pith interrupted by white cross bands",
+          "ur": "گنا چیرنے پر اندر لال گودا اور سفید آڑی دھاریاں نظر آنا",
+          "ur_Latn": "Ganna cheernay par andar laal gooda aur sufaid pattiyan"
+        },
+        {
+          "en": "Sour alcoholic smell from rotted internal stalk tissue",
+          "ur": "متاثرہ گنے کے اندر سے کھٹی سرکے جیسی بو آنا",
+          "ur_Latn": "Mutasira ganne ke andar se khatti boo aana"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": false,
+      "isDemo": true
+    },
+    {
+      "id": "sugarcane_smut",
+      "cropId": "sugarcane",
+      "aiLabel": "sugarcane_smut",
+      "names": {
+        "en": "Sugarcane Whip Smut",
+        "ur": "گنے کی کانگیاری (کالا کوڑا)",
+        "ur_Latn": "Ganne ki Kangiari (Kala Kora)"
+      },
+      "symptoms": [
+        {
+          "en": "Long curved black whip-like shoot emerging from the central spindle",
+          "ur": "پودے کے اوپر سے لمبا مڑا ہوا کالا کوڑا نما شگوفہ نکلنا",
+          "ur_Latn": "Pauday ke upar se lamba mura hua kala kora nikalna"
+        },
+        {
+          "en": "Thin grassy tillers with narrow stiff leaves",
+          "ur": "کمزور پتلی شاخیں اور تنگ کھڑے پتے",
+          "ur_Latn": "Kamzor patli shakhain aur tang kharay pattay"
+        },
+        {
+          "en": "Black powdery spores scatter when silver membrane ruptures",
+          "ur": "سفید جھلی پھٹنے پر کالا سفوف ہوا میں پھیلنا",
+          "ur_Latn": "Sufaid jhilli phatnay par kala powder hawa mein phelna"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": false,
+      "isDemo": true
+    },
+    {
+      "id": "maize_northern_leaf_blight",
+      "cropId": "maize",
+      "aiLabel": "maize_northern_leaf_blight",
+      "names": {
+        "en": "Northern Corn Leaf Blight",
+        "ur": "مکئی کے پتوں کا جھلساؤ",
+        "ur_Latn": "Makai ke Patton ka Jhulsaao"
+      },
+      "symptoms": [
+        {
+          "en": "Long cigar-shaped grey-green lesions appearing on lower leaves first",
+          "ur": "پہلے نچلے پتوں پر لمبے سگار جیسے سرمئی سبز دھبے",
+          "ur_Latn": "Pehle nichlay patton par lambay gray-sabz dhabbay"
+        },
+        {
+          "en": "Lesions turn tan-brown and merge to blight whole leaves",
+          "ur": "دھبے بھورے ہو کر آپس میں ملنا اور پورا پتہ جھلس جانا",
+          "ur_Latn": "Dhabbay bhoore ho kar mil jana aur poora patta jhulasna"
+        },
+        {
+          "en": "Dark spore dust visible inside lesions during humid weather",
+          "ur": "مرطوب موسم میں دھبوں پر ہلکا کالا سفوف نظر آنا",
+          "ur_Latn": "Nami wale mausam mein dhabbon par kala powder dikhna"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": true,
+      "isDemo": true
+    },
+    {
+      "id": "maize_fall_armyworm",
+      "cropId": "maize",
+      "aiLabel": "maize_fall_armyworm",
+      "names": {
+        "en": "Maize Fall Armyworm",
+        "ur": "مکئی کی فوجی سنڈی",
+        "ur_Latn": "Makai ki Fauji Sundi"
+      },
+      "symptoms": [
+        {
+          "en": "Ragged shot-holes across unfurling whorl leaves (window-pane feeding)",
+          "ur": "کھلنے والے درمیانی پتوں میں بے ترتیب سوراخ اور جھری دار کٹائی",
+          "ur_Latn": "Darmiyani patton mein soorakh aur pattay khaye hue dikhna"
+        },
+        {
+          "en": "Moist sawdust-like caterpillar frass inside the central whorl",
+          "ur": "پودے کی کونپل کے اندر لکڑی کے برادے جیسا گند موجود ہونا",
+          "ur_Latn": "Pauday ki konpal ke andar buraaday jaisa kachra hona"
+        },
+        {
+          "en": "Caterpillar with inverted Y mark on head hiding deep in whorl",
+          "ur": "کونپل میں چھپی سنڈی جس کے سر پر الٹا Y نشان ہو",
+          "ur_Latn": "Konpal mein chhupi sundi jis ke sir par ulta Y nishan ho"
+        }
+      ],
+      "severityLevels": ["low", "medium", "high"],
+      "hasChemicalControl": true,
+      "isDemo": true
+    }
+  ]
+}

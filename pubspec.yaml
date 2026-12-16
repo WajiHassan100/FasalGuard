@@ -66,6 +66,9 @@ flutter:
   uses-material-design: true
   generate: true
 
+  assets:
+    - assets/data/
+
   fonts:
     - family: NotoSans
       fonts:
