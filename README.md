@@ -14,7 +14,7 @@ An Android-first Flutter MVP built for smallholder farmers in Pakistan. FasalGua
 
 - **Framework:** Flutter (`3.47.3`) & Dart (`3.13.x`), Android target (`com.fasalguard.app`), Material 3
 - **State & Navigation:** `flutter_riverpod`, `go_router`
-- **Backend / Auth (M0):** `firebase_core`, `firebase_auth` (anonymous startup sign-in; phone OTP is mocked in M1)
+- **Backend / Auth (M0–M1):** `firebase_core`, `firebase_auth` (anonymous startup sign-in); mocked local phone OTP login (`123456`, no SMS sent)
 - **Localization & Persistence:** `flutter_localizations`, `intl`, `shared_preferences` (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR)
 - **Bundled Fonts:** Offline `NotoSans` (Latin) and `NotoNaskhArabic` (Urdu) in `assets/fonts/`
 
@@ -26,13 +26,16 @@ lib/
   core/
     constants/    Route and storage constants
     l10n/         ARB files, generated localizations, Riverpod locale controller
-    router/       GoRouter configuration
-    services/     Firebase startup and shared app services
+    router/       GoRouter configuration and onboarding redirects
+    services/     Firebase startup and mock latency helpers
     theme/        Material 3 theme, colors, and spacing tokens
   shared/
     widgets/      PrimaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel
   features/
-    <feature>/    data / domain / presentation (added module by module)
+    onboarding/   Splash, language selection, and onboarding state machine
+    auth/         Mock phone login, 6-box OTP input, and local session storage
+    profile/      Farm profile setup, Pakistan cities reference data, and crops
+    home/         Temporary home check screen with farmer greeting & debug reset
 ```
 
 ## How to Run Locally
@@ -44,17 +47,19 @@ lib/
    flutter pub get
    flutter gen-l10n
    ```
-4. Analyze and run on a connected Android device:
+4. Analyze, test, and run on a connected Android device:
    ```bash
    flutter analyze
+   flutter test
    flutter run
    ```
+   - **Demo Login:** Enter any Pakistani mobile number (`3XXXXXXXXX` or `03XXXXXXXXX`) and use demo code `123456` (no SMS is sent). Use **Reset onboarding** in debug mode to replay the first-launch flow.
 
 ## Module Roadmap
 
-- **M0 — Foundation:** Git & gitignore, Android setup (`com.fasalguard.app`), Firebase anonymous auth, Riverpod & GoRouter, Material 3 theme + offline fonts, 3-language l10n (`en` / `ur` / `ur_Latn`), shared UI widgets, foundation check screen.
-- **M1 — Onboarding & Auth:** Splash, language selector, mocked OTP login, farm profile setup (screens 1–4).
-- **M2 — Data Layer & Seed Data:** Curated dosage rules, local mandi & store demo datasets.
+- [x] **M0 — Foundation:** Git & gitignore, Android setup (`com.fasalguard.app`), Firebase anonymous auth, Riverpod & GoRouter, Material 3 theme + offline fonts, 3-language l10n (`en` / `ur` / `ur_Latn`), shared UI widgets, foundation check screen.
+- [x] **M1 — Onboarding & Auth:** Splash, language selector, mocked phone + 6-box OTP login, farm profile setup (screens 1–4), router redirects, temporary home greeting & debug reset, unit/widget tests.
+- [ ] **M2 — Data Layer & Seed Data:** Curated dosage rules, local mandi & store demo datasets.
 - **M3 — Weather & Home:** Real weather lookup and home dashboard (screen 5).
 - **M4 — Agri-Store & Cart:** Storefront, sponsored items, cart, mock COD checkout (screens 12–13).
 - **M5 — Mandi & Sell Advisor:** Filterable mandi rates and target-price alerts (screens 10–11).
