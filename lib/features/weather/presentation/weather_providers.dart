@@ -63,6 +63,7 @@ class WeatherForecastNotifier extends AsyncNotifier<WeatherForecast> {
 final weatherForecastProvider =
     AsyncNotifierProvider<WeatherForecastNotifier, WeatherForecast>(
   WeatherForecastNotifier.new,
+  retry: (_, _) => null,
 );
 
 /// Today's spray suitability derived from the active forecast.
