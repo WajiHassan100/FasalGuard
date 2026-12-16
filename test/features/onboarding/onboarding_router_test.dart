@@ -13,7 +13,12 @@ import 'package:fasalguard/features/auth/presentation/auth_session_provider.dart
 import 'package:fasalguard/features/onboarding/domain/onboarding_step.dart';
 import 'package:fasalguard/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:fasalguard/features/profile/domain/farm_profile.dart';
+import 'package:fasalguard/features/profile/domain/pakistan_cities.dart';
 import 'package:fasalguard/features/profile/presentation/farm_profile_provider.dart';
+import 'package:fasalguard/features/weather/domain/weather_forecast.dart';
+import 'package:fasalguard/features/weather/domain/weather_repository.dart';
+import 'package:fasalguard/features/weather/domain/weather_unavailable.dart';
+import 'package:fasalguard/features/weather/presentation/weather_providers.dart';
 
 class _TestSplashCompletedNotifier extends SplashCompletedNotifier {
   _TestSplashCompletedNotifier(this.initial);
@@ -21,6 +26,16 @@ class _TestSplashCompletedNotifier extends SplashCompletedNotifier {
 
   @override
   bool build() => initial;
+}
+
+class _OfflineStubWeatherRepo implements WeatherRepository {
+  @override
+  Future<WeatherForecast> getForecast(
+    PakistanCity city, {
+    bool forceRefresh = false,
+  }) async {
+    throw const WeatherUnavailable(WeatherErrorReason.offline);
+  }
 }
 
 void main() {
@@ -121,6 +136,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
+          weatherRepositoryProvider.overrideWithValue(_OfflineStubWeatherRepo()),
           firebaseStartupStatusProvider.overrideWithValue(
             const FirebaseStartupStatus(
               isInitialized: false,
@@ -138,34 +154,28 @@ void main() {
         ),
       );
 
-      // Splash displays initially.
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
-      // After 1.2s splash timer, fresh install lands on Language screen.
       await tester.pump(const Duration(milliseconds: 1300));
       await tester.pumpAndSettle();
       expect(find.text('Choose Language'), findsOneWidget);
 
-      // Deep link attempt to Home stays redirected on Language.
       container.read(appRouterProvider).go(AppRoutes.home);
       await tester.pumpAndSettle();
       expect(find.text('Choose Language'), findsOneWidget);
 
-      // Select English + Continue -> navigates to Login screen.
       await tester.tap(find.text('English'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('phone_input_field')), findsOneWidget);
 
-      // Complete login -> redirects to Farm Setup.
       await container
           .read(authSessionProvider.notifier)
           .loginWithPhone('+923001234567');
       await tester.pumpAndSettle();
       expect(find.text('Farm Profile'), findsOneWidget);
 
-      // Complete profile via form -> navigates to Home with greeting.
       await tester.enterText(
         find.byKey(const ValueKey('farm_name_field')),
         'Bilal Ahmad',
@@ -182,7 +192,8 @@ void main() {
       await tester.tap(find.text('Save and Continue'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Assalam-o-Alaikum, Bilal Ahmad (Multan)'), findsOneWidget);
+      expect(find.text('Assalam o Alaikum, Bilal'), findsOneWidget);
+      expect(find.textContaining('Multan'), findsWidgets);
     });
 
     testWidgets('completed user lands directly on home after splash', (
@@ -196,6 +207,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
+          weatherRepositoryProvider.overrideWithValue(_OfflineStubWeatherRepo()),
           splashCompletedProvider.overrideWith(
             () => _TestSplashCompletedNotifier(true),
           ),
@@ -230,10 +242,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(
-        find.text('Assalam-o-Alaikum, Zafar Iqbal (Faisalabad)'),
-        findsOneWidget,
-      );
+      expect(find.text('Assalam o Alaikum, Zafar'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsOneWidget);
     });
   });
 }

@@ -10,17 +10,31 @@ import 'package:fasalguard/core/services/firebase_startup_service.dart';
 import 'package:fasalguard/features/auth/presentation/auth_session_provider.dart';
 import 'package:fasalguard/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:fasalguard/features/profile/domain/farm_profile.dart';
+import 'package:fasalguard/features/profile/domain/pakistan_cities.dart';
 import 'package:fasalguard/features/profile/presentation/farm_profile_provider.dart';
-import 'package:fasalguard/shared/widgets/shared_widgets.dart';
+import 'package:fasalguard/features/weather/domain/weather_forecast.dart';
+import 'package:fasalguard/features/weather/domain/weather_repository.dart';
+import 'package:fasalguard/features/weather/domain/weather_unavailable.dart';
+import 'package:fasalguard/features/weather/presentation/weather_providers.dart';
 
 class _DoneSplashNotifier extends SplashCompletedNotifier {
   @override
   bool build() => true;
 }
 
+class _OfflineStubWeatherRepo implements WeatherRepository {
+  @override
+  Future<WeatherForecast> getForecast(
+    PakistanCity city, {
+    bool forceRefresh = false,
+  }) async {
+    throw const WeatherUnavailable(WeatherErrorReason.offline);
+  }
+}
+
 void main() {
   testWidgets(
-    'FoundationCheckScreen greets farmer, switches language, and resets onboarding',
+    'HomeDashboardScreen greets farmer, supports navigation shell, and resets onboarding',
     (WidgetTester tester) async {
       SharedPreferences.setMockInitialValues({
         AppStorageKeys.languageChosen: true,
@@ -30,6 +44,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
+          weatherRepositoryProvider.overrideWithValue(_OfflineStubWeatherRepo()),
           splashCompletedProvider.overrideWith(_DoneSplashNotifier.new),
           firebaseStartupStatusProvider.overrideWithValue(
             const FirebaseStartupStatus(
@@ -62,32 +77,31 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Assalam-o-Alaikum, Ali (Multan)'), findsOneWidget);
-      expect(find.byType(PrimaryButton), findsOneWidget);
-      expect(find.byType(AppCard), findsNWidgets(2));
-      expect(find.byType(StatusChip), findsNWidgets(3));
-      expect(find.byType(SponsoredBadge), findsOneWidget);
-      expect(find.byType(SectionHeader), findsNWidgets(2));
-      expect(find.byType(DemoDataLabel), findsOneWidget);
-      expect(
-        find.text('Firebase: connected / anonymous user signed in'),
-        findsOneWidget,
-      );
+      expect(find.text('Assalam o Alaikum, Ali'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsOneWidget);
 
-      await tester.tap(find.text('اردو'));
+      // Tapping floating mic shows localized coming-soon snackbar.
+      await tester.tap(find.byKey(const ValueKey('shell_voice_mic_fab')));
       await tester.pumpAndSettle();
+      expect(find.text('Voice assistant coming soon (Module 9)'), findsOneWidget);
 
-      expect(find.text('فصل گارڈ'), findsWidgets);
+      // Switching language flips RTL for Urdu and LTR for Roman Urdu.
+      await container
+          .read(localeControllerProvider.notifier)
+          .setLanguage(AppLanguage.urdu);
+      await tester.pumpAndSettle();
       expect(
-        Directionality.of(tester.element(find.text('فصل گارڈ').first)),
+        Directionality.of(tester.element(find.text('السلام علیکم، Ali'))),
         TextDirection.rtl,
       );
 
-      await tester.tap(find.text('Roman Urdu'));
+      await container
+          .read(localeControllerProvider.notifier)
+          .setLanguage(AppLanguage.romanUrdu);
       await tester.pumpAndSettle();
       expect(prefs.getString('preferred_locale'), 'ur_Latn');
 
-      // Reset onboarding returns to Language screen.
+      // Reset onboarding returns to Language screen without bottom bar.
       await tester.ensureVisible(
         find.byKey(const ValueKey('reset_onboarding_btn')),
       );
@@ -95,6 +109,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Zuban Chunein'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
     },
   );
 }
