@@ -91,5 +91,24 @@
       }
     }
   },
-  "resetOnboardingLabel": "Reset onboarding"
+  "resetOnboardingLabel": "Reset onboarding",
+  "navHome": "Home",
+  "navCropDoctor": "Doctor",
+  "navMandi": "Mandi",
+  "navStore": "Store",
+  "navProfile": "Profile",
+  "cropDoctorFullTitle": "Crop Doctor",
+  "mandiRatesTitle": "Mandi Rates",
+  "agriStoreTitle": "Agri-Store",
+  "farmerProfileTitle": "My Profile",
+  "voiceAssistantLabel": "Voice Assistant",
+  "voiceComingSoon": "Voice assistant coming soon (Module 9)",
+  "comingInModule": "Coming in Module {module}",
+  "@comingInModule": {
+    "placeholders": {
+      "module": {
+        "type": "int"
+      }
+    }
+  }
 }

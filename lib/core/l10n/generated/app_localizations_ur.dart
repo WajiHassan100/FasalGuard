@@ -205,6 +205,44 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get resetOnboardingLabel => 'آن بورڈنگ ری سیٹ کریں';
+
+  @override
+  String get navHome => 'ہوم';
+
+  @override
+  String get navCropDoctor => 'ڈاکٹر';
+
+  @override
+  String get navMandi => 'منڈی';
+
+  @override
+  String get navStore => 'اسٹور';
+
+  @override
+  String get navProfile => 'پروفائل';
+
+  @override
+  String get cropDoctorFullTitle => 'فصل ڈاکٹر';
+
+  @override
+  String get mandiRatesTitle => 'منڈی ریٹ';
+
+  @override
+  String get agriStoreTitle => 'زرعی اسٹور';
+
+  @override
+  String get farmerProfileTitle => 'میری پروفائل';
+
+  @override
+  String get voiceAssistantLabel => 'آواز سے مدد';
+
+  @override
+  String get voiceComingSoon => 'آواز سے مدد جلد دستیاب ہوگی (ماڈیول 9)';
+
+  @override
+  String comingInModule(int module) {
+    return 'ماڈیول $module میں دستیاب ہوگا';
+  }
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -408,4 +446,42 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get resetOnboardingLabel => 'Onboarding Reset Karein';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCropDoctor => 'Doctor';
+
+  @override
+  String get navMandi => 'Mandi';
+
+  @override
+  String get navStore => 'Store';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get cropDoctorFullTitle => 'Fasal Doctor';
+
+  @override
+  String get mandiRatesTitle => 'Mandi Rate';
+
+  @override
+  String get agriStoreTitle => 'Zarai Store';
+
+  @override
+  String get farmerProfileTitle => 'Meri Profile';
+
+  @override
+  String get voiceAssistantLabel => 'Awaaz se Madad';
+
+  @override
+  String get voiceComingSoon => 'Awaaz se madad jald aayegi (Module 9)';
+
+  @override
+  String comingInModule(int module) {
+    return 'Module $module mein shamil hoga';
+  }
 }

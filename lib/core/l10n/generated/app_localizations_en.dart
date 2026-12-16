@@ -206,4 +206,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetOnboardingLabel => 'Reset onboarding';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCropDoctor => 'Doctor';
+
+  @override
+  String get navMandi => 'Mandi';
+
+  @override
+  String get navStore => 'Store';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get cropDoctorFullTitle => 'Crop Doctor';
+
+  @override
+  String get mandiRatesTitle => 'Mandi Rates';
+
+  @override
+  String get agriStoreTitle => 'Agri-Store';
+
+  @override
+  String get farmerProfileTitle => 'My Profile';
+
+  @override
+  String get voiceAssistantLabel => 'Voice Assistant';
+
+  @override
+  String get voiceComingSoon => 'Voice assistant coming soon (Module 9)';
+
+  @override
+  String comingInModule(int module) {
+    return 'Coming in Module $module';
+  }
 }

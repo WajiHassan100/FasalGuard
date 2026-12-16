@@ -60,5 +60,17 @@
   "cropMaize": "Makai",
   "saveAndContinueLabel": "Save Karein aur Aagay Barhein",
   "farmerGreeting": "Assalam-o-Alaikum, {name} ({city})",
-  "resetOnboardingLabel": "Onboarding Reset Karein"
+  "resetOnboardingLabel": "Onboarding Reset Karein",
+  "navHome": "Home",
+  "navCropDoctor": "Doctor",
+  "navMandi": "Mandi",
+  "navStore": "Store",
+  "navProfile": "Profile",
+  "cropDoctorFullTitle": "Fasal Doctor",
+  "mandiRatesTitle": "Mandi Rate",
+  "agriStoreTitle": "Zarai Store",
+  "farmerProfileTitle": "Meri Profile",
+  "voiceAssistantLabel": "Awaaz se Madad",
+  "voiceComingSoon": "Awaaz se madad jald aayegi (Module 9)",
+  "comingInModule": "Module {module} mein shamil hoga"
 }

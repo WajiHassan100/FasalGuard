@@ -5,6 +5,10 @@ abstract final class AppRoutes {
   static const String login = '/login';
   static const String farmSetup = '/farm-setup';
   static const String home = '/';
+  static const String cropDoctor = '/crop-doctor';
+  static const String mandi = '/mandi';
+  static const String store = '/store';
+  static const String profile = '/profile';
   static const String foundation = home;
   static const String debugData = '/debug/data';
 }

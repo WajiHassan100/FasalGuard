@@ -27,7 +27,12 @@ String? resolveOnboardingRedirect({
     OnboardingStep.profileNeeded =>
       location == AppRoutes.farmSetup ? null : AppRoutes.farmSetup,
     OnboardingStep.done =>
-      (location == AppRoutes.home || location == AppRoutes.farmSetup)
+      (location == AppRoutes.home ||
+              location == AppRoutes.cropDoctor ||
+              location == AppRoutes.mandi ||
+              location == AppRoutes.store ||
+              location == AppRoutes.profile ||
+              location == AppRoutes.farmSetup)
           ? null
           : AppRoutes.home,
   };

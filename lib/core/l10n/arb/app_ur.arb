@@ -60,5 +60,17 @@
   "cropMaize": "مکئی",
   "saveAndContinueLabel": "محفوظ کریں اور آگے بڑھیں",
   "farmerGreeting": "السلام علیکم، {name} ({city})",
-  "resetOnboardingLabel": "آن بورڈنگ ری سیٹ کریں"
+  "resetOnboardingLabel": "آن بورڈنگ ری سیٹ کریں",
+  "navHome": "ہوم",
+  "navCropDoctor": "ڈاکٹر",
+  "navMandi": "منڈی",
+  "navStore": "اسٹور",
+  "navProfile": "پروفائل",
+  "cropDoctorFullTitle": "فصل ڈاکٹر",
+  "mandiRatesTitle": "منڈی ریٹ",
+  "agriStoreTitle": "زرعی اسٹور",
+  "farmerProfileTitle": "میری پروفائل",
+  "voiceAssistantLabel": "آواز سے مدد",
+  "voiceComingSoon": "آواز سے مدد جلد دستیاب ہوگی (ماڈیول 9)",
+  "comingInModule": "ماڈیول {module} میں دستیاب ہوگا"
 }

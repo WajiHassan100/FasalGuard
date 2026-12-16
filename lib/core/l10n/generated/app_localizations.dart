@@ -464,6 +464,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset onboarding'**
   String get resetOnboardingLabel;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navCropDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get navCropDoctor;
+
+  /// No description provided for @navMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi'**
+  String get navMandi;
+
+  /// No description provided for @navStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get navStore;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @cropDoctorFullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Doctor'**
+  String get cropDoctorFullTitle;
+
+  /// No description provided for @mandiRatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi Rates'**
+  String get mandiRatesTitle;
+
+  /// No description provided for @agriStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Agri-Store'**
+  String get agriStoreTitle;
+
+  /// No description provided for @farmerProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Profile'**
+  String get farmerProfileTitle;
+
+  /// No description provided for @voiceAssistantLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Assistant'**
+  String get voiceAssistantLabel;
+
+  /// No description provided for @voiceComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice assistant coming soon (Module 9)'**
+  String get voiceComingSoon;
+
+  /// No description provided for @comingInModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming in Module {module}'**
+  String comingInModule(int module);
 }
 
 class _AppLocalizationsDelegate
