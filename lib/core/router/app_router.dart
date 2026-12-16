@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/home/presentation/foundation_check_screen.dart';
+import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_providers.dart';
+import '../../features/onboarding/presentation/splash_screen.dart';
 import '../constants/app_constants.dart';
 import '../l10n/l10n_ext.dart';
 import 'onboarding_redirect.dart';
@@ -33,11 +35,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: AppRoutes.splash,
-        builder: (context, state) => const _PendingStepScreen(),
+        builder: (context, state) => const SplashScreen(),
       ),
       GoRoute(
         path: AppRoutes.language,
-        builder: (context, state) => const _PendingStepScreen(),
+        builder: (context, state) => const LanguageScreen(),
       ),
       GoRoute(
         path: AppRoutes.login,

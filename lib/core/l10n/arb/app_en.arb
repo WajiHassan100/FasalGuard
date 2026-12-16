@@ -18,5 +18,10 @@
   "firebaseStatusLabel": "System Status",
   "firebaseConnectedSignedIn": "Firebase: connected / anonymous user signed in",
   "firebaseOffline": "Firebase: unavailable or offline",
-  "foundationReadyMessage": "Foundation check ready!"
+  "foundationReadyMessage": "Foundation check ready!",
+  "splashLoading": "Preparing your farm advisor...",
+  "languageSubtitle": "Choose the language you are most comfortable with",
+  "langEnglishHint": "English interface",
+  "langUrduHint": "Urdu script (Right-to-Left)",
+  "langRomanUrduHint": "Urdu written in English letters"
 }

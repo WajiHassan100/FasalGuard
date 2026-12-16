@@ -67,4 +67,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foundationReadyMessage => 'Foundation check ready!';
+
+  @override
+  String get splashLoading => 'Preparing your farm advisor...';
+
+  @override
+  String get languageSubtitle =>
+      'Choose the language you are most comfortable with';
+
+  @override
+  String get langEnglishHint => 'English interface';
+
+  @override
+  String get langUrduHint => 'Urdu script (Right-to-Left)';
+
+  @override
+  String get langRomanUrduHint => 'Urdu written in English letters';
 }

@@ -18,5 +18,10 @@
   "firebaseStatusLabel": "سسٹم کی صورتحال",
   "firebaseConnectedSignedIn": "فائر بیس: منسلک / گمنام صارف لاگ ان ہے",
   "firebaseOffline": "فائر بیس: دستیاب نہیں یا آف لائن",
-  "foundationReadyMessage": "بنیادی جانچ مکمل ہے!"
+  "foundationReadyMessage": "بنیادی جانچ مکمل ہے!",
+  "splashLoading": "آپ کا زرعی مشیر تیار ہو رہا ہے...",
+  "languageSubtitle": "وہ زبان منتخب کریں جو آپ آسانی سے پڑھ اور سمجھ سکیں",
+  "langEnglishHint": "انگریزی زبان",
+  "langUrduHint": "آسان اردو تحریر",
+  "langRomanUrduHint": "رومن حروف میں اردو"
 }

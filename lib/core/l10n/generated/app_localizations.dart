@@ -212,6 +212,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Foundation check ready!'**
   String get foundationReadyMessage;
+
+  /// No description provided for @splashLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your farm advisor...'**
+  String get splashLoading;
+
+  /// No description provided for @languageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the language you are most comfortable with'**
+  String get languageSubtitle;
+
+  /// No description provided for @langEnglishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'English interface'**
+  String get langEnglishHint;
+
+  /// No description provided for @langUrduHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Urdu script (Right-to-Left)'**
+  String get langUrduHint;
+
+  /// No description provided for @langRomanUrduHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Urdu written in English letters'**
+  String get langRomanUrduHint;
 }
 
 class _AppLocalizationsDelegate

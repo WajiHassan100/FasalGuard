@@ -18,5 +18,10 @@
   "firebaseStatusLabel": "System Status",
   "firebaseConnectedSignedIn": "Firebase: connected / anonymous user signed in",
   "firebaseOffline": "Firebase: offline ya connected nahi",
-  "foundationReadyMessage": "Foundation check tayyar hai!"
+  "foundationReadyMessage": "Foundation check tayyar hai!",
+  "splashLoading": "Aap ka zarai mashwara tayyar ho raha hai...",
+  "languageSubtitle": "Woh zuban chunein jo aap aasani se parh aur samajh sakein",
+  "langEnglishHint": "English zuban",
+  "langUrduHint": "Asli Urdu likhai",
+  "langRomanUrduHint": "English huroof mein aasan Urdu"
 }

@@ -66,6 +66,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get foundationReadyMessage => 'بنیادی جانچ مکمل ہے!';
+
+  @override
+  String get splashLoading => 'آپ کا زرعی مشیر تیار ہو رہا ہے...';
+
+  @override
+  String get languageSubtitle =>
+      'وہ زبان منتخب کریں جو آپ آسانی سے پڑھ اور سمجھ سکیں';
+
+  @override
+  String get langEnglishHint => 'انگریزی زبان';
+
+  @override
+  String get langUrduHint => 'آسان اردو تحریر';
+
+  @override
+  String get langRomanUrduHint => 'رومن حروف میں اردو';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -130,4 +146,20 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get foundationReadyMessage => 'Foundation check tayyar hai!';
+
+  @override
+  String get splashLoading => 'Aap ka zarai mashwara tayyar ho raha hai...';
+
+  @override
+  String get languageSubtitle =>
+      'Woh zuban chunein jo aap aasani se parh aur samajh sakein';
+
+  @override
+  String get langEnglishHint => 'English zuban';
+
+  @override
+  String get langUrduHint => 'Asli Urdu likhai';
+
+  @override
+  String get langRomanUrduHint => 'English huroof mein aasan Urdu';
 }
