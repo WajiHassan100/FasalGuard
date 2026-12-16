@@ -58,5 +58,7 @@
   "cropCotton": "Kapas",
   "cropSugarcane": "Ganna",
   "cropMaize": "Makai",
-  "saveAndContinueLabel": "Save Karein aur Aagay Barhein"
+  "saveAndContinueLabel": "Save Karein aur Aagay Barhein",
+  "farmerGreeting": "Assalam-o-Alaikum, {name} ({city})",
+  "resetOnboardingLabel": "Onboarding Reset Karein"
 }

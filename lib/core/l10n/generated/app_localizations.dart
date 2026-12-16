@@ -452,6 +452,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save and Continue'**
   String get saveAndContinueLabel;
+
+  /// No description provided for @farmerGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam-o-Alaikum, {name} ({city})'**
+  String farmerGreeting(String name, String city);
+
+  /// No description provided for @resetOnboardingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset onboarding'**
+  String get resetOnboardingLabel;
 }
 
 class _AppLocalizationsDelegate

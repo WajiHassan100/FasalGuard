@@ -198,4 +198,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveAndContinueLabel => 'Save and Continue';
+
+  @override
+  String farmerGreeting(String name, String city) {
+    return 'Assalam-o-Alaikum, $name ($city)';
+  }
+
+  @override
+  String get resetOnboardingLabel => 'Reset onboarding';
 }

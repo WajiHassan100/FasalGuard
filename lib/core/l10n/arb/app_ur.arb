@@ -58,5 +58,7 @@
   "cropCotton": "کپاس",
   "cropSugarcane": "گنا",
   "cropMaize": "مکئی",
-  "saveAndContinueLabel": "محفوظ کریں اور آگے بڑھیں"
+  "saveAndContinueLabel": "محفوظ کریں اور آگے بڑھیں",
+  "farmerGreeting": "السلام علیکم، {name} ({city})",
+  "resetOnboardingLabel": "آن بورڈنگ ری سیٹ کریں"
 }

@@ -79,5 +79,17 @@
   "cropCotton": "Cotton",
   "cropSugarcane": "Sugarcane",
   "cropMaize": "Maize",
-  "saveAndContinueLabel": "Save and Continue"
+  "saveAndContinueLabel": "Save and Continue",
+  "farmerGreeting": "Assalam-o-Alaikum, {name} ({city})",
+  "@farmerGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "resetOnboardingLabel": "Reset onboarding"
 }

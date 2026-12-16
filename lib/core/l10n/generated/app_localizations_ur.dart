@@ -197,6 +197,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get saveAndContinueLabel => 'محفوظ کریں اور آگے بڑھیں';
+
+  @override
+  String farmerGreeting(String name, String city) {
+    return 'السلام علیکم، $name ($city)';
+  }
+
+  @override
+  String get resetOnboardingLabel => 'آن بورڈنگ ری سیٹ کریں';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -392,4 +400,12 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get saveAndContinueLabel => 'Save Karein aur Aagay Barhein';
+
+  @override
+  String farmerGreeting(String name, String city) {
+    return 'Assalam-o-Alaikum, $name ($city)';
+  }
+
+  @override
+  String get resetOnboardingLabel => 'Onboarding Reset Karein';
 }

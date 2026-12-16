@@ -1,16 +1,32 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/services/firebase_startup_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
+import '../../auth/presentation/auth_session_provider.dart';
+import '../../onboarding/presentation/onboarding_providers.dart';
+import '../../profile/domain/pakistan_cities.dart';
+import '../../profile/presentation/farm_profile_provider.dart';
 
-/// Temporary Module 0 foundation check screen (replaced in Module 1).
+/// Temporary Module 0/1 home screen replaced by the real dashboard in Module 3.
 class FoundationCheckScreen extends ConsumerWidget {
   const FoundationCheckScreen({super.key});
+
+  Future<void> _resetOnboarding(BuildContext context, WidgetRef ref) async {
+    await ref.read(authSessionProvider.notifier).clearSession();
+    await ref.read(farmProfileProvider.notifier).clearProfile();
+    await ref.read(languageChosenProvider.notifier).reset();
+    if (context.mounted) {
+      context.go(AppRoutes.language);
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -18,6 +34,13 @@ class FoundationCheckScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final activeLanguage = ref.watch(localeControllerProvider);
     final firebaseStatus = ref.watch(firebaseStartupStatusProvider);
+    final profile = ref.watch(farmProfileProvider);
+    final cityName = profile != null
+        ? (PakistanCities.findById(profile.cityId)?.localizedName(
+              activeLanguage,
+            ) ??
+            profile.cityId)
+        : '';
 
     return Scaffold(
       appBar: AppBar(
@@ -29,6 +52,31 @@ class FoundationCheckScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (profile != null) ...[
+                AppCard(
+                  backgroundColor: AppColors.primarySoft,
+                  borderColor: AppColors.primary,
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.waving_hand_rounded,
+                        color: AppColors.primaryDark,
+                        size: 28,
+                      ),
+                      const SizedBox(width: AppTokens.spaceMd),
+                      Expanded(
+                        child: Text(
+                          l10n.farmerGreeting(profile.fullName, cityName),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: AppColors.primaryDark,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppTokens.spaceMd),
+              ],
               Text(
                 l10n.appName,
                 style: theme.textTheme.headlineLarge?.copyWith(
@@ -130,6 +178,15 @@ class FoundationCheckScreen extends ConsumerWidget {
                     );
                 },
               ),
+              if (kDebugMode) ...[
+                const SizedBox(height: AppTokens.spaceMd),
+                OutlinedButton.icon(
+                  key: const ValueKey('reset_onboarding_btn'),
+                  onPressed: () => _resetOnboarding(context, ref),
+                  icon: const Icon(Icons.restart_alt_rounded),
+                  label: Text(l10n.resetOnboardingLabel),
+                ),
+              ],
               const SizedBox(height: AppTokens.spaceMd),
               Row(
                 children: [
