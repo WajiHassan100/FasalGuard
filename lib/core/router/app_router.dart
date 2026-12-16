@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
+import '../../features/cart/presentation/cart_screen.dart';
 import '../../features/home/presentation/debug_data_screen.dart';
 import '../../features/home/presentation/home_dashboard_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
@@ -135,11 +136,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.cart,
-        builder: (context, state) => ComingSoonTabScreen(
-          title: context.l10n.cartTitle,
-          moduleNumber: 4,
-          icon: Icons.shopping_cart_outlined,
-        ),
+        builder: (context, state) => const CartScreen(),
       ),
       GoRoute(
         path: AppRoutes.orders,
