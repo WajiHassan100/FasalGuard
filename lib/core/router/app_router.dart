@@ -10,6 +10,7 @@ import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_providers.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/profile/presentation/farm_profile_setup_screen.dart';
+import '../../features/store/presentation/product_detail_screen.dart';
 import '../../features/store/presentation/store_screen.dart';
 import '../../shared/widgets/app_shell_scaffold.dart';
 import '../../shared/widgets/coming_soon_tab_screen.dart';
@@ -110,10 +111,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'product/:id',
-                    builder: (context, state) => ComingSoonTabScreen(
-                      title: context.l10n.agriStoreTitle,
-                      moduleNumber: 4,
-                      icon: Icons.inventory_2_outlined,
+                    builder: (context, state) => ProductDetailScreen(
+                      productId: state.pathParameters['id']!,
                     ),
                   ),
                 ],
