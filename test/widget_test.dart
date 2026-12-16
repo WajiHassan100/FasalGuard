@@ -6,60 +6,57 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fasalguard/app.dart';
 import 'package:fasalguard/core/l10n/locale_provider.dart';
 import 'package:fasalguard/core/services/firebase_startup_service.dart';
+import 'package:fasalguard/shared/widgets/shared_widgets.dart';
 
 void main() {
-  testWidgets('FasalGuard localization and directionality smoke test', (
+  testWidgets('FoundationCheckScreen switches languages and shows shared widgets', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
 
-    final container = ProviderContainer(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(prefs),
-        firebaseStartupStatusProvider.overrideWithValue(
-          const FirebaseStartupStatus(
-            isInitialized: true,
-            isAnonymousSignedIn: true,
-          ),
-        ),
-      ],
-    );
-    addTearDown(container.dispose);
-
     await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          firebaseStartupStatusProvider.overrideWithValue(
+            const FirebaseStartupStatus(
+              isInitialized: true,
+              isAnonymousSignedIn: true,
+            ),
+          ),
+        ],
         child: const FasalGuardApp(),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('FasalGuard'), findsOneWidget);
+    expect(find.byType(PrimaryButton), findsOneWidget);
+    expect(find.byType(AppCard), findsOneWidget);
+    expect(find.byType(StatusChip), findsNWidgets(3));
+    expect(find.byType(SponsoredBadge), findsOneWidget);
+    expect(find.byType(SectionHeader), findsNWidgets(2));
+    expect(find.byType(DemoDataLabel), findsOneWidget);
     expect(
-      Directionality.of(tester.element(find.text('FasalGuard'))),
-      TextDirection.ltr,
+      find.text('Firebase: connected / anonymous user signed in'),
+      findsOneWidget,
     );
 
-    await container
-        .read(localeControllerProvider.notifier)
-        .setLanguage(AppLanguage.urdu);
+    await tester.tap(find.text('اردو'));
     await tester.pumpAndSettle();
 
-    expect(find.text('فصل گارڈ'), findsOneWidget);
+    expect(find.text('فصل گارڈ'), findsWidgets);
     expect(
-      Directionality.of(tester.element(find.text('فصل گارڈ'))),
+      Directionality.of(tester.element(find.text('فصل گارڈ').first)),
       TextDirection.rtl,
     );
 
-    await container
-        .read(localeControllerProvider.notifier)
-        .setLanguage(AppLanguage.romanUrdu);
+    await tester.tap(find.text('Roman Urdu'));
     await tester.pumpAndSettle();
 
-    expect(find.text('FasalGuard'), findsOneWidget);
+    expect(find.text('Aagay Barhein'), findsOneWidget);
     expect(
-      Directionality.of(tester.element(find.text('FasalGuard'))),
+      Directionality.of(tester.element(find.text('Aagay Barhein'))),
       TextDirection.ltr,
     );
     expect(prefs.getString('preferred_locale'), 'ur_Latn');
