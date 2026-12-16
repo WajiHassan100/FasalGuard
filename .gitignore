@@ -1,0 +1,47 @@
+# Secrets, keys & Firebase config
+google-services.json
+**/google-services.json
+.env
+.env.*
+env/*.json
+!env/*.example.json
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+*.token
+*.secret
+key.properties
+local.properties
+secrets.json
+secrets.yaml
+*credentials*.json
+
+# Documents, logs & scratch files
+*.docx
+*.pdf
+*.log
+
+# Flutter / Dart / Android build artifacts
+build/
+.dart_tool/
+.idea/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-preload-cache/
+.pub/
+coverage/
+doc/api/
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+*.apk
+*.aab
+.DS_Store
+Thumbs.db
