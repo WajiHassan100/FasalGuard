@@ -27,13 +27,21 @@ String? resolveOnboardingRedirect({
     OnboardingStep.profileNeeded =>
       location == AppRoutes.farmSetup ? null : AppRoutes.farmSetup,
     OnboardingStep.done =>
-      (location == AppRoutes.home ||
-              location == AppRoutes.cropDoctor ||
-              location == AppRoutes.mandi ||
-              location == AppRoutes.store ||
-              location == AppRoutes.profile ||
-              location == AppRoutes.farmSetup)
-          ? null
-          : AppRoutes.home,
+      _isCompletedUserAllowedRoute(location) ? null : AppRoutes.home,
   };
+}
+
+bool _isCompletedUserAllowedRoute(String location) {
+  if (location == AppRoutes.home ||
+      location == AppRoutes.cropDoctor ||
+      location == AppRoutes.mandi ||
+      location == AppRoutes.store ||
+      location == AppRoutes.cart ||
+      location == AppRoutes.orders ||
+      location == AppRoutes.profile ||
+      location == AppRoutes.farmSetup) {
+    return true;
+  }
+  return location.startsWith('${AppRoutes.store}/product/') ||
+      location.startsWith('${AppRoutes.orders}/');
 }

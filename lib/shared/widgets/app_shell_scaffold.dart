@@ -9,9 +9,11 @@ class AppShellScaffold extends StatelessWidget {
   const AppShellScaffold({
     super.key,
     required this.navigationShell,
+    this.showVoiceFab = true,
   });
 
   final StatefulNavigationShell navigationShell;
+  final bool showVoiceFab;
 
   void _onDestinationSelected(int index) {
     navigationShell.goBranch(
@@ -36,15 +38,17 @@ class AppShellScaffold extends StatelessWidget {
     return Scaffold(
       body: navigationShell,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: FloatingActionButton(
-        key: const ValueKey('shell_voice_mic_fab'),
-        onPressed: () => _onMicTap(context),
-        tooltip: l10n.voiceAssistantLabel,
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        elevation: 4,
-        child: const Icon(Icons.mic_rounded, size: 28),
-      ),
+      floatingActionButton: showVoiceFab
+          ? FloatingActionButton(
+              key: const ValueKey('shell_voice_mic_fab'),
+              onPressed: () => _onMicTap(context),
+              tooltip: l10n.voiceAssistantLabel,
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+              elevation: 4,
+              child: const Icon(Icons.mic_rounded, size: 28),
+            )
+          : null,
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: _onDestinationSelected,

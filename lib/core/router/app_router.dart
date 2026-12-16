@@ -10,6 +10,7 @@ import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_providers.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/profile/presentation/farm_profile_setup_screen.dart';
+import '../../features/store/presentation/store_screen.dart';
 import '../../shared/widgets/app_shell_scaffold.dart';
 import '../../shared/widgets/coming_soon_tab_screen.dart';
 import '../constants/app_constants.dart';
@@ -56,8 +57,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const FarmProfileSetupScreen(),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) =>
-            AppShellScaffold(navigationShell: navigationShell),
+        builder: (context, state, navigationShell) {
+          final path = state.uri.path;
+          final isRootTab = path == AppRoutes.home ||
+              path == AppRoutes.cropDoctor ||
+              path == AppRoutes.mandi ||
+              path == AppRoutes.store ||
+              path == AppRoutes.profile;
+          return AppShellScaffold(
+            navigationShell: navigationShell,
+            showVoiceFab: isRootTab,
+          );
+        },
         branches: [
           StatefulShellBranch(
             routes: [
@@ -95,11 +106,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.store,
-                builder: (context, state) => ComingSoonTabScreen(
-                  title: context.l10n.agriStoreTitle,
-                  moduleNumber: 4,
-                  icon: Icons.storefront_rounded,
-                ),
+                builder: (context, state) => const StoreScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'product/:id',
+                    builder: (context, state) => ComingSoonTabScreen(
+                      title: context.l10n.agriStoreTitle,
+                      moduleNumber: 4,
+                      icon: Icons.inventory_2_outlined,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -116,6 +133,30 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.cart,
+        builder: (context, state) => ComingSoonTabScreen(
+          title: context.l10n.cartTitle,
+          moduleNumber: 4,
+          icon: Icons.shopping_cart_outlined,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.orders,
+        builder: (context, state) => ComingSoonTabScreen(
+          title: context.l10n.myOrdersTitle,
+          moduleNumber: 4,
+          icon: Icons.receipt_long_outlined,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.orderDetail,
+        builder: (context, state) => ComingSoonTabScreen(
+          title: context.l10n.myOrdersTitle,
+          moduleNumber: 4,
+          icon: Icons.local_shipping_outlined,
+        ),
       ),
       if (kDebugMode)
         GoRoute(

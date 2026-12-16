@@ -421,4 +421,270 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sprayScheduleComingSoon => 'Spray Schedule coming soon (Module 6)';
+
+  @override
+  String pricePkr(String amount) {
+    return 'Rs. $amount';
+  }
+
+  @override
+  String get storeDemoStrip =>
+      'Demo store: no real orders, nothing is charged or delivered';
+
+  @override
+  String get orderDemoTracking => 'Demo tracking';
+
+  @override
+  String get storeSearchHint => 'Search inputs or active ingredients...';
+
+  @override
+  String get storeCategoryAll => 'All';
+
+  @override
+  String get storeCategoryPesticides => 'Pesticides';
+
+  @override
+  String get storeCategoryFertilizers => 'Fertilizers';
+
+  @override
+  String get storeCategorySeeds => 'Seeds';
+
+  @override
+  String get storeForMyCrops => 'For my crops';
+
+  @override
+  String get storeSortLabel => 'Sort';
+
+  @override
+  String get storeSortRelevance => 'Relevance';
+
+  @override
+  String get storeSortPriceLowHigh => 'Price: Low to High';
+
+  @override
+  String get storeSortPriceHighLow => 'Price: High to Low';
+
+  @override
+  String get storeSortRating => 'Highest Rated';
+
+  @override
+  String get storeFeaturedPartners => 'Featured partners';
+
+  @override
+  String get storeAddButton => 'Add';
+
+  @override
+  String get storeOutOfStock => 'Out of stock';
+
+  @override
+  String get storeEmptyTitle => 'No products found';
+
+  @override
+  String get storeClearFilters => 'Clear filters';
+
+  @override
+  String get storeLoadError => 'Could not load store catalog.';
+
+  @override
+  String get storeCartAdded => 'Added to cart';
+
+  @override
+  String get storeMaxQtyReached => 'Maximum 10 per item allowed';
+
+  @override
+  String get storeCartTooltip => 'Cart';
+
+  @override
+  String get storeMyOrdersTooltip => 'My Orders';
+
+  @override
+  String get productActiveIngredient => 'Active ingredient';
+
+  @override
+  String get productPackSize => 'Pack size';
+
+  @override
+  String get productBrandLabel => 'Brand';
+
+  @override
+  String get productDeliveryOneDay => 'Estimated delivery: 1 day';
+
+  @override
+  String productDeliveryDays(int days) {
+    return 'Estimated delivery: $days days';
+  }
+
+  @override
+  String get productGoodFor => 'Good for';
+
+  @override
+  String get productSafetyWarning =>
+      'Read the label. Wear gloves and a mask. Keep away from children and water sources.';
+
+  @override
+  String get productAddToCart => 'Add to cart';
+
+  @override
+  String get productQuantityLabel => 'Quantity';
+
+  @override
+  String get productLoadError => 'Could not load product details.';
+
+  @override
+  String get cartTitle => 'My Cart';
+
+  @override
+  String get myOrdersTitle => 'My Orders';
+
+  @override
+  String get cartEmptyTitle => 'Your cart is empty';
+
+  @override
+  String get cartEmptySubtitle =>
+      'Browse seeds, fertilizers, and crop protection medicines.';
+
+  @override
+  String get cartBrowseStore => 'Browse store';
+
+  @override
+  String get cartAddedByAgent => 'Added by FasalGuard agent';
+
+  @override
+  String get cartReviewBeforeOrdering => 'Review before ordering';
+
+  @override
+  String get cartNoLongerAvailable => 'No longer available';
+
+  @override
+  String get cartRemoveItem => 'Remove';
+
+  @override
+  String get cartItemRemoved => 'Item removed from cart';
+
+  @override
+  String get cartUndo => 'Undo';
+
+  @override
+  String get cartDeliveryDetails => 'Delivery Details';
+
+  @override
+  String get cartCityLabel => 'City';
+
+  @override
+  String get cartAddressLabel => 'Delivery Address';
+
+  @override
+  String get cartAddressHint => 'House, chak, village, or nearest landmark';
+
+  @override
+  String get cartAddressError =>
+      'Enter at least 5 characters for your delivery address';
+
+  @override
+  String get cartPhoneLabel => 'Contact Number';
+
+  @override
+  String get cartPaymentMethodTitle => 'Payment Method';
+
+  @override
+  String get cartCashOnDelivery => 'Cash on Delivery';
+
+  @override
+  String get cartCashOnDeliveryDesc => 'Pay in cash when your parcel arrives';
+
+  @override
+  String get cartSummaryTitle => 'Price Summary';
+
+  @override
+  String get cartSubtotal => 'Subtotal';
+
+  @override
+  String get cartDeliveryFeeDemo => 'Delivery fee (demo)';
+
+  @override
+  String get cartFree => 'Free';
+
+  @override
+  String cartFreeDeliveryHint(String amount) {
+    return 'Add $amount more for free delivery';
+  }
+
+  @override
+  String get cartTotal => 'Total';
+
+  @override
+  String get cartPlaceOrderCta => 'Place Order (Cash on Delivery)';
+
+  @override
+  String get cartInvalidRemoveUnavailable =>
+      'Remove unavailable items to place order';
+
+  @override
+  String get cartInvalidOutOfStock =>
+      'Remove out-of-stock items to place order';
+
+  @override
+  String get cartInvalidCity => 'Complete your farm city first to place order';
+
+  @override
+  String get cartConfirmTitle => 'Confirm Demo Order';
+
+  @override
+  String cartConfirmPayLine(String total) {
+    return 'Pay $total in cash on delivery (demo)';
+  }
+
+  @override
+  String get cartConfirmButton => 'Confirm Order';
+
+  @override
+  String get cartCancelButton => 'Cancel';
+
+  @override
+  String get orderPlacedHeader => 'Order placed';
+
+  @override
+  String get orderIdLabel => 'Order ID';
+
+  @override
+  String get orderStatusPlaced => 'Placed';
+
+  @override
+  String get orderStatusPacked => 'Packed';
+
+  @override
+  String get orderStatusOutForDelivery => 'Out for delivery';
+
+  @override
+  String get orderStatusDelivered => 'Delivered';
+
+  @override
+  String get orderSkipNextStepDemo => 'Skip to next step (demo)';
+
+  @override
+  String get orderItemsTitle => 'Order Items';
+
+  @override
+  String get orderEmptyTitle => 'No orders yet';
+
+  @override
+  String get orderEmptySubtitle =>
+      'Your Cash-on-Delivery demo orders will appear here.';
+
+  @override
+  String get orderSingleItemCount => '1 item';
+
+  @override
+  String orderMultipleItemsCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get orderNotFound => 'Order not found';
+
+  @override
+  String get orderSimulatedStepTag => 'Simulated step (demo)';
+
+  @override
+  String get orderViewAll => 'View all orders';
 }

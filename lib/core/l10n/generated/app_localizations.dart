@@ -860,6 +860,504 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spray Schedule coming soon (Module 6)'**
   String get sprayScheduleComingSoon;
+
+  /// No description provided for @pricePkr.
+  ///
+  /// In en, this message translates to:
+  /// **'Rs. {amount}'**
+  String pricePkr(String amount);
+
+  /// No description provided for @storeDemoStrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo store: no real orders, nothing is charged or delivered'**
+  String get storeDemoStrip;
+
+  /// No description provided for @orderDemoTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo tracking'**
+  String get orderDemoTracking;
+
+  /// No description provided for @storeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search inputs or active ingredients...'**
+  String get storeSearchHint;
+
+  /// No description provided for @storeCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get storeCategoryAll;
+
+  /// No description provided for @storeCategoryPesticides.
+  ///
+  /// In en, this message translates to:
+  /// **'Pesticides'**
+  String get storeCategoryPesticides;
+
+  /// No description provided for @storeCategoryFertilizers.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertilizers'**
+  String get storeCategoryFertilizers;
+
+  /// No description provided for @storeCategorySeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeds'**
+  String get storeCategorySeeds;
+
+  /// No description provided for @storeForMyCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'For my crops'**
+  String get storeForMyCrops;
+
+  /// No description provided for @storeSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get storeSortLabel;
+
+  /// No description provided for @storeSortRelevance.
+  ///
+  /// In en, this message translates to:
+  /// **'Relevance'**
+  String get storeSortRelevance;
+
+  /// No description provided for @storeSortPriceLowHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: Low to High'**
+  String get storeSortPriceLowHigh;
+
+  /// No description provided for @storeSortPriceHighLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: High to Low'**
+  String get storeSortPriceHighLow;
+
+  /// No description provided for @storeSortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest Rated'**
+  String get storeSortRating;
+
+  /// No description provided for @storeFeaturedPartners.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured partners'**
+  String get storeFeaturedPartners;
+
+  /// No description provided for @storeAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get storeAddButton;
+
+  /// No description provided for @storeOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get storeOutOfStock;
+
+  /// No description provided for @storeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No products found'**
+  String get storeEmptyTitle;
+
+  /// No description provided for @storeClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get storeClearFilters;
+
+  /// No description provided for @storeLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load store catalog.'**
+  String get storeLoadError;
+
+  /// No description provided for @storeCartAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to cart'**
+  String get storeCartAdded;
+
+  /// No description provided for @storeMaxQtyReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 10 per item allowed'**
+  String get storeMaxQtyReached;
+
+  /// No description provided for @storeCartTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get storeCartTooltip;
+
+  /// No description provided for @storeMyOrdersTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'My Orders'**
+  String get storeMyOrdersTooltip;
+
+  /// No description provided for @productActiveIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Active ingredient'**
+  String get productActiveIngredient;
+
+  /// No description provided for @productPackSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack size'**
+  String get productPackSize;
+
+  /// No description provided for @productBrandLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get productBrandLabel;
+
+  /// No description provided for @productDeliveryOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated delivery: 1 day'**
+  String get productDeliveryOneDay;
+
+  /// No description provided for @productDeliveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated delivery: {days} days'**
+  String productDeliveryDays(int days);
+
+  /// No description provided for @productGoodFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Good for'**
+  String get productGoodFor;
+
+  /// No description provided for @productSafetyWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the label. Wear gloves and a mask. Keep away from children and water sources.'**
+  String get productSafetyWarning;
+
+  /// No description provided for @productAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get productAddToCart;
+
+  /// No description provided for @productQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get productQuantityLabel;
+
+  /// No description provided for @productLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load product details.'**
+  String get productLoadError;
+
+  /// No description provided for @cartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Cart'**
+  String get cartTitle;
+
+  /// No description provided for @myOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Orders'**
+  String get myOrdersTitle;
+
+  /// No description provided for @cartEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get cartEmptyTitle;
+
+  /// No description provided for @cartEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse seeds, fertilizers, and crop protection medicines.'**
+  String get cartEmptySubtitle;
+
+  /// No description provided for @cartBrowseStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse store'**
+  String get cartBrowseStore;
+
+  /// No description provided for @cartAddedByAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by FasalGuard agent'**
+  String get cartAddedByAgent;
+
+  /// No description provided for @cartReviewBeforeOrdering.
+  ///
+  /// In en, this message translates to:
+  /// **'Review before ordering'**
+  String get cartReviewBeforeOrdering;
+
+  /// No description provided for @cartNoLongerAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer available'**
+  String get cartNoLongerAvailable;
+
+  /// No description provided for @cartRemoveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get cartRemoveItem;
+
+  /// No description provided for @cartItemRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Item removed from cart'**
+  String get cartItemRemoved;
+
+  /// No description provided for @cartUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get cartUndo;
+
+  /// No description provided for @cartDeliveryDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Details'**
+  String get cartDeliveryDetails;
+
+  /// No description provided for @cartCityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get cartCityLabel;
+
+  /// No description provided for @cartAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Address'**
+  String get cartAddressLabel;
+
+  /// No description provided for @cartAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'House, chak, village, or nearest landmark'**
+  String get cartAddressHint;
+
+  /// No description provided for @cartAddressError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least 5 characters for your delivery address'**
+  String get cartAddressError;
+
+  /// No description provided for @cartPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Number'**
+  String get cartPhoneLabel;
+
+  /// No description provided for @cartPaymentMethodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Method'**
+  String get cartPaymentMethodTitle;
+
+  /// No description provided for @cartCashOnDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on Delivery'**
+  String get cartCashOnDelivery;
+
+  /// No description provided for @cartCashOnDeliveryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay in cash when your parcel arrives'**
+  String get cartCashOnDeliveryDesc;
+
+  /// No description provided for @cartSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Price Summary'**
+  String get cartSummaryTitle;
+
+  /// No description provided for @cartSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get cartSubtotal;
+
+  /// No description provided for @cartDeliveryFeeDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery fee (demo)'**
+  String get cartDeliveryFeeDemo;
+
+  /// No description provided for @cartFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get cartFree;
+
+  /// No description provided for @cartFreeDeliveryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {amount} more for free delivery'**
+  String cartFreeDeliveryHint(String amount);
+
+  /// No description provided for @cartTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get cartTotal;
+
+  /// No description provided for @cartPlaceOrderCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Place Order (Cash on Delivery)'**
+  String get cartPlaceOrderCta;
+
+  /// No description provided for @cartInvalidRemoveUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove unavailable items to place order'**
+  String get cartInvalidRemoveUnavailable;
+
+  /// No description provided for @cartInvalidOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove out-of-stock items to place order'**
+  String get cartInvalidOutOfStock;
+
+  /// No description provided for @cartInvalidCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your farm city first to place order'**
+  String get cartInvalidCity;
+
+  /// No description provided for @cartConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Demo Order'**
+  String get cartConfirmTitle;
+
+  /// No description provided for @cartConfirmPayLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {total} in cash on delivery (demo)'**
+  String cartConfirmPayLine(String total);
+
+  /// No description provided for @cartConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Order'**
+  String get cartConfirmButton;
+
+  /// No description provided for @cartCancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cartCancelButton;
+
+  /// No description provided for @orderPlacedHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed'**
+  String get orderPlacedHeader;
+
+  /// No description provided for @orderIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ID'**
+  String get orderIdLabel;
+
+  /// No description provided for @orderStatusPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get orderStatusPlaced;
+
+  /// No description provided for @orderStatusPacked.
+  ///
+  /// In en, this message translates to:
+  /// **'Packed'**
+  String get orderStatusPacked;
+
+  /// No description provided for @orderStatusOutForDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Out for delivery'**
+  String get orderStatusOutForDelivery;
+
+  /// No description provided for @orderStatusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderStatusDelivered;
+
+  /// No description provided for @orderSkipNextStepDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to next step (demo)'**
+  String get orderSkipNextStepDemo;
+
+  /// No description provided for @orderItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Items'**
+  String get orderItemsTitle;
+
+  /// No description provided for @orderEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet'**
+  String get orderEmptyTitle;
+
+  /// No description provided for @orderEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Cash-on-Delivery demo orders will appear here.'**
+  String get orderEmptySubtitle;
+
+  /// No description provided for @orderSingleItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'1 item'**
+  String get orderSingleItemCount;
+
+  /// No description provided for @orderMultipleItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String orderMultipleItemsCount(int count);
+
+  /// No description provided for @orderNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Order not found'**
+  String get orderNotFound;
+
+  /// No description provided for @orderSimulatedStepTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated step (demo)'**
+  String get orderSimulatedStepTag;
+
+  /// No description provided for @orderViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all orders'**
+  String get orderViewAll;
 }
 
 class _AppLocalizationsDelegate

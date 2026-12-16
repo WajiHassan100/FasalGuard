@@ -423,6 +423,270 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get sprayScheduleComingSoon =>
       'اسپرے شیڈول جلد دستیاب ہوگا (ماڈیول 6)';
+
+  @override
+  String pricePkr(String amount) {
+    return 'روپے $amount';
+  }
+
+  @override
+  String get storeDemoStrip =>
+      'ڈیمو اسٹور: کوئی اصلی آرڈر نہیں، کوئی رقم یا ڈیلیوری نہیں ہوگی';
+
+  @override
+  String get orderDemoTracking => 'ڈیمو ٹریکنگ';
+
+  @override
+  String get storeSearchHint => 'دوائیں، کھاد، بیج یا اجزاء تلاش کریں...';
+
+  @override
+  String get storeCategoryAll => 'سب';
+
+  @override
+  String get storeCategoryPesticides => 'زرعی دوائیں';
+
+  @override
+  String get storeCategoryFertilizers => 'کھادیں';
+
+  @override
+  String get storeCategorySeeds => 'بیج';
+
+  @override
+  String get storeForMyCrops => 'میری فصلوں کے لیے';
+
+  @override
+  String get storeSortLabel => 'ترتیب';
+
+  @override
+  String get storeSortRelevance => 'موزوں ترین';
+
+  @override
+  String get storeSortPriceLowHigh => 'قیمت: کم سے زیادہ';
+
+  @override
+  String get storeSortPriceHighLow => 'قیمت: زیادہ سے کم';
+
+  @override
+  String get storeSortRating => 'بہترین ریٹنگ';
+
+  @override
+  String get storeFeaturedPartners => 'نمایاں پارٹنرز';
+
+  @override
+  String get storeAddButton => 'شامل کریں';
+
+  @override
+  String get storeOutOfStock => 'اسٹاک ختم';
+
+  @override
+  String get storeEmptyTitle => 'کوئی پراڈکٹ نہیں ملا';
+
+  @override
+  String get storeClearFilters => 'فلٹر صاف کریں';
+
+  @override
+  String get storeLoadError => 'اسٹور کی فہرست لوڈ نہیں ہو سکی۔';
+
+  @override
+  String get storeCartAdded => 'کارٹ میں شامل ہو گیا';
+
+  @override
+  String get storeMaxQtyReached => 'فی آئٹم زیادہ سے زیادہ 10 کی اجازت ہے';
+
+  @override
+  String get storeCartTooltip => 'کارٹ';
+
+  @override
+  String get storeMyOrdersTooltip => 'میرے آرڈرز';
+
+  @override
+  String get productActiveIngredient => 'مؤثر جزو';
+
+  @override
+  String get productPackSize => 'پیک سائز';
+
+  @override
+  String get productBrandLabel => 'برانڈ';
+
+  @override
+  String get productDeliveryOneDay => 'متوقع ڈیلیوری: 1 دن';
+
+  @override
+  String productDeliveryDays(int days) {
+    return 'متوقع ڈیلیوری: $days دن';
+  }
+
+  @override
+  String get productGoodFor => 'مفید برائے';
+
+  @override
+  String get productSafetyWarning =>
+      'لیبل پڑھیں۔ دستانے اور ماسک پہنیں۔ بچوں اور پانی کے ذرائع سے دور رکھیں۔';
+
+  @override
+  String get productAddToCart => 'کارٹ میں شامل کریں';
+
+  @override
+  String get productQuantityLabel => 'تعداد';
+
+  @override
+  String get productLoadError => 'پراڈکٹ کی تفصیل لوڈ نہیں ہو سکی۔';
+
+  @override
+  String get cartTitle => 'میرا کارٹ';
+
+  @override
+  String get myOrdersTitle => 'میرے آرڈرز';
+
+  @override
+  String get cartEmptyTitle => 'آپ کا کارٹ خالی ہے';
+
+  @override
+  String get cartEmptySubtitle => 'بیج، کھاد اور فصل کی حفاظتی دوائیں دیکھیں۔';
+
+  @override
+  String get cartBrowseStore => 'اسٹور دیکھیں';
+
+  @override
+  String get cartAddedByAgent => 'فصل گارڈ ایجنٹ کی تجویز';
+
+  @override
+  String get cartReviewBeforeOrdering => 'آرڈر سے پہلے جائزہ لیں';
+
+  @override
+  String get cartNoLongerAvailable => 'اب دستیاب نہیں';
+
+  @override
+  String get cartRemoveItem => 'ہٹائیں';
+
+  @override
+  String get cartItemRemoved => 'آئٹم کارٹ سے ہٹا دیا گیا';
+
+  @override
+  String get cartUndo => 'واپس لائیں';
+
+  @override
+  String get cartDeliveryDetails => 'ڈیلیوری کی تفصیلات';
+
+  @override
+  String get cartCityLabel => 'شہر';
+
+  @override
+  String get cartAddressLabel => 'ڈیلیوری کا پتہ';
+
+  @override
+  String get cartAddressHint => 'گھر، چک، گاؤں یا قریبی مشہور جگہ لکھیں';
+
+  @override
+  String get cartAddressError => 'براہ کرم کم از کم 5 حروف کا پتہ لکھیں';
+
+  @override
+  String get cartPhoneLabel => 'رابطہ نمبر';
+
+  @override
+  String get cartPaymentMethodTitle => 'ادائیگی کا طریقہ';
+
+  @override
+  String get cartCashOnDelivery => 'کیش آن ڈیلیوری (نقد ادائیگی)';
+
+  @override
+  String get cartCashOnDeliveryDesc => 'پارسل ملنے پر نقد رقم ادا کریں';
+
+  @override
+  String get cartSummaryTitle => 'قیمت کا خلاصہ';
+
+  @override
+  String get cartSubtotal => 'ذیلی کل';
+
+  @override
+  String get cartDeliveryFeeDemo => 'ڈیلیوری فیس (ڈیمو)';
+
+  @override
+  String get cartFree => 'مفت';
+
+  @override
+  String cartFreeDeliveryHint(String amount) {
+    return 'مفت ڈیلیوری کے لیے $amount مزید شامل کریں';
+  }
+
+  @override
+  String get cartTotal => 'کل رقم';
+
+  @override
+  String get cartPlaceOrderCta => 'آرڈر کریں (کیش آن ڈیلیوری)';
+
+  @override
+  String get cartInvalidRemoveUnavailable =>
+      'آرڈر کرنے سے پہلے غیر دستیاب آئٹمز ہٹائیں';
+
+  @override
+  String get cartInvalidOutOfStock =>
+      'آرڈر کرنے سے پہلے اسٹاک ختم آئٹمز ہٹائیں';
+
+  @override
+  String get cartInvalidCity => 'آرڈر کرنے سے پہلے اپنا شہر منتخب کریں';
+
+  @override
+  String get cartConfirmTitle => 'ڈیمو آرڈر کی تصدیق کریں';
+
+  @override
+  String cartConfirmPayLine(String total) {
+    return 'ڈیلیوری پر $total نقد ادا کریں (ڈیمو)';
+  }
+
+  @override
+  String get cartConfirmButton => 'آرڈر پکا کریں';
+
+  @override
+  String get cartCancelButton => 'منسوخ کریں';
+
+  @override
+  String get orderPlacedHeader => 'آرڈر درج ہو گیا';
+
+  @override
+  String get orderIdLabel => 'آرڈر آئی ڈی';
+
+  @override
+  String get orderStatusPlaced => 'آرڈر درج';
+
+  @override
+  String get orderStatusPacked => 'پیک ہو گیا';
+
+  @override
+  String get orderStatusOutForDelivery => 'ڈیلیوری کے لیے روانہ';
+
+  @override
+  String get orderStatusDelivered => 'ڈیلیور ہو گیا';
+
+  @override
+  String get orderSkipNextStepDemo => 'اگلے مرحلے پر جائیں (ڈیمو)';
+
+  @override
+  String get orderItemsTitle => 'آرڈر کے آئٹمز';
+
+  @override
+  String get orderEmptyTitle => 'ابھی کوئی آرڈر نہیں';
+
+  @override
+  String get orderEmptySubtitle =>
+      'آپ کے کیش آن ڈیلیوری ڈیمو آرڈرز یہاں نظر آئیں گے۔';
+
+  @override
+  String get orderSingleItemCount => '1 آئٹم';
+
+  @override
+  String orderMultipleItemsCount(int count) {
+    return '$count آئٹمز';
+  }
+
+  @override
+  String get orderNotFound => 'آرڈر نہیں ملا';
+
+  @override
+  String get orderSimulatedStepTag => 'ڈیمو مرحلہ';
+
+  @override
+  String get orderViewAll => 'تمام آرڈرز دیکھیں';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -843,4 +1107,271 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get sprayScheduleComingSoon => 'Spray Schedule jald aayega (Module 6)';
+
+  @override
+  String pricePkr(String amount) {
+    return 'Rs. $amount';
+  }
+
+  @override
+  String get storeDemoStrip =>
+      'Demo store: koi asli order nahi, koi raqam ya delivery nahi hogi';
+
+  @override
+  String get orderDemoTracking => 'Demo tracking';
+
+  @override
+  String get storeSearchHint =>
+      'Adwiyaat, khaad, beej ya ajza talash karein...';
+
+  @override
+  String get storeCategoryAll => 'Sab';
+
+  @override
+  String get storeCategoryPesticides => 'Zarai Adwiyaat';
+
+  @override
+  String get storeCategoryFertilizers => 'Khaadein';
+
+  @override
+  String get storeCategorySeeds => 'Beej';
+
+  @override
+  String get storeForMyCrops => 'Meri faslon ke liye';
+
+  @override
+  String get storeSortLabel => 'Tarteeb';
+
+  @override
+  String get storeSortRelevance => 'Munasib tareen';
+
+  @override
+  String get storeSortPriceLowHigh => 'Qeemat: Kam se Zyada';
+
+  @override
+  String get storeSortPriceHighLow => 'Qeemat: Zyada se Kam';
+
+  @override
+  String get storeSortRating => 'Behtareen Rating';
+
+  @override
+  String get storeFeaturedPartners => 'Numayan Partners';
+
+  @override
+  String get storeAddButton => 'Shamil Karein';
+
+  @override
+  String get storeOutOfStock => 'Stock Khatam';
+
+  @override
+  String get storeEmptyTitle => 'Koi product nahi mila';
+
+  @override
+  String get storeClearFilters => 'Filters Saaf Karein';
+
+  @override
+  String get storeLoadError => 'Store ki fehrist load nahi ho saki.';
+
+  @override
+  String get storeCartAdded => 'Cart mein shamil ho gaya';
+
+  @override
+  String get storeMaxQtyReached => 'Fi item zyada se zyada 10 ki ijazat hai';
+
+  @override
+  String get storeCartTooltip => 'Cart';
+
+  @override
+  String get storeMyOrdersTooltip => 'Mere Orders';
+
+  @override
+  String get productActiveIngredient => 'Muassar juzz';
+
+  @override
+  String get productPackSize => 'Pack size';
+
+  @override
+  String get productBrandLabel => 'Brand';
+
+  @override
+  String get productDeliveryOneDay => 'Mutawaqqa delivery: 1 din';
+
+  @override
+  String productDeliveryDays(int days) {
+    return 'Mutawaqqa delivery: $days din';
+  }
+
+  @override
+  String get productGoodFor => 'Mufeed baraye';
+
+  @override
+  String get productSafetyWarning =>
+      'Label parhein. Dastane aur mask pehnein. Bachon aur pani ke zaraiye se door rakhein.';
+
+  @override
+  String get productAddToCart => 'Cart mein shamil karein';
+
+  @override
+  String get productQuantityLabel => 'Tadad';
+
+  @override
+  String get productLoadError => 'Product ki tafseel load nahi ho saki.';
+
+  @override
+  String get cartTitle => 'Mera Cart';
+
+  @override
+  String get myOrdersTitle => 'Mere Orders';
+
+  @override
+  String get cartEmptyTitle => 'Aap ka cart khali hai';
+
+  @override
+  String get cartEmptySubtitle =>
+      'Beej, khaad aur fasal ki hifazati adwiyaat dekhein.';
+
+  @override
+  String get cartBrowseStore => 'Store Dekhein';
+
+  @override
+  String get cartAddedByAgent => 'FasalGuard agent ne shamil kiya';
+
+  @override
+  String get cartReviewBeforeOrdering => 'Order se pehle jaiza lein';
+
+  @override
+  String get cartNoLongerAvailable => 'Ab dastiyab nahi';
+
+  @override
+  String get cartRemoveItem => 'Hatayein';
+
+  @override
+  String get cartItemRemoved => 'Item cart se hata diya gaya';
+
+  @override
+  String get cartUndo => 'Wapas Layein';
+
+  @override
+  String get cartDeliveryDetails => 'Delivery ki Tafseelat';
+
+  @override
+  String get cartCityLabel => 'Shehar';
+
+  @override
+  String get cartAddressLabel => 'Delivery ka Pata';
+
+  @override
+  String get cartAddressHint => 'Ghar, chak, gaon ya qareebi nishani likhein';
+
+  @override
+  String get cartAddressError => 'Kam az kam 5 harf ka pata likhein';
+
+  @override
+  String get cartPhoneLabel => 'Rabta Number';
+
+  @override
+  String get cartPaymentMethodTitle => 'Adaigi ka Tariqa';
+
+  @override
+  String get cartCashOnDelivery => 'Cash on Delivery (Naqd Adaigi)';
+
+  @override
+  String get cartCashOnDeliveryDesc => 'Parcel milne par naqd raqam ada karein';
+
+  @override
+  String get cartSummaryTitle => 'Qeemat ka Khulasa';
+
+  @override
+  String get cartSubtotal => 'Zaili Kul';
+
+  @override
+  String get cartDeliveryFeeDemo => 'Delivery fee (demo)';
+
+  @override
+  String get cartFree => 'Muft';
+
+  @override
+  String cartFreeDeliveryHint(String amount) {
+    return 'Muft delivery ke liye $amount mazeed shamil karein';
+  }
+
+  @override
+  String get cartTotal => 'Kul Raqam';
+
+  @override
+  String get cartPlaceOrderCta => 'Order Karein (Cash on Delivery)';
+
+  @override
+  String get cartInvalidRemoveUnavailable =>
+      'Order karne se pehle ghair-dastiyab items hatayein';
+
+  @override
+  String get cartInvalidOutOfStock =>
+      'Order karne se pehle out-of-stock items hatayein';
+
+  @override
+  String get cartInvalidCity =>
+      'Order karne se pehle apna shehar muntakhib karein';
+
+  @override
+  String get cartConfirmTitle => 'Demo Order ki Tasdeeq Karein';
+
+  @override
+  String cartConfirmPayLine(String total) {
+    return 'Delivery par $total naqd ada karein (demo)';
+  }
+
+  @override
+  String get cartConfirmButton => 'Order Pakka Karein';
+
+  @override
+  String get cartCancelButton => 'Mansookh Karein';
+
+  @override
+  String get orderPlacedHeader => 'Order darj ho gaya';
+
+  @override
+  String get orderIdLabel => 'Order ID';
+
+  @override
+  String get orderStatusPlaced => 'Order Darj';
+
+  @override
+  String get orderStatusPacked => 'Pack Ho Gaya';
+
+  @override
+  String get orderStatusOutForDelivery => 'Delivery ke liye Rawana';
+
+  @override
+  String get orderStatusDelivered => 'Deliver Ho Gaya';
+
+  @override
+  String get orderSkipNextStepDemo => 'Agle marhale par jayein (demo)';
+
+  @override
+  String get orderItemsTitle => 'Order ke Items';
+
+  @override
+  String get orderEmptyTitle => 'Abhi koi order nahi';
+
+  @override
+  String get orderEmptySubtitle =>
+      'Aap ke Cash on Delivery demo orders yahan nazar aayenge.';
+
+  @override
+  String get orderSingleItemCount => '1 item';
+
+  @override
+  String orderMultipleItemsCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get orderNotFound => 'Order nahi mila';
+
+  @override
+  String get orderSimulatedStepTag => 'Demo marhala';
+
+  @override
+  String get orderViewAll => 'Tamam Orders Dekhein';
 }

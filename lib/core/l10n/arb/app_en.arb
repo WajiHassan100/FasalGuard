@@ -209,5 +209,123 @@
   "actionMandiRates": "Mandi Rates",
   "actionSpraySchedule": "Spray Schedule",
   "actionVoiceAssistant": "Voice Assistant",
-  "sprayScheduleComingSoon": "Spray Schedule coming soon (Module 6)"
+  "sprayScheduleComingSoon": "Spray Schedule coming soon (Module 6)",
+  "pricePkr": "Rs. {amount}",
+  "@pricePkr": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "storeDemoStrip": "Demo store: no real orders, nothing is charged or delivered",
+  "orderDemoTracking": "Demo tracking",
+  "storeSearchHint": "Search inputs or active ingredients...",
+  "storeCategoryAll": "All",
+  "storeCategoryPesticides": "Pesticides",
+  "storeCategoryFertilizers": "Fertilizers",
+  "storeCategorySeeds": "Seeds",
+  "storeForMyCrops": "For my crops",
+  "storeSortLabel": "Sort",
+  "storeSortRelevance": "Relevance",
+  "storeSortPriceLowHigh": "Price: Low to High",
+  "storeSortPriceHighLow": "Price: High to Low",
+  "storeSortRating": "Highest Rated",
+  "storeFeaturedPartners": "Featured partners",
+  "storeAddButton": "Add",
+  "storeOutOfStock": "Out of stock",
+  "storeEmptyTitle": "No products found",
+  "storeClearFilters": "Clear filters",
+  "storeLoadError": "Could not load store catalog.",
+  "storeCartAdded": "Added to cart",
+  "storeMaxQtyReached": "Maximum 10 per item allowed",
+  "storeCartTooltip": "Cart",
+  "storeMyOrdersTooltip": "My Orders",
+  "productActiveIngredient": "Active ingredient",
+  "productPackSize": "Pack size",
+  "productBrandLabel": "Brand",
+  "productDeliveryOneDay": "Estimated delivery: 1 day",
+  "productDeliveryDays": "Estimated delivery: {days} days",
+  "@productDeliveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "productGoodFor": "Good for",
+  "productSafetyWarning": "Read the label. Wear gloves and a mask. Keep away from children and water sources.",
+  "productAddToCart": "Add to cart",
+  "productQuantityLabel": "Quantity",
+  "productLoadError": "Could not load product details.",
+  "cartTitle": "My Cart",
+  "myOrdersTitle": "My Orders",
+  "cartEmptyTitle": "Your cart is empty",
+  "cartEmptySubtitle": "Browse seeds, fertilizers, and crop protection medicines.",
+  "cartBrowseStore": "Browse store",
+  "cartAddedByAgent": "Added by FasalGuard agent",
+  "cartReviewBeforeOrdering": "Review before ordering",
+  "cartNoLongerAvailable": "No longer available",
+  "cartRemoveItem": "Remove",
+  "cartItemRemoved": "Item removed from cart",
+  "cartUndo": "Undo",
+  "cartDeliveryDetails": "Delivery Details",
+  "cartCityLabel": "City",
+  "cartAddressLabel": "Delivery Address",
+  "cartAddressHint": "House, chak, village, or nearest landmark",
+  "cartAddressError": "Enter at least 5 characters for your delivery address",
+  "cartPhoneLabel": "Contact Number",
+  "cartPaymentMethodTitle": "Payment Method",
+  "cartCashOnDelivery": "Cash on Delivery",
+  "cartCashOnDeliveryDesc": "Pay in cash when your parcel arrives",
+  "cartSummaryTitle": "Price Summary",
+  "cartSubtotal": "Subtotal",
+  "cartDeliveryFeeDemo": "Delivery fee (demo)",
+  "cartFree": "Free",
+  "cartFreeDeliveryHint": "Add {amount} more for free delivery",
+  "@cartFreeDeliveryHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cartTotal": "Total",
+  "cartPlaceOrderCta": "Place Order (Cash on Delivery)",
+  "cartInvalidRemoveUnavailable": "Remove unavailable items to place order",
+  "cartInvalidOutOfStock": "Remove out-of-stock items to place order",
+  "cartInvalidCity": "Complete your farm city first to place order",
+  "cartConfirmTitle": "Confirm Demo Order",
+  "cartConfirmPayLine": "Pay {total} in cash on delivery (demo)",
+  "@cartConfirmPayLine": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "cartConfirmButton": "Confirm Order",
+  "cartCancelButton": "Cancel",
+  "orderPlacedHeader": "Order placed",
+  "orderIdLabel": "Order ID",
+  "orderStatusPlaced": "Placed",
+  "orderStatusPacked": "Packed",
+  "orderStatusOutForDelivery": "Out for delivery",
+  "orderStatusDelivered": "Delivered",
+  "orderSkipNextStepDemo": "Skip to next step (demo)",
+  "orderItemsTitle": "Order Items",
+  "orderEmptyTitle": "No orders yet",
+  "orderEmptySubtitle": "Your Cash-on-Delivery demo orders will appear here.",
+  "orderSingleItemCount": "1 item",
+  "orderMultipleItemsCount": "{count} items",
+  "@orderMultipleItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderNotFound": "Order not found",
+  "orderSimulatedStepTag": "Simulated step (demo)",
+  "orderViewAll": "View all orders"
 }
