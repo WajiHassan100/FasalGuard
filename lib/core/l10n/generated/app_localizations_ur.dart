@@ -82,6 +82,72 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get langRomanUrduHint => 'رومن حروف میں اردو';
+
+  @override
+  String get loginTitle => 'فون نمبر سے لاگ ان';
+
+  @override
+  String get loginSubtitle =>
+      'شروع کرنے کے لیے اپنا پاکستانی موبائل نمبر درج کریں';
+
+  @override
+  String get demoLoginNoSms => 'ڈیمو لاگ ان: کوئی ایس ایم ایس نہیں بھیجا جاتا';
+
+  @override
+  String get phoneNumberLabel => 'موبائل نمبر';
+
+  @override
+  String get phoneNumberHint => '3001234567';
+
+  @override
+  String get phoneErrorEmpty => 'براہ کرم اپنا موبائل نمبر درج کریں';
+
+  @override
+  String get phoneErrorInvalidPrefix =>
+      'موبائل نمبر 3 یا 03 سے شروع ہونا چاہیے';
+
+  @override
+  String get phoneErrorTooShort => 'موبائل نمبر نامکمل ہے (10 ہندسے درج کریں)';
+
+  @override
+  String get phoneErrorTooLong => 'موبائل نمبر بہت لمبا ہے';
+
+  @override
+  String get sendOtpLabel => 'او ٹی پی بھیجیں';
+
+  @override
+  String get otpTitle => '6 ہندسوں کا کوڈ درج کریں';
+
+  @override
+  String otpSentTo(String phone) {
+    return '$phone کے لیے کوڈ تیار ہے';
+  }
+
+  @override
+  String get otpDemoHint => 'ڈیمو موڈ: کوڈ 123456 استعمال کریں';
+
+  @override
+  String otpWrongCode(int remaining) {
+    return 'غلط کوڈ۔ $remaining کوششیں باقی ہیں';
+  }
+
+  @override
+  String get otpTooManyAttempts =>
+      'بہت زیادہ غلط کوششیں ہو گئیں۔ دوبارہ او ٹی پی بھیجیں';
+
+  @override
+  String otpResendCountdown(int seconds) {
+    return '$seconds سیکنڈ میں دوبارہ بھیجیں';
+  }
+
+  @override
+  String get otpResendAction => 'دوبارہ او ٹی پی بھیجیں';
+
+  @override
+  String get changeNumberLabel => 'نمبر تبدیل کریں';
+
+  @override
+  String get otpVerifying => 'کوڈ کی تصدیق ہو رہی ہے...';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -162,4 +228,70 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get langRomanUrduHint => 'English huroof mein aasan Urdu';
+
+  @override
+  String get loginTitle => 'Phone Number se Login';
+
+  @override
+  String get loginSubtitle =>
+      'Shuru karne ke liye apna Pakistani mobile number likhein';
+
+  @override
+  String get demoLoginNoSms => 'Demo login: koi SMS nahi bheja jata';
+
+  @override
+  String get phoneNumberLabel => 'Mobile Number';
+
+  @override
+  String get phoneNumberHint => '3001234567';
+
+  @override
+  String get phoneErrorEmpty => 'Meherbani apna mobile number likhein';
+
+  @override
+  String get phoneErrorInvalidPrefix => 'Number 3 ya 03 se shuru hona chahiye';
+
+  @override
+  String get phoneErrorTooShort =>
+      'Mobile number chhota hai (10 hindse likhein)';
+
+  @override
+  String get phoneErrorTooLong => 'Mobile number zyada lamba hai';
+
+  @override
+  String get sendOtpLabel => 'OTP Bhejein';
+
+  @override
+  String get otpTitle => '6 Hindson ka Code Likhein';
+
+  @override
+  String otpSentTo(String phone) {
+    return '$phone ke liye code tayyar hai';
+  }
+
+  @override
+  String get otpDemoHint => 'Demo mode: code 123456 likhein';
+
+  @override
+  String otpWrongCode(int remaining) {
+    return 'Ghalat code. $remaining koshishein baqi hain';
+  }
+
+  @override
+  String get otpTooManyAttempts =>
+      'Zyada ghalat koshishein ho gayin. Dobara OTP bhejein';
+
+  @override
+  String otpResendCountdown(int seconds) {
+    return '$seconds second mein dobara bhejein';
+  }
+
+  @override
+  String get otpResendAction => 'Dobara OTP Bhejein';
+
+  @override
+  String get changeNumberLabel => 'Number Tabdeel Karein';
+
+  @override
+  String get otpVerifying => 'Code check ho raha hai...';
 }

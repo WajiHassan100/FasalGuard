@@ -242,6 +242,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Urdu written in English letters'**
   String get langRomanUrduHint;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Login'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Pakistani mobile number to get started'**
+  String get loginSubtitle;
+
+  /// No description provided for @demoLoginNoSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo login: no SMS is sent'**
+  String get demoLoginNoSms;
+
+  /// No description provided for @phoneNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Number'**
+  String get phoneNumberLabel;
+
+  /// No description provided for @phoneNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'3001234567'**
+  String get phoneNumberHint;
+
+  /// No description provided for @phoneErrorEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your mobile number'**
+  String get phoneErrorEmpty;
+
+  /// No description provided for @phoneErrorInvalidPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Number must start with 3 or 03'**
+  String get phoneErrorInvalidPrefix;
+
+  /// No description provided for @phoneErrorTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number is too short (enter 10 digits)'**
+  String get phoneErrorTooShort;
+
+  /// No description provided for @phoneErrorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number is too long'**
+  String get phoneErrorTooLong;
+
+  /// No description provided for @sendOtpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Send OTP'**
+  String get sendOtpLabel;
+
+  /// No description provided for @otpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 6-Digit Code'**
+  String get otpTitle;
+
+  /// No description provided for @otpSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Code ready for {phone}'**
+  String otpSentTo(String phone);
+
+  /// No description provided for @otpDemoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: use code 123456'**
+  String get otpDemoHint;
+
+  /// No description provided for @otpWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong code. {remaining} attempts left'**
+  String otpWrongCode(int remaining);
+
+  /// No description provided for @otpTooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong attempts. Tap Send OTP again'**
+  String get otpTooManyAttempts;
+
+  /// No description provided for @otpResendCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend OTP in {seconds}s'**
+  String otpResendCountdown(int seconds);
+
+  /// No description provided for @otpResendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend OTP'**
+  String get otpResendAction;
+
+  /// No description provided for @changeNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get changeNumberLabel;
+
+  /// No description provided for @otpVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying code...'**
+  String get otpVerifying;
 }
 
 class _AppLocalizationsDelegate

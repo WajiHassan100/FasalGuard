@@ -83,4 +83,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get langRomanUrduHint => 'Urdu written in English letters';
+
+  @override
+  String get loginTitle => 'Phone Login';
+
+  @override
+  String get loginSubtitle =>
+      'Enter your Pakistani mobile number to get started';
+
+  @override
+  String get demoLoginNoSms => 'Demo login: no SMS is sent';
+
+  @override
+  String get phoneNumberLabel => 'Mobile Number';
+
+  @override
+  String get phoneNumberHint => '3001234567';
+
+  @override
+  String get phoneErrorEmpty => 'Please enter your mobile number';
+
+  @override
+  String get phoneErrorInvalidPrefix => 'Number must start with 3 or 03';
+
+  @override
+  String get phoneErrorTooShort =>
+      'Mobile number is too short (enter 10 digits)';
+
+  @override
+  String get phoneErrorTooLong => 'Mobile number is too long';
+
+  @override
+  String get sendOtpLabel => 'Send OTP';
+
+  @override
+  String get otpTitle => 'Enter 6-Digit Code';
+
+  @override
+  String otpSentTo(String phone) {
+    return 'Code ready for $phone';
+  }
+
+  @override
+  String get otpDemoHint => 'Demo mode: use code 123456';
+
+  @override
+  String otpWrongCode(int remaining) {
+    return 'Wrong code. $remaining attempts left';
+  }
+
+  @override
+  String get otpTooManyAttempts =>
+      'Too many wrong attempts. Tap Send OTP again';
+
+  @override
+  String otpResendCountdown(int seconds) {
+    return 'Resend OTP in ${seconds}s';
+  }
+
+  @override
+  String get otpResendAction => 'Resend OTP';
+
+  @override
+  String get changeNumberLabel => 'Change number';
+
+  @override
+  String get otpVerifying => 'Verifying code...';
 }

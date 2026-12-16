@@ -23,5 +23,45 @@
   "languageSubtitle": "Choose the language you are most comfortable with",
   "langEnglishHint": "English interface",
   "langUrduHint": "Urdu script (Right-to-Left)",
-  "langRomanUrduHint": "Urdu written in English letters"
+  "langRomanUrduHint": "Urdu written in English letters",
+  "loginTitle": "Phone Login",
+  "loginSubtitle": "Enter your Pakistani mobile number to get started",
+  "demoLoginNoSms": "Demo login: no SMS is sent",
+  "phoneNumberLabel": "Mobile Number",
+  "phoneNumberHint": "3001234567",
+  "phoneErrorEmpty": "Please enter your mobile number",
+  "phoneErrorInvalidPrefix": "Number must start with 3 or 03",
+  "phoneErrorTooShort": "Mobile number is too short (enter 10 digits)",
+  "phoneErrorTooLong": "Mobile number is too long",
+  "sendOtpLabel": "Send OTP",
+  "otpTitle": "Enter 6-Digit Code",
+  "otpSentTo": "Code ready for {phone}",
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "otpDemoHint": "Demo mode: use code 123456",
+  "otpWrongCode": "Wrong code. {remaining} attempts left",
+  "@otpWrongCode": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "otpTooManyAttempts": "Too many wrong attempts. Tap Send OTP again",
+  "otpResendCountdown": "Resend OTP in {seconds}s",
+  "@otpResendCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResendAction": "Resend OTP",
+  "changeNumberLabel": "Change number",
+  "otpVerifying": "Verifying code..."
 }
