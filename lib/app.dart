@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
+import 'core/theme/app_theme.dart';
 
 /// Root application widget wired to Riverpod state and GoRouter navigation.
 class FasalGuardApp extends ConsumerWidget {
@@ -15,10 +16,7 @@ class FasalGuardApp extends ConsumerWidget {
       title: 'FasalGuard',
       debugShowCheckedModeBanner: false,
       routerConfig: router,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E7D32)),
-      ),
+      theme: AppTheme.light(),
     );
   }
 }
