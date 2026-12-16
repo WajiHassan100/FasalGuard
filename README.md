@@ -15,6 +15,7 @@ An Android-first Flutter MVP built for smallholder farmers in Pakistan. FasalGua
 - **Framework:** Flutter (`3.47.3`) & Dart (`3.13.x`), Android target (`com.fasalguard.app`), Material 3
 - **State & Navigation:** `flutter_riverpod`, `go_router`
 - **Backend / Auth (M0–M1):** `firebase_core`, `firebase_auth` (anonymous startup sign-in); mocked local phone OTP login (`123456`, no SMS sent)
+- **Networking & Weather (M3):** `http` calling Open-Meteo `/v1/forecast` (`Asia/Karachi`, no API key/secrets) with 6-hour `SharedPreferences` offline fallback cache
 - **Localization & Persistence:** `flutter_localizations`, `intl`, `shared_preferences` (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR)
 - **Bundled Fonts:** Offline `NotoSans` (Latin) and `NotoNaskhArabic` (Urdu) in `assets/fonts/`
 
@@ -31,7 +32,7 @@ lib/
     services/     Firebase startup and mock latency helpers
     theme/        Material 3 theme, colors, and spacing tokens
   shared/
-    widgets/      PrimaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel
+    widgets/      PrimaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, AppShellScaffold, ComingSoonTabScreen
   features/
     onboarding/   Splash, language selection, and onboarding state machine
     auth/         Mock phone login, 6-box OTP input, and local session storage
@@ -40,7 +41,8 @@ lib/
     diseases/     Closed-set disease catalog, unverified demo treatments, repositories
     store/        Demo Agri-Store product catalog and filtered ProductRepository
     mandi/        Deterministic demo mandi price generator, DemoEventController, repository
-    home/         Temporary home check screen and debug-only /debug/data check screen
+    weather/      Open-Meteo live forecast, WMO mapping, 6h cache, rule-based SprayAdvisor
+    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, crops, alerts, quick actions, and debug /debug/data
 ```
 
 ## How to Run Locally
@@ -65,7 +67,7 @@ lib/
 - [x] **M0 — Foundation:** Git & gitignore, Android setup (`com.fasalguard.app`), Firebase anonymous auth, Riverpod & GoRouter, Material 3 theme + offline fonts, 3-language l10n (`en` / `ur` / `ur_Latn`), shared UI widgets, foundation check screen.
 - [x] **M1 — Onboarding & Auth:** Splash, language selector, mocked phone + 6-box OTP login, farm profile setup (screens 1–4), router redirects, temporary home greeting & debug reset, unit/widget tests.
 - [x] **M2 — Data Layer & Seed Data:** Curated JSON seed assets (`crops`, `diseases`, `treatments`, `products`, `mandi_seed`), `SeedValidator`, `DemoDataPolicy` & `DataUnavailable`, repository interfaces & local cached implementations, deterministic mandi generator + `DemoEventController`, `/debug/data` screen, and 17 new unit/seed tests.
-- **M3 — Weather & Home:** Real weather lookup and home dashboard (screen 5).
+- [x] **M3 — Weather & Home:** `INTERNET` manifest fix, live Open-Meteo 7-day forecast + 6h offline cache, WMO mapping, rule-based `SprayAdvisor` + `rainAlerts`, 5-tab `NavigationBar` shell with voice mic FAB, Home Dashboard (Screen 5), and 20 new unit/widget tests.
 - **M4 — Agri-Store & Cart:** Storefront, sponsored items, cart, mock COD checkout (screens 12–13).
 - **M5 — Mandi & Sell Advisor:** Filterable mandi rates and target-price alerts (screens 10–11).
 - **M6 — Smart Spray Scheduler:** Calendar view and rule-based weather rescheduling (screen 8).
