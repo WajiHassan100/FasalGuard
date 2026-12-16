@@ -1,0 +1,28 @@
+import '../../features/onboarding/domain/onboarding_step.dart';
+import '../constants/app_constants.dart';
+
+/// Pure redirect resolver for onboarding and deep-link route protection.
+String? resolveOnboardingRedirect({
+  required String location,
+  required OnboardingStep step,
+  required bool splashCompleted,
+}) {
+  if (location == AppRoutes.splash) {
+    return splashCompleted ? step.targetRoute : null;
+  }
+
+  return switch (step) {
+    OnboardingStep.languageNeeded =>
+      location == AppRoutes.language ? null : AppRoutes.language,
+    OnboardingStep.loginNeeded =>
+      (location == AppRoutes.login || location == AppRoutes.language)
+          ? null
+          : AppRoutes.login,
+    OnboardingStep.profileNeeded =>
+      location == AppRoutes.farmSetup ? null : AppRoutes.farmSetup,
+    OnboardingStep.done =>
+      (location == AppRoutes.home || location == AppRoutes.farmSetup)
+          ? null
+          : AppRoutes.home,
+  };
+}
