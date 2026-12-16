@@ -718,54 +718,60 @@ class _CartItemCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppTokens.spaceSm + 4),
-          Row(
-            children: [
-              Container(
-                height: 48,
-                decoration: BoxDecoration(
-                  color: AppColors.background,
-                  borderRadius: BorderRadius.circular(AppTokens.buttonRadius),
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      key: ValueKey('cart_dec_${item.productId}'),
-                      onPressed: onDecrement,
-                      constraints:
-                          const BoxConstraints(minWidth: 48, minHeight: 48),
-                      icon: const Icon(Icons.remove_rounded),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      child: Text(
-                        '${item.quantity}',
-                        key: ValueKey('cart_qty_${item.productId}'),
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppTokens.spaceSm,
+              runSpacing: AppTokens.spaceSm,
+              children: [
+                Container(
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: AppColors.background,
+                    borderRadius: BorderRadius.circular(AppTokens.buttonRadius),
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        key: ValueKey('cart_dec_${item.productId}'),
+                        onPressed: onDecrement,
+                        constraints:
+                            const BoxConstraints(minWidth: 48, minHeight: 48),
+                        icon: const Icon(Icons.remove_rounded),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: Text(
+                          '${item.quantity}',
+                          key: ValueKey('cart_qty_${item.productId}'),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
-                    ),
-                    IconButton(
-                      key: ValueKey('cart_inc_${item.productId}'),
-                      onPressed: product.inStock ? onIncrement : null,
-                      constraints:
-                          const BoxConstraints(minWidth: 48, minHeight: 48),
-                      icon: const Icon(Icons.add_rounded),
-                    ),
-                  ],
+                      IconButton(
+                        key: ValueKey('cart_inc_${item.productId}'),
+                        onPressed: product.inStock ? onIncrement : null,
+                        constraints:
+                            const BoxConstraints(minWidth: 48, minHeight: 48),
+                        icon: const Icon(Icons.add_rounded),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const Spacer(),
-              Text(
-                lineTotalText,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.primaryDark,
+                Text(
+                  lineTotalText,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.primaryDark,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -808,9 +814,14 @@ class _InfoRow extends StatelessWidget {
         ),
         const SizedBox(width: AppTokens.spaceSm),
         if (forceLtrValue)
-          Directionality(textDirection: TextDirection.ltr, child: valueText)
+          Flexible(
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: valueText,
+            ),
+          )
         else
-          valueText,
+          Flexible(child: valueText),
       ],
     );
   }

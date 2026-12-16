@@ -180,8 +180,11 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                   style: theme.textTheme.headlineMedium,
                 ),
                 const SizedBox(height: AppTokens.spaceSm),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppTokens.spaceSm,
+                  runSpacing: AppTokens.spaceXs,
                   children: [
                     Text(
                       priceText,
@@ -190,19 +193,23 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                         fontWeight: FontWeight.w800,
                       ),
                     ),
-                    const Spacer(),
-                    const Icon(
-                      Icons.star_rounded,
-                      color: AppColors.accent,
-                      size: 22,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      '${product.rating.toStringAsFixed(1)} (${product.reviewCount})',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textSecondary,
-                      ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.star_rounded,
+                          color: AppColors.accent,
+                          size: 22,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${product.rating.toStringAsFixed(1)} (${product.reviewCount})',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -263,24 +270,18 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     runSpacing: AppTokens.spaceSm,
                     children: [
                       for (final crop in detail.relatedCrops)
-                        Chip(
-                          avatar: const Icon(
-                            Icons.eco_outlined,
-                            size: 18,
-                            color: AppColors.primaryDark,
-                          ),
-                          label: Text(crop.names.resolve(language)),
+                        _TagPill(
+                          icon: Icons.eco_outlined,
+                          label: crop.names.resolve(language),
                           backgroundColor: AppColors.primarySoft,
+                          iconColor: AppColors.primaryDark,
                         ),
                       for (final disease in detail.relatedDiseases)
-                        Chip(
-                          avatar: const Icon(
-                            Icons.biotech_outlined,
-                            size: 18,
-                            color: AppColors.textPrimary,
-                          ),
-                          label: Text(disease.names.resolve(language)),
+                        _TagPill(
+                          icon: Icons.biotech_outlined,
+                          label: disease.names.resolve(language),
                           backgroundColor: AppColors.surfaceTint,
+                          iconColor: AppColors.textPrimary,
                         ),
                     ],
                   ),
@@ -333,6 +334,48 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
               ? () => _handleAddToCart(detail.product)
               : null,
         ),
+      ),
+    );
+  }
+}
+
+class _TagPill extends StatelessWidget {
+  const _TagPill({
+    required this.icon,
+    required this.label,
+    required this.backgroundColor,
+    required this.iconColor,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color backgroundColor;
+  final Color iconColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: BorderRadius.circular(AppTokens.chipRadius),
+        border: Border.all(color: AppColors.border.withValues(alpha: 0.7)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 18, color: iconColor),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+            ),
+          ),
+        ],
       ),
     );
   }

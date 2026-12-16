@@ -50,7 +50,7 @@ class FeaturedPartnersRow extends StatelessWidget {
               children: [
                 for (var i = 0; i < products.length; i++) ...[
                   SizedBox(
-                    width: 248,
+                    width: 260,
                     child: _FeaturedPartnerCard(
                       product: products[i],
                       language: language,
@@ -159,36 +159,32 @@ class _FeaturedPartnerCard extends StatelessWidget {
           ),
           const Spacer(),
           const SizedBox(height: AppTokens.spaceSm + 2),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  priceText,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.primaryDark,
-                  ),
-                ),
+          Text(
+            priceText,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: AppColors.primaryDark,
+            ),
+          ),
+          const SizedBox(height: AppTokens.spaceSm),
+          SizedBox(
+            width: double.infinity,
+            height: 48,
+            child: FilledButton.tonal(
+              onPressed: product.inStock ? onAdd : null,
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(double.infinity, 48),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                backgroundColor: AppColors.primarySoft,
+                foregroundColor: AppColors.primaryDark,
               ),
-              SizedBox(
-                height: 44,
-                child: FilledButton.tonal(
-                  onPressed: product.inStock ? onAdd : null,
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(76, 44),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    backgroundColor: AppColors.primarySoft,
-                    foregroundColor: AppColors.primaryDark,
-                  ),
-                  child: Text(
-                    quantityInCart > 0
-                        ? '${l10n.storeAddButton} ($quantityInCart)'
-                        : l10n.storeAddButton,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
+              child: Text(
+                quantityInCart > 0
+                    ? '${l10n.storeAddButton} ($quantityInCart)'
+                    : l10n.storeAddButton,
+                overflow: TextOverflow.ellipsis,
               ),
-            ],
+            ),
           ),
         ],
       ),
