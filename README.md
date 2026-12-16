@@ -25,6 +25,7 @@ lib/
   main.dart, app.dart
   core/
     constants/    Route and storage constants
+    data/         LocalizedText, DemoDataPolicy, DataUnavailable, SeedValidator, providers
     l10n/         ARB files, generated localizations, Riverpod locale controller
     router/       GoRouter configuration and onboarding redirects
     services/     Firebase startup and mock latency helpers
@@ -35,7 +36,11 @@ lib/
     onboarding/   Splash, language selection, and onboarding state machine
     auth/         Mock phone login, 6-box OTP input, and local session storage
     profile/      Farm profile setup, Pakistan cities reference data, and crops
-    home/         Temporary home check screen with farmer greeting & debug reset
+    crops/        Curated crop seed models and CropRepository
+    diseases/     Closed-set disease catalog, unverified demo treatments, repositories
+    store/        Demo Agri-Store product catalog and filtered ProductRepository
+    mandi/        Deterministic demo mandi price generator, DemoEventController, repository
+    home/         Temporary home check screen and debug-only /debug/data check screen
 ```
 
 ## How to Run Locally
@@ -59,7 +64,7 @@ lib/
 
 - [x] **M0 — Foundation:** Git & gitignore, Android setup (`com.fasalguard.app`), Firebase anonymous auth, Riverpod & GoRouter, Material 3 theme + offline fonts, 3-language l10n (`en` / `ur` / `ur_Latn`), shared UI widgets, foundation check screen.
 - [x] **M1 — Onboarding & Auth:** Splash, language selector, mocked phone + 6-box OTP login, farm profile setup (screens 1–4), router redirects, temporary home greeting & debug reset, unit/widget tests.
-- [ ] **M2 — Data Layer & Seed Data:** Curated dosage rules, local mandi & store demo datasets.
+- [x] **M2 — Data Layer & Seed Data:** Curated JSON seed assets (`crops`, `diseases`, `treatments`, `products`, `mandi_seed`), `SeedValidator`, `DemoDataPolicy` & `DataUnavailable`, repository interfaces & local cached implementations, deterministic mandi generator + `DemoEventController`, `/debug/data` screen, and 17 new unit/seed tests.
 - **M3 — Weather & Home:** Real weather lookup and home dashboard (screen 5).
 - **M4 — Agri-Store & Cart:** Storefront, sponsored items, cart, mock COD checkout (screens 12–13).
 - **M5 — Mandi & Sell Advisor:** Filterable mandi rates and target-price alerts (screens 10–11).
