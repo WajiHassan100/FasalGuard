@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../../features/onboarding/domain/onboarding_step.dart';
 import '../constants/app_constants.dart';
 
@@ -9,6 +11,10 @@ String? resolveOnboardingRedirect({
 }) {
   if (location == AppRoutes.splash) {
     return splashCompleted ? step.targetRoute : null;
+  }
+
+  if (kDebugMode && location == AppRoutes.debugData) {
+    return null;
   }
 
   return switch (step) {

@@ -186,6 +186,13 @@ class FoundationCheckScreen extends ConsumerWidget {
                   icon: const Icon(Icons.restart_alt_rounded),
                   label: Text(l10n.resetOnboardingLabel),
                 ),
+                const SizedBox(height: AppTokens.spaceSm),
+                OutlinedButton.icon(
+                  key: const ValueKey('debug_data_btn'),
+                  onPressed: () => context.push(AppRoutes.debugData),
+                  icon: const Icon(Icons.dataset_outlined),
+                  label: const Text('Debug seed data'),
+                ),
               ],
               const SizedBox(height: AppTokens.spaceMd),
               Row(

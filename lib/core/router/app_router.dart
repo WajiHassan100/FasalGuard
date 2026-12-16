@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
+import '../../features/home/presentation/debug_data_screen.dart';
 import '../../features/home/presentation/foundation_check_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_providers.dart';
@@ -54,6 +55,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.home,
         builder: (context, state) => const FoundationCheckScreen(),
       ),
+      if (kDebugMode)
+        GoRoute(
+          path: AppRoutes.debugData,
+          builder: (context, state) => const DebugDataScreen(),
+        ),
     ],
   );
 

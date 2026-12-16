@@ -6,6 +6,7 @@ abstract final class AppRoutes {
   static const String farmSetup = '/farm-setup';
   static const String home = '/';
   static const String foundation = home;
+  static const String debugData = '/debug/data';
 }
 
 /// Persistent local storage keys used across the application.

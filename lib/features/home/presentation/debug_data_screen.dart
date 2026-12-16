@@ -1,0 +1,75 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/data/data_providers.dart';
+import '../../../core/data/seed_validator.dart';
+import '../../../features/mandi/domain/mandi_rate.dart';
+import '../../../shared/widgets/demo_data_label.dart';
+
+final _debugMandiSampleProvider = FutureProvider<MandiRate>((ref) async {
+  return ref.read(mandiRepositoryProvider).getCurrentPrice('wheat', 'multan');
+});
+
+/// Plain debug-only screen for verifying bundled seed data and deterministic mandi rates.
+class DebugDataScreen extends ConsumerWidget {
+  const DebugDataScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final seedAsync = ref.watch(seedBundleProvider);
+    final mandiAsync = ref.watch(_debugMandiSampleProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Debug Seed Data')),
+      body: seedAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) => ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const ListTile(title: Text('Seed data valid: no')),
+            ListTile(
+              title: const Text('Validation error'),
+              subtitle: Text('$error'),
+            ),
+          ],
+        ),
+        data: (SeedBundle bundle) => ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const ListTile(title: Text('Seed data valid: yes')),
+            ListTile(title: Text('Crops: ${bundle.crops.length}')),
+            ListTile(title: Text('Diseases: ${bundle.diseases.length}')),
+            ListTile(title: Text('Treatments: ${bundle.treatments.length}')),
+            ListTile(title: Text('Products: ${bundle.products.length}')),
+            ListTile(title: Text('Cities: ${bundle.cityCount}')),
+            const Divider(),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: DemoDataLabel(),
+              ),
+            ),
+            mandiAsync.when(
+              loading: () => const ListTile(
+                title: Text('Sample mandi rate (Wheat / Multan): loading...'),
+              ),
+              error: (error, _) => ListTile(
+                title: const Text('Sample mandi rate unavailable'),
+                subtitle: Text('$error'),
+              ),
+              data: (rate) => ListTile(
+                title: Text(
+                  'Wheat (Multan): Rs. ${rate.pricePerMaund} / maund',
+                ),
+                subtitle: Text(
+                  'Change vs yesterday: ${rate.changePct.toStringAsFixed(2)}% (Demo data)',
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
