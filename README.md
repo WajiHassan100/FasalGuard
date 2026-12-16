@@ -1,17 +1,67 @@
-# fasalguard
+# FasalGuard (Farmer Crop Advisor)
 
-A new Flutter project.
+An Android-first Flutter MVP built for smallholder farmers in Pakistan. FasalGuard pairs Material 3 accessibility and Urdu voice-first support with an agentic AI workflow for crop disease diagnosis, weather-aware spray scheduling, mandi price tracking, and agri-input ordering.
 
-## Getting Started
+## Core Capabilities
 
-This project is a starting point for a Flutter application.
+- **Agentic Crop Doctor:** Leaf image diagnosis paired with weather checks, safe spray window scheduling, rain auto-rescheduling, and automatic cart preparation with one-tap Cash-on-Delivery approval.
+- **Mandi Price Advisor:** Target-price monitoring and rule-based **Sell Now / Hold** guidance with nearby mandi recommendations.
+- **Urdu Voice-First Assistant:** Speech-to-text and text-to-speech interaction tailored for Urdu, Roman Urdu, and English users.
+- **Agri-Store & Freemium Model:** Marketplace catalog featuring Verified / Sponsored Partner products alongside a Free vs. Pro tier structure.
+- **Honest Demo Labeling:** All bundled seed datasets and live evaluator triggers are explicitly marked as demo data in the UI.
 
-A few resources to get you started if this is your first Flutter project:
+## Tech Stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Framework:** Flutter (`3.47.3`) & Dart (`3.13.x`), Android target (`com.fasalguard.app`), Material 3
+- **State & Navigation:** `flutter_riverpod`, `go_router`
+- **Backend / Auth (M0):** `firebase_core`, `firebase_auth` (anonymous startup sign-in; phone OTP is mocked in M1)
+- **Localization & Persistence:** `flutter_localizations`, `intl`, `shared_preferences` (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR)
+- **Bundled Fonts:** Offline `NotoSans` (Latin) and `NotoNaskhArabic` (Urdu) in `assets/fonts/`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Architecture
+
+```text
+lib/
+  main.dart, app.dart
+  core/
+    constants/    Route and storage constants
+    l10n/         ARB files, generated localizations, Riverpod locale controller
+    router/       GoRouter configuration
+    services/     Firebase startup and shared app services
+    theme/        Material 3 theme, colors, and spacing tokens
+  shared/
+    widgets/      PrimaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel
+  features/
+    <feature>/    data / domain / presentation (added module by module)
+```
+
+## How to Run Locally
+
+1. Ensure the Flutter SDK (`3.47.3+`) and Android SDK are installed (`flutter doctor`).
+2. Place your Firebase Android configuration file at `android/app/google-services.json` (this file is git-ignored and never committed).
+3. Fetch packages and generate localization files:
+   ```bash
+   flutter pub get
+   flutter gen-l10n
+   ```
+4. Analyze and run on a connected Android device:
+   ```bash
+   flutter analyze
+   flutter run
+   ```
+
+## Module Roadmap
+
+- **M0 — Foundation:** Git & gitignore, Android setup (`com.fasalguard.app`), Firebase anonymous auth, Riverpod & GoRouter, Material 3 theme + offline fonts, 3-language l10n (`en` / `ur` / `ur_Latn`), shared UI widgets, foundation check screen.
+- **M1 — Onboarding & Auth:** Splash, language selector, mocked OTP login, farm profile setup (screens 1–4).
+- **M2 — Data Layer & Seed Data:** Curated dosage rules, local mandi & store demo datasets.
+- **M3 — Weather & Home:** Real weather lookup and home dashboard (screen 5).
+- **M4 — Agri-Store & Cart:** Storefront, sponsored items, cart, mock COD checkout (screens 12–13).
+- **M5 — Mandi & Sell Advisor:** Filterable mandi rates and target-price alerts (screens 10–11).
+- **M6 — Smart Spray Scheduler:** Calendar view and rule-based weather rescheduling (screen 8).
+- **M7 — Agent Core:** Gemini tool-calling orchestration via Firebase AI Logic.
+- **M8 — Crop Doctor:** Camera/upload diagnosis and tool execution log (screens 6–7).
+- **M9 — Voice Assistant:** Urdu voice-first conversational hub (screen 9).
+- **M10 — Proactive Alerts & Demo Triggers:** Rain and price-hit simulation controls.
+- **M11 — Profile & Premium:** Farm profile and Free vs. Pro subscription plan UI (screen 14).
+- **M12 — Polish & Release:** End-to-end verification on physical Android device and release readiness.
