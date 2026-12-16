@@ -386,6 +386,43 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get weekdaySunFull => 'اتوار';
+
+  @override
+  String get myCropsTitle => 'میری فصلیں';
+
+  @override
+  String get noScansYet => 'ابھی کوئی معائنہ نہیں';
+
+  @override
+  String get agentAlertsTitle => 'ایجنٹ الرٹس';
+
+  @override
+  String rainAlertBody(String day, int prob) {
+    return '$day کو بارش کا امکان ($prob%): اس دن اسپرے نہ کریں';
+  }
+
+  @override
+  String get noAlertsBody =>
+      'اس وقت کوئی الرٹ نہیں۔ فصل گارڈ موسم پر نظر رکھے ہوئے ہے۔';
+
+  @override
+  String get quickActionsTitle => 'فوری کام';
+
+  @override
+  String get actionScanLeaf => 'پتہ اسکین کریں';
+
+  @override
+  String get actionMandiRates => 'منڈی ریٹ';
+
+  @override
+  String get actionSpraySchedule => 'اسپرے شیڈول';
+
+  @override
+  String get actionVoiceAssistant => 'آواز سے پوچھیں';
+
+  @override
+  String get sprayScheduleComingSoon =>
+      'اسپرے شیڈول جلد دستیاب ہوگا (ماڈیول 6)';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -770,4 +807,40 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get weekdaySunFull => 'Itwar';
+
+  @override
+  String get myCropsTitle => 'Meri Faslein';
+
+  @override
+  String get noScansYet => 'Abhi koi scan nahi';
+
+  @override
+  String get agentAlertsTitle => 'Agent Alerts';
+
+  @override
+  String rainAlertBody(String day, int prob) {
+    return '$day ko barish ka imkan ($prob%): us din spray na karein';
+  }
+
+  @override
+  String get noAlertsBody =>
+      'Is waqt koi alert nahi. FasalGuard mausam par nazar rakhay hue hai.';
+
+  @override
+  String get quickActionsTitle => 'Fori Kaam';
+
+  @override
+  String get actionScanLeaf => 'Patta Scan Karein';
+
+  @override
+  String get actionMandiRates => 'Mandi Rate';
+
+  @override
+  String get actionSpraySchedule => 'Spray Schedule';
+
+  @override
+  String get actionVoiceAssistant => 'Awaaz se Poochein';
+
+  @override
+  String get sprayScheduleComingSoon => 'Spray Schedule jald aayega (Module 6)';
 }

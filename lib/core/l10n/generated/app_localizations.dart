@@ -794,6 +794,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sunday'**
   String get weekdaySunFull;
+
+  /// No description provided for @myCropsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Crops'**
+  String get myCropsTitle;
+
+  /// No description provided for @noScansYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No scans yet'**
+  String get noScansYet;
+
+  /// No description provided for @agentAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent Alerts'**
+  String get agentAlertsTitle;
+
+  /// No description provided for @rainAlertBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain expected {day} ({prob}%): avoid spraying that day'**
+  String rainAlertBody(String day, int prob);
+
+  /// No description provided for @noAlertsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts right now. FasalGuard watches the weather for you.'**
+  String get noAlertsBody;
+
+  /// No description provided for @quickActionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get quickActionsTitle;
+
+  /// No description provided for @actionScanLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Leaf'**
+  String get actionScanLeaf;
+
+  /// No description provided for @actionMandiRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi Rates'**
+  String get actionMandiRates;
+
+  /// No description provided for @actionSpraySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray Schedule'**
+  String get actionSpraySchedule;
+
+  /// No description provided for @actionVoiceAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Assistant'**
+  String get actionVoiceAssistant;
+
+  /// No description provided for @sprayScheduleComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray Schedule coming soon (Module 6)'**
+  String get sprayScheduleComingSoon;
 }
 
 class _AppLocalizationsDelegate

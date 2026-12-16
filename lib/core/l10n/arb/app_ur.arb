@@ -115,5 +115,16 @@
   "weekdayThuFull": "جمعرات",
   "weekdayFriFull": "جمعہ",
   "weekdaySatFull": "ہفتہ",
-  "weekdaySunFull": "اتوار"
+  "weekdaySunFull": "اتوار",
+  "myCropsTitle": "میری فصلیں",
+  "noScansYet": "ابھی کوئی معائنہ نہیں",
+  "agentAlertsTitle": "ایجنٹ الرٹس",
+  "rainAlertBody": "{day} کو بارش کا امکان ({prob}%): اس دن اسپرے نہ کریں",
+  "noAlertsBody": "اس وقت کوئی الرٹ نہیں۔ فصل گارڈ موسم پر نظر رکھے ہوئے ہے۔",
+  "quickActionsTitle": "فوری کام",
+  "actionScanLeaf": "پتہ اسکین کریں",
+  "actionMandiRates": "منڈی ریٹ",
+  "actionSpraySchedule": "اسپرے شیڈول",
+  "actionVoiceAssistant": "آواز سے پوچھیں",
+  "sprayScheduleComingSoon": "اسپرے شیڈول جلد دستیاب ہوگا (ماڈیول 6)"
 }

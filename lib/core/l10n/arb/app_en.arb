@@ -188,5 +188,26 @@
   "weekdayThuFull": "Thursday",
   "weekdayFriFull": "Friday",
   "weekdaySatFull": "Saturday",
-  "weekdaySunFull": "Sunday"
+  "weekdaySunFull": "Sunday",
+  "myCropsTitle": "My Crops",
+  "noScansYet": "No scans yet",
+  "agentAlertsTitle": "Agent Alerts",
+  "rainAlertBody": "Rain expected {day} ({prob}%): avoid spraying that day",
+  "@rainAlertBody": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "prob": {
+        "type": "int"
+      }
+    }
+  },
+  "noAlertsBody": "No alerts right now. FasalGuard watches the weather for you.",
+  "quickActionsTitle": "Quick Actions",
+  "actionScanLeaf": "Scan Leaf",
+  "actionMandiRates": "Mandi Rates",
+  "actionSpraySchedule": "Spray Schedule",
+  "actionVoiceAssistant": "Voice Assistant",
+  "sprayScheduleComingSoon": "Spray Schedule coming soon (Module 6)"
 }

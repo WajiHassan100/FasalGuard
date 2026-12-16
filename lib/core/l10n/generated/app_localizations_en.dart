@@ -385,4 +385,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekdaySunFull => 'Sunday';
+
+  @override
+  String get myCropsTitle => 'My Crops';
+
+  @override
+  String get noScansYet => 'No scans yet';
+
+  @override
+  String get agentAlertsTitle => 'Agent Alerts';
+
+  @override
+  String rainAlertBody(String day, int prob) {
+    return 'Rain expected $day ($prob%): avoid spraying that day';
+  }
+
+  @override
+  String get noAlertsBody =>
+      'No alerts right now. FasalGuard watches the weather for you.';
+
+  @override
+  String get quickActionsTitle => 'Quick Actions';
+
+  @override
+  String get actionScanLeaf => 'Scan Leaf';
+
+  @override
+  String get actionMandiRates => 'Mandi Rates';
+
+  @override
+  String get actionSpraySchedule => 'Spray Schedule';
+
+  @override
+  String get actionVoiceAssistant => 'Voice Assistant';
+
+  @override
+  String get sprayScheduleComingSoon => 'Spray Schedule coming soon (Module 6)';
 }

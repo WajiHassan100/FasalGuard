@@ -15,11 +15,14 @@ import '../../profile/domain/pakistan_cities.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
 import '../../weather/presentation/weather_date_formatter.dart';
 import '../../weather/presentation/weather_providers.dart';
+import 'widgets/alert_card.dart';
 import 'widgets/forecast_day_chip.dart';
+import 'widgets/my_crops_section.dart';
+import 'widgets/quick_action_tile.dart';
 import 'widgets/weather_hero_card.dart';
 import 'widgets/weather_state_cards.dart';
 
-/// Screen 5: Farmer Home Dashboard displaying live weather, forecast, and spray guidance.
+/// Screen 5: Farmer Home Dashboard displaying live weather, crops, alerts, and quick actions.
 class HomeDashboardScreen extends ConsumerWidget {
   const HomeDashboardScreen({super.key});
 
@@ -38,6 +41,12 @@ class HomeDashboardScreen extends ConsumerWidget {
     }
   }
 
+  void _showComingSoon(BuildContext context, String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -46,6 +55,7 @@ class HomeDashboardScreen extends ConsumerWidget {
     final profile = ref.watch(farmProfileProvider);
     final weatherAsync = ref.watch(weatherForecastProvider);
     final spraySuitability = ref.watch(todaySprayProvider);
+    final rainAlerts = ref.watch(rainAlertsProvider);
 
     final firstName = _firstNameOf(profile?.fullName ?? '');
     final cityName = profile != null
@@ -172,6 +182,90 @@ class HomeDashboardScreen extends ConsumerWidget {
                       ],
                     );
                   },
+                ),
+                if (profile != null && profile.crops.isNotEmpty) ...[
+                  const SizedBox(height: AppTokens.spaceLg),
+                  SectionHeader(title: l10n.myCropsTitle),
+                  const SizedBox(height: AppTokens.spaceSm),
+                  MyCropsStrip(cropIds: profile.crops),
+                ],
+                if (weatherAsync.hasValue) ...[
+                  const SizedBox(height: AppTokens.spaceLg),
+                  SectionHeader(title: l10n.agentAlertsTitle),
+                  const SizedBox(height: AppTokens.spaceSm),
+                  if (rainAlerts.isEmpty)
+                    AlertCard.empty(activeLanguage: activeLanguage)
+                  else
+                    for (var i = 0; i < rainAlerts.length; i++) ...[
+                      AlertCard.rain(
+                        alert: rainAlerts[i],
+                        activeLanguage: activeLanguage,
+                      ),
+                      if (i < rainAlerts.length - 1)
+                        const SizedBox(height: AppTokens.spaceSm),
+                    ],
+                ],
+                const SizedBox(height: AppTokens.spaceLg),
+                SectionHeader(title: l10n.quickActionsTitle),
+                const SizedBox(height: AppTokens.spaceSm),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: QuickActionTile(
+                          key: const ValueKey('quick_scan_leaf'),
+                          label: l10n.actionScanLeaf,
+                          icon: Icons.center_focus_strong_rounded,
+                          accentColor: AppColors.primary,
+                          onTap: () => context.go(AppRoutes.cropDoctor),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: QuickActionTile(
+                          key: const ValueKey('quick_mandi_rates'),
+                          label: l10n.actionMandiRates,
+                          icon: Icons.trending_up_rounded,
+                          accentColor: AppColors.accent,
+                          onTap: () => context.go(AppRoutes.mandi),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: QuickActionTile(
+                          key: const ValueKey('quick_spray_schedule'),
+                          label: l10n.actionSpraySchedule,
+                          icon: Icons.calendar_month_rounded,
+                          accentColor: AppColors.rainBlue,
+                          onTap: () => _showComingSoon(
+                            context,
+                            l10n.sprayScheduleComingSoon,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: QuickActionTile(
+                          key: const ValueKey('quick_voice_assistant'),
+                          label: l10n.actionVoiceAssistant,
+                          icon: Icons.mic_rounded,
+                          accentColor: AppColors.primaryDark,
+                          onTap: () => _showComingSoon(
+                            context,
+                            l10n.voiceComingSoon,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 if (kDebugMode) ...[
                   const SizedBox(height: AppTokens.spaceLg),
