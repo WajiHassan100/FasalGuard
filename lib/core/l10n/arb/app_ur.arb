@@ -42,5 +42,21 @@
   "otpResendCountdown": "{seconds} سیکنڈ میں دوبارہ بھیجیں",
   "otpResendAction": "دوبارہ او ٹی پی بھیجیں",
   "changeNumberLabel": "نمبر تبدیل کریں",
-  "otpVerifying": "کوڈ کی تصدیق ہو رہی ہے..."
+  "otpVerifying": "کوڈ کی تصدیق ہو رہی ہے...",
+  "farmSetupTitle": "کھیت کی تفصیلات",
+  "farmSetupSubtitle": "بہتر مشورے کے لیے اپنی زمین اور فصل کی تفصیل درج کریں",
+  "fullNameLabel": "کسان کا نام",
+  "fullNameHint": "مثال: محمد علی",
+  "fullNameError": "نام 2 سے 60 حروف کے درمیان درج کریں",
+  "cityLabel": "شہر / ضلع",
+  "cityHint": "اپنا شہر منتخب کریں",
+  "landSizeLabel": "زمین کا رقبہ (ایکڑ)",
+  "landSizeError": "رقبہ 0.5 سے 500 ایکڑ کے درمیان درج کریں",
+  "cropsLabel": "موجودہ فصلیں (کم از کم 1 منتخب کریں)",
+  "cropWheat": "گندم",
+  "cropRice": "چاول",
+  "cropCotton": "کپاس",
+  "cropSugarcane": "گنا",
+  "cropMaize": "مکئی",
+  "saveAndContinueLabel": "محفوظ کریں اور آگے بڑھیں"
 }

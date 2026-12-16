@@ -7,8 +7,8 @@ import '../../features/home/presentation/foundation_check_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_providers.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
+import '../../features/profile/presentation/farm_profile_setup_screen.dart';
 import '../constants/app_constants.dart';
-import '../l10n/l10n_ext.dart';
 import 'onboarding_redirect.dart';
 
 class _RouterRefreshNotifier extends ChangeNotifier {
@@ -48,7 +48,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.farmSetup,
-        builder: (context, state) => const _PendingStepScreen(),
+        builder: (context, state) => const FarmProfileSetupScreen(),
       ),
       GoRoute(
         path: AppRoutes.home,
@@ -60,16 +60,3 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
-
-class _PendingStepScreen extends StatelessWidget {
-  const _PendingStepScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(context.l10n.appName),
-      ),
-    );
-  }
-}

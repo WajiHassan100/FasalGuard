@@ -148,6 +148,55 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get otpVerifying => 'کوڈ کی تصدیق ہو رہی ہے...';
+
+  @override
+  String get farmSetupTitle => 'کھیت کی تفصیلات';
+
+  @override
+  String get farmSetupSubtitle =>
+      'بہتر مشورے کے لیے اپنی زمین اور فصل کی تفصیل درج کریں';
+
+  @override
+  String get fullNameLabel => 'کسان کا نام';
+
+  @override
+  String get fullNameHint => 'مثال: محمد علی';
+
+  @override
+  String get fullNameError => 'نام 2 سے 60 حروف کے درمیان درج کریں';
+
+  @override
+  String get cityLabel => 'شہر / ضلع';
+
+  @override
+  String get cityHint => 'اپنا شہر منتخب کریں';
+
+  @override
+  String get landSizeLabel => 'زمین کا رقبہ (ایکڑ)';
+
+  @override
+  String get landSizeError => 'رقبہ 0.5 سے 500 ایکڑ کے درمیان درج کریں';
+
+  @override
+  String get cropsLabel => 'موجودہ فصلیں (کم از کم 1 منتخب کریں)';
+
+  @override
+  String get cropWheat => 'گندم';
+
+  @override
+  String get cropRice => 'چاول';
+
+  @override
+  String get cropCotton => 'کپاس';
+
+  @override
+  String get cropSugarcane => 'گنا';
+
+  @override
+  String get cropMaize => 'مکئی';
+
+  @override
+  String get saveAndContinueLabel => 'محفوظ کریں اور آگے بڑھیں';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -294,4 +343,53 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get otpVerifying => 'Code check ho raha hai...';
+
+  @override
+  String get farmSetupTitle => 'Zameen aur Fasal ki Tafseel';
+
+  @override
+  String get farmSetupSubtitle =>
+      'Behtar mashware ke liye apni zameen aur fasal ki tafseel likhein';
+
+  @override
+  String get fullNameLabel => 'Kisan ka Naam';
+
+  @override
+  String get fullNameHint => 'Maslan: Muhammad Ali';
+
+  @override
+  String get fullNameError => 'Naam 2 se 60 huroof ke darmiyan likhein';
+
+  @override
+  String get cityLabel => 'Shehr / Zila';
+
+  @override
+  String get cityHint => 'Apna shehr chunein';
+
+  @override
+  String get landSizeLabel => 'Zameen ka Raqba (Acre)';
+
+  @override
+  String get landSizeError => 'Raqba 0.5 se 500 acre ke darmiyan likhein';
+
+  @override
+  String get cropsLabel => 'Mojooda Faslein (kam az kam 1 chunein)';
+
+  @override
+  String get cropWheat => 'Gandum';
+
+  @override
+  String get cropRice => 'Chawal';
+
+  @override
+  String get cropCotton => 'Kapas';
+
+  @override
+  String get cropSugarcane => 'Ganna';
+
+  @override
+  String get cropMaize => 'Makai';
+
+  @override
+  String get saveAndContinueLabel => 'Save Karein aur Aagay Barhein';
 }

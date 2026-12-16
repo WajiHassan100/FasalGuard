@@ -356,6 +356,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verifying code...'**
   String get otpVerifying;
+
+  /// No description provided for @farmSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm Profile'**
+  String get farmSetupTitle;
+
+  /// No description provided for @farmSetupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about your farm for personalized advice'**
+  String get farmSetupSubtitle;
+
+  /// No description provided for @fullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer Name'**
+  String get fullNameLabel;
+
+  /// No description provided for @fullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Muhammad Ali'**
+  String get fullNameHint;
+
+  /// No description provided for @fullNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name between 2 and 60 characters'**
+  String get fullNameError;
+
+  /// No description provided for @cityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City / District'**
+  String get cityLabel;
+
+  /// No description provided for @cityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your city'**
+  String get cityHint;
+
+  /// No description provided for @landSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Land Size (Acres)'**
+  String get landSizeLabel;
+
+  /// No description provided for @landSizeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter land size from 0.5 to 500 acres'**
+  String get landSizeError;
+
+  /// No description provided for @cropsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Crops (Select at least 1)'**
+  String get cropsLabel;
+
+  /// No description provided for @cropWheat.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat'**
+  String get cropWheat;
+
+  /// No description provided for @cropRice.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice'**
+  String get cropRice;
+
+  /// No description provided for @cropCotton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cotton'**
+  String get cropCotton;
+
+  /// No description provided for @cropSugarcane.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugarcane'**
+  String get cropSugarcane;
+
+  /// No description provided for @cropMaize.
+  ///
+  /// In en, this message translates to:
+  /// **'Maize'**
+  String get cropMaize;
+
+  /// No description provided for @saveAndContinueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and Continue'**
+  String get saveAndContinueLabel;
 }
 
 class _AppLocalizationsDelegate

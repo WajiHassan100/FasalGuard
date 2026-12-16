@@ -149,4 +149,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get otpVerifying => 'Verifying code...';
+
+  @override
+  String get farmSetupTitle => 'Farm Profile';
+
+  @override
+  String get farmSetupSubtitle =>
+      'Tell us about your farm for personalized advice';
+
+  @override
+  String get fullNameLabel => 'Farmer Name';
+
+  @override
+  String get fullNameHint => 'e.g. Muhammad Ali';
+
+  @override
+  String get fullNameError => 'Enter a name between 2 and 60 characters';
+
+  @override
+  String get cityLabel => 'City / District';
+
+  @override
+  String get cityHint => 'Select your city';
+
+  @override
+  String get landSizeLabel => 'Land Size (Acres)';
+
+  @override
+  String get landSizeError => 'Enter land size from 0.5 to 500 acres';
+
+  @override
+  String get cropsLabel => 'Active Crops (Select at least 1)';
+
+  @override
+  String get cropWheat => 'Wheat';
+
+  @override
+  String get cropRice => 'Rice';
+
+  @override
+  String get cropCotton => 'Cotton';
+
+  @override
+  String get cropSugarcane => 'Sugarcane';
+
+  @override
+  String get cropMaize => 'Maize';
+
+  @override
+  String get saveAndContinueLabel => 'Save and Continue';
 }

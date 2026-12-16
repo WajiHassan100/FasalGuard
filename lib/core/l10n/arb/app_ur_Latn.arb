@@ -42,5 +42,21 @@
   "otpResendCountdown": "{seconds} second mein dobara bhejein",
   "otpResendAction": "Dobara OTP Bhejein",
   "changeNumberLabel": "Number Tabdeel Karein",
-  "otpVerifying": "Code check ho raha hai..."
+  "otpVerifying": "Code check ho raha hai...",
+  "farmSetupTitle": "Zameen aur Fasal ki Tafseel",
+  "farmSetupSubtitle": "Behtar mashware ke liye apni zameen aur fasal ki tafseel likhein",
+  "fullNameLabel": "Kisan ka Naam",
+  "fullNameHint": "Maslan: Muhammad Ali",
+  "fullNameError": "Naam 2 se 60 huroof ke darmiyan likhein",
+  "cityLabel": "Shehr / Zila",
+  "cityHint": "Apna shehr chunein",
+  "landSizeLabel": "Zameen ka Raqba (Acre)",
+  "landSizeError": "Raqba 0.5 se 500 acre ke darmiyan likhein",
+  "cropsLabel": "Mojooda Faslein (kam az kam 1 chunein)",
+  "cropWheat": "Gandum",
+  "cropRice": "Chawal",
+  "cropCotton": "Kapas",
+  "cropSugarcane": "Ganna",
+  "cropMaize": "Makai",
+  "saveAndContinueLabel": "Save Karein aur Aagay Barhein"
 }
