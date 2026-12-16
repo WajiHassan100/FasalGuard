@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "isDemo": true,
+  "generatedNote": "Demo treatment and dosage references. All dosages are unverified placeholders for educational prototype demonstration.",
+  "items": [
+    {
+      "id": "treat_wheat_leaf_rust",
+      "diseaseId": "wheat_leaf_rust",
+      "medicineProductIds": ["prod_propiconazole_25ec", "prod_tebuconazole_25ew"],
+      "activeIngredient": "Propiconazole",
+      "dosagePerAcre": { "amount": 200, "unit": "ml" },
+      "waterPerAcreLitres": 100,
+      "applicationIntervalDays": 14,
+      "maxApplications": 2,
+      "preHarvestIntervalDays": 28,
+      "bestSprayConditions": {
+        "en": "Spray in calm morning or evening wind with at least 6 rain-free hours ahead",
+        "ur": "صبح یا شام ہلکی ہوا میں اسپرے کریں جب کم از کم 6 گھنٹے بارش نہ ہو",
+        "ur_Latn": "Subah ya shaam halki hawa mein spray karein jab kam az kam 6 ghantay barish na ho"
+      },
+      "safetyNotes": {
+        "en": "Wear gloves and a mask, keep away from children, and do not spray near water channels",
+        "ur": "دستانے اور ماسک پہنیں، بچوں سے دور رکھیں، اور پانی کے کھالوں کے قریب اسپرے نہ کریں",
+        "ur_Latn": "Dastane aur mask pehnein, bachon se door rakhein, aur paani ke khalon ke qareeb spray na karein"
+      },
+      "culturalAdvice": {
+        "en": "Prefer rust-resistant wheat seed next season and avoid excessive late nitrogen",
+        "ur": "اگلی فصل کے لیے کنگی سے محفوظ گندم کا بیج لگائیں اور زیادہ نائٹروجن کھاد سے بچیں",
+        "ur_Latn": "Agli fasal ke liye kungi se mehfooz beej lagayein aur zyada nitrogen khad se bachein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_wheat_yellow_rust",
+      "diseaseId": "wheat_yellow_rust",
+      "medicineProductIds": ["prod_propiconazole_25ec", "prod_azoxy_difen_sc"],
+      "activeIngredient": "Propiconazole",
+      "dosagePerAcre": { "amount": 200, "unit": "ml" },
+      "waterPerAcreLitres": 100,
+      "applicationIntervalDays": 14,
+      "maxApplications": 2,
+      "preHarvestIntervalDays": 28,
+      "bestSprayConditions": {
+        "en": "Spray early when yellow stripes first appear on calm dry mornings (no rain for 6 hours)",
+        "ur": "پیلے دھبے شروع ہوتے ہی خشک اور پرسکون صبح اسپرے کریں (6 گھنٹے بارش نہ ہو)",
+        "ur_Latn": "Peele dhabbay shuru hotay hi khushk subah halki hawa mein spray karein (6 ghantay barish na ho)"
+      },
+      "safetyNotes": {
+        "en": "Wear protective gloves and mask, keep children away, and avoid drift onto water sources",
+        "ur": "دستانے اور ماسک استعمال کریں، بچوں کو دور رکھیں، اور ندی نالوں سے دور رہیں",
+        "ur_Latn": "Dastane aur mask pehnein, bachon ko door rakhein, aur paani ke qareeb spray na karein"
+      },
+      "culturalAdvice": {
+        "en": "Monitor cool humid patches weekly and eliminate volunteer wheat plants before sowing",
+        "ur": "ٹھنڈے اور مرطوب حصوں کا ہفتہ وار معائنہ کریں اور بوائی سے پہلے خود رو پودے تلف کریں",
+        "ur_Latn": "Thande aur nami wale hisson ka hafta waar muaina karein aur khud-ro pauday khatam karein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_wheat_powdery_mildew",
+      "diseaseId": "wheat_powdery_mildew",
+      "medicineProductIds": ["prod_sulfur_80wg", "prod_tebuconazole_25ew"],
+      "activeIngredient": "Wettable Sulfur",
+      "dosagePerAcre": { "amount": 800, "unit": "g" },
+      "waterPerAcreLitres": 100,
+      "applicationIntervalDays": 10,
+      "maxApplications": 2,
+      "preHarvestIntervalDays": 14,
+      "bestSprayConditions": {
+        "en": "Apply in cool morning or late afternoon during dry weather; avoid spraying above 35 C",
+        "ur": "خشک موسم میں صبح یا شام اسپرے کریں؛ 35 ڈگری سے زیادہ گرمی میں اسپرے نہ کریں",
+        "ur_Latn": "Khushk mausam mein subah ya shaam spray karein; tez garmi mein spray se bachein"
+      },
+      "safetyNotes": {
+        "en": "Use gloves, mask, and eye protection; store out of reach of children and away from water",
+        "ur": "دستانے، ماسک اور عینک پہنیں؛ بچوں اور پانی کے ذخائر سے دور رکھیں",
+        "ur_Latn": "Dastane, mask aur chashma pehnein; bachon aur paani ke qareeb na rakhein"
+      },
+      "culturalAdvice": {
+        "en": "Avoid overly dense seeding and balance nitrogen with potash for air circulation",
+        "ur": "بیج بہت گھنا نہ بوئیں اور ہوا کے گزر کے لیے متوازن کھاد استعمال کریں",
+        "ur_Latn": "Beej zyada ghana na lagayein aur mutawazin khad istemal karein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_rice_blast",
+      "diseaseId": "rice_blast",
+      "medicineProductIds": ["prod_tricyclazole_75wp", "prod_azoxy_difen_sc"],
+      "activeIngredient": "Tricyclazole",
+      "dosagePerAcre": { "amount": 120, "unit": "g" },
+      "waterPerAcreLitres": 120,
+      "applicationIntervalDays": 14,
+      "maxApplications": 2,
+      "preHarvestIntervalDays": 21,
+      "bestSprayConditions": {
+        "en": "Spray in calm evening or dry morning with at least 6 rain-free hours after application",
+        "ur": "شام یا خشک صبح پرسکون ہوا میں اسپرے کریں جب بعد میں 6 گھنٹے بارش کا امکان نہ ہو",
+        "ur_Latn": "Shaam ya khushk subah halki hawa mein spray karein jab 6 ghantay barish na ho"
+      },
+      "safetyNotes": {
+        "en": "Wear mask and gloves, keep away from children, and do not contaminate fish ponds or canals",
+        "ur": "ماسک اور دستانے پہنیں، بچوں سے دور رکھیں، اور مچھلی تالاب یا نہر میں دوا نہ جانے دیں",
+        "ur_Latn": "Mask aur dastane pehnein, bachon se door rakhein, aur nehar ya talab ke paani se bachayein"
+      },
+      "culturalAdvice": {
+        "en": "Avoid heavy excess urea splits and maintain balanced potash alongside clean field bunds",
+        "ur": "یوریا کھاد ضرورت سے زیادہ نہ ڈالیں، پوٹاش کا استعمال کریں اور کھیت کی منڈیریں صاف رکھیں",
+        "ur_Latn": "Zyada urea khad na dalein, potash istemal karein aur khet ki bandein saaf rakhein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_rice_brown_spot",
+      "diseaseId": "rice_brown_spot",
+      "medicineProductIds": ["prod_mancozeb_80wp", "prod_propiconazole_25ec"],
+      "activeIngredient": "Mancozeb",
+      "dosagePerAcre": { "amount": 600, "unit": "g" },
+      "waterPerAcreLitres": 120,
+      "applicationIntervalDays": 10,
+      "maxApplications": 2,
+      "preHarvestIntervalDays": 21,
+      "bestSprayConditions": {
+        "en": "Spray on dry foliage during calm morning or evening hours with no forecasted rain",
+        "ur": "خشک پتوں پر صبح یا شام پرسکون ہوا میں اسپرے کریں جب بارش متوقع نہ ہو",
+        "ur_Latn": "Khushk patton par subah ya shaam halki hawa mein spray karein jab barish na ho"
+      },
+      "safetyNotes": {
+        "en": "Use mask and gloves, wash hands thoroughly after spraying, and avoid waterways",
+        "ur": "ماسک اور دستانے پہنیں، اسپرے کے بعد ہاتھ صابن سے دھوئیں، اور پانی سے دور رہیں",
+        "ur_Latn": "Mask aur dastane pehnein, baad mein haath dhoein, aur paani ke qareeb spray na karein"
+      },
+      "culturalAdvice": {
+        "en": "Correct zinc and potassium deficiencies and use certified healthy seed in the nursery",
+        "ur": "زمین میں زنک اور پوٹاش کی کمی پوری کریں اور نرسری کے لیے صحت مند بیج استعمال کریں",
+        "ur_Latn": "Zinc aur potash ki kami poori karein aur nursery ke liye sehatmand beej use karein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_rice_bacterial_leaf_blight",
+      "diseaseId": "rice_bacterial_leaf_blight",
+      "medicineProductIds": [],
+      "activeIngredient": null,
+      "dosagePerAcre": null,
+      "waterPerAcreLitres": null,
+      "applicationIntervalDays": null,
+      "maxApplications": 0,
+      "preHarvestIntervalDays": 0,
+      "bestSprayConditions": {
+        "en": "No foliar chemical cure is recommended for bacterial leaf blight; avoid spraying during storms",
+        "ur": "اس بیماری کا کوئی یقینی کیمیائی اسپرے علاج نہیں؛ طوفانی بارش میں اسپرے نہ کریں",
+        "ur_Latn": "Is bimari ka koi yaqeeni spray ilaj nahi; barish ya toofan mein spray se guraiz karein"
+      },
+      "safetyNotes": {
+        "en": "Do not apply unapproved antibiotics or unverified mixtures; consult your local agriculture officer",
+        "ur": "غیر تصدیق شدہ دوائیں یا مکسچر ہرگز نہ چھڑکیں؛ مقامی زرعی ماہر سے مشورہ کریں",
+        "ur_Latn": "Ghair-tasdeeq shuda dawaiyan na chhirkein; muqami zarai mahir se mashwara karein"
+      },
+      "culturalAdvice": {
+        "en": "Drain excess standing water, pause top-dress nitrogen, keep irrigation channels weed-free, grow tolerant rice varieties, and consult the agriculture extension office",
+        "ur": "کھیت سے اضافی پانی نکالیں، مزید نائٹروجن کھاد روکیں، جڑی بوٹیاں صاف کریں، مزاحم اقسام لگائیں اور محکمہ زراعت سے مشورہ کریں",
+        "ur_Latn": "Khet se izafi paani nikalein, nitrogen khad rokein, jari bootiyan saaf karein, muzahim qismein lagayein aur zarai officer se rabta karein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_cotton_leaf_curl_virus",
+      "diseaseId": "cotton_leaf_curl_virus",
+      "medicineProductIds": [],
+      "activeIngredient": null,
+      "dosagePerAcre": null,
+      "waterPerAcreLitres": null,
+      "applicationIntervalDays": null,
+      "maxApplications": 0,
+      "preHarvestIntervalDays": 0,
+      "bestSprayConditions": {
+        "en": "No chemical cure exists for cotton leaf curl virus; focus on field sanitation and vector monitoring",
+        "ur": "کپاس کے پتے مڑنے کے وائرس کا کوئی کیمیائی علاج نہیں؛ صفائی اور سفید مکھی پر نظر رکھیں",
+        "ur_Latn": "Kapas ke virus ka koi dawai ilaj nahi; khet ki safai aur sufaid makhi par nazar rakhein"
+      },
+      "safetyNotes": {
+        "en": "Avoid wasting money on unverified virus tonics; consult local agricultural extension staff",
+        "ur": "غیر تصدیق شدہ وائرس ٹانک پر پیسہ ضائع نہ کریں؛ محکمہ زراعت کے عملے سے مشورہ کریں",
+        "ur_Latn": "Ghair-tasdeeq shuda virus dawaiyon par paisa zaya na karein; zarai mahir se mashwara karein"
+      },
+      "culturalAdvice": {
+        "en": "No chemical cure exists: uproot and bury heavily infected plants early, manage whitefly vectors based on scouting thresholds, remove host weeds, sow CLCuV-tolerant varieties next season, and consult agri extension",
+        "ur": "اس کا کوئی کیمیائی علاج نہیں: شدید متاثرہ پودے اکھاڑ کر تلف کریں، سفید مکھی کا کنٹرول رکھیں، جڑی بوٹیاں ختم کریں، اگلی بار مزاحم اقسام لگائیں اور زرعی ماہر سے رابطہ کریں",
+        "ur_Latn": "Koi dawai ilaj nahi: mutasira pauday ukhar kar dafan karein, sufaid makhi ko control mein rakhein, jari bootiyan hatayein, agli fasal mein muzahim beej lagayein aur mahir se rabta karein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_cotton_whitefly",
+      "diseaseId": "cotton_whitefly",
+      "medicineProductIds": ["prod_pyriproxyfen_10ec", "prod_acetamiprid_20sp"],
+      "activeIngredient": "Pyriproxyfen",
+      "dosagePerAcre": { "amount": 400, "unit": "ml" },
+      "waterPerAcreLitres": 100,
+      "applicationIntervalDays": 10,
+      "maxApplications": 2,
+      "preHarvestIntervalDays": 14,
+      "bestSprayConditions": {
+        "en": "Spray early morning or late evening targeting leaf undersides in calm dry weather",
+        "ur": "صبح سویرے یا شام کو پرسکون خشک موسم میں پتوں کے نیچے والی سائیڈ پر اسپرے کریں",
+        "ur_Latn": "Subah sawere ya shaam ko khushk mausam mein patton ke neeche spray karein"
+      },
+      "safetyNotes": {
+        "en": "Wear gloves and mask, keep children and livestock away, and protect water channels and bees",
+        "ur": "دستانے اور ماسک پہنیں، بچوں اور مویشیوں کو دور رکھیں، اور پانی یا شہد کی مکھیوں کو بچائیں",
+        "ur_Latn": "Dastane aur mask pehnein, bachon aur maweshiyon ko door rakhein, aur paani se bachayein"
+      },
+      "culturalAdvice": {
+        "en": "Scout twice weekly (threshold ~5 nymphs/adults per leaf), install yellow sticky traps, and clear host weeds",
+        "ur": "ہفتے میں دو بار کھیت دیکھیں، پیلے چپکنے والے کارڈ لگائیں اور کھیت کی جڑی بوٹیاں صاف کریں",
+        "ur_Latn": "Haftay mein do baar muaina karein, peele sticky traps lagayein aur jari bootiyan saaf karein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_cotton_bollworm",
+      "diseaseId": "cotton_bollworm",
+      "medicineProductIds": ["prod_emamectin_19ec", "prod_spinosad_24sc"],
+      "activeIngredient": "Emamectin Benzoate",
+      "dosagePerAcre": { "amount": 200, "unit": "ml" },
+      "waterPerAcreLitres": 100,
+      "applicationIntervalDays": 10,
+      "maxApplications": 2,
+      "preHarvestIntervalDays": 14,
+      "bestSprayConditions": {
+        "en": "Spray late afternoon when larvae feed actively and no rain is forecast for 6 hours",
+        "ur": "سہ پہر یا شام کو اسپرے کریں جب سنڈی باہر نکلتی ہے اور 6 گھنٹے بارش کا امکان نہ ہو",
+        "ur_Latn": "Shaam ke waqt spray karein jab sundi active hoti hai aur 6 ghantay barish na ho"
+      },
+      "safetyNotes": {
+        "en": "Use full gloves and mask, keep away from children, and do not spray near ponds or canals",
+        "ur": "مکمل دستانے اور ماسک پہنیں، بچوں سے دور رکھیں، اور نہروں یا تالاب کے پاس اسپرے نہ کریں",
+        "ur_Latn": "Dastane aur mask pehnein, bachon se door rakhein, aur paani ke qareeb spray na karein"
+      },
+      "culturalAdvice": {
+        "en": "Use pheromone traps, pick and destroy infested fallen squares, and rotate active ingredients",
+        "ur": "فیرومون پھندے لگائیں، متاثرہ گری ہوئی کلیاں جمع کر کے تلف کریں اور دوائیں بدل کر استعمال کریں",
+        "ur_Latn": "Pheromone traps lagayein, giri hui mutasira kaliyan jama kar ke khatam karein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_sugarcane_red_rot",
+      "diseaseId": "sugarcane_red_rot",
+      "medicineProductIds": [],
+      "activeIngredient": null,
+      "dosagePerAcre": null,
+      "waterPerAcreLitres": null,
+      "applicationIntervalDays": null,
+      "maxApplications": 0,
+      "preHarvestIntervalDays": 0,
+      "bestSprayConditions": {
+        "en": "Foliar sprays cannot cure internal red rot in standing sugarcane stalks",
+        "ur": "کھڑی فصل میں گنے کی سرخ سڑن پر کوئی پتے والا اسپرے اثر نہیں کرتا",
+        "ur_Latn": "Khari fasal mein ganne ki surkh saran par koi foliar spray kaam nahi karta"
+      },
+      "safetyNotes": {
+        "en": "Do not apply unverified fungicide drenches without guidance from a sugarcane specialist",
+        "ur": "گنے کے زرعی ماہر کے مشورے کے بغیر کوئی غیر تصدیق شدہ دوا زمین میں نہ ڈالیں",
+        "ur_Latn": "Zarai mahir ke mashware ke baghair koi ghair-tasdeeq shuda dawai zameen mein na dalein"
+      },
+      "culturalAdvice": {
+        "en": "No chemical cure exists once infected: rogue and burn affected stools, avoid ratooning diseased fields, use healthy certified seed setts, plant resistant varieties, and consult agricultural extension",
+        "ur": "بیماری لگنے کے بعد کیمیائی علاج نہیں: متاثرہ گنے جڑ سمیت نکال کر تلف کریں، بیمار فصل کی مونڈھی نہ رکھیں، صحت مند بیج اور مزاحم اقسام لگائیں اور محکمہ زراعت سے مشورہ کریں",
+        "ur_Latn": "Bimari lagne ke baad dawai ilaj nahi: mutasira ganne jarr samait nikal kar khatam karein, bimar fasal ki moondhi na rakhein, sehatmand beej aur muzahim qismein lagayein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_sugarcane_smut",
+      "diseaseId": "sugarcane_smut",
+      "medicineProductIds": [],
+      "activeIngredient": null,
+      "dosagePerAcre": null,
+      "waterPerAcreLitres": null,
+      "applicationIntervalDays": null,
+      "maxApplications": 0,
+      "preHarvestIntervalDays": 0,
+      "bestSprayConditions": {
+        "en": "Sprays do not cure established smut whips; remove whips carefully on calm days",
+        "ur": "کانگیاری کے کالے کوڑوں پر اسپرے کارگر نہیں؛ پرسکون دن میں احتیاط سے تلف کریں",
+        "ur_Latn": "Kangiari ke kaale koray par spray kaargar nahi; halki hawa mein ehtiyat se hatayein"
+      },
+      "safetyNotes": {
+        "en": "Wear gloves and a dust mask when bagging smut whips so black spores do not spread or get inhaled",
+        "ur": "کالا کوڑا تھیلی میں بند کرتے وقت دستانے اور ماسک پہنیں تاکہ سفوف سانس میں نہ جائے",
+        "ur_Latn": "Kala kora theli mein band karte waqt dastane aur mask pehnein taake powder saans mein na jaye"
+      },
+      "culturalAdvice": {
+        "en": "No standing-crop chemical cure: cover smut whips with a bag before cutting and burning, rogue infected clumps, use hot-water treated disease-free seed setts, plant resistant varieties, and consult agri extension",
+        "ur": "کھڑی فصل میں کیمیائی علاج نہیں: کالے کوڑے پر تھیلی چڑھا کر کاٹیں اور جلا دیں، متاثرہ پودے نکالیں، صحت مند علاج شدہ بیج اور مزاحم اقسام لگائیں",
+        "ur_Latn": "Khari fasal mein dawai ilaj nahi: kaale koray par theli charha kar kaatein aur jala dein, mutasira pauday nikalein aur sehatmand beej lagayein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_maize_northern_leaf_blight",
+      "diseaseId": "maize_northern_leaf_blight",
+      "medicineProductIds": ["prod_mancozeb_80wp", "prod_azoxy_difen_sc"],
+      "activeIngredient": "Mancozeb",
+      "dosagePerAcre": { "amount": 600, "unit": "g" },
+      "waterPerAcreLitres": 100,
+      "applicationIntervalDays": 10,
+      "maxApplications": 2,
+      "preHarvestIntervalDays": 21,
+      "bestSprayConditions": {
+        "en": "Spray in dry morning or late afternoon wind with at least 6 rain-free hours ahead",
+        "ur": "خشک صبح یا سہ پہر ہلکی ہوا میں اسپرے کریں جب بعد میں 6 گھنٹے بارش نہ ہو",
+        "ur_Latn": "Khushk subah ya shaam halki hawa mein spray karein jab 6 ghantay barish na ho"
+      },
+      "safetyNotes": {
+        "en": "Wear gloves and mask, keep children away, and do not spray near irrigation water sources",
+        "ur": "دستانے اور ماسک پہنیں، بچوں سے دور رکھیں، اور آبپاشی کے پانی کے قریب اسپرے نہ کریں",
+        "ur_Latn": "Dastane aur mask pehnein, bachon se door rakhein, aur paani ke khalon ke paas spray na karein"
+      },
+      "culturalAdvice": {
+        "en": "Rotate maize with non-host crops, incorporate infected residue after harvest, and pick tolerant hybrids",
+        "ur": "مکئی کے بعد دوسری فصل بدلیں، کٹائی کے بعد بیمار باقیات زمین میں دبا دیں اور مزاحم ہائبرڈ لگائیں",
+        "ur_Latn": "Makai ke baad fasal badlein, katai ke baad bimar baqiyat khatam karein aur muzahim hybrid lagayein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    },
+    {
+      "id": "treat_maize_fall_armyworm",
+      "diseaseId": "maize_fall_armyworm",
+      "medicineProductIds": ["prod_emamectin_19ec", "prod_spinosad_24sc"],
+      "activeIngredient": "Emamectin Benzoate",
+      "dosagePerAcre": { "amount": 200, "unit": "ml" },
+      "waterPerAcreLitres": 120,
+      "applicationIntervalDays": 10,
+      "maxApplications": 2,
+      "preHarvestIntervalDays": 14,
+      "bestSprayConditions": {
+        "en": "Direct spray into the central leaf whorl early morning or late evening on calm dry days",
+        "ur": "پرسکون خشک صبح یا شام پودے کی درمیانی کونپل کے اندر نشانہ بنا کر اسپرے کریں",
+        "ur_Latn": "Khushk subah ya shaam pauday ki konpal ke andar nishana bana kar spray karein"
+      },
+      "safetyNotes": {
+        "en": "Wear protective gloves and mask, keep away from children, and avoid spraying near water",
+        "ur": "حفاظتی دستانے اور ماسک پہنیں، بچوں سے دور رکھیں، اور پانی کے قریب اسپرے نہ کریں",
+        "ur_Latn": "Dastane aur mask pehnein, bachon se door rakhein, aur paani ke qareeb spray na karein"
+      },
+      "culturalAdvice": {
+        "en": "Scout whorls early at 2–3 leaf stage, hand-crush egg masses, and keep fields weed-free",
+        "ur": "شروع ہی میں کونپلوں کا معائنہ کریں، انڈوں کے گچھے ہاتھ سے تلف کریں اور جڑی بوٹیاں صاف رکھیں",
+        "ur_Latn": "Shuru mein konpalon ka muaina karein, andon ke guchhay khatam karein aur jari bootiyan saaf rakhein"
+      },
+      "verified": false,
+      "sourceNote": "Demo dosage. Must be verified with an agricultural expert before real use.",
+      "isDemo": true
+    }
+  ]
+}
