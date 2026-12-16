@@ -3,9 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/data/data_providers.dart';
 import '../../../core/data/data_unavailable.dart';
 import '../../../core/l10n/locale_provider.dart';
+import '../../store/domain/product.dart';
 import '../data/cart_repository.dart';
 import '../domain/cart_action_result.dart';
 import '../domain/cart_item.dart';
+import '../domain/cart_service.dart';
+import '../domain/cart_totals.dart';
 
 /// Provides the active [CartRepository] implementation.
 final cartRepositoryProvider = Provider<CartRepository>((ref) {
@@ -242,3 +245,41 @@ class CartNotifier extends Notifier<List<CartItem>> {
 final cartProvider = NotifierProvider<CartNotifier, List<CartItem>>(
   CartNotifier.new,
 );
+
+/// Total unit count across all items currently in the cart (for badges).
+final cartCountProvider = Provider<int>((ref) {
+  final items = ref.watch(cartProvider);
+  var count = 0;
+  for (final item in items) {
+    count += item.quantity;
+  }
+  return count;
+});
+
+/// Cached catalog products list loaded from [productRepositoryProvider].
+final catalogProductsProvider = FutureProvider<List<Product>>(
+  (ref) => ref.watch(productRepositoryProvider).getAll(),
+  retry: (_, _) => null,
+);
+
+/// Catalog products indexed by product id for O(1) price and stock lookups.
+final catalogProductMapProvider = Provider<AsyncValue<Map<String, Product>>>((ref) {
+  return ref.watch(catalogProductsProvider).whenData(
+        (products) => {for (final p in products) p.id: p},
+      );
+});
+
+/// Derived live cart totals resolved against the current catalog.
+final cartTotalsProvider = Provider<AsyncValue<CartTotals>>((ref) {
+  final items = ref.watch(cartProvider);
+  if (items.isEmpty) return const AsyncData(CartTotals.empty());
+
+  return ref.watch(catalogProductMapProvider).whenData(
+        (catalog) => CartTotals.compute(items, catalog),
+      );
+});
+
+/// Agent facade exposing cart approval queueing for M7/M8 workflows.
+final cartServiceProvider = Provider<CartService>((ref) {
+  return CartService(ref.read(cartProvider.notifier).add);
+});
