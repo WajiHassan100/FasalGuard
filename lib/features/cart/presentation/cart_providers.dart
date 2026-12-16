@@ -1,0 +1,244 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/data/data_providers.dart';
+import '../../../core/data/data_unavailable.dart';
+import '../../../core/l10n/locale_provider.dart';
+import '../data/cart_repository.dart';
+import '../domain/cart_action_result.dart';
+import '../domain/cart_item.dart';
+
+/// Provides the active [CartRepository] implementation.
+final cartRepositoryProvider = Provider<CartRepository>((ref) {
+  final prefs = ref.watch(sharedPreferencesProvider);
+  return SharedPreferencesCartRepository(prefs);
+});
+
+class _RemovedCartEntry {
+  const _RemovedCartEntry({required this.index, required this.item});
+
+  final int index;
+  final CartItem item;
+}
+
+/// Holds and mutates the farmer's persisted demo shopping cart.
+class CartNotifier extends Notifier<List<CartItem>> {
+  _RemovedCartEntry? _lastRemoved;
+
+  @override
+  List<CartItem> build() {
+    return ref.watch(cartRepositoryProvider).loadItems();
+  }
+
+  /// Adds [quantity] units of [productId] to the cart after verifying availability.
+  Future<CartActionResult> add(
+    String productId, {
+    int quantity = 1,
+    CartItemSource source = CartItemSource.user,
+    String? agentReason,
+    String? diseaseId,
+  }) async {
+    if (quantity < CartItem.minQuantity) {
+      return CartActionResult(
+        status: CartActionStatus.invalidQuantity,
+        productId: productId,
+      );
+    }
+
+    try {
+      final product = await ref.read(productRepositoryProvider).getById(productId);
+      if (!product.inStock) {
+        return CartActionResult(
+          status: CartActionStatus.outOfStock,
+          productId: productId,
+        );
+      }
+    } on DataUnavailable {
+      return CartActionResult(
+        status: CartActionStatus.productUnavailable,
+        productId: productId,
+      );
+    }
+
+    final existingIndex = state.indexWhere((e) => e.productId == productId);
+    final trimmedReason =
+        agentReason != null && agentReason.trim().isNotEmpty ? agentReason.trim() : null;
+    final trimmedDisease =
+        diseaseId != null && diseaseId.trim().isNotEmpty ? diseaseId.trim() : null;
+
+    if (existingIndex == -1) {
+      final clampedQty = quantity.clamp(CartItem.minQuantity, CartItem.maxQuantity);
+      final hitMax = quantity > CartItem.maxQuantity;
+      final newItem = CartItem(
+        productId: productId,
+        quantity: clampedQty,
+        addedAt: DateTime.now(),
+        source: source,
+        agentReason: source == CartItemSource.agent ? trimmedReason : null,
+        diseaseId: source == CartItemSource.agent ? trimmedDisease : null,
+      );
+      final next = List<CartItem>.unmodifiable([...state, newItem]);
+      state = next;
+      await ref.read(cartRepositoryProvider).saveItems(next);
+      return CartActionResult(
+        status: hitMax ? CartActionStatus.maxReached : CartActionStatus.added,
+        productId: productId,
+        quantity: clampedQty,
+        cappedAtMax: hitMax,
+      );
+    }
+
+    final existing = state[existingIndex];
+    if (existing.quantity >= CartItem.maxQuantity) {
+      return CartActionResult(
+        status: CartActionStatus.maxReached,
+        productId: productId,
+        quantity: existing.quantity,
+      );
+    }
+
+    final desiredQty = existing.quantity + quantity;
+    final clampedQty = desiredQty.clamp(CartItem.minQuantity, CartItem.maxQuantity);
+    final hitMax = desiredQty > CartItem.maxQuantity;
+
+    final updatedItem = existing.copyWith(
+      quantity: clampedQty,
+      source: source == CartItemSource.agent ? CartItemSource.agent : existing.source,
+      agentReason: source == CartItemSource.agent ? trimmedReason : existing.agentReason,
+      diseaseId: source == CartItemSource.agent ? trimmedDisease : existing.diseaseId,
+    );
+
+    final mutable = List<CartItem>.of(state);
+    mutable[existingIndex] = updatedItem;
+    final next = List<CartItem>.unmodifiable(mutable);
+    state = next;
+    await ref.read(cartRepositoryProvider).saveItems(next);
+
+    return CartActionResult(
+      status: hitMax ? CartActionStatus.maxReached : CartActionStatus.updated,
+      productId: productId,
+      quantity: clampedQty,
+      cappedAtMax: hitMax,
+    );
+  }
+
+  /// Sets an exact [quantity] for an existing line item; <= 0 removes it.
+  Future<CartActionResult> setQuantity(String productId, int quantity) async {
+    final existingIndex = state.indexWhere((e) => e.productId == productId);
+    if (existingIndex == -1) {
+      return CartActionResult(
+        status: CartActionStatus.productUnavailable,
+        productId: productId,
+      );
+    }
+
+    if (quantity <= 0) {
+      return remove(productId);
+    }
+
+    final existing = state[existingIndex];
+    if (quantity > CartItem.maxQuantity) {
+      return CartActionResult(
+        status: CartActionStatus.maxReached,
+        productId: productId,
+        quantity: existing.quantity,
+      );
+    }
+
+    if (quantity > existing.quantity) {
+      try {
+        final product = await ref.read(productRepositoryProvider).getById(productId);
+        if (!product.inStock) {
+          return CartActionResult(
+            status: CartActionStatus.outOfStock,
+            productId: productId,
+            quantity: existing.quantity,
+          );
+        }
+      } on DataUnavailable {
+        return CartActionResult(
+          status: CartActionStatus.productUnavailable,
+          productId: productId,
+          quantity: existing.quantity,
+        );
+      }
+    }
+
+    final mutable = List<CartItem>.of(state);
+    mutable[existingIndex] = existing.copyWith(quantity: quantity);
+    final next = List<CartItem>.unmodifiable(mutable);
+    state = next;
+    await ref.read(cartRepositoryProvider).saveItems(next);
+
+    return CartActionResult(
+      status: CartActionStatus.updated,
+      productId: productId,
+      quantity: quantity,
+    );
+  }
+
+  /// Removes [productId] and records it for single-step undo.
+  Future<CartActionResult> remove(String productId) async {
+    final existingIndex = state.indexWhere((e) => e.productId == productId);
+    if (existingIndex == -1) {
+      return CartActionResult(
+        status: CartActionStatus.productUnavailable,
+        productId: productId,
+      );
+    }
+
+    final removed = state[existingIndex];
+    _lastRemoved = _RemovedCartEntry(index: existingIndex, item: removed);
+
+    final mutable = List<CartItem>.of(state)..removeAt(existingIndex);
+    final next = List<CartItem>.unmodifiable(mutable);
+    state = next;
+    await ref.read(cartRepositoryProvider).saveItems(next);
+
+    return CartActionResult(
+      status: CartActionStatus.removed,
+      productId: productId,
+      quantity: 0,
+    );
+  }
+
+  /// Restores the last removed item if one exists.
+  Future<CartActionResult?> undoRemove() async {
+    final entry = _lastRemoved;
+    if (entry == null) return null;
+    _lastRemoved = null;
+
+    final existingIndex =
+        state.indexWhere((e) => e.productId == entry.item.productId);
+    final mutable = List<CartItem>.of(state);
+    if (existingIndex != -1) {
+      final existing = mutable[existingIndex];
+      final combinedQty =
+          (existing.quantity + entry.item.quantity).clamp(1, CartItem.maxQuantity);
+      mutable[existingIndex] = existing.copyWith(quantity: combinedQty);
+    } else {
+      final insertAt = entry.index.clamp(0, mutable.length);
+      mutable.insert(insertAt, entry.item);
+    }
+
+    final next = List<CartItem>.unmodifiable(mutable);
+    state = next;
+    await ref.read(cartRepositoryProvider).saveItems(next);
+
+    return CartActionResult(
+      status: CartActionStatus.restored,
+      productId: entry.item.productId,
+      quantity: entry.item.quantity,
+    );
+  }
+
+  /// Empties the cart and clears persisted storage.
+  Future<void> clear() async {
+    _lastRemoved = null;
+    state = const <CartItem>[];
+    await ref.read(cartRepositoryProvider).clear();
+  }
+}
+
+final cartProvider = NotifierProvider<CartNotifier, List<CartItem>>(
+  CartNotifier.new,
+);
