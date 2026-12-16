@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/data/data_providers.dart';
@@ -9,6 +11,30 @@ import '../domain/place_order.dart';
 
 /// Injectable clock used for order timestamps and status derivation tests.
 final orderClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Auto-refresh interval for simulated order tracking progress.
+final orderRefreshIntervalProvider = Provider<Duration>(
+  (ref) => const Duration(seconds: 5),
+);
+
+/// Auto-disposing periodic clock ticker for order tracking UI updates.
+class OrderTickerNotifier extends Notifier<DateTime> {
+  @override
+  DateTime build() {
+    final interval = ref.watch(orderRefreshIntervalProvider);
+    final clock = ref.watch(orderClockProvider);
+    final timer = Timer.periodic(interval, (_) {
+      state = clock();
+    });
+    ref.onDispose(timer.cancel);
+    return clock();
+  }
+}
+
+final orderTickerProvider =
+    NotifierProvider.autoDispose<OrderTickerNotifier, DateTime>(
+  OrderTickerNotifier.new,
+);
 
 /// Provides the active [OrderRepository] implementation.
 final orderRepositoryProvider = Provider<OrderRepository>((ref) {

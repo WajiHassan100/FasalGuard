@@ -10,6 +10,8 @@ import '../../features/home/presentation/home_dashboard_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_providers.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
+import '../../features/orders/presentation/order_tracking_screen.dart';
+import '../../features/orders/presentation/orders_list_screen.dart';
 import '../../features/profile/presentation/farm_profile_setup_screen.dart';
 import '../../features/store/presentation/product_detail_screen.dart';
 import '../../features/store/presentation/store_screen.dart';
@@ -140,18 +142,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.orders,
-        builder: (context, state) => ComingSoonTabScreen(
-          title: context.l10n.myOrdersTitle,
-          moduleNumber: 4,
-          icon: Icons.receipt_long_outlined,
-        ),
+        builder: (context, state) => const OrdersListScreen(),
       ),
       GoRoute(
         path: AppRoutes.orderDetail,
-        builder: (context, state) => ComingSoonTabScreen(
-          title: context.l10n.myOrdersTitle,
-          moduleNumber: 4,
-          icon: Icons.local_shipping_outlined,
+        builder: (context, state) => OrderTrackingScreen(
+          orderId: state.pathParameters['id']!,
         ),
       ),
       if (kDebugMode)
