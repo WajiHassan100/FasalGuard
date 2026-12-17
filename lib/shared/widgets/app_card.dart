@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_tokens.dart';
 
-/// Standard rounded card with 20dp radius and soft elevation shadow.
+/// Standard white card with 20dp radius, hairline border, and soft elevation shadow.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
@@ -29,7 +29,7 @@ class AppCard extends StatelessWidget {
         color: backgroundColor,
         borderRadius: radius,
         border: Border.all(
-          color: borderColor ?? AppColors.border.withValues(alpha: 0.6),
+          color: borderColor ?? AppColors.border.withValues(alpha: 0.7),
         ),
         boxShadow: AppTokens.cardShadow,
       ),

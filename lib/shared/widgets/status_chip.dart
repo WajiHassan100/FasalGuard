@@ -23,22 +23,25 @@ class StatusChip extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
 
-    final (bgColor, fgColor, icon, defaultLabel) = switch (level) {
+    final (bgColor, borderColor, fgColor, icon, defaultLabel) = switch (level) {
       StatusLevel.healthy => (
-          AppColors.successSoft,
-          AppColors.primaryDark,
-          Icons.check_circle_outline,
+          AppColors.primarySoft,
+          AppColors.primary.withValues(alpha: 0.4),
+          AppColors.primary,
+          Icons.check_circle_rounded,
           l10n.statusHealthy,
         ),
       StatusLevel.attention => (
           AppColors.accentSoft,
-          AppColors.textPrimary,
-          Icons.schedule_outlined,
+          AppColors.accent.withValues(alpha: 0.65),
+          AppColors.soilBrown,
+          Icons.schedule_rounded,
           l10n.statusAttention,
         ),
       StatusLevel.warning => (
           AppColors.warningSoft,
-          AppColors.warningRed,
+          AppColors.warningRed.withValues(alpha: 0.5),
+          AppColors.warningText,
           Icons.warning_amber_rounded,
           l10n.statusWarning,
         ),
@@ -46,24 +49,27 @@ class StatusChip extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppTokens.spaceMd,
+        horizontal: AppTokens.spaceSm + 4,
         vertical: AppTokens.spaceXs + 2,
       ),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(AppTokens.chipRadius),
-        border: Border.all(color: fgColor.withValues(alpha: 0.35)),
+        border: Border.all(color: borderColor),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: fgColor),
+          Icon(icon, size: 17, color: fgColor),
           const SizedBox(width: AppTokens.spaceXs + 2),
-          Text(
-            label ?? defaultLabel,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: fgColor,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              label ?? defaultLabel,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontSize: 14,
+                color: fgColor,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],

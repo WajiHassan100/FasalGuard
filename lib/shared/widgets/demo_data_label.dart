@@ -17,13 +17,13 @@ class DemoDataLabel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppTokens.spaceSm + 4,
-        vertical: AppTokens.spaceXs + 2,
+        vertical: AppTokens.spaceXs + 3,
       ),
       decoration: BoxDecoration(
-        color: AppColors.rainSoft,
+        color: AppColors.accentSoft,
         borderRadius: BorderRadius.circular(AppTokens.chipRadius),
         border: Border.all(
-          color: AppColors.rainBlue.withValues(alpha: 0.45),
+          color: AppColors.accent.withValues(alpha: 0.65),
         ),
       ),
       child: Row(
@@ -32,14 +32,15 @@ class DemoDataLabel extends StatelessWidget {
           const Icon(
             Icons.info_outline_rounded,
             size: 18,
-            color: AppColors.rainBlue,
+            color: AppColors.soilBrown,
           ),
-          const SizedBox(width: AppTokens.spaceXs + 2),
+          const SizedBox(width: AppTokens.spaceXs + 3),
           Flexible(
             child: Text(
               label ?? context.l10n.demoDataBadge,
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: AppColors.rainBlue,
+                fontSize: 14,
+                color: AppColors.soilBrown,
                 fontWeight: FontWeight.w600,
               ),
             ),

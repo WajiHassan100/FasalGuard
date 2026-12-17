@@ -4,7 +4,7 @@ import '../../core/l10n/l10n_ext.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_tokens.dart';
 
-/// Badge highlighting verified / sponsored agri-input partner products.
+/// Badge highlighting verified / sponsored agri-input partner products in Harvest Gold.
 class SponsoredBadge extends StatelessWidget {
   const SponsoredBadge({super.key});
 
@@ -26,16 +26,17 @@ class SponsoredBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const Icon(
-            Icons.verified_outlined,
-            size: 18,
-            color: AppColors.textPrimary,
+            Icons.verified_rounded,
+            size: 17,
+            color: AppColors.soilBrown,
           ),
           const SizedBox(width: AppTokens.spaceXs + 2),
           Flexible(
             child: Text(
               context.l10n.sponsoredPartner,
               style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
+                fontSize: 13.5,
+                fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),
             ),
