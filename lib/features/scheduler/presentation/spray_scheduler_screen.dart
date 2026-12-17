@@ -23,6 +23,7 @@ import '../domain/spray_scheduler_service.dart';
 import '../domain/spray_task.dart';
 import 'scheduler_formatters.dart';
 import 'scheduler_providers.dart';
+import 'widgets/scheduler_sheets.dart';
 import 'widgets/spray_task_card.dart';
 import 'widgets/week_calendar_strip.dart';
 
@@ -339,14 +340,17 @@ class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
                 ],
                 const SizedBox(height: AppTokens.spaceMd),
 
-                // Add spray CTA (wired to bottom sheet in next commit)
+                // Add spray CTA
                 PrimaryButton(
                   key: const ValueKey('scheduler_add_spray_button'),
                   icon: Icons.add_circle_outline_rounded,
                   label: l10n.schedulerAddSprayCta,
-                  onPressed: () {
-                    // Add-spray bottom sheet wired in next commit.
-                  },
+                  onPressed: () => showAddSprayBottomSheet(
+                    context,
+                    forecast: forecast,
+                    allCrops: crops,
+                    initialFocusDay: selectedDay,
+                  ),
                 ),
                 const SizedBox(height: AppTokens.spaceLg),
 
@@ -358,6 +362,14 @@ class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
                     icon: Icons.calendar_today_rounded,
                     title: l10n.schedulerEmptyTitle,
                     subtitle: l10n.schedulerEmptySubtitle,
+                    actionKey: const ValueKey('scheduler_empty_plan_button'),
+                    actionLabel: l10n.schedulerPlanFirstCta,
+                    onAction: () => showAddSprayBottomSheet(
+                      context,
+                      forecast: forecast,
+                      allCrops: crops,
+                      initialFocusDay: selectedDay,
+                    ),
                   )
                 else
                   for (final task in tasks) ...[
@@ -371,6 +383,11 @@ class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
                       onMarkDone: () => ref
                           .read(sprayTasksProvider.notifier)
                           .markCompleted(task.id),
+                      onReschedule: () => showManualRescheduleBottomSheet(
+                        context,
+                        task: task,
+                        forecast: forecast,
+                      ),
                       onCancel: () => _cancelWithUndo(task),
                       onDelete: () => _deleteWithUndo(task),
                       onCheckAgain: () => ref
