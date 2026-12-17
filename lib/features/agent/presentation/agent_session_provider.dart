@@ -201,6 +201,7 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
         }
       },
       onDone: () {
+        _subscription = null;
         if (!doneCompleter.isCompleted) {
           doneCompleter.complete();
         }

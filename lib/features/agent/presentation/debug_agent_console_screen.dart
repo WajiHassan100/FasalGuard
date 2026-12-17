@@ -74,6 +74,15 @@ class _DebugAgentConsoleScreenState
   Widget build(BuildContext context) {
     assert(kDebugMode, 'DebugAgentConsoleScreen is strictly for debug builds.');
 
+    ref.listen<AgentSessionState>(agentSessionProvider, (prev, next) {
+      if (prev?.messages.length != next.messages.length ||
+          prev?.activeSteps.length != next.activeSteps.length ||
+          prev?.error != next.error ||
+          prev?.isRunning != next.isRunning) {
+        _scrollToBottomSoon();
+      }
+    });
+
     final session = ref.watch(agentSessionProvider);
     final activeLang = ref.watch(localeControllerProvider);
     final l10n = context.l10n;
