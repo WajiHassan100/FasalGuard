@@ -7,11 +7,7 @@ import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../shared/widgets/app_card.dart';
-import '../../../shared/widgets/demo_data_label.dart';
-import '../../../shared/widgets/primary_button.dart';
-import '../../../shared/widgets/section_header.dart';
-import '../../../shared/widgets/status_chip.dart';
+import '../../../shared/widgets/shared_widgets.dart';
 import '../../auth/presentation/auth_session_provider.dart';
 import '../../orders/domain/order.dart';
 import '../../orders/domain/place_order.dart';
@@ -157,13 +153,10 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                   onPressed: () => Navigator.of(sheetContext).pop(true),
                 ),
                 const SizedBox(height: AppTokens.spaceSm),
-                SizedBox(
-                  height: AppTokens.buttonMinHeight,
-                  child: OutlinedButton(
-                    key: const ValueKey('cart_cancel_order_button'),
-                    onPressed: () => Navigator.of(sheetContext).pop(false),
-                    child: Text(l10n.cartCancelButton),
-                  ),
+                SecondaryButton(
+                  key: const ValueKey('cart_cancel_order_button'),
+                  label: l10n.cartCancelButton,
+                  onPressed: () => Navigator.of(sheetContext).pop(false),
                 ),
               ],
             ),
@@ -231,18 +224,15 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     final maskedPhone = maskPakistaniPhone(authSession.phoneE164);
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            if (context.canPop()) {
-              context.pop();
-            } else {
-              context.go(AppRoutes.store);
-            }
-          },
-          icon: const BackButtonIcon(),
-        ),
-        title: Text(l10n.cartTitle),
+      appBar: FasalAppBar.light(
+        title: l10n.cartTitle,
+        onBack: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.go(AppRoutes.store);
+          }
+        },
         actions: [
           IconButton(
             key: const ValueKey('cart_my_orders_button'),
@@ -258,29 +248,11 @@ class _CartScreenState extends ConsumerState<CartScreen> {
         error: (_, _) => Padding(
           padding: const EdgeInsets.all(AppTokens.spaceMd),
           child: Center(
-            child: AppCard(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.shopping_cart_outlined,
-                    size: 40,
-                    color: AppColors.warningRed,
-                  ),
-                  const SizedBox(height: AppTokens.spaceSm),
-                  Text(
-                    l10n.storeLoadError,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: AppTokens.spaceMd),
-                  PrimaryButton(
-                    label: l10n.retryLabel,
-                    onPressed: () => ref.invalidate(catalogProductsProvider),
-                    icon: Icons.refresh_rounded,
-                  ),
-                ],
-              ),
+            child: ErrorStateCard(
+              icon: Icons.shopping_cart_outlined,
+              message: l10n.storeLoadError,
+              retryLabel: l10n.retryLabel,
+              onRetry: () => ref.invalidate(catalogProductsProvider),
             ),
           ),
         ),
@@ -294,39 +266,14 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                   DemoDataLabel(label: l10n.storeDemoStrip),
                   Expanded(
                     child: Center(
-                      child: AppCard(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(
-                              Icons.shopping_cart_outlined,
-                              size: 48,
-                              color: AppColors.primaryDark,
-                            ),
-                            const SizedBox(height: AppTokens.spaceMd),
-                            Text(
-                              l10n.cartEmptyTitle,
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.headlineSmall,
-                            ),
-                            const SizedBox(height: AppTokens.spaceSm),
-                            Text(
-                              l10n.cartEmptySubtitle,
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(color: AppColors.textSecondary),
-                            ),
-                            const SizedBox(height: AppTokens.spaceLg),
-                            PrimaryButton(
-                              key: const ValueKey('cart_browse_store_button'),
-                              label: l10n.cartBrowseStore,
-                              icon: Icons.storefront_rounded,
-                              onPressed: () => context.go(AppRoutes.store),
-                            ),
-                          ],
-                        ),
+                      child: EmptyStateCard(
+                        icon: Icons.shopping_cart_outlined,
+                        title: l10n.cartEmptyTitle,
+                        subtitle: l10n.cartEmptySubtitle,
+                        actionKey: const ValueKey('cart_browse_store_button'),
+                        actionLabel: l10n.cartBrowseStore,
+                        actionIcon: Icons.storefront_rounded,
+                        onAction: () => context.go(AppRoutes.store),
                       ),
                     ),
                   ),
@@ -416,6 +363,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                         });
                       },
                       decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.location_on_outlined),
                         labelText: l10n.cartAddressLabel,
                         hintText: l10n.cartAddressHint,
                         errorText:
@@ -512,7 +460,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                         validationMessage,
                         key: const ValueKey('cart_validation_reason'),
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: AppColors.warningRed,
+                              color: AppColors.warningText,
                               fontWeight: FontWeight.w600,
                               fontSize: 14,
                             ),
@@ -852,22 +800,13 @@ class _PriceSummaryCard extends StatelessWidget {
           _SummaryRow(label: l10n.cartDeliveryFeeDemo, value: deliveryText),
           if (totals.freeDeliveryRemaining > 0) ...[
             const SizedBox(height: AppTokens.spaceSm),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              decoration: BoxDecoration(
-                color: AppColors.rainSoft,
-                borderRadius: BorderRadius.circular(AppTokens.chipRadius),
-              ),
-              child: Text(
-                l10n.cartFreeDeliveryHint(
-                  l10n.pricePkr(
-                    StoreRules.formatNumber(totals.freeDeliveryRemaining),
-                  ),
-                ),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: AppColors.rainBlue,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 14,
+            StatusBanner(
+              tone: StatusBannerTone.good,
+              icon: Icons.local_shipping_outlined,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              message: l10n.cartFreeDeliveryHint(
+                l10n.pricePkr(
+                  StoreRules.formatNumber(totals.freeDeliveryRemaining),
                 ),
               ),
             ),

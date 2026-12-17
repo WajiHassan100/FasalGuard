@@ -8,10 +8,7 @@ import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../shared/widgets/app_card.dart';
-import '../../../shared/widgets/demo_data_label.dart';
-import '../../../shared/widgets/primary_button.dart';
-import '../../../shared/widgets/section_header.dart';
+import '../../../shared/widgets/shared_widgets.dart';
 import '../../cart/domain/cart_item.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../store/domain/store_rules.dart';
@@ -31,24 +28,20 @@ class OrderTrackingScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final language = ref.watch(localeControllerProvider);
     final order = ref.watch(orderByIdProvider(orderId));
     final now = ref.watch(orderTickerProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            if (context.canPop()) {
-              context.pop();
-            } else {
-              context.go(AppRoutes.orders);
-            }
-          },
-          icon: const BackButtonIcon(),
-        ),
-        title: Text(order?.id ?? l10n.myOrdersTitle),
+      appBar: FasalAppBar.light(
+        title: order?.id ?? l10n.myOrdersTitle,
+        onBack: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.go(AppRoutes.orders);
+          }
+        },
         actions: [
           IconButton(
             tooltip: l10n.myOrdersTitle,
@@ -62,28 +55,11 @@ class OrderTrackingScreen extends ConsumerWidget {
           ? Padding(
               padding: const EdgeInsets.all(AppTokens.spaceMd),
               child: Center(
-                child: AppCard(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.receipt_long_outlined,
-                        size: 44,
-                        color: AppColors.textSecondary,
-                      ),
-                      const SizedBox(height: AppTokens.spaceSm),
-                      Text(
-                        l10n.orderNotFound,
-                        style: theme.textTheme.titleMedium,
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: AppTokens.spaceMd),
-                      PrimaryButton(
-                        label: l10n.orderViewAll,
-                        onPressed: () => context.go(AppRoutes.orders),
-                      ),
-                    ],
-                  ),
+                child: EmptyStateCard(
+                  icon: Icons.receipt_long_outlined,
+                  title: l10n.orderNotFound,
+                  actionLabel: l10n.orderViewAll,
+                  onAction: () => context.go(AppRoutes.orders),
                 ),
               ),
             )

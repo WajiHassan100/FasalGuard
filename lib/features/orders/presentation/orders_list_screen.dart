@@ -7,10 +7,7 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../shared/widgets/app_card.dart';
-import '../../../shared/widgets/demo_data_label.dart';
-import '../../../shared/widgets/primary_button.dart';
-import '../../../shared/widgets/status_chip.dart';
+import '../../../shared/widgets/shared_widgets.dart';
 import '../../store/domain/store_rules.dart';
 import '../domain/order.dart';
 import 'orders_providers.dart';
@@ -39,18 +36,15 @@ class OrdersListScreen extends ConsumerWidget {
     final now = ref.watch(orderTickerProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            if (context.canPop()) {
-              context.pop();
-            } else {
-              context.go(AppRoutes.store);
-            }
-          },
-          icon: const BackButtonIcon(),
-        ),
-        title: Text(l10n.myOrdersTitle),
+      appBar: FasalAppBar.light(
+        title: l10n.myOrdersTitle,
+        onBack: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.go(AppRoutes.store);
+          }
+        },
       ),
       body: Padding(
         padding: const EdgeInsets.all(AppTokens.spaceMd),
@@ -62,37 +56,13 @@ class OrdersListScreen extends ConsumerWidget {
             if (orders.isEmpty)
               Expanded(
                 child: Center(
-                  child: AppCard(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.receipt_long_outlined,
-                          size: 48,
-                          color: AppColors.primaryDark,
-                        ),
-                        const SizedBox(height: AppTokens.spaceMd),
-                        Text(
-                          l10n.orderEmptyTitle,
-                          style: theme.textTheme.headlineSmall,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: AppTokens.spaceSm),
-                        Text(
-                          l10n.orderEmptySubtitle,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: AppTokens.spaceLg),
-                        PrimaryButton(
-                          label: l10n.cartBrowseStore,
-                          icon: Icons.storefront_rounded,
-                          onPressed: () => context.go(AppRoutes.store),
-                        ),
-                      ],
-                    ),
+                  child: EmptyStateCard(
+                    icon: Icons.receipt_long_outlined,
+                    title: l10n.orderEmptyTitle,
+                    subtitle: l10n.orderEmptySubtitle,
+                    actionLabel: l10n.cartBrowseStore,
+                    actionIcon: Icons.storefront_rounded,
+                    onAction: () => context.go(AppRoutes.store),
                   ),
                 ),
               )
