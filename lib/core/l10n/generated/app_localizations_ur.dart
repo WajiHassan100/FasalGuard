@@ -421,10 +421,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get actionVoiceAssistant => 'آواز سے پوچھیں';
 
   @override
-  String get sprayScheduleComingSoon =>
-      'اسپرے شیڈول جلد دستیاب ہوگا (ماڈیول 6)';
-
-  @override
   String pricePkr(String amount) {
     return 'روپے $amount';
   }
@@ -1570,9 +1566,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get actionVoiceAssistant => 'Awaaz se Poochein';
-
-  @override
-  String get sprayScheduleComingSoon => 'Spray Schedule jald aayega (Module 6)';
 
   @override
   String pricePkr(String amount) {

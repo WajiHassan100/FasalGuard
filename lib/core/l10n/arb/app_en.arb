@@ -209,7 +209,6 @@
   "actionMandiRates": "Mandi Rates",
   "actionSpraySchedule": "Spray Schedule",
   "actionVoiceAssistant": "Voice Assistant",
-  "sprayScheduleComingSoon": "Spray Schedule coming soon (Module 6)",
   "pricePkr": "Rs. {amount}",
   "@pricePkr": {
     "placeholders": {

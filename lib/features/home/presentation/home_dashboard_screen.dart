@@ -15,6 +15,8 @@ import '../../mandi/presentation/mandi_formatters.dart';
 import '../../onboarding/presentation/onboarding_providers.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
+import '../../scheduler/presentation/scheduler_providers.dart';
+import '../../weather/domain/demo_weather_controller.dart';
 import '../../weather/presentation/weather_date_formatter.dart';
 import '../../weather/presentation/weather_providers.dart';
 import 'widgets/alert_card.dart';
@@ -55,10 +57,12 @@ class HomeDashboardScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final activeLanguage = ref.watch(localeControllerProvider);
     final profile = ref.watch(farmProfileProvider);
-    final weatherAsync = ref.watch(weatherForecastProvider);
+    final weatherAsync = ref.watch(effectiveWeatherForecastProvider);
     final spraySuitability = ref.watch(todaySprayProvider);
     final rainAlerts = ref.watch(rainAlertsProvider);
     final triggeredPriceAlerts = ref.watch(triggeredAlertsProvider);
+    final recentRescheduleEvents = ref.watch(recentRescheduleEventsProvider);
+    final weatherSimState = ref.watch(demoWeatherControllerProvider);
 
     final firstName = _firstNameOf(profile?.fullName ?? '');
     final cityName = profile != null
@@ -238,13 +242,36 @@ class HomeDashboardScreen extends ConsumerWidget {
                       MyCropsStrip(cropIds: profile.crops),
                     ],
                     if (weatherAsync.hasValue ||
-                        triggeredPriceAlerts.isNotEmpty) ...[
+                        triggeredPriceAlerts.isNotEmpty ||
+                        recentRescheduleEvents.isNotEmpty) ...[
                       const SizedBox(height: AppTokens.spaceLg),
                       SectionHeader(title: l10n.agentAlertsTitle),
                       const SizedBox(height: AppTokens.spaceSm),
-                      if (rainAlerts.isEmpty && triggeredPriceAlerts.isEmpty)
+                      if (rainAlerts.isEmpty &&
+                          triggeredPriceAlerts.isEmpty &&
+                          recentRescheduleEvents.isEmpty)
                         AlertCard.empty(activeLanguage: activeLanguage)
                       else ...[
+                        for (var i = 0; i < recentRescheduleEvents.length; i++) ...[
+                          AlertCard.reschedule(
+                            rescheduleEvent: recentRescheduleEvents[i],
+                            cropName: MandiFormatters.fallbackCropName(
+                              recentRescheduleEvents[i].cropId,
+                              l10n,
+                              activeLanguage,
+                            ),
+                            activeLanguage: activeLanguage,
+                            onView: () => context.push(
+                              AppRoutes.schedulerPath(
+                                taskId: recentRescheduleEvents[i].taskId,
+                              ),
+                            ),
+                          ),
+                          if (i < recentRescheduleEvents.length - 1 ||
+                              triggeredPriceAlerts.isNotEmpty ||
+                              rainAlerts.isNotEmpty)
+                            const SizedBox(height: AppTokens.spaceSm),
+                        ],
                         for (var i = 0; i < triggeredPriceAlerts.length; i++) ...[
                           AlertCard.price(
                             priceAlert: triggeredPriceAlerts[i],
@@ -274,6 +301,9 @@ class HomeDashboardScreen extends ConsumerWidget {
                           AlertCard.rain(
                             alert: rainAlerts[i],
                             activeLanguage: activeLanguage,
+                            isSimulated: weatherSimState.isSimulatedDay(
+                              rainAlerts[i].date,
+                            ),
                           ),
                           if (i < rainAlerts.length - 1)
                             const SizedBox(height: AppTokens.spaceSm),
@@ -320,10 +350,7 @@ class HomeDashboardScreen extends ConsumerWidget {
                               label: l10n.actionSpraySchedule,
                               icon: Icons.calendar_month_rounded,
                               accentColor: AppColors.soilBrown,
-                              onTap: () => _showComingSoon(
-                                context,
-                                l10n.sprayScheduleComingSoon,
-                              ),
+                              onTap: () => context.push(AppRoutes.scheduler),
                             ),
                           ),
                           const SizedBox(width: 12),

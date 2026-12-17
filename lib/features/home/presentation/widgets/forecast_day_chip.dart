@@ -97,6 +97,25 @@ class ForecastDayChip extends StatelessWidget {
               ),
             ],
           ),
+          if (day.isSimulated) ...[
+            const SizedBox(height: 4),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: AppColors.accentSoft,
+                borderRadius: BorderRadius.circular(AppTokens.pillRadius),
+                border: Border.all(color: AppColors.accent),
+              ),
+              child: Text(
+                l10n.schedulerSimulatedTag,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.soilBrown,
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );

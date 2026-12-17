@@ -855,12 +855,6 @@ abstract class AppLocalizations {
   /// **'Voice Assistant'**
   String get actionVoiceAssistant;
 
-  /// No description provided for @sprayScheduleComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Spray Schedule coming soon (Module 6)'**
-  String get sprayScheduleComingSoon;
-
   /// No description provided for @pricePkr.
   ///
   /// In en, this message translates to:

@@ -420,9 +420,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionVoiceAssistant => 'Voice Assistant';
 
   @override
-  String get sprayScheduleComingSoon => 'Spray Schedule coming soon (Module 6)';
-
-  @override
   String pricePkr(String amount) {
     return 'Rs. $amount';
   }

@@ -50,6 +50,7 @@ class WeatherHeroCard extends StatelessWidget {
     final condition = current.condition;
     final todayDaily = forecast.daily.isNotEmpty ? forecast.daily.first : null;
     final rainProbToday = todayDaily?.precipitationProbabilityMax ?? 0;
+    final isTodaySimulated = todayDaily?.isSimulated == true;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -75,25 +76,50 @@ class WeatherHeroCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            WeatherDateFormatter.conditionLabel(
-                              condition.category,
-                              l10n,
+                        Wrap(
+                          spacing: AppTokens.spaceSm,
+                          runSpacing: AppTokens.spaceXs,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.18),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                WeatherDateFormatter.conditionLabel(
+                                  condition.category,
+                                  l10n,
+                                ),
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                             ),
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                            if (isTodaySimulated)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.accentSoft,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  l10n.schedulerSimulatedTag,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: AppColors.soilBrown,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                         const SizedBox(height: AppTokens.spaceSm),
                         Directionality(
@@ -300,10 +326,33 @@ class _SprayStatusBanner extends StatelessWidget {
         ),
     };
 
+    final isTodaySimulated =
+        forecast.daily.isNotEmpty && forecast.daily.first.isSimulated;
+
     return StatusBanner(
       tone: tone,
       icon: icon,
       message: _buildMessage(l10n),
+      trailing: isTodaySimulated
+          ? Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppTokens.spaceSm,
+                vertical: AppTokens.spaceXs,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.accentSoft,
+                borderRadius: BorderRadius.circular(AppTokens.pillRadius),
+                border: Border.all(color: AppColors.accent),
+              ),
+              child: Text(
+                l10n.schedulerSimulatedTag,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: AppColors.soilBrown,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            )
+          : null,
     );
   }
 }
