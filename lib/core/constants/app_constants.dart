@@ -8,6 +8,7 @@ abstract final class AppRoutes {
   static const String cropDoctor = '/crop-doctor';
   static const String mandi = '/mandi';
   static const String mandiAdvisor = '/mandi/advisor';
+  static const String scheduler = '/scheduler';
   static const String store = '/store';
   static const String storeProduct = '/store/product/:id';
   static const String cart = '/cart';
@@ -26,6 +27,14 @@ abstract final class AppRoutes {
     if (params.isEmpty) return mandiAdvisor;
     return Uri(path: mandiAdvisor, queryParameters: params).toString();
   }
+
+  static String schedulerPath({String? taskId}) {
+    if (taskId == null || taskId.isEmpty) return scheduler;
+    return Uri(
+      path: scheduler,
+      queryParameters: {'taskId': taskId},
+    ).toString();
+  }
 }
 
 /// Persistent local storage keys used across the application.
@@ -38,4 +47,6 @@ abstract final class AppStorageKeys {
   static const String lastDeliveryAddress = 'last_delivery_address';
   static const String demoOrders = 'demo_orders';
   static const String priceAlerts = 'mandi_price_alerts';
+  static const String sprayTasks = 'spray_tasks';
+  static const String sprayRescheduleLog = 'spray_reschedule_log';
 }
