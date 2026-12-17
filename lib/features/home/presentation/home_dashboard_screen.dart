@@ -10,6 +10,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../auth/presentation/auth_session_provider.dart';
+import '../../mandi/domain/price_alert_evaluator.dart';
+import '../../mandi/presentation/mandi_formatters.dart';
 import '../../onboarding/presentation/onboarding_providers.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
@@ -56,6 +58,7 @@ class HomeDashboardScreen extends ConsumerWidget {
     final weatherAsync = ref.watch(weatherForecastProvider);
     final spraySuitability = ref.watch(todaySprayProvider);
     final rainAlerts = ref.watch(rainAlertsProvider);
+    final triggeredPriceAlerts = ref.watch(triggeredAlertsProvider);
 
     final firstName = _firstNameOf(profile?.fullName ?? '');
     final cityName = profile != null
@@ -234,13 +237,39 @@ class HomeDashboardScreen extends ConsumerWidget {
                       const SizedBox(height: AppTokens.spaceSm),
                       MyCropsStrip(cropIds: profile.crops),
                     ],
-                    if (weatherAsync.hasValue) ...[
+                    if (weatherAsync.hasValue ||
+                        triggeredPriceAlerts.isNotEmpty) ...[
                       const SizedBox(height: AppTokens.spaceLg),
                       SectionHeader(title: l10n.agentAlertsTitle),
                       const SizedBox(height: AppTokens.spaceSm),
-                      if (rainAlerts.isEmpty)
+                      if (rainAlerts.isEmpty && triggeredPriceAlerts.isEmpty)
                         AlertCard.empty(activeLanguage: activeLanguage)
-                      else
+                      else ...[
+                        for (var i = 0; i < triggeredPriceAlerts.length; i++) ...[
+                          AlertCard.price(
+                            priceAlert: triggeredPriceAlerts[i],
+                            cropName: MandiFormatters.fallbackCropName(
+                              triggeredPriceAlerts[i].cropId,
+                              l10n,
+                              activeLanguage,
+                            ),
+                            cityName:
+                                PakistanCities.findById(
+                                  triggeredPriceAlerts[i].cityId,
+                                )?.localizedName(activeLanguage) ??
+                                triggeredPriceAlerts[i].cityId,
+                            activeLanguage: activeLanguage,
+                            onView: () => context.push(
+                              AppRoutes.mandiAdvisorPath(
+                                cropId: triggeredPriceAlerts[i].cropId,
+                                cityId: triggeredPriceAlerts[i].cityId,
+                              ),
+                            ),
+                          ),
+                          if (i < triggeredPriceAlerts.length - 1 ||
+                              rainAlerts.isNotEmpty)
+                            const SizedBox(height: AppTokens.spaceSm),
+                        ],
                         for (var i = 0; i < rainAlerts.length; i++) ...[
                           AlertCard.rain(
                             alert: rainAlerts[i],
@@ -249,6 +278,7 @@ class HomeDashboardScreen extends ConsumerWidget {
                           if (i < rainAlerts.length - 1)
                             const SizedBox(height: AppTokens.spaceSm),
                         ],
+                      ],
                     ],
                     const SizedBox(height: AppTokens.spaceLg),
                     SectionHeader(title: l10n.quickActionsTitle),
