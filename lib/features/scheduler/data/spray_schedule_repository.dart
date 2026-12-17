@@ -3,12 +3,15 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../domain/reschedule_event.dart';
 import '../domain/spray_task.dart';
 
-/// Persistence contract for scheduled spray tasks.
+/// Persistence contract for scheduled spray tasks and bounded reschedule log.
 abstract interface class SprayScheduleRepository {
   Future<List<SprayTask>> getTasks();
   Future<void> saveTasks(List<SprayTask> tasks);
+  Future<List<RescheduleEvent>> getRescheduleEvents();
+  Future<void> saveRescheduleEvents(List<RescheduleEvent> events);
 }
 
 /// [SharedPreferences] JSON-backed implementation of [SprayScheduleRepository].
@@ -17,11 +20,14 @@ class SharedPreferencesSprayScheduleRepository
   SharedPreferencesSprayScheduleRepository(
     this._prefs, {
     this.tasksStorageKey = AppStorageKeys.sprayTasks,
+    this.eventsStorageKey = AppStorageKeys.sprayRescheduleLog,
   });
 
   final SharedPreferences? _prefs;
   final String tasksStorageKey;
+  final String eventsStorageKey;
   List<SprayTask> _memoryTasks = const [];
+  List<RescheduleEvent> _memoryEvents = const [];
 
   static int _compareTasks(SprayTask a, SprayTask b) {
     final dateCmp = a.scheduledDate.compareTo(b.scheduledDate);
@@ -55,6 +61,32 @@ class SharedPreferencesSprayScheduleRepository
     }
   }
 
+  /// Synchronously reads bounded reschedule events when prefs is preloaded.
+  List<RescheduleEvent> readEventsSync() {
+    final prefs = _prefs;
+    if (prefs == null) return _memoryEvents;
+
+    final raw = prefs.getString(eventsStorageKey);
+    if (raw == null || raw.trim().isEmpty) return const [];
+
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! List<dynamic>) return const [];
+      final events = <RescheduleEvent>[];
+      for (final item in decoded) {
+        if (item is Map<String, dynamic>) {
+          events.add(RescheduleEvent.fromJson(item));
+        }
+      }
+      events.sort((a, b) => b.at.compareTo(a.at));
+      return List<RescheduleEvent>.unmodifiable(
+        events.take(RescheduleEvent.maxLogEntries),
+      );
+    } catch (_) {
+      return const [];
+    }
+  }
+
   @override
   Future<List<SprayTask>> getTasks() async => readTasksSync();
 
@@ -68,5 +100,24 @@ class SharedPreferencesSprayScheduleRepository
     if (prefs == null) return;
     final payload = jsonEncode(unmodifiable.map((t) => t.toJson()).toList());
     await prefs.setString(tasksStorageKey, payload);
+  }
+
+  @override
+  Future<List<RescheduleEvent>> getRescheduleEvents() async =>
+      readEventsSync();
+
+  @override
+  Future<void> saveRescheduleEvents(List<RescheduleEvent> events) async {
+    final sorted = List<RescheduleEvent>.of(events)
+      ..sort((a, b) => b.at.compareTo(a.at));
+    final bounded = List<RescheduleEvent>.unmodifiable(
+      sorted.take(RescheduleEvent.maxLogEntries),
+    );
+    _memoryEvents = bounded;
+
+    final prefs = _prefs;
+    if (prefs == null) return;
+    final payload = jsonEncode(bounded.map((e) => e.toJson()).toList());
+    await prefs.setString(eventsStorageKey, payload);
   }
 }

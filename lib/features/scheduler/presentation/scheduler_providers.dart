@@ -1,9 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/locale_provider.dart';
 import '../../weather/domain/karachi_time.dart';
 import '../data/spray_schedule_repository.dart';
+import '../domain/reschedule_event.dart';
 import '../domain/spray_task.dart';
+
+/// Injectable clock helper for scheduler & 48h alert freshness checks.
+final schedulerNowProvider = Provider<DateTime Function()>(
+  (ref) => DateTime.now,
+);
 
 final sprayScheduleRepositoryProvider = Provider<SprayScheduleRepository>((ref) {
   final prefs = ref.watch(sharedPreferencesProvider);
@@ -129,3 +137,83 @@ final sprayTasksProvider =
     NotifierProvider<SpraySchedulerNotifier, List<SprayTask>>(
       SpraySchedulerNotifier.new,
     );
+
+/// Broadcasts newly recorded [RescheduleEvent] batches (used by M10 alerts).
+class RescheduleEventBus {
+  final StreamController<List<RescheduleEvent>> _controller =
+      StreamController<List<RescheduleEvent>>.broadcast();
+  bool _disposed = false;
+
+  Stream<List<RescheduleEvent>> get stream => _controller.stream;
+
+  void emit(List<RescheduleEvent> events) {
+    if (_disposed || _controller.isClosed || events.isEmpty) return;
+    _controller.add(List<RescheduleEvent>.unmodifiable(events));
+  }
+
+  void dispose() {
+    _disposed = true;
+    _controller.close();
+  }
+}
+
+final rescheduleEventBusProvider = Provider<RescheduleEventBus>((ref) {
+  final bus = RescheduleEventBus();
+  ref.onDispose(bus.dispose);
+  return bus;
+});
+
+/// Stream of auto-rescheduled event batches exposed for M10 notifications.
+final rescheduleEventsStreamProvider = Provider<Stream<List<RescheduleEvent>>>(
+  (ref) => ref.watch(rescheduleEventBusProvider).stream,
+);
+
+/// Manages bounded persistent log of recent spray reschedule events (max 20).
+class RescheduleEventsNotifier extends Notifier<List<RescheduleEvent>> {
+  @override
+  List<RescheduleEvent> build() {
+    final repo = ref.watch(sprayScheduleRepositoryProvider);
+    if (repo is SharedPreferencesSprayScheduleRepository) {
+      return repo.readEventsSync();
+    }
+    Future.microtask(reload);
+    return const [];
+  }
+
+  Future<void> reload() async {
+    final repo = ref.read(sprayScheduleRepositoryProvider);
+    final loaded = await repo.getRescheduleEvents();
+    if (!ref.mounted) return;
+    state = loaded;
+  }
+
+  Future<void> appendEvents(List<RescheduleEvent> added) async {
+    if (added.isEmpty) return;
+    final merged = [...added, ...state]
+      ..sort((a, b) => b.at.compareTo(a.at));
+    final bounded = List<RescheduleEvent>.unmodifiable(
+      merged.take(RescheduleEvent.maxLogEntries),
+    );
+    state = bounded;
+    await ref.read(sprayScheduleRepositoryProvider).saveRescheduleEvents(bounded);
+    ref.read(rescheduleEventBusProvider).emit(added);
+  }
+}
+
+final rescheduleEventsProvider =
+    NotifierProvider<RescheduleEventsNotifier, List<RescheduleEvent>>(
+      RescheduleEventsNotifier.new,
+    );
+
+/// Weather-triggered reschedule events from the last 48 hours for Home alerts.
+final recentRescheduleEventsProvider = Provider<List<RescheduleEvent>>((ref) {
+  final events = ref.watch(rescheduleEventsProvider);
+  final now = ref.watch(schedulerNowProvider)().toUtc();
+  final cutoff = now.subtract(const Duration(hours: 48));
+  return List<RescheduleEvent>.unmodifiable(
+    events.where(
+      (e) =>
+          e.reason != RescheduleReason.manual && !e.at.toUtc().isBefore(cutoff),
+    ),
+  );
+});
