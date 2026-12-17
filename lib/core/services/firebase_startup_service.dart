@@ -1,3 +1,4 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -31,6 +32,17 @@ final firebaseStartupStatusProvider = Provider<FirebaseStartupStatus>(
 Future<FirebaseStartupStatus> initializeFirebaseAndSignInAnonymously() async {
   try {
     await Firebase.initializeApp();
+    try {
+      await FirebaseAppCheck.instance.activate(
+        providerAndroid: kDebugMode
+            ? const AndroidDebugProvider()
+            : const AndroidPlayIntegrityProvider(),
+      );
+    } on FirebaseException catch (e) {
+      debugPrint('Firebase App Check skipped (${e.code}): ${e.message}');
+    } catch (e) {
+      debugPrint('Firebase App Check unexpected error: $e');
+    }
     final credential = await FirebaseAuth.instance.signInAnonymously();
     final user = credential.user;
     final signedIn = user != null && user.isAnonymous;
