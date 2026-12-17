@@ -207,6 +207,12 @@ class _OtpInputBoxesState extends State<OtpInputBoxes>
                   ),
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   decoration: InputDecoration(
+                    filled: true,
+                    fillColor: widget.hasError
+                        ? AppColors.warningSoft
+                        : _controllers[index].text.isNotEmpty
+                            ? AppColors.primarySoft.withValues(alpha: 0.55)
+                            : AppColors.card,
                     contentPadding: const EdgeInsets.symmetric(
                       vertical: AppTokens.spaceMd,
                     ),
@@ -215,8 +221,13 @@ class _OtpInputBoxesState extends State<OtpInputBoxes>
                       borderSide: BorderSide(
                         color: widget.hasError
                             ? AppColors.warningRed
-                            : AppColors.border,
-                        width: widget.hasError ? 2 : 1.5,
+                            : _controllers[index].text.isNotEmpty
+                                ? AppColors.primary.withValues(alpha: 0.7)
+                                : AppColors.border,
+                        width: widget.hasError ||
+                                _controllers[index].text.isNotEmpty
+                            ? 1.8
+                            : 1.5,
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
@@ -225,7 +236,7 @@ class _OtpInputBoxesState extends State<OtpInputBoxes>
                         color: widget.hasError
                             ? AppColors.warningRed
                             : AppColors.primary,
-                        width: 2,
+                        width: 2.2,
                       ),
                     ),
                   ),

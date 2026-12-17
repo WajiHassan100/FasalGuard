@@ -196,212 +196,266 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back_rounded),
-            onPressed: _isOtpStep
-                ? _backToPhoneEntry
-                : () => context.go(AppRoutes.language),
-          ),
-          title: Text(_isOtpStep ? l10n.otpTitle : l10n.loginTitle),
+        appBar: FasalAppBar.light(
+          title: _isOtpStep ? l10n.otpTitle : l10n.loginTitle,
+          onBack: _isOtpStep
+              ? _backToPhoneEntry
+              : () => context.go(AppRoutes.language),
         ),
         body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppTokens.spaceLg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: DemoDataLabel(label: l10n.demoLoginNoSms),
-                ),
-                const SizedBox(height: AppTokens.spaceMd),
-                if (!_isOtpStep) ...[
-                  Text(
-                    l10n.loginTitle,
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      color: AppColors.primaryDark,
-                    ),
-                  ),
-                  const SizedBox(height: AppTokens.spaceSm),
-                  Text(
-                    l10n.loginSubtitle,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: AppTokens.spaceLg),
-                  AppCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          l10n.phoneNumberLabel,
-                          style: theme.textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: AppTokens.spaceSm),
-                        Directionality(
-                          textDirection: TextDirection.ltr,
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                height: AppTokens.buttonMinHeight,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: AppTokens.spaceMd,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.primarySoft,
-                                  borderRadius: BorderRadius.circular(
-                                    AppTokens.inputRadius,
-                                  ),
-                                  border: Border.all(
-                                    color: AppColors.primary,
-                                  ),
-                                ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  '+92',
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    color: AppColors.primaryDark,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: AppTokens.spaceSm),
-                              Expanded(
-                                child: TextField(
-                                  key: const ValueKey('phone_input_field'),
-                                  controller: _phoneController,
-                                  enabled: !_isSendingOtp,
-                                  keyboardType: TextInputType.number,
-                                  textDirection: TextDirection.ltr,
-                                  maxLength: 11,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                  ],
-                                  decoration: InputDecoration(
-                                    hintText: l10n.phoneNumberHint,
-                                    counterText: '',
-                                    errorText: _resolvePhoneError(l10n),
-                                  ),
-                                  onChanged: (_) {
-                                    if (_phoneError != null) {
-                                      setState(() => _phoneError = null);
-                                    }
-                                  },
-                                  onSubmitted: (_) => _onSendOtp(),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: AppTokens.spaceLg),
-                        PrimaryButton(
-                          label: l10n.sendOtpLabel,
-                          icon: Icons.sms_outlined,
-                          isLoading: _isSendingOtp,
-                          onPressed: _onSendOtp,
-                        ),
-                      ],
-                    ),
-                  ),
-                ] else ...[
-                  Text(
-                    l10n.otpTitle,
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      color: AppColors.primaryDark,
-                    ),
-                  ),
-                  const SizedBox(height: AppTokens.spaceSm),
-                  Text(
-                    l10n.otpSentTo(_normalizedPhone),
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
+            child: AnimatedSwitcher(
+              duration: AppTokens.transitionMedium,
+              child: Column(
+                key: ValueKey(_isOtpStep ? 'otp_step' : 'phone_step'),
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
                   Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: TextButton(
-                      onPressed: _isVerifyingOtp ? null : _backToPhoneEntry,
-                      child: Text(l10n.changeNumberLabel),
-                    ),
+                    child: DemoDataLabel(label: l10n.demoLoginNoSms),
                   ),
-                  const SizedBox(height: AppTokens.spaceSm),
-                  AppCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        OtpInputBoxes(
-                          onCompleted: _onOtpCompleted,
-                          onChanged: (_) {
-                            if (_otpErrorText != null &&
-                                !_otpService.isLocked) {
-                              setState(() => _otpErrorText = null);
-                            }
-                          },
-                          hasError: _otpErrorText != null,
-                          enabled: !_isVerifyingOtp && !_otpService.isLocked,
-                          resetAndShakeCounter: _otpShakeCounter,
-                        ),
-                        if (_otpErrorText != null) ...[
-                          const SizedBox(height: AppTokens.spaceMd),
+                  const SizedBox(height: AppTokens.spaceMd),
+                  if (!_isOtpStep) ...[
+                    Text(
+                      l10n.loginTitle,
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: AppTokens.spaceSm),
+                    Text(
+                      l10n.loginSubtitle,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: AppTokens.spaceLg),
+                    AppCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
                           Text(
-                            _otpErrorText!,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: AppColors.warningRed,
-                              fontWeight: FontWeight.w600,
+                            l10n.phoneNumberLabel,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: AppColors.soilBrown,
                             ),
                           ),
+                          const SizedBox(height: AppTokens.spaceSm),
+                          Directionality(
+                            textDirection: TextDirection.ltr,
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  height: AppTokens.buttonMinHeight,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: AppTokens.spaceSm + 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primarySoft,
+                                    borderRadius: BorderRadius.circular(
+                                      AppTokens.inputRadius,
+                                    ),
+                                    border: Border.all(
+                                      color: AppColors.primary.withValues(
+                                        alpha: 0.55,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const _VectorPkBadge(),
+                                      const SizedBox(width: AppTokens.spaceSm),
+                                      Text(
+                                        '+92',
+                                        style:
+                                            theme.textTheme.titleMedium?.copyWith(
+                                          color: AppColors.primaryDark,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: AppTokens.spaceSm),
+                                Expanded(
+                                  child: TextField(
+                                    key: const ValueKey('phone_input_field'),
+                                    controller: _phoneController,
+                                    enabled: !_isSendingOtp,
+                                    keyboardType: TextInputType.number,
+                                    textDirection: TextDirection.ltr,
+                                    maxLength: 11,
+                                    inputFormatters: [
+                                      FilteringTextInputFormatter.digitsOnly,
+                                    ],
+                                    decoration: InputDecoration(
+                                      prefixIcon: const Icon(
+                                        Icons.phone_android_rounded,
+                                      ),
+                                      hintText: l10n.phoneNumberHint,
+                                      counterText: '',
+                                      errorText: _resolvePhoneError(l10n),
+                                    ),
+                                    onChanged: (_) {
+                                      if (_phoneError != null) {
+                                        setState(() => _phoneError = null);
+                                      }
+                                    },
+                                    onSubmitted: (_) => _onSendOtp(),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: AppTokens.spaceLg),
+                          PrimaryButton(
+                            label: l10n.sendOtpLabel,
+                            icon: Icons.sms_outlined,
+                            isLoading: _isSendingOtp,
+                            onPressed: _onSendOtp,
+                          ),
                         ],
-                        if (_isVerifyingOtp) ...[
+                      ),
+                    ),
+                  ] else ...[
+                    Text(
+                      l10n.otpTitle,
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: AppTokens.spaceSm),
+                    Text(
+                      l10n.otpSentTo(_normalizedPhone),
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton.icon(
+                        onPressed: _isVerifyingOtp ? null : _backToPhoneEntry,
+                        icon: const Icon(Icons.edit_outlined, size: 18),
+                        label: Text(l10n.changeNumberLabel),
+                      ),
+                    ),
+                    const SizedBox(height: AppTokens.spaceSm),
+                    AppCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          OtpInputBoxes(
+                            onCompleted: _onOtpCompleted,
+                            onChanged: (_) {
+                              setState(() {
+                                if (_otpErrorText != null &&
+                                    !_otpService.isLocked) {
+                                  _otpErrorText = null;
+                                }
+                              });
+                            },
+                            hasError: _otpErrorText != null,
+                            enabled: !_isVerifyingOtp && !_otpService.isLocked,
+                            resetAndShakeCounter: _otpShakeCounter,
+                          ),
+                          if (_otpErrorText != null) ...[
+                            const SizedBox(height: AppTokens.spaceMd),
+                            StatusBanner(
+                              tone: StatusBannerTone.warning,
+                              message: _otpErrorText!,
+                            ),
+                          ],
+                          if (_isVerifyingOtp) ...[
+                            const SizedBox(height: AppTokens.spaceMd),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                ),
+                                const SizedBox(width: AppTokens.spaceSm),
+                                Text(l10n.otpVerifying),
+                              ],
+                            ),
+                          ],
                           const SizedBox(height: AppTokens.spaceMd),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
+                          DemoDataLabel(label: l10n.otpDemoHint),
+                          const SizedBox(height: AppTokens.spaceMd),
+                          if (_resendSecondsLeft > 0 && !_otpService.isLocked)
+                            Center(
+                              child: Text(
+                                l10n.otpResendCountdown(_resendSecondsLeft),
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: AppColors.textSecondary,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
-                              const SizedBox(width: AppTokens.spaceSm),
-                              Text(l10n.otpVerifying),
-                            ],
-                          ),
-                        ],
-                        const SizedBox(height: AppTokens.spaceMd),
-                        DemoDataLabel(label: l10n.otpDemoHint),
-                        const SizedBox(height: AppTokens.spaceMd),
-                        if (_resendSecondsLeft > 0 && !_otpService.isLocked)
-                          Center(
-                            child: Text(
-                              l10n.otpResendCountdown(_resendSecondsLeft),
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
-                            ),
-                          )
-                        else
-                          OutlinedButton(
-                            onPressed: _isSendingOtp || _isVerifyingOtp
-                                ? null
-                                : _onResendOtp,
-                            child: Text(
-                              _otpService.isLocked
+                            )
+                          else
+                            SecondaryButton(
+                              label: _otpService.isLocked
                                   ? l10n.sendOtpLabel
                                   : l10n.otpResendAction,
+                              icon: Icons.refresh_rounded,
+                              onPressed: _isSendingOtp || _isVerifyingOtp
+                                  ? null
+                                  : _onResendOtp,
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Simple pure-Flutter vector "PK" country badge (no flag image asset).
+class _VectorPkBadge extends StatelessWidget {
+  const _VectorPkBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+      decoration: BoxDecoration(
+        color: AppColors.primary,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 4,
+            height: 12,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(width: 4),
+          const Text(
+            'PK',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.4,
+            ),
+          ),
+        ],
       ),
     );
   }
