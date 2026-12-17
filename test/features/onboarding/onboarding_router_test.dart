@@ -154,7 +154,7 @@ void main() {
         ),
       );
 
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
       await tester.pump(const Duration(milliseconds: 1300));
       await tester.pumpAndSettle();
