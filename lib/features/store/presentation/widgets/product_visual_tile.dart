@@ -76,28 +76,28 @@ _TilePalette _paletteForIconKey(String iconKey) {
   return switch (iconKey) {
     'fungicide' => const _TilePalette(
         icon: Icons.shield_outlined,
-        iconColor: AppColors.primaryDark,
-        colors: [Color(0xFFE8F5E9), Color(0xFFC8E6C9)],
+        iconColor: AppColors.primary,
+        colors: AppColors.tileFungicideGradient,
       ),
     'insecticide' => const _TilePalette(
         icon: Icons.pest_control_rounded,
-        iconColor: Color(0xFF0D47A1),
-        colors: [Color(0xFFE3F2FD), Color(0xFFBBDEFB)],
+        iconColor: AppColors.tileInsecticideIcon,
+        colors: AppColors.tileInsecticideGradient,
       ),
     'pesticide' => const _TilePalette(
         icon: Icons.science_rounded,
-        iconColor: Color(0xFF4A148C),
-        colors: [Color(0xFFF3E5F5), Color(0xFFE1BEE7)],
+        iconColor: AppColors.tilePesticideIcon,
+        colors: AppColors.tilePesticideGradient,
       ),
     'fertilizer' => const _TilePalette(
         icon: Icons.eco_rounded,
-        iconColor: Color(0xFF2E7D32),
-        colors: [Color(0xFFF1F8E9), Color(0xFFDCEDC8)],
+        iconColor: AppColors.primary,
+        colors: AppColors.tileFertilizerGradient,
       ),
     'seed' => const _TilePalette(
         icon: Icons.grass_rounded,
-        iconColor: Color(0xFF8D6E00),
-        colors: [Color(0xFFFFF8E1), Color(0xFFFFECB3)],
+        iconColor: AppColors.soilBrown,
+        colors: AppColors.tileSeedGradient,
       ),
     _ => const _TilePalette(
         icon: Icons.inventory_2_outlined,

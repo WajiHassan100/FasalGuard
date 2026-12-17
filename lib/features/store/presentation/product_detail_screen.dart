@@ -7,12 +7,7 @@ import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../shared/widgets/app_card.dart';
-import '../../../shared/widgets/demo_data_label.dart';
-import '../../../shared/widgets/primary_button.dart';
-import '../../../shared/widgets/section_header.dart';
-import '../../../shared/widgets/sponsored_badge.dart';
-import '../../../shared/widgets/status_chip.dart';
+import '../../../shared/widgets/shared_widgets.dart';
 import '../../cart/domain/cart_action_result.dart';
 import '../../cart/domain/cart_item.dart';
 import '../../cart/presentation/cart_providers.dart';
@@ -80,8 +75,8 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
     final cartCount = ref.watch(cartCountProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: detailAsync.whenOrNull(
+      appBar: FasalAppBar.light(
+        titleWidget: detailAsync.whenOrNull(
               data: (data) => Text(
                 data.product.names.resolve(language),
                 maxLines: 1,
@@ -94,6 +89,8 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             tooltip: l10n.storeCartTooltip,
             onPressed: () => context.push(AppRoutes.cart),
             icon: Badge(
+              backgroundColor: AppColors.accent,
+              textColor: AppColors.textPrimary,
               isLabelVisible: cartCount > 0,
               label: Text('$cartCount'),
               child: const Icon(Icons.shopping_cart_outlined),
@@ -107,30 +104,12 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         error: (_, _) => Padding(
           padding: const EdgeInsets.all(AppTokens.spaceMd),
           child: Center(
-            child: AppCard(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.inventory_2_outlined,
-                    size: 40,
-                    color: AppColors.warningRed,
-                  ),
-                  const SizedBox(height: AppTokens.spaceSm),
-                  Text(
-                    l10n.productLoadError,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: AppTokens.spaceMd),
-                  PrimaryButton(
-                    label: l10n.retryLabel,
-                    onPressed: () =>
-                        ref.invalidate(productDetailProvider(widget.productId)),
-                    icon: Icons.refresh_rounded,
-                  ),
-                ],
-              ),
+            child: ErrorStateCard(
+              icon: Icons.inventory_2_outlined,
+              message: l10n.productLoadError,
+              retryLabel: l10n.retryLabel,
+              onRetry: () =>
+                  ref.invalidate(productDetailProvider(widget.productId)),
             ),
           ),
         ),
@@ -288,29 +267,10 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                 ],
                 if (_isChemicalCategory(product.category)) ...[
                   const SizedBox(height: AppTokens.spaceMd),
-                  AppCard(
-                    backgroundColor: AppColors.accentSoft,
-                    borderColor: AppColors.accent,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Icon(
-                          Icons.health_and_safety_outlined,
-                          color: AppColors.textPrimary,
-                          size: 24,
-                        ),
-                        const SizedBox(width: AppTokens.spaceSm + 4),
-                        Expanded(
-                          child: Text(
-                            l10n.productSafetyWarning,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: AppColors.textPrimary,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                  StatusBanner(
+                    tone: StatusBannerTone.caution,
+                    icon: Icons.health_and_safety_outlined,
+                    message: l10n.productSafetyWarning,
                   ),
                 ],
                 const SizedBox(height: AppTokens.spaceLg),

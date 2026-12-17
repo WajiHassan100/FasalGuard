@@ -7,9 +7,7 @@ import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../shared/widgets/app_card.dart';
-import '../../../shared/widgets/demo_data_label.dart';
-import '../../../shared/widgets/primary_button.dart';
+import '../../../shared/widgets/shared_widgets.dart';
 import '../../cart/domain/cart_action_result.dart';
 import '../../cart/presentation/cart_providers.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
@@ -113,8 +111,8 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     };
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.agriStoreTitle),
+      appBar: FasalAppBar.shell(
+        title: l10n.agriStoreTitle,
         actions: [
           IconButton(
             key: const ValueKey('store_orders_button'),
@@ -127,6 +125,8 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             tooltip: l10n.storeCartTooltip,
             onPressed: () => context.push(AppRoutes.cart),
             icon: Badge(
+              backgroundColor: AppColors.accent,
+              textColor: AppColors.textPrimary,
               isLabelVisible: cartCount > 0,
               label: Text(
                 '$cartCount',
@@ -479,7 +479,7 @@ class _StoreLoadingSkeleton extends StatelessWidget {
     Widget box(double height) => Container(
           height: height,
           decoration: BoxDecoration(
-            color: AppColors.border.withValues(alpha: 0.35),
+            color: AppColors.surfaceTint,
             borderRadius: BorderRadius.circular(AppTokens.cardRadius),
           ),
         );
@@ -516,28 +516,11 @@ class _StoreErrorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AppCard(
-      child: Column(
-        children: [
-          const Icon(
-            Icons.store_mall_directory_outlined,
-            size: 40,
-            color: AppColors.warningRed,
-          ),
-          const SizedBox(height: AppTokens.spaceSm),
-          Text(
-            l10n.storeLoadError,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: AppTokens.spaceMd),
-          PrimaryButton(
-            label: l10n.retryLabel,
-            onPressed: onRetry,
-            icon: Icons.refresh_rounded,
-          ),
-        ],
-      ),
+    return ErrorStateCard(
+      icon: Icons.store_mall_directory_outlined,
+      message: l10n.storeLoadError,
+      retryLabel: l10n.retryLabel,
+      onRetry: onRetry,
     );
   }
 }
@@ -554,30 +537,12 @@ class _StoreEmptyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AppCard(
-      child: Column(
-        children: [
-          const Icon(
-            Icons.search_off_rounded,
-            size: 42,
-            color: AppColors.textSecondary,
-          ),
-          const SizedBox(height: AppTokens.spaceSm),
-          Text(
-            l10n.storeEmptyTitle,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          if (hasActiveFilters) ...[
-            const SizedBox(height: AppTokens.spaceMd),
-            PrimaryButton(
-              label: l10n.storeClearFilters,
-              onPressed: onClearFilters,
-              icon: Icons.filter_alt_off_outlined,
-            ),
-          ],
-        ],
-      ),
+    return EmptyStateCard(
+      icon: Icons.search_off_rounded,
+      title: l10n.storeEmptyTitle,
+      actionLabel: hasActiveFilters ? l10n.storeClearFilters : null,
+      onAction: hasActiveFilters ? onClearFilters : null,
+      actionIcon: Icons.filter_alt_off_outlined,
     );
   }
 }
