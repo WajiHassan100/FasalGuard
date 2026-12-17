@@ -1724,6 +1724,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View'**
   String get homeAlertViewAction;
+
+  /// No description provided for @schedulerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray Scheduler'**
+  String get schedulerTitle;
+
+  /// No description provided for @schedulerLiveWeatherCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Live weather for {city}'**
+  String schedulerLiveWeatherCity(String city);
+
+  /// No description provided for @schedulerSimulatedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated'**
+  String get schedulerSimulatedTag;
+
+  /// No description provided for @schedulerDosageDemoDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo dosage: confirm with an agri expert'**
+  String get schedulerDosageDemoDisclaimer;
+
+  /// No description provided for @schedulerWindowMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'6:00–10:00 AM'**
+  String get schedulerWindowMorning;
+
+  /// No description provided for @schedulerWindowEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'4:00–7:00 PM'**
+  String get schedulerWindowEvening;
+
+  /// No description provided for @schedulerDayGoodBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Good day to spray, best time {window}'**
+  String schedulerDayGoodBanner(String window);
+
+  /// No description provided for @schedulerDayCautionBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution ({reasons}), preferred window {window}'**
+  String schedulerDayCautionBanner(String reasons, String window);
+
+  /// No description provided for @schedulerDayAvoidBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid spraying ({reasons})'**
+  String schedulerDayAvoidBanner(String reasons);
+
+  /// No description provided for @schedulerDayTasksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} planned spray(s) on this day'**
+  String schedulerDayTasksCount(int count);
+
+  /// No description provided for @schedulerPlannedSpraysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned Sprays'**
+  String get schedulerPlannedSpraysTitle;
+
+  /// No description provided for @schedulerEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No sprays planned yet'**
+  String get schedulerEmptyTitle;
+
+  /// No description provided for @schedulerEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your crop spray around safe weather windows.'**
+  String get schedulerEmptySubtitle;
+
+  /// No description provided for @schedulerPlanFirstCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your first spray'**
+  String get schedulerPlanFirstCta;
+
+  /// No description provided for @schedulerAddSprayCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Spray'**
+  String get schedulerAddSprayCta;
+
+  /// No description provided for @schedulerManagementReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Management reminder (no chemical spray)'**
+  String get schedulerManagementReminder;
+
+  /// No description provided for @schedulerStatusScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get schedulerStatusScheduled;
+
+  /// No description provided for @schedulerStatusRescheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescheduled'**
+  String get schedulerStatusRescheduled;
+
+  /// No description provided for @schedulerStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get schedulerStatusCompleted;
+
+  /// No description provided for @schedulerStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get schedulerStatusCancelled;
+
+  /// No description provided for @schedulerStatusOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get schedulerStatusOverdue;
+
+  /// No description provided for @schedulerStatusNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get schedulerStatusNeedsAttention;
+
+  /// No description provided for @schedulerFarmTotalDosage.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} {unit} medicine + {water} L water for {acres} acres'**
+  String schedulerFarmTotalDosage(
+    String medicine,
+    String unit,
+    String water,
+    String acres,
+  );
+
+  /// No description provided for @schedulerFarmMedicineOnlyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} {unit} medicine for {acres} acres'**
+  String schedulerFarmMedicineOnlyTotal(
+    String medicine,
+    String unit,
+    String acres,
+  );
+
+  /// No description provided for @schedulerPerAcreDosage.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} {unit}/acre'**
+  String schedulerPerAcreDosage(String amount, String unit);
+
+  /// No description provided for @schedulerIntervalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {days} days'**
+  String schedulerIntervalDays(int days);
+
+  /// No description provided for @schedulerReasonMovedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} on {oldDate}. Rescheduled to {newDate}.'**
+  String schedulerReasonMovedBanner(
+    String reason,
+    String oldDate,
+    String newDate,
+  );
+
+  /// No description provided for @schedulerNewScheduleStrip.
+  ///
+  /// In en, this message translates to:
+  /// **'New schedule: {date} • {window}'**
+  String schedulerNewScheduleStrip(String date, String window);
+
+  /// No description provided for @schedulerRescheduleReasonRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain expected'**
+  String get schedulerRescheduleReasonRain;
+
+  /// No description provided for @schedulerRescheduleReasonWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong wind'**
+  String get schedulerRescheduleReasonWind;
+
+  /// No description provided for @schedulerRescheduleReasonHeat.
+  ///
+  /// In en, this message translates to:
+  /// **'High heat'**
+  String get schedulerRescheduleReasonHeat;
+
+  /// No description provided for @schedulerRescheduleReasonNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather unavailable'**
+  String get schedulerRescheduleReasonNoData;
+
+  /// No description provided for @schedulerRescheduleReasonManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manually moved'**
+  String get schedulerRescheduleReasonManual;
+
+  /// No description provided for @schedulerNeedsAttentionNoSafeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No safe spray day in the next 7 days. Check again later.'**
+  String get schedulerNeedsAttentionNoSafeDay;
+
+  /// No description provided for @schedulerNeedsAttentionMaxMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescheduled 3 times due to bad weather. Review and pick a day manually.'**
+  String get schedulerNeedsAttentionMaxMoves;
+
+  /// No description provided for @schedulerCheckAgainCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get schedulerCheckAgainCta;
+
+  /// No description provided for @schedulerActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get schedulerActionDone;
+
+  /// No description provided for @schedulerActionReschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule'**
+  String get schedulerActionReschedule;
+
+  /// No description provided for @schedulerActionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get schedulerActionCancel;
+
+  /// No description provided for @schedulerActionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get schedulerActionDelete;
+
+  /// No description provided for @schedulerTaskRemovedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray task removed'**
+  String get schedulerTaskRemovedSnack;
+
+  /// No description provided for @schedulerTaskCancelledSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray task cancelled'**
+  String get schedulerTaskCancelledSnack;
+
+  /// No description provided for @schedulerAddSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan New Spray'**
+  String get schedulerAddSheetTitle;
+
+  /// No description provided for @schedulerDiseaseOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Disease / Pest (Optional)'**
+  String get schedulerDiseaseOptionalLabel;
+
+  /// No description provided for @schedulerNoneOption.
+  ///
+  /// In en, this message translates to:
+  /// **'General spray / None'**
+  String get schedulerNoneOption;
+
+  /// No description provided for @schedulerProductOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended Product (Optional)'**
+  String get schedulerProductOptionalLabel;
+
+  /// No description provided for @schedulerChooseDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Spray Day (7-Day Forecast)'**
+  String get schedulerChooseDateLabel;
+
+  /// No description provided for @schedulerFirstSafeDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended (First Safe Day)'**
+  String get schedulerFirstSafeDefault;
+
+  /// No description provided for @schedulerPlanButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan this spray'**
+  String get schedulerPlanButton;
+
+  /// No description provided for @schedulerManualSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose New Spray Day'**
+  String get schedulerManualSheetTitle;
+
+  /// No description provided for @schedulerUnsafeDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsafe Weather Day'**
+  String get schedulerUnsafeDayTitle;
+
+  /// No description provided for @schedulerUnsafeDayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather conditions on {date} ({reasons}) are risky for spraying. Schedule on this day anyway?'**
+  String schedulerUnsafeDayBody(String date, String reasons);
+
+  /// No description provided for @schedulerProceedAnywayCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule anyway'**
+  String get schedulerProceedAnywayCta;
+
+  /// No description provided for @schedulerDemoRainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Rain Trigger'**
+  String get schedulerDemoRainTitle;
+
+  /// No description provided for @schedulerDemoRainSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate rain on a planned day to watch auto-reschedule in action (not saved across restarts).'**
+  String get schedulerDemoRainSubtitle;
+
+  /// No description provided for @schedulerDemoPickDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate rain on'**
+  String get schedulerDemoPickDateLabel;
+
+  /// No description provided for @schedulerSimulateRainCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate Rain Alert'**
+  String get schedulerSimulateRainCta;
+
+  /// No description provided for @schedulerResetRainCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Simulation'**
+  String get schedulerResetRainCta;
+
+  /// No description provided for @schedulerSimulatedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain simulated for {date}. {count} spray(s) rescheduled.'**
+  String schedulerSimulatedSnack(String date, int count);
+
+  /// No description provided for @schedulerLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather forecast is required to plan safe sprays.'**
+  String get schedulerLoadError;
+
+  /// No description provided for @schedulerSuitabilityGoodChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe'**
+  String get schedulerSuitabilityGoodChip;
+
+  /// No description provided for @schedulerSuitabilityCautionChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution'**
+  String get schedulerSuitabilityCautionChip;
+
+  /// No description provided for @schedulerSuitabilityAvoidChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsafe'**
+  String get schedulerSuitabilityAvoidChip;
+
+  /// No description provided for @homeRescheduleAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} on {oldDate}. {crop} spray moved to {newDate}.'**
+  String homeRescheduleAlert(
+    String reason,
+    String oldDate,
+    String crop,
+    String newDate,
+  );
 }
 
 class _AppLocalizationsDelegate

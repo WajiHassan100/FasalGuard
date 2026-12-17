@@ -908,6 +908,251 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get homeAlertViewAction => 'دیکھیں';
+
+  @override
+  String get schedulerTitle => 'سپرے شیڈیولر';
+
+  @override
+  String schedulerLiveWeatherCity(String city) {
+    return '$city کا لائیو موسم';
+  }
+
+  @override
+  String get schedulerSimulatedTag => 'فرضی';
+
+  @override
+  String get schedulerDosageDemoDisclaimer =>
+      'ڈیمو مقدار: ماہرِ زراعت سے تصدیق ضرور کریں';
+
+  @override
+  String get schedulerWindowMorning => 'صبح 6:00–10:00';
+
+  @override
+  String get schedulerWindowEvening => 'شام 4:00–7:00';
+
+  @override
+  String schedulerDayGoodBanner(String window) {
+    return 'سپرے کے لیے اچھا دن، بہترین وقت $window';
+  }
+
+  @override
+  String schedulerDayCautionBanner(String reasons, String window) {
+    return 'احتیاط ($reasons)، بہتر وقت $window';
+  }
+
+  @override
+  String schedulerDayAvoidBanner(String reasons) {
+    return 'سپرے سے پرہیز کریں ($reasons)';
+  }
+
+  @override
+  String schedulerDayTasksCount(int count) {
+    return 'اس دن $count سپرے شیڈیول ہیں';
+  }
+
+  @override
+  String get schedulerPlannedSpraysTitle => 'طے شدہ سپرے';
+
+  @override
+  String get schedulerEmptyTitle => 'ابھی کوئی سپرے شیڈیول نہیں';
+
+  @override
+  String get schedulerEmptySubtitle =>
+      'موسم کے محفوظ اوقات کے مطابق اپنا سپرے شیڈیول بنائیں۔';
+
+  @override
+  String get schedulerPlanFirstCta => 'پہلا سپرے شیڈیول کریں';
+
+  @override
+  String get schedulerAddSprayCta => 'نیا سپرے شامل کریں';
+
+  @override
+  String get schedulerManagementReminder =>
+      'بیماری سے بچاؤ کی یاد دہانی (بغیر کیمیکل سپرے)';
+
+  @override
+  String get schedulerStatusScheduled => 'شیڈیول';
+
+  @override
+  String get schedulerStatusRescheduled => 'تبدیل شدہ';
+
+  @override
+  String get schedulerStatusCompleted => 'مکمل';
+
+  @override
+  String get schedulerStatusCancelled => 'منسوخ';
+
+  @override
+  String get schedulerStatusOverdue => 'تاخیر شدہ';
+
+  @override
+  String get schedulerStatusNeedsAttention => 'توجہ درکار';
+
+  @override
+  String schedulerFarmTotalDosage(
+    String medicine,
+    String unit,
+    String water,
+    String acres,
+  ) {
+    return '$acres ایکڑ کے لیے $medicine $unit دوا + $water لیٹر پانی';
+  }
+
+  @override
+  String schedulerFarmMedicineOnlyTotal(
+    String medicine,
+    String unit,
+    String acres,
+  ) {
+    return '$acres ایکڑ کے لیے $medicine $unit دوا';
+  }
+
+  @override
+  String schedulerPerAcreDosage(String amount, String unit) {
+    return '$amount $unit/ایکڑ';
+  }
+
+  @override
+  String schedulerIntervalDays(int days) {
+    return 'ہر $days دن بعد';
+  }
+
+  @override
+  String schedulerReasonMovedBanner(
+    String reason,
+    String oldDate,
+    String newDate,
+  ) {
+    return '$oldDate کو $reason، سپرے $newDate پر منتقل کر دیا گیا۔';
+  }
+
+  @override
+  String schedulerNewScheduleStrip(String date, String window) {
+    return 'نیا شیڈیول: $date • $window';
+  }
+
+  @override
+  String get schedulerRescheduleReasonRain => 'بارش متوقع';
+
+  @override
+  String get schedulerRescheduleReasonWind => 'تیز ہوا';
+
+  @override
+  String get schedulerRescheduleReasonHeat => 'شدید گرمی';
+
+  @override
+  String get schedulerRescheduleReasonNoData => 'موسمی ڈیٹا دستیاب نہیں';
+
+  @override
+  String get schedulerRescheduleReasonManual => 'خود تبدیل کیا گیا';
+
+  @override
+  String get schedulerNeedsAttentionNoSafeDay =>
+      'اگلے 7 دن میں سپرے کے لیے کوئی محفوظ دن نہیں ملا۔ بعد میں دوبارہ چیک کریں۔';
+
+  @override
+  String get schedulerNeedsAttentionMaxMoves =>
+      'خراب موسم کی وجہ سے 3 بار تبدیل ہو چکا ہے۔ براہ کرم خود دن منتخب کریں۔';
+
+  @override
+  String get schedulerCheckAgainCta => 'دوبارہ چیک کریں';
+
+  @override
+  String get schedulerActionDone => 'مکمل کریں';
+
+  @override
+  String get schedulerActionReschedule => 'تاریخ بدلیں';
+
+  @override
+  String get schedulerActionCancel => 'منسوخ';
+
+  @override
+  String get schedulerActionDelete => 'حذف کریں';
+
+  @override
+  String get schedulerTaskRemovedSnack => 'سپرے شیڈیول ہٹا دیا گیا';
+
+  @override
+  String get schedulerTaskCancelledSnack => 'سپرے منسوخ کر دیا گیا';
+
+  @override
+  String get schedulerAddSheetTitle => 'نیا سپرے شیڈیول کریں';
+
+  @override
+  String get schedulerDiseaseOptionalLabel => 'بیماری / کیڑا (اختیاری)';
+
+  @override
+  String get schedulerNoneOption => 'عام سپرے / کوئی خاص نہیں';
+
+  @override
+  String get schedulerProductOptionalLabel => 'تجویز کردہ دوا (اختیاری)';
+
+  @override
+  String get schedulerChooseDateLabel => 'سپرے کا دن منتخب کریں (7 دن)';
+
+  @override
+  String get schedulerFirstSafeDefault => 'تجویز کردہ (پہلا محفوظ دن)';
+
+  @override
+  String get schedulerPlanButton => 'یہ سپرے شیڈیول کریں';
+
+  @override
+  String get schedulerManualSheetTitle => 'سپرے کا نیا دن چنیں';
+
+  @override
+  String get schedulerUnsafeDayTitle => 'غیر محفوظ موسمی دن';
+
+  @override
+  String schedulerUnsafeDayBody(String date, String reasons) {
+    return '$date کو موسم ($reasons) سپرے کے لیے غیر محفوظ ہے۔ کیا آپ پھر بھی اسی دن رکھنا چاہتے ہیں؟';
+  }
+
+  @override
+  String get schedulerProceedAnywayCta => 'پھر بھی شیڈیول کریں';
+
+  @override
+  String get schedulerDemoRainTitle => 'ڈیمو بارش الرٹ';
+
+  @override
+  String get schedulerDemoRainSubtitle =>
+      'کسی طے شدہ دن پر فرضی بارش دکھا کر خودکار تبدیلی آزمائیں (ایپ دوبارہ چلانے پر ختم ہو جائے گا)۔';
+
+  @override
+  String get schedulerDemoPickDateLabel => 'بارش کی تاریخ منتخب کریں';
+
+  @override
+  String get schedulerSimulateRainCta => 'بارش الرٹ چلائیں (ڈیمو)';
+
+  @override
+  String get schedulerResetRainCta => 'ڈیمو ری سیٹ کریں';
+
+  @override
+  String schedulerSimulatedSnack(String date, int count) {
+    return '$date پر فرضی بارش فعال۔ $count سپرے منتقل ہو گئے۔';
+  }
+
+  @override
+  String get schedulerLoadError =>
+      'محفوظ سپرے کے لیے موسم کی پیشن گوئی درکار ہے۔';
+
+  @override
+  String get schedulerSuitabilityGoodChip => 'محفوظ';
+
+  @override
+  String get schedulerSuitabilityCautionChip => 'احتیاط';
+
+  @override
+  String get schedulerSuitabilityAvoidChip => 'غیر محفوظ';
+
+  @override
+  String homeRescheduleAlert(
+    String reason,
+    String oldDate,
+    String crop,
+    String newDate,
+  ) {
+    return '$oldDate کو $reason: $crop کا سپرے $newDate پر منتقل ہو گیا۔';
+  }
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -1816,4 +2061,250 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get homeAlertViewAction => 'Dekhein';
+
+  @override
+  String get schedulerTitle => 'Spray Scheduler';
+
+  @override
+  String schedulerLiveWeatherCity(String city) {
+    return '$city ka live mausam';
+  }
+
+  @override
+  String get schedulerSimulatedTag => 'Simulated';
+
+  @override
+  String get schedulerDosageDemoDisclaimer =>
+      'Demo miqdar: mahir-e-ziraat se tasdeeq zaroor karein';
+
+  @override
+  String get schedulerWindowMorning => 'Subah 6:00–10:00';
+
+  @override
+  String get schedulerWindowEvening => 'Shaam 4:00–7:00';
+
+  @override
+  String schedulerDayGoodBanner(String window) {
+    return 'Spray ke liye acha din, behtareen waqt $window';
+  }
+
+  @override
+  String schedulerDayCautionBanner(String reasons, String window) {
+    return 'Ehtiyat ($reasons), behtar waqt $window';
+  }
+
+  @override
+  String schedulerDayAvoidBanner(String reasons) {
+    return 'Spray se parhez karein ($reasons)';
+  }
+
+  @override
+  String schedulerDayTasksCount(int count) {
+    return 'Is din $count spray schedule hain';
+  }
+
+  @override
+  String get schedulerPlannedSpraysTitle => 'Tay Shuda Spray';
+
+  @override
+  String get schedulerEmptyTitle => 'Abhi koi spray schedule nahi';
+
+  @override
+  String get schedulerEmptySubtitle =>
+      'Mausam ke mehfooz auqat ke mutabiq spray plan banayein.';
+
+  @override
+  String get schedulerPlanFirstCta => 'Pehla spray schedule karein';
+
+  @override
+  String get schedulerAddSprayCta => 'Naya Spray Shamil Karein';
+
+  @override
+  String get schedulerManagementReminder =>
+      'Hifazati yaad-dehanni (baghair chemical spray)';
+
+  @override
+  String get schedulerStatusScheduled => 'Scheduled';
+
+  @override
+  String get schedulerStatusRescheduled => 'Tabdeel Shuda';
+
+  @override
+  String get schedulerStatusCompleted => 'Mukammal';
+
+  @override
+  String get schedulerStatusCancelled => 'Mansookh';
+
+  @override
+  String get schedulerStatusOverdue => 'Takheer Shuda';
+
+  @override
+  String get schedulerStatusNeedsAttention => 'Tawajjoh Darkar';
+
+  @override
+  String schedulerFarmTotalDosage(
+    String medicine,
+    String unit,
+    String water,
+    String acres,
+  ) {
+    return '$acres acre ke liye $medicine $unit dawa + $water L pani';
+  }
+
+  @override
+  String schedulerFarmMedicineOnlyTotal(
+    String medicine,
+    String unit,
+    String acres,
+  ) {
+    return '$acres acre ke liye $medicine $unit dawa';
+  }
+
+  @override
+  String schedulerPerAcreDosage(String amount, String unit) {
+    return '$amount $unit/acre';
+  }
+
+  @override
+  String schedulerIntervalDays(int days) {
+    return 'Har $days din baad';
+  }
+
+  @override
+  String schedulerReasonMovedBanner(
+    String reason,
+    String oldDate,
+    String newDate,
+  ) {
+    return '$oldDate ko $reason, spray $newDate par muntaqil kar diya gaya.';
+  }
+
+  @override
+  String schedulerNewScheduleStrip(String date, String window) {
+    return 'Naya schedule: $date • $window';
+  }
+
+  @override
+  String get schedulerRescheduleReasonRain => 'Barish mutawaqqo';
+
+  @override
+  String get schedulerRescheduleReasonWind => 'Tez hawa';
+
+  @override
+  String get schedulerRescheduleReasonHeat => 'Shadeed garmi';
+
+  @override
+  String get schedulerRescheduleReasonNoData => 'Mausami data dastiyab nahi';
+
+  @override
+  String get schedulerRescheduleReasonManual => 'Khud tabdeel kiya gaya';
+
+  @override
+  String get schedulerNeedsAttentionNoSafeDay =>
+      'Agle 7 din mein spray ke liye koi mehfooz din nahi mila. Baad mein check karein.';
+
+  @override
+  String get schedulerNeedsAttentionMaxMoves =>
+      'Kharab mausam ki wajah se 3 dafa tabdeel ho chuka hai. Khud din chunein.';
+
+  @override
+  String get schedulerCheckAgainCta => 'Dobara check karein';
+
+  @override
+  String get schedulerActionDone => 'Mukammal karein';
+
+  @override
+  String get schedulerActionReschedule => 'Tareekh badlein';
+
+  @override
+  String get schedulerActionCancel => 'Mansookh';
+
+  @override
+  String get schedulerActionDelete => 'Delete karein';
+
+  @override
+  String get schedulerTaskRemovedSnack => 'Spray schedule hata diya gaya';
+
+  @override
+  String get schedulerTaskCancelledSnack => 'Spray mansookh kar diya gaya';
+
+  @override
+  String get schedulerAddSheetTitle => 'Naya Spray Schedule Karein';
+
+  @override
+  String get schedulerDiseaseOptionalLabel => 'Bemari / Keera (Ikhtiyari)';
+
+  @override
+  String get schedulerNoneOption => 'Aam spray / Koi khas nahi';
+
+  @override
+  String get schedulerProductOptionalLabel => 'Tajweez karda dawa (Ikhtiyari)';
+
+  @override
+  String get schedulerChooseDateLabel =>
+      'Spray ka din muntakhib karein (7 din)';
+
+  @override
+  String get schedulerFirstSafeDefault => 'Tajweez karda (Pehla mehfooz din)';
+
+  @override
+  String get schedulerPlanButton => 'Yeh spray schedule karein';
+
+  @override
+  String get schedulerManualSheetTitle => 'Spray ka naya din chunein';
+
+  @override
+  String get schedulerUnsafeDayTitle => 'Ghair-Mehfooz Din';
+
+  @override
+  String schedulerUnsafeDayBody(String date, String reasons) {
+    return '$date ko mausam ($reasons) spray ke liye khatarnak hai. Kya phir bhi isi din rakhna chahte hain?';
+  }
+
+  @override
+  String get schedulerProceedAnywayCta => 'Phir bhi schedule karein';
+
+  @override
+  String get schedulerDemoRainTitle => 'Demo Barish Alert';
+
+  @override
+  String get schedulerDemoRainSubtitle =>
+      'Kisi din par farzi barish dikha kar auto-reschedule check karein (restart par khatam ho jayega).';
+
+  @override
+  String get schedulerDemoPickDateLabel => 'Barish ki tareekh chunein';
+
+  @override
+  String get schedulerSimulateRainCta => 'Simulate Rain Alert (Demo)';
+
+  @override
+  String get schedulerResetRainCta => 'Simulation Reset Karein';
+
+  @override
+  String schedulerSimulatedSnack(String date, int count) {
+    return '$date par farzi barish active. $count spray muntaqil ho gaye.';
+  }
+
+  @override
+  String get schedulerLoadError =>
+      'Mehfooz spray ke liye mausam ki peshgoi zaroori hai.';
+
+  @override
+  String get schedulerSuitabilityGoodChip => 'Mehfooz';
+
+  @override
+  String get schedulerSuitabilityCautionChip => 'Ehtiyat';
+
+  @override
+  String get schedulerSuitabilityAvoidChip => 'Ghair-mehfooz';
+
+  @override
+  String homeRescheduleAlert(
+    String reason,
+    String oldDate,
+    String crop,
+    String newDate,
+  ) {
+    return '$oldDate ko $reason: $crop ka spray $newDate par muntaqil ho gaya.';
+  }
 }

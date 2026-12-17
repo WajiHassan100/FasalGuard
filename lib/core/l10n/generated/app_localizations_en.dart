@@ -909,4 +909,249 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeAlertViewAction => 'View';
+
+  @override
+  String get schedulerTitle => 'Spray Scheduler';
+
+  @override
+  String schedulerLiveWeatherCity(String city) {
+    return 'Live weather for $city';
+  }
+
+  @override
+  String get schedulerSimulatedTag => 'Simulated';
+
+  @override
+  String get schedulerDosageDemoDisclaimer =>
+      'Demo dosage: confirm with an agri expert';
+
+  @override
+  String get schedulerWindowMorning => '6:00–10:00 AM';
+
+  @override
+  String get schedulerWindowEvening => '4:00–7:00 PM';
+
+  @override
+  String schedulerDayGoodBanner(String window) {
+    return 'Good day to spray, best time $window';
+  }
+
+  @override
+  String schedulerDayCautionBanner(String reasons, String window) {
+    return 'Caution ($reasons), preferred window $window';
+  }
+
+  @override
+  String schedulerDayAvoidBanner(String reasons) {
+    return 'Avoid spraying ($reasons)';
+  }
+
+  @override
+  String schedulerDayTasksCount(int count) {
+    return '$count planned spray(s) on this day';
+  }
+
+  @override
+  String get schedulerPlannedSpraysTitle => 'Planned Sprays';
+
+  @override
+  String get schedulerEmptyTitle => 'No sprays planned yet';
+
+  @override
+  String get schedulerEmptySubtitle =>
+      'Plan your crop spray around safe weather windows.';
+
+  @override
+  String get schedulerPlanFirstCta => 'Plan your first spray';
+
+  @override
+  String get schedulerAddSprayCta => 'Add Spray';
+
+  @override
+  String get schedulerManagementReminder =>
+      'Management reminder (no chemical spray)';
+
+  @override
+  String get schedulerStatusScheduled => 'Scheduled';
+
+  @override
+  String get schedulerStatusRescheduled => 'Rescheduled';
+
+  @override
+  String get schedulerStatusCompleted => 'Completed';
+
+  @override
+  String get schedulerStatusCancelled => 'Cancelled';
+
+  @override
+  String get schedulerStatusOverdue => 'Overdue';
+
+  @override
+  String get schedulerStatusNeedsAttention => 'Needs attention';
+
+  @override
+  String schedulerFarmTotalDosage(
+    String medicine,
+    String unit,
+    String water,
+    String acres,
+  ) {
+    return '$medicine $unit medicine + $water L water for $acres acres';
+  }
+
+  @override
+  String schedulerFarmMedicineOnlyTotal(
+    String medicine,
+    String unit,
+    String acres,
+  ) {
+    return '$medicine $unit medicine for $acres acres';
+  }
+
+  @override
+  String schedulerPerAcreDosage(String amount, String unit) {
+    return '$amount $unit/acre';
+  }
+
+  @override
+  String schedulerIntervalDays(int days) {
+    return 'Every $days days';
+  }
+
+  @override
+  String schedulerReasonMovedBanner(
+    String reason,
+    String oldDate,
+    String newDate,
+  ) {
+    return '$reason on $oldDate. Rescheduled to $newDate.';
+  }
+
+  @override
+  String schedulerNewScheduleStrip(String date, String window) {
+    return 'New schedule: $date • $window';
+  }
+
+  @override
+  String get schedulerRescheduleReasonRain => 'Rain expected';
+
+  @override
+  String get schedulerRescheduleReasonWind => 'Strong wind';
+
+  @override
+  String get schedulerRescheduleReasonHeat => 'High heat';
+
+  @override
+  String get schedulerRescheduleReasonNoData => 'Weather unavailable';
+
+  @override
+  String get schedulerRescheduleReasonManual => 'Manually moved';
+
+  @override
+  String get schedulerNeedsAttentionNoSafeDay =>
+      'No safe spray day in the next 7 days. Check again later.';
+
+  @override
+  String get schedulerNeedsAttentionMaxMoves =>
+      'Rescheduled 3 times due to bad weather. Review and pick a day manually.';
+
+  @override
+  String get schedulerCheckAgainCta => 'Check again';
+
+  @override
+  String get schedulerActionDone => 'Mark as done';
+
+  @override
+  String get schedulerActionReschedule => 'Reschedule';
+
+  @override
+  String get schedulerActionCancel => 'Cancel';
+
+  @override
+  String get schedulerActionDelete => 'Delete';
+
+  @override
+  String get schedulerTaskRemovedSnack => 'Spray task removed';
+
+  @override
+  String get schedulerTaskCancelledSnack => 'Spray task cancelled';
+
+  @override
+  String get schedulerAddSheetTitle => 'Plan New Spray';
+
+  @override
+  String get schedulerDiseaseOptionalLabel => 'Disease / Pest (Optional)';
+
+  @override
+  String get schedulerNoneOption => 'General spray / None';
+
+  @override
+  String get schedulerProductOptionalLabel => 'Recommended Product (Optional)';
+
+  @override
+  String get schedulerChooseDateLabel => 'Choose Spray Day (7-Day Forecast)';
+
+  @override
+  String get schedulerFirstSafeDefault => 'Recommended (First Safe Day)';
+
+  @override
+  String get schedulerPlanButton => 'Plan this spray';
+
+  @override
+  String get schedulerManualSheetTitle => 'Choose New Spray Day';
+
+  @override
+  String get schedulerUnsafeDayTitle => 'Unsafe Weather Day';
+
+  @override
+  String schedulerUnsafeDayBody(String date, String reasons) {
+    return 'Weather conditions on $date ($reasons) are risky for spraying. Schedule on this day anyway?';
+  }
+
+  @override
+  String get schedulerProceedAnywayCta => 'Schedule anyway';
+
+  @override
+  String get schedulerDemoRainTitle => 'Demo Rain Trigger';
+
+  @override
+  String get schedulerDemoRainSubtitle =>
+      'Simulate rain on a planned day to watch auto-reschedule in action (not saved across restarts).';
+
+  @override
+  String get schedulerDemoPickDateLabel => 'Simulate rain on';
+
+  @override
+  String get schedulerSimulateRainCta => 'Simulate Rain Alert';
+
+  @override
+  String get schedulerResetRainCta => 'Reset Simulation';
+
+  @override
+  String schedulerSimulatedSnack(String date, int count) {
+    return 'Rain simulated for $date. $count spray(s) rescheduled.';
+  }
+
+  @override
+  String get schedulerLoadError =>
+      'Weather forecast is required to plan safe sprays.';
+
+  @override
+  String get schedulerSuitabilityGoodChip => 'Safe';
+
+  @override
+  String get schedulerSuitabilityCautionChip => 'Caution';
+
+  @override
+  String get schedulerSuitabilityAvoidChip => 'Unsafe';
+
+  @override
+  String homeRescheduleAlert(
+    String reason,
+    String oldDate,
+    String crop,
+    String newDate,
+  ) {
+    return '$reason on $oldDate. $crop spray moved to $newDate.';
+  }
 }

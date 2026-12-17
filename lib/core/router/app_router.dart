@@ -15,6 +15,7 @@ import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/orders/presentation/order_tracking_screen.dart';
 import '../../features/orders/presentation/orders_list_screen.dart';
 import '../../features/profile/presentation/farm_profile_setup_screen.dart';
+import '../../features/scheduler/presentation/spray_scheduler_screen.dart';
 import '../../features/store/presentation/product_detail_screen.dart';
 import '../../features/store/presentation/store_screen.dart';
 import '../../shared/widgets/app_shell_scaffold.dart';
@@ -146,6 +147,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.cart,
         builder: (context, state) => const CartScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.scheduler,
+        builder: (context, state) => SpraySchedulerScreen(
+          highlightedTaskId: state.uri.queryParameters['taskId'],
+        ),
       ),
       GoRoute(
         path: AppRoutes.orders,

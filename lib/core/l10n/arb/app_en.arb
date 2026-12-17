@@ -520,5 +520,212 @@
       }
     }
   },
-  "homeAlertViewAction": "View"
+  "homeAlertViewAction": "View",
+  "schedulerTitle": "Spray Scheduler",
+  "schedulerLiveWeatherCity": "Live weather for {city}",
+  "@schedulerLiveWeatherCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulerSimulatedTag": "Simulated",
+  "schedulerDosageDemoDisclaimer": "Demo dosage: confirm with an agri expert",
+  "schedulerWindowMorning": "6:00–10:00 AM",
+  "schedulerWindowEvening": "4:00–7:00 PM",
+  "schedulerDayGoodBanner": "Good day to spray, best time {window}",
+  "@schedulerDayGoodBanner": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulerDayCautionBanner": "Caution ({reasons}), preferred window {window}",
+  "@schedulerDayCautionBanner": {
+    "placeholders": {
+      "reasons": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulerDayAvoidBanner": "Avoid spraying ({reasons})",
+  "@schedulerDayAvoidBanner": {
+    "placeholders": {
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulerDayTasksCount": "{count} planned spray(s) on this day",
+  "@schedulerDayTasksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "schedulerPlannedSpraysTitle": "Planned Sprays",
+  "schedulerEmptyTitle": "No sprays planned yet",
+  "schedulerEmptySubtitle": "Plan your crop spray around safe weather windows.",
+  "schedulerPlanFirstCta": "Plan your first spray",
+  "schedulerAddSprayCta": "Add Spray",
+  "schedulerManagementReminder": "Management reminder (no chemical spray)",
+  "schedulerStatusScheduled": "Scheduled",
+  "schedulerStatusRescheduled": "Rescheduled",
+  "schedulerStatusCompleted": "Completed",
+  "schedulerStatusCancelled": "Cancelled",
+  "schedulerStatusOverdue": "Overdue",
+  "schedulerStatusNeedsAttention": "Needs attention",
+  "schedulerFarmTotalDosage": "{medicine} {unit} medicine + {water} L water for {acres} acres",
+  "@schedulerFarmTotalDosage": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "water": {
+        "type": "String"
+      },
+      "acres": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulerFarmMedicineOnlyTotal": "{medicine} {unit} medicine for {acres} acres",
+  "@schedulerFarmMedicineOnlyTotal": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "acres": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulerPerAcreDosage": "{amount} {unit}/acre",
+  "@schedulerPerAcreDosage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulerIntervalDays": "Every {days} days",
+  "@schedulerIntervalDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "schedulerReasonMovedBanner": "{reason} on {oldDate}. Rescheduled to {newDate}.",
+  "@schedulerReasonMovedBanner": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "oldDate": {
+        "type": "String"
+      },
+      "newDate": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulerNewScheduleStrip": "New schedule: {date} • {window}",
+  "@schedulerNewScheduleStrip": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulerRescheduleReasonRain": "Rain expected",
+  "schedulerRescheduleReasonWind": "Strong wind",
+  "schedulerRescheduleReasonHeat": "High heat",
+  "schedulerRescheduleReasonNoData": "Weather unavailable",
+  "schedulerRescheduleReasonManual": "Manually moved",
+  "schedulerNeedsAttentionNoSafeDay": "No safe spray day in the next 7 days. Check again later.",
+  "schedulerNeedsAttentionMaxMoves": "Rescheduled 3 times due to bad weather. Review and pick a day manually.",
+  "schedulerCheckAgainCta": "Check again",
+  "schedulerActionDone": "Mark as done",
+  "schedulerActionReschedule": "Reschedule",
+  "schedulerActionCancel": "Cancel",
+  "schedulerActionDelete": "Delete",
+  "schedulerTaskRemovedSnack": "Spray task removed",
+  "schedulerTaskCancelledSnack": "Spray task cancelled",
+  "schedulerAddSheetTitle": "Plan New Spray",
+  "schedulerDiseaseOptionalLabel": "Disease / Pest (Optional)",
+  "schedulerNoneOption": "General spray / None",
+  "schedulerProductOptionalLabel": "Recommended Product (Optional)",
+  "schedulerChooseDateLabel": "Choose Spray Day (7-Day Forecast)",
+  "schedulerFirstSafeDefault": "Recommended (First Safe Day)",
+  "schedulerPlanButton": "Plan this spray",
+  "schedulerManualSheetTitle": "Choose New Spray Day",
+  "schedulerUnsafeDayTitle": "Unsafe Weather Day",
+  "schedulerUnsafeDayBody": "Weather conditions on {date} ({reasons}) are risky for spraying. Schedule on this day anyway?",
+  "@schedulerUnsafeDayBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulerProceedAnywayCta": "Schedule anyway",
+  "schedulerDemoRainTitle": "Demo Rain Trigger",
+  "schedulerDemoRainSubtitle": "Simulate rain on a planned day to watch auto-reschedule in action (not saved across restarts).",
+  "schedulerDemoPickDateLabel": "Simulate rain on",
+  "schedulerSimulateRainCta": "Simulate Rain Alert",
+  "schedulerResetRainCta": "Reset Simulation",
+  "schedulerSimulatedSnack": "Rain simulated for {date}. {count} spray(s) rescheduled.",
+  "@schedulerSimulatedSnack": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "schedulerLoadError": "Weather forecast is required to plan safe sprays.",
+  "schedulerSuitabilityGoodChip": "Safe",
+  "schedulerSuitabilityCautionChip": "Caution",
+  "schedulerSuitabilityAvoidChip": "Unsafe",
+  "homeRescheduleAlert": "{reason} on {oldDate}. {crop} spray moved to {newDate}.",
+  "@homeRescheduleAlert": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "oldDate": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "newDate": {
+        "type": "String"
+      }
+    }
+  }
 }
