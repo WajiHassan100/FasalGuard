@@ -8,6 +8,7 @@ import '../../diseases/domain/treatment.dart';
 import '../../diseases/domain/treatment_repository.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
 import '../../store/domain/product_repository.dart';
+import '../../weather/domain/demo_weather_controller.dart';
 import '../../weather/domain/karachi_time.dart';
 import '../../weather/domain/spray_advisor.dart';
 import '../../weather/domain/weather_forecast.dart';
@@ -535,13 +536,22 @@ class SpraySchedulerService {
   }
 
   static bool _isDailySimulated(WeatherForecast forecast, DateTime dayKey) {
+    for (final daily in forecast.daily) {
+      if (KarachiTime.karachiDay(daily.date) == dayKey) {
+        return daily.isSimulated;
+      }
+    }
     return false;
   }
 }
 
 final spraySchedulerServiceProvider = Provider<SpraySchedulerService>((ref) {
   return SpraySchedulerService(
-    readForecast: () => ref.read(weatherForecastProvider.future),
+    readForecast: () async {
+      final live = await ref.read(weatherForecastProvider.future);
+      final simDate = ref.read(demoWeatherControllerProvider).simulatedRainDate;
+      return overlayRainSimulation(live, simDate);
+    },
     readTasks: () => ref.read(sprayTasksProvider),
     saveTasks: (tasks) async {
       if (!ref.mounted) return;

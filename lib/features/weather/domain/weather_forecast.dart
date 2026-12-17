@@ -85,6 +85,24 @@ class CurrentWeather {
 
   WeatherCondition get condition => WeatherCondition.fromWmoCode(weatherCode);
 
+  CurrentWeather copyWith({
+    DateTime? time,
+    double? temperatureC,
+    int? relativeHumidity,
+    int? weatherCode,
+    double? windSpeedKmh,
+    double? precipitationMm,
+  }) {
+    return CurrentWeather(
+      time: time ?? this.time,
+      temperatureC: temperatureC ?? this.temperatureC,
+      relativeHumidity: relativeHumidity ?? this.relativeHumidity,
+      weatherCode: weatherCode ?? this.weatherCode,
+      windSpeedKmh: windSpeedKmh ?? this.windSpeedKmh,
+      precipitationMm: precipitationMm ?? this.precipitationMm,
+    );
+  }
+
   Map<String, dynamic> toJson() => <String, dynamic>{
         'time': time.toUtc().toIso8601String(),
         'temperature_2m': temperatureC,
@@ -146,6 +164,25 @@ class HourlyPoint {
 
   WeatherCondition get condition => WeatherCondition.fromWmoCode(weatherCode);
 
+  HourlyPoint copyWith({
+    DateTime? time,
+    double? temperatureC,
+    int? precipitationProbability,
+    double? precipitationMm,
+    double? windSpeedKmh,
+    int? weatherCode,
+  }) {
+    return HourlyPoint(
+      time: time ?? this.time,
+      temperatureC: temperatureC ?? this.temperatureC,
+      precipitationProbability:
+          precipitationProbability ?? this.precipitationProbability,
+      precipitationMm: precipitationMm ?? this.precipitationMm,
+      windSpeedKmh: windSpeedKmh ?? this.windSpeedKmh,
+      weatherCode: weatherCode ?? this.weatherCode,
+    );
+  }
+
   Map<String, dynamic> toJson() => <String, dynamic>{
         'time': time.toUtc().toIso8601String(),
         'temperature_2m': temperatureC,
@@ -169,6 +206,7 @@ class DailyForecast {
     required this.windSpeedMaxKmh,
     required this.sunrise,
     required this.sunset,
+    this.isSimulated = false,
   });
 
   factory DailyForecast.fromJson(Map<String, dynamic> json) {
@@ -219,8 +257,33 @@ class DailyForecast {
   final double windSpeedMaxKmh;
   final DateTime sunrise;
   final DateTime sunset;
+  final bool isSimulated;
 
   WeatherCondition get condition => WeatherCondition.fromWmoCode(weatherCode);
+
+  DailyForecast copyWith({
+    int? weatherCode,
+    double? tempMaxC,
+    double? tempMinC,
+    int? precipitationProbabilityMax,
+    double? precipitationSumMm,
+    double? windSpeedMaxKmh,
+    bool? isSimulated,
+  }) {
+    return DailyForecast(
+      date: date,
+      weatherCode: weatherCode ?? this.weatherCode,
+      tempMaxC: tempMaxC ?? this.tempMaxC,
+      tempMinC: tempMinC ?? this.tempMinC,
+      precipitationProbabilityMax:
+          precipitationProbabilityMax ?? this.precipitationProbabilityMax,
+      precipitationSumMm: precipitationSumMm ?? this.precipitationSumMm,
+      windSpeedMaxKmh: windSpeedMaxKmh ?? this.windSpeedMaxKmh,
+      sunrise: sunrise,
+      sunset: sunset,
+      isSimulated: isSimulated ?? this.isSimulated,
+    );
+  }
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'date': date.toUtc().toIso8601String(),
@@ -455,14 +518,21 @@ class WeatherForecast {
   final DateTime fetchedAt;
   final bool isFromCache;
 
-  WeatherForecast copyWith({bool? isFromCache}) {
+  bool get hasSimulatedDay => daily.any((d) => d.isSimulated);
+
+  WeatherForecast copyWith({
+    bool? isFromCache,
+    CurrentWeather? current,
+    List<HourlyPoint>? hourly,
+    List<DailyForecast>? daily,
+  }) {
     return WeatherForecast(
       cityId: cityId,
       latitude: latitude,
       longitude: longitude,
-      current: current,
-      hourly: hourly,
-      daily: daily,
+      current: current ?? this.current,
+      hourly: hourly ?? this.hourly,
+      daily: daily ?? this.daily,
       fetchedAt: fetchedAt,
       isFromCache: isFromCache ?? this.isFromCache,
     );

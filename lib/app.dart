@@ -6,6 +6,9 @@ import 'core/l10n/locale_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/mandi/domain/price_alert_evaluator.dart';
+import 'features/scheduler/domain/spray_scheduler_service.dart';
+import 'features/weather/domain/weather_forecast.dart';
+import 'features/weather/presentation/weather_providers.dart';
 
 /// Root application widget wired to Riverpod state, GoRouter, and l10n.
 class FasalGuardApp extends ConsumerStatefulWidget {
@@ -40,12 +43,22 @@ class _FasalGuardAppState extends ConsumerState<FasalGuardApp>
   Future<void> _evaluateAlerts() async {
     if (!mounted) return;
     await ref.read(priceAlertEvaluatorProvider).evaluateAll();
+    if (!mounted) return;
+    await ref.read(spraySchedulerServiceProvider).evaluateReschedules();
   }
 
   @override
   Widget build(BuildContext context) {
     final router = ref.watch(appRouterProvider);
     final appLanguage = ref.watch(localeControllerProvider);
+    ref.listen<AsyncValue<WeatherForecast>>(
+      effectiveWeatherForecastProvider,
+      (_, next) {
+        if (next.hasValue) {
+          ref.read(spraySchedulerServiceProvider).evaluateReschedules();
+        }
+      },
+    );
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appName,

@@ -6,6 +6,7 @@ import '../../profile/domain/pakistan_cities.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
 import '../data/open_meteo_weather_repository.dart';
 import '../data/weather_cache.dart';
+import '../domain/demo_weather_controller.dart';
 import '../domain/spray_advisor.dart';
 import '../domain/weather_forecast.dart';
 import '../domain/weather_repository.dart';
@@ -66,16 +67,28 @@ final weatherForecastProvider =
   retry: (_, _) => null,
 );
 
-/// Today's spray suitability derived from the active forecast.
+/// Effective 7-day forecast combining live/cached Open-Meteo data with any
+/// active in-memory [DemoWeatherController] rain simulation overlay.
+final effectiveWeatherForecastProvider = Provider<AsyncValue<WeatherForecast>>(
+  (ref) {
+    final liveAsync = ref.watch(weatherForecastProvider);
+    final simState = ref.watch(demoWeatherControllerProvider);
+    return liveAsync.whenData(
+      (forecast) => overlayRainSimulation(forecast, simState.simulatedRainDate),
+    );
+  },
+);
+
+/// Today's spray suitability derived from the active effective forecast.
 final todaySprayProvider = Provider<SpraySuitability?>((ref) {
-  final forecast = ref.watch(weatherForecastProvider).asData?.value;
+  final forecast = ref.watch(effectiveWeatherForecastProvider).asData?.value;
   if (forecast == null || forecast.daily.isEmpty) return null;
   return SprayAdvisor.evaluateDay(forecast, forecast.daily.first.date);
 });
 
-/// Upcoming rain alerts derived from the active forecast.
+/// Upcoming rain alerts derived from the active effective forecast.
 final rainAlertsProvider = Provider<List<RainAlert>>((ref) {
-  final forecast = ref.watch(weatherForecastProvider).asData?.value;
+  final forecast = ref.watch(effectiveWeatherForecastProvider).asData?.value;
   if (forecast == null || forecast.daily.isEmpty) return const [];
   return SprayAdvisor.rainAlerts(
     forecast,
