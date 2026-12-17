@@ -267,12 +267,11 @@ abstract final class AppTheme {
         }),
       ),
       snackBarTheme: SnackBarThemeData(
-        behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.primaryDark,
         contentTextStyle: textTheme.bodyMedium?.copyWith(color: Colors.white),
         actionTextColor: AppColors.accent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
         ),
       ),
       bottomSheetTheme: const BottomSheetThemeData(

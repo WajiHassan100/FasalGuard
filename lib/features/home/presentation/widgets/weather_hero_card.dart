@@ -219,12 +219,14 @@ class _HeroMetric extends StatelessWidget {
       children: [
         Icon(icon, size: 18, color: Colors.white.withValues(alpha: 0.9)),
         const SizedBox(width: 6),
-        Text(
-          '$label: $value',
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: Colors.white,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
+        Flexible(
+          child: Text(
+            '$label: $value',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: Colors.white,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],

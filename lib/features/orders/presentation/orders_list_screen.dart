@@ -89,23 +89,28 @@ class OrdersListScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
+                          SizedBox(
+                            width: double.infinity,
+                            child: Wrap(
+                              alignment: WrapAlignment.spaceBetween,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: AppTokens.spaceSm,
+                              runSpacing: AppTokens.spaceXs,
+                              children: [
+                                Text(
                                   order.id,
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
-                              ),
-                              StatusChip(
-                                level: status == OrderStatus.delivered
-                                    ? StatusLevel.healthy
-                                    : StatusLevel.attention,
-                                label: _statusLabel(context, status),
-                              ),
-                            ],
+                                StatusChip(
+                                  level: status == OrderStatus.delivered
+                                      ? StatusLevel.healthy
+                                      : StatusLevel.attention,
+                                  label: _statusLabel(context, status),
+                                ),
+                              ],
+                            ),
                           ),
                           const SizedBox(height: AppTokens.spaceXs),
                           Text(

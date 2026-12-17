@@ -200,6 +200,7 @@ class _FarmProfileSetupScreenState
                       DropdownButtonFormField<String>(
                         key: const ValueKey('farm_city_dropdown'),
                         initialValue: _selectedCityId,
+                        isExpanded: true,
                         decoration: const InputDecoration(
                           prefixIcon: Icon(Icons.location_city_outlined),
                         ),
