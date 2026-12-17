@@ -13,7 +13,8 @@ String? resolveOnboardingRedirect({
     return splashCompleted ? step.targetRoute : null;
   }
 
-  if (kDebugMode && location == AppRoutes.debugData) {
+  if (kDebugMode &&
+      (location == AppRoutes.debugData || location == AppRoutes.debugAgent)) {
     return null;
   }
 

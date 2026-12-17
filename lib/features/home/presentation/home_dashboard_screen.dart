@@ -387,6 +387,12 @@ class HomeDashboardScreen extends ConsumerWidget {
                             icon: const Icon(Icons.dataset_outlined),
                             label: const Text('Debug seed data'),
                           ),
+                          OutlinedButton.icon(
+                            key: const ValueKey('debug_agent_btn'),
+                            onPressed: () => context.push(AppRoutes.debugAgent),
+                            icon: const Icon(Icons.smart_toy_outlined),
+                            label: const Text('Debug agent console'),
+                          ),
                         ],
                       ),
                     ],

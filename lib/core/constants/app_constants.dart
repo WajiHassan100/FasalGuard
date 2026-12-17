@@ -17,6 +17,7 @@ abstract final class AppRoutes {
   static const String profile = '/profile';
   static const String foundation = home;
   static const String debugData = '/debug/data';
+  static const String debugAgent = '/debug/agent';
 
   static String storeProductPath(String id) => '/store/product/$id';
   static String orderDetailPath(String id) => '/orders/$id';

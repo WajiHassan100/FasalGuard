@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/agent/presentation/debug_agent_console_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/cart/presentation/cart_screen.dart';
 import '../../features/home/presentation/debug_data_screen.dart';
@@ -164,11 +165,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           orderId: state.pathParameters['id']!,
         ),
       ),
-      if (kDebugMode)
+      if (kDebugMode) ...[
         GoRoute(
           path: AppRoutes.debugData,
           builder: (context, state) => const DebugDataScreen(),
         ),
+        GoRoute(
+          path: AppRoutes.debugAgent,
+          builder: (context, state) => const DebugAgentConsoleScreen(),
+        ),
+      ],
     ],
   );
 
