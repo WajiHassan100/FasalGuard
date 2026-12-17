@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,7 +12,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import 'onboarding_providers.dart';
 
-/// Screen 2: Live language selector for Urdu, Roman Urdu, and English.
+/// Screen 2: Live language selector with large Mint-selected cards and warm leaf motif.
 class LanguageScreen extends ConsumerStatefulWidget {
   const LanguageScreen({super.key});
 
@@ -68,59 +70,95 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
     ];
 
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(AppTokens.spaceLg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const SizedBox(height: AppTokens.spaceMd),
-                    Text(
-                      l10n.selectLanguageTitle,
-                      style: theme.textTheme.headlineLarge?.copyWith(
-                        color: AppColors.primaryDark,
-                      ),
+      body: Stack(
+        children: [
+          const Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 140,
+            child: IgnorePointer(
+              child: CustomPaint(
+                painter: _BottomBotanicalLeavesPainter(),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(AppTokens.spaceLg),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: AppTokens.spaceSm),
+                        Center(
+                          child: Container(
+                            width: 60,
+                            height: 60,
+                            decoration: BoxDecoration(
+                              color: AppColors.primarySoft,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: AppColors.primary.withValues(alpha: 0.35),
+                              ),
+                            ),
+                            child: const Icon(
+                              Icons.eco_rounded,
+                              size: 30,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: AppTokens.spaceMd),
+                        Text(
+                          l10n.selectLanguageTitle,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.headlineLarge?.copyWith(
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: AppTokens.spaceSm),
+                        Text(
+                          l10n.languageSubtitle,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        const SizedBox(height: AppTokens.spaceLg),
+                        for (final option in options) ...[
+                          _LanguageSelectionCard(
+                            title: option.title,
+                            subtitle: option.subtitle,
+                            icon: option.icon,
+                            selected: _selectedLanguage == option.language,
+                            onTap: () => _selectLanguage(option.language),
+                          ),
+                          const SizedBox(height: AppTokens.spaceMd),
+                        ],
+                      ],
                     ),
-                    const SizedBox(height: AppTokens.spaceSm),
-                    Text(
-                      l10n.languageSubtitle,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: AppTokens.spaceLg),
-                    for (final option in options) ...[
-                      _LanguageSelectionCard(
-                        title: option.title,
-                        subtitle: option.subtitle,
-                        icon: option.icon,
-                        selected: _selectedLanguage == option.language,
-                        onTap: () => _selectLanguage(option.language),
-                      ),
-                      const SizedBox(height: AppTokens.spaceMd),
-                    ],
-                  ],
+                  ),
                 ),
-              ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppTokens.spaceLg,
+                    AppTokens.spaceSm,
+                    AppTokens.spaceLg,
+                    AppTokens.spaceLg,
+                  ),
+                  child: PrimaryButton(
+                    label: l10n.continueLabel,
+                    icon: Icons.arrow_forward_rounded,
+                    onPressed: _selectedLanguage == null ? null : _onContinue,
+                  ),
+                ),
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppTokens.spaceLg,
-                AppTokens.spaceSm,
-                AppTokens.spaceLg,
-                AppTokens.spaceLg,
-              ),
-              child: PrimaryButton(
-                label: l10n.continueLabel,
-                icon: Icons.arrow_forward_rounded,
-                onPressed: _selectedLanguage == null ? null : _onContinue,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -145,60 +183,116 @@ class _LanguageSelectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return AppCard(
-      onTap: onTap,
-      backgroundColor: selected ? AppColors.primarySoft : AppColors.card,
-      borderColor: selected ? AppColors.primary : AppColors.border,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppTokens.spaceMd,
-        vertical: AppTokens.spaceMd + 4,
+    return AnimatedContainer(
+      duration: AppTokens.transitionFast,
+      decoration: BoxDecoration(
+        color: selected ? AppColors.primarySoft : AppColors.card,
+        borderRadius: BorderRadius.circular(AppTokens.cardRadius),
+        border: Border.all(
+          color: selected ? AppColors.primary : AppColors.border,
+          width: selected ? 2 : 1,
+        ),
+        boxShadow: AppTokens.cardShadow,
       ),
-      child: Row(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: selected ? AppColors.primary : AppColors.surfaceTint,
-              borderRadius: BorderRadius.circular(14),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(AppTokens.cardRadius),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppTokens.spaceMd,
+              vertical: AppTokens.spaceMd + 4,
             ),
-            child: Icon(
-              icon,
-              color: selected ? Colors.white : AppColors.primaryDark,
-              size: 26,
-            ),
-          ),
-          const SizedBox(width: AppTokens.spaceMd),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Row(
               children: [
-                Text(
-                  title,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: AppColors.textPrimary,
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: selected ? AppColors.primary : AppColors.soilSoft,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(
+                    icon,
+                    color: selected ? Colors.white : AppColors.soilBrown,
+                    size: 26,
                   ),
                 ),
-                const SizedBox(height: AppTokens.spaceXs),
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
+                const SizedBox(width: AppTokens.spaceMd),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: selected
+                              ? AppColors.primaryDark
+                              : AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: AppTokens.spaceXs),
+                      Text(
+                        subtitle,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
                   ),
+                ),
+                const SizedBox(width: AppTokens.spaceSm),
+                Icon(
+                  selected
+                      ? Icons.check_circle_rounded
+                      : Icons.radio_button_unchecked_rounded,
+                  size: 28,
+                  color: selected ? AppColors.primary : AppColors.border,
                 ),
               ],
             ),
           ),
-          const SizedBox(width: AppTokens.spaceSm),
-          Icon(
-            selected
-                ? Icons.check_circle_rounded
-                : Icons.radio_button_unchecked_rounded,
-            size: 28,
-            color: selected ? AppColors.primary : AppColors.border,
-          ),
-        ],
+        ),
       ),
     );
   }
+}
+
+class _BottomBotanicalLeavesPainter extends CustomPainter {
+  const _BottomBotanicalLeavesPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final fillPaint = Paint()
+      ..color = AppColors.primary.withValues(alpha: 0.08)
+      ..style = PaintingStyle.fill;
+    final veinPaint = Paint()
+      ..color = AppColors.primary.withValues(alpha: 0.14)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4;
+
+    void drawLeaf(Offset anchor, double angle, double scale) {
+      canvas.save();
+      canvas.translate(anchor.dx, anchor.dy);
+      canvas.rotate(angle);
+      canvas.scale(scale);
+      final leaf = Path()
+        ..moveTo(0, 0)
+        ..quadraticBezierTo(-22, -32, 0, -68)
+        ..quadraticBezierTo(22, -32, 0, 0);
+      canvas.drawPath(leaf, fillPaint);
+      canvas.drawLine(Offset.zero, const Offset(0, -60), veinPaint);
+      canvas.restore();
+    }
+
+    drawLeaf(Offset(18, size.height + 6), -math.pi / 5, 1.05);
+    drawLeaf(Offset(54, size.height + 10), math.pi / 7, 0.85);
+    drawLeaf(Offset(size.width - 18, size.height + 6), math.pi / 5, 1.05);
+    drawLeaf(Offset(size.width - 54, size.height + 10), -math.pi / 7, 0.85);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
