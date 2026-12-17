@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_tokens.dart';
 
-/// Material 3 light theme builder driven by FasalGuard design tokens.
+/// Material 3 light theme builder driven by FasalGuard's approved design tokens.
 abstract final class AppTheme {
   static ThemeData light({bool useUrduArabicFont = false}) {
     final fontFamily = useUrduArabicFont
@@ -20,14 +20,23 @@ abstract final class AppTheme {
       onPrimary: Colors.white,
       primaryContainer: AppColors.primarySoft,
       onPrimaryContainer: AppColors.primaryDark,
-      secondary: AppColors.accent,
-      onSecondary: AppColors.textPrimary,
-      secondaryContainer: AppColors.accentSoft,
+      secondary: AppColors.soilBrown,
+      onSecondary: Colors.white,
+      secondaryContainer: AppColors.soilSoft,
       onSecondaryContainer: AppColors.textPrimary,
+      tertiary: AppColors.accent,
+      onTertiary: AppColors.textPrimary,
+      tertiaryContainer: AppColors.accentSoft,
+      onTertiaryContainer: AppColors.textPrimary,
       surface: AppColors.card,
       onSurface: AppColors.textPrimary,
+      onSurfaceVariant: AppColors.textSecondary,
+      outline: AppColors.border,
+      outlineVariant: AppColors.border,
       error: AppColors.warningRed,
       onError: Colors.white,
+      errorContainer: AppColors.warningSoft,
+      onErrorContainer: AppColors.warningText,
     );
 
     final baseTextTheme = ThemeData.light().textTheme.apply(
@@ -54,7 +63,7 @@ abstract final class AppTheme {
         height: 1.3,
       ),
       titleLarge: baseTextTheme.titleLarge?.copyWith(
-        fontSize: 22,
+        fontSize: 20,
         fontWeight: FontWeight.w700,
         height: 1.3,
       ),
@@ -86,19 +95,32 @@ abstract final class AppTheme {
       fontFamily: fontFamily,
       fontFamilyFallback: fontFallback,
       textTheme: textTheme,
+      dividerTheme: const DividerThemeData(
+        color: AppColors.border,
+        thickness: 1,
+      ),
+      // Light AppBar default for pushed screens (Cart, Orders, Detail, Setup).
+      // Main shell screens explicitly opt into FasalAppBar.shell (dark green).
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.textPrimary,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 1,
         centerTitle: false,
-        titleTextStyle: textTheme.titleLarge?.copyWith(color: Colors.white),
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          color: AppColors.textPrimary,
+        ),
+        iconTheme: const IconThemeData(color: AppColors.textPrimary),
       ),
       cardTheme: CardThemeData(
         color: AppColors.card,
-        elevation: 2,
-        shadowColor: AppColors.textPrimary.withValues(alpha: 0.10),
+        surfaceTintColor: Colors.transparent,
+        elevation: 1,
+        shadowColor: AppColors.textPrimary.withValues(alpha: 0.08),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppTokens.cardRadius),
+          side: BorderSide(color: AppColors.border.withValues(alpha: 0.65)),
         ),
         margin: EdgeInsets.zero,
       ),
@@ -106,6 +128,8 @@ abstract final class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
+          disabledBackgroundColor: AppColors.border,
+          disabledForegroundColor: AppColors.textSecondary,
           minimumSize: const Size(64, AppTokens.buttonMinHeight),
           padding: const EdgeInsets.symmetric(
             horizontal: AppTokens.spaceLg,
@@ -121,6 +145,8 @@ abstract final class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
+          disabledBackgroundColor: AppColors.border,
+          disabledForegroundColor: AppColors.textSecondary,
           minimumSize: const Size(64, AppTokens.buttonMinHeight),
           padding: const EdgeInsets.symmetric(
             horizontal: AppTokens.spaceLg,
@@ -134,7 +160,8 @@ abstract final class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primaryDark,
+          foregroundColor: AppColors.primary,
+          backgroundColor: AppColors.card,
           minimumSize: const Size(64, AppTokens.buttonMinHeight),
           padding: const EdgeInsets.symmetric(
             horizontal: AppTokens.spaceMd,
@@ -147,11 +174,31 @@ abstract final class AppTheme {
           ),
         ),
       ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.primary,
+          minimumSize: const Size(
+            AppTokens.touchTargetMin,
+            AppTokens.touchTargetMin,
+          ),
+          textStyle: textTheme.labelLarge,
+        ),
+      ),
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.surfaceTint,
+        backgroundColor: AppColors.card,
         selectedColor: AppColors.primarySoft,
+        secondarySelectedColor: AppColors.primarySoft,
+        checkmarkColor: AppColors.primary,
+        showCheckmark: true,
         labelStyle: textTheme.bodyMedium?.copyWith(
+          fontSize: 15,
           fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
+        ),
+        secondaryLabelStyle: textTheme.bodyMedium?.copyWith(
+          fontSize: 15,
+          fontWeight: FontWeight.w700,
+          color: AppColors.primary,
         ),
         side: const BorderSide(color: AppColors.border),
         shape: RoundedRectangleBorder(
@@ -169,8 +216,13 @@ abstract final class AppTheme {
           horizontal: AppTokens.spaceMd,
           vertical: AppTokens.spaceMd,
         ),
+        prefixIconColor: AppColors.soilBrown,
+        floatingLabelStyle: textTheme.bodyMedium?.copyWith(
+          color: AppColors.primary,
+          fontWeight: FontWeight.w600,
+        ),
         hintStyle: textTheme.bodyMedium?.copyWith(
-          color: AppColors.textSecondary,
+          color: AppColors.textMuted,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppTokens.inputRadius),
@@ -187,6 +239,56 @@ abstract final class AppTheme {
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppTokens.inputRadius),
           borderSide: const BorderSide(color: AppColors.warningRed, width: 1.5),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppTokens.inputRadius),
+          borderSide: const BorderSide(color: AppColors.warningRed, width: 2),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.card,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: AppColors.primarySoft,
+        elevation: 8,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          return textTheme.bodyMedium?.copyWith(
+            fontSize: 12.5,
+            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+            color: isSelected ? AppColors.primary : AppColors.textMuted,
+          );
+        }),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          return IconThemeData(
+            color: isSelected ? AppColors.primary : AppColors.textMuted,
+            size: 24,
+          );
+        }),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.primaryDark,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(color: Colors.white),
+        actionTextColor: AppColors.accent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.card,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppTokens.cardRadius),
+          ),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.card,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTokens.cardRadius),
         ),
       ),
     );

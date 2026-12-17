@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Spacing, radius, typography, and elevation tokens for FasalGuard.
+/// Spacing, radius, typography, motion, and elevation tokens for FasalGuard.
 abstract final class AppTokens {
+  AppTokens._();
+
   static const double spaceXs = 4;
   static const double spaceSm = 8;
   static const double spaceMd = 16;
@@ -14,16 +16,21 @@ abstract final class AppTokens {
   static const double buttonRadius = 16;
   static const double chipRadius = 12;
   static const double inputRadius = 16;
+  static const double pillRadius = 999;
 
   static const double buttonMinHeight = 56;
+  static const double touchTargetMin = 48;
 
   static const String latinFont = 'NotoSans';
   static const String urduFont = 'NotoNaskhArabic';
 
+  static const Duration transitionFast = Duration(milliseconds: 180);
+  static const Duration transitionMedium = Duration(milliseconds: 240);
+
   static final List<BoxShadow> cardShadow = [
     BoxShadow(
-      color: AppColors.textPrimary.withValues(alpha: 0.08),
-      blurRadius: 14,
+      color: AppColors.textPrimary.withValues(alpha: 0.06),
+      blurRadius: 16,
       offset: const Offset(0, 4),
     ),
   ];
