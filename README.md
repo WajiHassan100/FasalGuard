@@ -19,6 +19,14 @@ An Android-first Flutter MVP built for smallholder farmers in Pakistan. FasalGua
 - **Localization & Persistence:** `flutter_localizations`, `intl`, `shared_preferences` (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR)
 - **Bundled Fonts:** Offline `NotoSans` (Latin) and `NotoNaskhArabic` (Urdu) in `assets/fonts/`
 
+## Design System
+
+Visual tokens live centrally in `lib/core/theme/` (`AppColors`, `AppTokens`, `AppTheme`) aligned with `design/mockups/mockups_B_design_system.webp`:
+
+- **Palette:** Emerald Green `#1B5E3A` (primary), Harvest Gold `#E5981A` (sponsored, cautions, highlights), Soil Brown `#7A431D` (warm earth accents), Coral Warning `#D9383A` (errors & rain warnings), Mint `#E8F5E9` (selected chips, safe banners, nav indicator pill), Warm Cream `#FAF7EF` background, and `#2B2118` body text.
+- **Surfaces & Controls:** `20dp` rounded white cards (`16dp` padding, hairline border), `56dp` rounded buttons (`PrimaryButton` / `SecondaryButton`), Mint-filled selected chips with checkmarks, Mint/Gold/Coral `StatusBanner`s, and Dark Emerald shell AppBars (`FasalAppBar.shell`) paired with light AppBars (`FasalAppBar.light`) on pushed screens.
+- **Typography & Directionality:** Bundled offline `NotoSans` (`en`, `ur_Latn` LTR) and `NotoNaskhArabic` (`ur` RTL), minimum `16sp` body text, and verified layout stability at `1.3x` system font scaling.
+
 ## Architecture
 
 ```text
@@ -32,7 +40,7 @@ lib/
     services/     Firebase startup and mock latency helpers
     theme/        Material 3 theme, colors, and spacing tokens
   shared/
-    widgets/      PrimaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, AppShellScaffold, ComingSoonTabScreen
+    widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, StatusBanner, EmptyStateCard, ErrorStateCard, FasalAppBar, AppShellScaffold, ComingSoonTabScreen
   features/
     onboarding/   Splash, language selection, and onboarding state machine
     auth/         Mock phone login, 6-box OTP input, and local session storage
@@ -71,6 +79,7 @@ lib/
 - [x] **M2 — Data Layer & Seed Data:** Curated JSON seed assets (`crops`, `diseases`, `treatments`, `products`, `mandi_seed`), `SeedValidator`, `DemoDataPolicy` & `DataUnavailable`, repository interfaces & local cached implementations, deterministic mandi generator + `DemoEventController`, `/debug/data` screen, and 17 new unit/seed tests.
 - [x] **M3 — Weather & Home:** `INTERNET` manifest fix, live Open-Meteo 7-day forecast + 6h offline cache, WMO mapping, rule-based `SprayAdvisor` + `rainAlerts`, 5-tab `NavigationBar` shell with voice mic FAB, Home Dashboard (Screen 5), and 20 new unit/widget tests.
 - [x] **M4 — Agri-Store & Cart:** Demo Agri-Storefront (Screen 12) with Urdu/Latin search, category & my-crops filters, sorting, featured partners row, product detail, persisted Cart + `CartService` approval facade, Cash-on-Delivery checkout & simulated Order Tracking/History (Screen 13), and 15 new unit/widget tests.
+- [x] **R1 — Visual Restyle:** Restyled Material 3 design system (`#1B5E3A` Emerald, `#E5981A` Harvest Gold, `#7A431D` Soil Brown, `#D9383A` Coral Warning, `#E8F5E9` Mint), shared `FasalAppBar`, `StatusBanner`, `SecondaryButton`, and `EmptyStateCard`/`ErrorStateCard`, restyled screens M0–M4 aligned with approved mockups, and 3-language `1.3x` text-scale smoke tests.
 - **M5 — Mandi & Sell Advisor:** Filterable mandi rates and target-price alerts (screens 10–11).
 - **M6 — Smart Spray Scheduler:** Calendar view and rule-based weather rescheduling (screen 8).
 - **M7 — Agent Core:** Gemini tool-calling orchestration via Firebase AI Logic.
