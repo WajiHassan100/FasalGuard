@@ -356,23 +356,16 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(color: AppColors.textSecondary),
                         ),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              MandiFormatters.formatPerMann(l10n, currentPrice),
-                              key: const ValueKey('advisor_current_price'),
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700),
-                            ),
-                            if (data.isSimulated) ...[
-                              const SizedBox(width: AppTokens.spaceSm),
-                              SimulatedEventBadge(
-                                label: l10n.mandiSimulatedBadge,
-                              ),
-                            ],
-                          ],
+                        Text(
+                          MandiFormatters.formatPerMann(l10n, currentPrice),
+                          key: const ValueKey('advisor_current_price'),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w700),
                         ),
+                        if (data.isSimulated)
+                          SimulatedEventBadge(
+                            label: l10n.mandiSimulatedBadge,
+                          ),
                       ],
                     ),
                     const SizedBox(height: AppTokens.spaceMd),
@@ -473,43 +466,43 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
                       ),
                     ),
                     const SizedBox(height: AppTokens.spaceSm),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Wrap(
+                      spacing: AppTokens.spaceSm,
+                      runSpacing: AppTokens.spaceXs,
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
                           l10n.sellProgressLabel,
                           style: Theme.of(context).textTheme.labelMedium
                               ?.copyWith(color: AppColors.textSecondary),
                         ),
-                        Flexible(
-                          child: Text(
-                            activeTarget <= 0
-                                ? '-'
-                                : decision.gapAmount > 0
-                                ? l10n.sellGapBelow(
-                                    MandiFormatters.formatPkr(
-                                      l10n,
-                                      decision.gapAmount,
-                                    ),
-                                    decision.gapPercent
-                                        .abs()
-                                        .toStringAsFixed(1),
-                                  )
-                                : l10n.sellGapMetOrAbove(
-                                    MandiFormatters.formatPkr(
-                                      l10n,
-                                      decision.gapAmount.abs(),
-                                    ),
+                        Text(
+                          activeTarget <= 0
+                              ? '-'
+                              : decision.gapAmount > 0
+                              ? l10n.sellGapBelow(
+                                  MandiFormatters.formatPkr(
+                                    l10n,
+                                    decision.gapAmount,
                                   ),
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.labelMedium
-                                ?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  color: decision.gapAmount <= 0 && activeTarget > 0
-                                      ? AppColors.primaryDark
-                                      : AppColors.soilBrown,
+                                  decision.gapPercent
+                                      .abs()
+                                      .toStringAsFixed(1),
+                                )
+                              : l10n.sellGapMetOrAbove(
+                                  MandiFormatters.formatPkr(
+                                    l10n,
+                                    decision.gapAmount.abs(),
+                                  ),
                                 ),
-                          ),
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: decision.gapAmount <= 0 && activeTarget > 0
+                                    ? AppColors.primaryDark
+                                    : AppColors.soilBrown,
+                              ),
                         ),
                       ],
                     ),
