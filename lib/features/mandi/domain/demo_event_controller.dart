@@ -70,6 +70,25 @@ class DemoEventController extends Notifier<DemoEventState> {
     );
   }
 
+  /// Simulates an in-memory ~2% above-target price spike for today only.
+  /// Never persisted; clearing or restarting the app resets back to demo base.
+  void simulatePriceHit({
+    required String cropId,
+    required String cityId,
+    required int targetPrice,
+  }) {
+    final scaled = (targetPrice * 1.02).round();
+    final spikePrice = scaled <= targetPrice ? targetPrice + 1 : scaled;
+    triggerPriceSpike(
+      cropId: cropId,
+      cityId: cityId,
+      pricePerMaund: spikePrice,
+    );
+  }
+
+  /// Clears all simulated demo events.
+  void clear() => clearAll();
+
   void clearAll() {
     if (state.mandiSpikes.isEmpty) return;
     state = const DemoEventState();
@@ -80,3 +99,19 @@ final demoEventControllerProvider =
     NotifierProvider<DemoEventController, DemoEventState>(
   DemoEventController.new,
 );
+
+/// Active in-memory simulated price hit override for `(cropId, cityId)`, if any.
+final activePriceSimulationProvider =
+    Provider.family<MandiSpikeOverride?, ({String cropId, String cityId})>((
+      ref,
+      query,
+    ) {
+      return ref
+          .watch(demoEventControllerProvider)
+          .spikeFor(query.cropId, query.cityId);
+    });
+
+/// Whether any simulated price event is currently active in memory.
+final hasActivePriceSimulationProvider = Provider<bool>((ref) {
+  return ref.watch(demoEventControllerProvider).mandiSpikes.isNotEmpty;
+});
