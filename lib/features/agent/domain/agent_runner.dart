@@ -340,6 +340,11 @@ class AgentRunner {
         workingHistory.add(AgentMessage.functionResponses(functionResponses));
       }
     } on AgentError catch (error) {
+      if (kDebugMode) {
+        debugPrint(
+          '[AgentError] type=${error.type.name} detail=${error.technicalDetail}',
+        );
+      }
       emit(
         AgentFailed(
           error: error,
