@@ -35,6 +35,7 @@ bool _isCompletedUserAllowedRoute(String location) {
   if (location == AppRoutes.home ||
       location == AppRoutes.cropDoctor ||
       location == AppRoutes.mandi ||
+      location == AppRoutes.mandiAdvisor ||
       location == AppRoutes.store ||
       location == AppRoutes.cart ||
       location == AppRoutes.orders ||

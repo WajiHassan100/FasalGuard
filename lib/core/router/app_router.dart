@@ -7,6 +7,7 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/cart/presentation/cart_screen.dart';
 import '../../features/home/presentation/debug_data_screen.dart';
 import '../../features/home/presentation/home_dashboard_screen.dart';
+import '../../features/mandi/presentation/mandi_rates_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_providers.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
@@ -98,11 +99,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.mandi,
-                builder: (context, state) => ComingSoonTabScreen(
-                  title: context.l10n.mandiRatesTitle,
-                  moduleNumber: 5,
-                  icon: Icons.trending_up_rounded,
-                ),
+                builder: (context, state) => const MandiRatesScreen(),
               ),
             ],
           ),

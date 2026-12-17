@@ -687,4 +687,226 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderViewAll => 'View all orders';
+
+  @override
+  String get mandiDemoStrip =>
+      'Demo rates: placeholder mandi data for evaluation';
+
+  @override
+  String mandiRatePerMann(String amount) {
+    return 'Rs. $amount / mann';
+  }
+
+  @override
+  String get mandiPerMannUnit => 'per 40 kg (mann)';
+
+  @override
+  String get mandiUpdatedToday => 'Updated today';
+
+  @override
+  String get mandiCropLabel => 'Crop';
+
+  @override
+  String get mandiSelectCropHint => 'Select crop';
+
+  @override
+  String get mandiChartTitle => 'Price Trend';
+
+  @override
+  String get mandiSevenDays => '7 Days';
+
+  @override
+  String get mandiThirtyDays => '30 Days';
+
+  @override
+  String get mandiChartMin => 'Min';
+
+  @override
+  String get mandiChartMax => 'Max';
+
+  @override
+  String get mandiChartEmpty => 'No price history available';
+
+  @override
+  String get mandiNearestMandisTitle => 'Nearest Mandis';
+
+  @override
+  String mandiAllCropsInCityTitle(String city) {
+    return 'All crops in $city';
+  }
+
+  @override
+  String get mandiDistanceZero => 'Your city';
+
+  @override
+  String mandiDistanceKm(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get mandiOpenAdvisorCta => 'Set Target Price / Sell Advisor';
+
+  @override
+  String get mandiLoadError => 'Could not load mandi rates.';
+
+  @override
+  String get mandiEmptyTitle => 'No mandi rates available';
+
+  @override
+  String get mandiSimulatedBadge => 'Simulated event';
+
+  @override
+  String get sellAdvisorTitle => 'Sell-Time Advisor';
+
+  @override
+  String get sellTargetPriceLabel => 'Target Price (PKR / mann)';
+
+  @override
+  String get sellTargetDecreaseTooltip => 'Decrease target by 50';
+
+  @override
+  String get sellTargetIncreaseTooltip => 'Increase target by 50';
+
+  @override
+  String get sellCurrentPriceLabel => 'Current Price';
+
+  @override
+  String get sellProgressLabel => 'Current vs Target';
+
+  @override
+  String sellGapBelow(String amount, String pct) {
+    return '$amount below target ($pct%)';
+  }
+
+  @override
+  String sellGapMetOrAbove(String amount) {
+    return 'Target reached (+$amount)';
+  }
+
+  @override
+  String get sellDecisionSellNow => 'SELL NOW';
+
+  @override
+  String get sellDecisionHold => 'HOLD';
+
+  @override
+  String get sellDecisionNoConclusion => 'NO CONCLUSION';
+
+  @override
+  String get sellReasonInsufficientData =>
+      'Not enough daily price history (need at least 7 days) to decide.';
+
+  @override
+  String get sellReasonInvalidInput =>
+      'Enter a valid positive target price and check market data.';
+
+  @override
+  String get sellReasonTargetReached =>
+      'Today\'s mandi rate has reached or passed your target price.';
+
+  @override
+  String get sellReasonNearTargetAndFalling =>
+      'Price is very close to your target (97%+) and trending down — selling now locks in value.';
+
+  @override
+  String sellReasonBelowTarget(String amount) {
+    return 'Current mandi price is still $amount below your target.';
+  }
+
+  @override
+  String get sellReasonApproachingTarget =>
+      'Price is within 5% of your target and moving upward.';
+
+  @override
+  String sellReasonTrendRising(String slope) {
+    return '7-day price trend is rising ($slope% / day).';
+  }
+
+  @override
+  String sellReasonTrendFlat(String slope) {
+    return '7-day price trend is steady ($slope% / day).';
+  }
+
+  @override
+  String sellReasonTrendFalling(String slope) {
+    return '7-day price trend is falling ($slope% / day).';
+  }
+
+  @override
+  String sellNearestMandiLine(String market, String distance) {
+    return 'Nearest mandi: $market ($distance)';
+  }
+
+  @override
+  String sellBetterPriceNearby(String market, String delta, String distance) {
+    return 'Better price in $market (+$delta, $distance)';
+  }
+
+  @override
+  String get sellSaveAlertCta => 'Save Price Alert';
+
+  @override
+  String sellAlertSavedSnack(String crop, String city) {
+    return 'Price alert saved for $crop in $city';
+  }
+
+  @override
+  String get sellAlertErrorPositive =>
+      'Enter a positive whole number target price';
+
+  @override
+  String sellAlertErrorOutOfRange(String min, String max) {
+    return 'Target must be between $min and $max (50%–200% of current price)';
+  }
+
+  @override
+  String get sellAlertErrorMaxActive =>
+      'Maximum 10 active alerts allowed. Cancel or delete one first.';
+
+  @override
+  String get sellMyAlertsTitle => 'My Alerts';
+
+  @override
+  String get sellNoAlertsYet => 'No price alerts saved yet';
+
+  @override
+  String get sellAlertStatusActive => 'Active';
+
+  @override
+  String get sellAlertStatusTriggered => 'Triggered';
+
+  @override
+  String get sellAlertStatusCancelled => 'Cancelled';
+
+  @override
+  String sellAlertTriggeredDetail(String price, String time) {
+    return 'Hit $price at $time';
+  }
+
+  @override
+  String get sellAlertCancelTooltip => 'Cancel alert';
+
+  @override
+  String get sellAlertDeleteTooltip => 'Delete alert';
+
+  @override
+  String get sellDemoControlsTitle => 'Demo Controls';
+
+  @override
+  String get sellDemoControlsSubtitle =>
+      'Simulate a market jump to test proactive alerts (cleared on app restart).';
+
+  @override
+  String get sellSimulatePriceHitCta => 'Simulate Price Hit';
+
+  @override
+  String get sellResetSimulationCta => 'Reset Simulation';
+
+  @override
+  String homeTriggeredPriceAlert(String crop, String price, String city) {
+    return '$crop reached $price in $city: Sell now?';
+  }
+
+  @override
+  String get homeAlertViewAction => 'View';
 }

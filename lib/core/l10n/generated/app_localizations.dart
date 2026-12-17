@@ -1358,6 +1358,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View all orders'**
   String get orderViewAll;
+
+  /// No description provided for @mandiDemoStrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo rates: placeholder mandi data for evaluation'**
+  String get mandiDemoStrip;
+
+  /// No description provided for @mandiRatePerMann.
+  ///
+  /// In en, this message translates to:
+  /// **'Rs. {amount} / mann'**
+  String mandiRatePerMann(String amount);
+
+  /// No description provided for @mandiPerMannUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'per 40 kg (mann)'**
+  String get mandiPerMannUnit;
+
+  /// No description provided for @mandiUpdatedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated today'**
+  String get mandiUpdatedToday;
+
+  /// No description provided for @mandiCropLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get mandiCropLabel;
+
+  /// No description provided for @mandiSelectCropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select crop'**
+  String get mandiSelectCropHint;
+
+  /// No description provided for @mandiChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Price Trend'**
+  String get mandiChartTitle;
+
+  /// No description provided for @mandiSevenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'7 Days'**
+  String get mandiSevenDays;
+
+  /// No description provided for @mandiThirtyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'30 Days'**
+  String get mandiThirtyDays;
+
+  /// No description provided for @mandiChartMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get mandiChartMin;
+
+  /// No description provided for @mandiChartMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get mandiChartMax;
+
+  /// No description provided for @mandiChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No price history available'**
+  String get mandiChartEmpty;
+
+  /// No description provided for @mandiNearestMandisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest Mandis'**
+  String get mandiNearestMandisTitle;
+
+  /// No description provided for @mandiAllCropsInCityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All crops in {city}'**
+  String mandiAllCropsInCityTitle(String city);
+
+  /// No description provided for @mandiDistanceZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Your city'**
+  String get mandiDistanceZero;
+
+  /// No description provided for @mandiDistanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String mandiDistanceKm(String km);
+
+  /// No description provided for @mandiOpenAdvisorCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Target Price / Sell Advisor'**
+  String get mandiOpenAdvisorCta;
+
+  /// No description provided for @mandiLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load mandi rates.'**
+  String get mandiLoadError;
+
+  /// No description provided for @mandiEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No mandi rates available'**
+  String get mandiEmptyTitle;
+
+  /// No description provided for @mandiSimulatedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated event'**
+  String get mandiSimulatedBadge;
+
+  /// No description provided for @sellAdvisorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell-Time Advisor'**
+  String get sellAdvisorTitle;
+
+  /// No description provided for @sellTargetPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Price (PKR / mann)'**
+  String get sellTargetPriceLabel;
+
+  /// No description provided for @sellTargetDecreaseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease target by 50'**
+  String get sellTargetDecreaseTooltip;
+
+  /// No description provided for @sellTargetIncreaseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase target by 50'**
+  String get sellTargetIncreaseTooltip;
+
+  /// No description provided for @sellCurrentPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Price'**
+  String get sellCurrentPriceLabel;
+
+  /// No description provided for @sellProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current vs Target'**
+  String get sellProgressLabel;
+
+  /// No description provided for @sellGapBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} below target ({pct}%)'**
+  String sellGapBelow(String amount, String pct);
+
+  /// No description provided for @sellGapMetOrAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Target reached (+{amount})'**
+  String sellGapMetOrAbove(String amount);
+
+  /// No description provided for @sellDecisionSellNow.
+  ///
+  /// In en, this message translates to:
+  /// **'SELL NOW'**
+  String get sellDecisionSellNow;
+
+  /// No description provided for @sellDecisionHold.
+  ///
+  /// In en, this message translates to:
+  /// **'HOLD'**
+  String get sellDecisionHold;
+
+  /// No description provided for @sellDecisionNoConclusion.
+  ///
+  /// In en, this message translates to:
+  /// **'NO CONCLUSION'**
+  String get sellDecisionNoConclusion;
+
+  /// No description provided for @sellReasonInsufficientData.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough daily price history (need at least 7 days) to decide.'**
+  String get sellReasonInsufficientData;
+
+  /// No description provided for @sellReasonInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid positive target price and check market data.'**
+  String get sellReasonInvalidInput;
+
+  /// No description provided for @sellReasonTargetReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s mandi rate has reached or passed your target price.'**
+  String get sellReasonTargetReached;
+
+  /// No description provided for @sellReasonNearTargetAndFalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Price is very close to your target (97%+) and trending down — selling now locks in value.'**
+  String get sellReasonNearTargetAndFalling;
+
+  /// No description provided for @sellReasonBelowTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Current mandi price is still {amount} below your target.'**
+  String sellReasonBelowTarget(String amount);
+
+  /// No description provided for @sellReasonApproachingTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Price is within 5% of your target and moving upward.'**
+  String get sellReasonApproachingTarget;
+
+  /// No description provided for @sellReasonTrendRising.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day price trend is rising ({slope}% / day).'**
+  String sellReasonTrendRising(String slope);
+
+  /// No description provided for @sellReasonTrendFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day price trend is steady ({slope}% / day).'**
+  String sellReasonTrendFlat(String slope);
+
+  /// No description provided for @sellReasonTrendFalling.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day price trend is falling ({slope}% / day).'**
+  String sellReasonTrendFalling(String slope);
+
+  /// No description provided for @sellNearestMandiLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest mandi: {market} ({distance})'**
+  String sellNearestMandiLine(String market, String distance);
+
+  /// No description provided for @sellBetterPriceNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Better price in {market} (+{delta}, {distance})'**
+  String sellBetterPriceNearby(String market, String delta, String distance);
+
+  /// No description provided for @sellSaveAlertCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Price Alert'**
+  String get sellSaveAlertCta;
+
+  /// No description provided for @sellAlertSavedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Price alert saved for {crop} in {city}'**
+  String sellAlertSavedSnack(String crop, String city);
+
+  /// No description provided for @sellAlertErrorPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive whole number target price'**
+  String get sellAlertErrorPositive;
+
+  /// No description provided for @sellAlertErrorOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Target must be between {min} and {max} (50%–200% of current price)'**
+  String sellAlertErrorOutOfRange(String min, String max);
+
+  /// No description provided for @sellAlertErrorMaxActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 10 active alerts allowed. Cancel or delete one first.'**
+  String get sellAlertErrorMaxActive;
+
+  /// No description provided for @sellMyAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Alerts'**
+  String get sellMyAlertsTitle;
+
+  /// No description provided for @sellNoAlertsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No price alerts saved yet'**
+  String get sellNoAlertsYet;
+
+  /// No description provided for @sellAlertStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get sellAlertStatusActive;
+
+  /// No description provided for @sellAlertStatusTriggered.
+  ///
+  /// In en, this message translates to:
+  /// **'Triggered'**
+  String get sellAlertStatusTriggered;
+
+  /// No description provided for @sellAlertStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get sellAlertStatusCancelled;
+
+  /// No description provided for @sellAlertTriggeredDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit {price} at {time}'**
+  String sellAlertTriggeredDetail(String price, String time);
+
+  /// No description provided for @sellAlertCancelTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel alert'**
+  String get sellAlertCancelTooltip;
+
+  /// No description provided for @sellAlertDeleteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete alert'**
+  String get sellAlertDeleteTooltip;
+
+  /// No description provided for @sellDemoControlsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Controls'**
+  String get sellDemoControlsTitle;
+
+  /// No description provided for @sellDemoControlsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate a market jump to test proactive alerts (cleared on app restart).'**
+  String get sellDemoControlsSubtitle;
+
+  /// No description provided for @sellSimulatePriceHitCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate Price Hit'**
+  String get sellSimulatePriceHitCta;
+
+  /// No description provided for @sellResetSimulationCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Simulation'**
+  String get sellResetSimulationCta;
+
+  /// No description provided for @homeTriggeredPriceAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} reached {price} in {city}: Sell now?'**
+  String homeTriggeredPriceAlert(String crop, String price, String city);
+
+  /// No description provided for @homeAlertViewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get homeAlertViewAction;
 }
 
 class _AppLocalizationsDelegate

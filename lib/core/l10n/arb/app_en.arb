@@ -327,5 +327,198 @@
   },
   "orderNotFound": "Order not found",
   "orderSimulatedStepTag": "Simulated step (demo)",
-  "orderViewAll": "View all orders"
+  "orderViewAll": "View all orders",
+  "mandiDemoStrip": "Demo rates: placeholder mandi data for evaluation",
+  "mandiRatePerMann": "Rs. {amount} / mann",
+  "@mandiRatePerMann": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiPerMannUnit": "per 40 kg (mann)",
+  "mandiUpdatedToday": "Updated today",
+  "mandiCropLabel": "Crop",
+  "mandiSelectCropHint": "Select crop",
+  "mandiChartTitle": "Price Trend",
+  "mandiSevenDays": "7 Days",
+  "mandiThirtyDays": "30 Days",
+  "mandiChartMin": "Min",
+  "mandiChartMax": "Max",
+  "mandiChartEmpty": "No price history available",
+  "mandiNearestMandisTitle": "Nearest Mandis",
+  "mandiAllCropsInCityTitle": "All crops in {city}",
+  "@mandiAllCropsInCityTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiDistanceZero": "Your city",
+  "mandiDistanceKm": "{km} km away",
+  "@mandiDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiOpenAdvisorCta": "Set Target Price / Sell Advisor",
+  "mandiLoadError": "Could not load mandi rates.",
+  "mandiEmptyTitle": "No mandi rates available",
+  "mandiSimulatedBadge": "Simulated event",
+  "sellAdvisorTitle": "Sell-Time Advisor",
+  "sellTargetPriceLabel": "Target Price (PKR / mann)",
+  "sellTargetDecreaseTooltip": "Decrease target by 50",
+  "sellTargetIncreaseTooltip": "Increase target by 50",
+  "sellCurrentPriceLabel": "Current Price",
+  "sellProgressLabel": "Current vs Target",
+  "sellGapBelow": "{amount} below target ({pct}%)",
+  "@sellGapBelow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "sellGapMetOrAbove": "Target reached (+{amount})",
+  "@sellGapMetOrAbove": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sellDecisionSellNow": "SELL NOW",
+  "sellDecisionHold": "HOLD",
+  "sellDecisionNoConclusion": "NO CONCLUSION",
+  "sellReasonInsufficientData": "Not enough daily price history (need at least 7 days) to decide.",
+  "sellReasonInvalidInput": "Enter a valid positive target price and check market data.",
+  "sellReasonTargetReached": "Today's mandi rate has reached or passed your target price.",
+  "sellReasonNearTargetAndFalling": "Price is very close to your target (97%+) and trending down — selling now locks in value.",
+  "sellReasonBelowTarget": "Current mandi price is still {amount} below your target.",
+  "@sellReasonBelowTarget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sellReasonApproachingTarget": "Price is within 5% of your target and moving upward.",
+  "sellReasonTrendRising": "7-day price trend is rising ({slope}% / day).",
+  "@sellReasonTrendRising": {
+    "placeholders": {
+      "slope": {
+        "type": "String"
+      }
+    }
+  },
+  "sellReasonTrendFlat": "7-day price trend is steady ({slope}% / day).",
+  "@sellReasonTrendFlat": {
+    "placeholders": {
+      "slope": {
+        "type": "String"
+      }
+    }
+  },
+  "sellReasonTrendFalling": "7-day price trend is falling ({slope}% / day).",
+  "@sellReasonTrendFalling": {
+    "placeholders": {
+      "slope": {
+        "type": "String"
+      }
+    }
+  },
+  "sellNearestMandiLine": "Nearest mandi: {market} ({distance})",
+  "@sellNearestMandiLine": {
+    "placeholders": {
+      "market": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "sellBetterPriceNearby": "Better price in {market} (+{delta}, {distance})",
+  "@sellBetterPriceNearby": {
+    "placeholders": {
+      "market": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "sellSaveAlertCta": "Save Price Alert",
+  "sellAlertSavedSnack": "Price alert saved for {crop} in {city}",
+  "@sellAlertSavedSnack": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "sellAlertErrorPositive": "Enter a positive whole number target price",
+  "sellAlertErrorOutOfRange": "Target must be between {min} and {max} (50%–200% of current price)",
+  "@sellAlertErrorOutOfRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "sellAlertErrorMaxActive": "Maximum 10 active alerts allowed. Cancel or delete one first.",
+  "sellMyAlertsTitle": "My Alerts",
+  "sellNoAlertsYet": "No price alerts saved yet",
+  "sellAlertStatusActive": "Active",
+  "sellAlertStatusTriggered": "Triggered",
+  "sellAlertStatusCancelled": "Cancelled",
+  "sellAlertTriggeredDetail": "Hit {price} at {time}",
+  "@sellAlertTriggeredDetail": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sellAlertCancelTooltip": "Cancel alert",
+  "sellAlertDeleteTooltip": "Delete alert",
+  "sellDemoControlsTitle": "Demo Controls",
+  "sellDemoControlsSubtitle": "Simulate a market jump to test proactive alerts (cleared on app restart).",
+  "sellSimulatePriceHitCta": "Simulate Price Hit",
+  "sellResetSimulationCta": "Reset Simulation",
+  "homeTriggeredPriceAlert": "{crop} reached {price} in {city}: Sell now?",
+  "@homeTriggeredPriceAlert": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAlertViewAction": "View"
 }

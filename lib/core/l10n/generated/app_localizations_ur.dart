@@ -687,6 +687,227 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get orderViewAll => 'تمام آرڈرز دیکھیں';
+
+  @override
+  String get mandiDemoStrip =>
+      'ڈیمو ریٹس: یہ آزمائشی منڈی ڈیٹا ہے، حقیقی منڈی ریٹس نہیں';
+
+  @override
+  String mandiRatePerMann(String amount) {
+    return 'Rs. $amount / من';
+  }
+
+  @override
+  String get mandiPerMannUnit => 'فی 40 کلوگرام (من)';
+
+  @override
+  String get mandiUpdatedToday => 'آج اپڈیٹ ہوا';
+
+  @override
+  String get mandiCropLabel => 'فصل';
+
+  @override
+  String get mandiSelectCropHint => 'فصل منتخب کریں';
+
+  @override
+  String get mandiChartTitle => 'قیمت کا رجحان';
+
+  @override
+  String get mandiSevenDays => '7 دن';
+
+  @override
+  String get mandiThirtyDays => '30 دن';
+
+  @override
+  String get mandiChartMin => 'کم از کم';
+
+  @override
+  String get mandiChartMax => 'زیادہ سے زیادہ';
+
+  @override
+  String get mandiChartEmpty => 'قیمت کی تاریخ دستیاب نہیں';
+
+  @override
+  String get mandiNearestMandisTitle => 'قریبی منڈیاں';
+
+  @override
+  String mandiAllCropsInCityTitle(String city) {
+    return '$city میں تمام فصلیں';
+  }
+
+  @override
+  String get mandiDistanceZero => 'آپ کا شہر';
+
+  @override
+  String mandiDistanceKm(String km) {
+    return '$km کلومیٹر دور';
+  }
+
+  @override
+  String get mandiOpenAdvisorCta => 'ہدف کی قیمت / فروخت مشورہ';
+
+  @override
+  String get mandiLoadError => 'منڈی ریٹس لوڈ نہیں ہو سکے۔';
+
+  @override
+  String get mandiEmptyTitle => 'منڈی ریٹس دستیاب نہیں';
+
+  @override
+  String get mandiSimulatedBadge => 'فرضی ایونٹ (ڈیمو)';
+
+  @override
+  String get sellAdvisorTitle => 'فروخت کا بہترین وقت';
+
+  @override
+  String get sellTargetPriceLabel => 'ہدف کی قیمت (روپے / من)';
+
+  @override
+  String get sellTargetDecreaseTooltip => 'ہدف 50 کم کریں';
+
+  @override
+  String get sellTargetIncreaseTooltip => 'ہدف 50 بڑھائیں';
+
+  @override
+  String get sellCurrentPriceLabel => 'موجودہ قیمت';
+
+  @override
+  String get sellProgressLabel => 'موجودہ بمقابلہ ہدف';
+
+  @override
+  String sellGapBelow(String amount, String pct) {
+    return 'ہدف سے $amount کم ($pct%)';
+  }
+
+  @override
+  String sellGapMetOrAbove(String amount) {
+    return 'ہدف پورا ہو گیا (+$amount)';
+  }
+
+  @override
+  String get sellDecisionSellNow => 'ابھی بیچیں';
+
+  @override
+  String get sellDecisionHold => 'انتظار کریں';
+
+  @override
+  String get sellDecisionNoConclusion => 'کوئی حتمی نتیجہ نہیں';
+
+  @override
+  String get sellReasonInsufficientData =>
+      'فیصلے کے لیے کم از کم 7 دن کی قیمتوں کا ریکارڈ درکار ہے۔';
+
+  @override
+  String get sellReasonInvalidInput =>
+      'درست مثبت ہدف قیمت درج کریں اور منڈی ڈیٹا چیک کریں۔';
+
+  @override
+  String get sellReasonTargetReached =>
+      'آج کا منڈی ریٹ آپ کی ہدف قیمت تک پہنچ گیا یا اس سے بڑھ گیا ہے۔';
+
+  @override
+  String get sellReasonNearTargetAndFalling =>
+      'قیمت ہدف کے بالکل قریب (97%+) ہے اور نیچے آ رہی ہے — ابھی بیچنا بہتر ہے۔';
+
+  @override
+  String sellReasonBelowTarget(String amount) {
+    return 'موجودہ منڈی ریٹ ابھی آپ کے ہدف سے $amount کم ہے۔';
+  }
+
+  @override
+  String get sellReasonApproachingTarget =>
+      'قیمت آپ کے ہدف کے 5% کے اندر ہے اور اوپر جا رہی ہے۔';
+
+  @override
+  String sellReasonTrendRising(String slope) {
+    return '7 دن کا رجحان اوپر کی طرف ہے ($slope% / دن)۔';
+  }
+
+  @override
+  String sellReasonTrendFlat(String slope) {
+    return '7 دن کا رجحان مستحکم ہے ($slope% / دن)۔';
+  }
+
+  @override
+  String sellReasonTrendFalling(String slope) {
+    return '7 دن کا رجحان نیچے کی طرف ہے ($slope% / دن)۔';
+  }
+
+  @override
+  String sellNearestMandiLine(String market, String distance) {
+    return 'قریبی منڈی: $market ($distance)';
+  }
+
+  @override
+  String sellBetterPriceNearby(String market, String delta, String distance) {
+    return '$market میں بہتر ریٹ دستیاب ہے (+$delta، $distance)';
+  }
+
+  @override
+  String get sellSaveAlertCta => 'قیمت الرٹ محفوظ کریں';
+
+  @override
+  String sellAlertSavedSnack(String crop, String city) {
+    return '$city میں $crop کا الرٹ محفوظ ہو گیا';
+  }
+
+  @override
+  String get sellAlertErrorPositive => 'صفر سے زیادہ پوری رقم درج کریں';
+
+  @override
+  String sellAlertErrorOutOfRange(String min, String max) {
+    return 'ہدف $min سے $max کے درمیان ہونا چاہیے (موجودہ قیمت کا 50% سے 200%)';
+  }
+
+  @override
+  String get sellAlertErrorMaxActive =>
+      'زیادہ سے زیادہ 10 فعال الرٹس کی اجازت ہے۔ پہلے کوئی پرانا الرٹ ختم کریں۔';
+
+  @override
+  String get sellMyAlertsTitle => 'میرے الرٹس';
+
+  @override
+  String get sellNoAlertsYet => 'ابھی کوئی قیمت الرٹ موجود نہیں';
+
+  @override
+  String get sellAlertStatusActive => 'فعال';
+
+  @override
+  String get sellAlertStatusTriggered => 'ہدف پورا';
+
+  @override
+  String get sellAlertStatusCancelled => 'منسوخ';
+
+  @override
+  String sellAlertTriggeredDetail(String price, String time) {
+    return '$time پر $price تک پہنچا';
+  }
+
+  @override
+  String get sellAlertCancelTooltip => 'الرٹ منسوخ کریں';
+
+  @override
+  String get sellAlertDeleteTooltip => 'الرٹ حذف کریں';
+
+  @override
+  String get sellDemoControlsTitle => 'ڈیمو کنٹرولز';
+
+  @override
+  String get sellDemoControlsSubtitle =>
+      'الرت جانچنے کے لیے منڈی میں فرضی اضافہ دکھائیں (ایپ دوبارہ چلانے پر ختم ہو جائے گا)۔';
+
+  @override
+  String get sellSimulatePriceHitCta => 'قیمت ہدف تک پہنچائیں (ڈیمو)';
+
+  @override
+  String get sellResetSimulationCta => 'ڈیمو ری سیٹ کریں';
+
+  @override
+  String homeTriggeredPriceAlert(String crop, String price, String city) {
+    return '$city میں $crop کی قیمت $price تک پہنچ گئی: ابھی بیچیں؟';
+  }
+
+  @override
+  String get homeAlertViewAction => 'دیکھیں';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -1374,4 +1595,225 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get orderViewAll => 'Tamam Orders Dekhein';
+
+  @override
+  String get mandiDemoStrip =>
+      'Demo rates: yeh aazmaishi mandi data hai, asal mandi rates nahi';
+
+  @override
+  String mandiRatePerMann(String amount) {
+    return 'Rs. $amount / mann';
+  }
+
+  @override
+  String get mandiPerMannUnit => 'fi 40 kg (mann)';
+
+  @override
+  String get mandiUpdatedToday => 'Aaj update hua';
+
+  @override
+  String get mandiCropLabel => 'Fasal';
+
+  @override
+  String get mandiSelectCropHint => 'Fasal muntakhib karein';
+
+  @override
+  String get mandiChartTitle => 'Qeemat ka Rujhan';
+
+  @override
+  String get mandiSevenDays => '7 Din';
+
+  @override
+  String get mandiThirtyDays => '30 Din';
+
+  @override
+  String get mandiChartMin => 'Kam az kam';
+
+  @override
+  String get mandiChartMax => 'Zyada se zyada';
+
+  @override
+  String get mandiChartEmpty => 'Qeemat ki tareekh dastiyab nahi';
+
+  @override
+  String get mandiNearestMandisTitle => 'Qareebi Mandiyan';
+
+  @override
+  String mandiAllCropsInCityTitle(String city) {
+    return '$city mein tamam faslein';
+  }
+
+  @override
+  String get mandiDistanceZero => 'Aap ka shehar';
+
+  @override
+  String mandiDistanceKm(String km) {
+    return '$km km door';
+  }
+
+  @override
+  String get mandiOpenAdvisorCta => 'Hadaf ki Qeemat / Farokht Mashwara';
+
+  @override
+  String get mandiLoadError => 'Mandi rates load nahi ho sake.';
+
+  @override
+  String get mandiEmptyTitle => 'Mandi rates dastiyab nahi';
+
+  @override
+  String get mandiSimulatedBadge => 'Simulated event';
+
+  @override
+  String get sellAdvisorTitle => 'Farokht ka Mashwara';
+
+  @override
+  String get sellTargetPriceLabel => 'Hadaf ki Qeemat (Rs. / mann)';
+
+  @override
+  String get sellTargetDecreaseTooltip => 'Hadaf 50 kam karein';
+
+  @override
+  String get sellTargetIncreaseTooltip => 'Hadaf 50 barhayein';
+
+  @override
+  String get sellCurrentPriceLabel => 'Maujooda Qeemat';
+
+  @override
+  String get sellProgressLabel => 'Maujooda banam Hadaf';
+
+  @override
+  String sellGapBelow(String amount, String pct) {
+    return 'Hadaf se $amount kam ($pct%)';
+  }
+
+  @override
+  String sellGapMetOrAbove(String amount) {
+    return 'Hadaf poora ho gaya (+$amount)';
+  }
+
+  @override
+  String get sellDecisionSellNow => 'ABHI BECHEIN';
+
+  @override
+  String get sellDecisionHold => 'INTEZAAR KAREIN';
+
+  @override
+  String get sellDecisionNoConclusion => 'Koi Hatmi Faisla Nahi';
+
+  @override
+  String get sellReasonInsufficientData =>
+      'Faisle ke liye kam az kam 7 din ka qeemat record zaroori hai.';
+
+  @override
+  String get sellReasonInvalidInput =>
+      'Durust target qeemat darj karein aur mandi data check karein.';
+
+  @override
+  String get sellReasonTargetReached =>
+      'Aaj ka mandi rate aap ke hadaf tak pahunch gaya ya us se barh gaya hai.';
+
+  @override
+  String get sellReasonNearTargetAndFalling =>
+      'Qeemat hadaf ke bilkul qareeb (97%+) hai aur gir rahi hai — abhi bechna behtar hai.';
+
+  @override
+  String sellReasonBelowTarget(String amount) {
+    return 'Maujooda mandi rate abhi aap ke hadaf se $amount kam hai.';
+  }
+
+  @override
+  String get sellReasonApproachingTarget =>
+      'Qeemat aap ke hadaf ke 5% ke andar hai aur oopar ja rahi hai.';
+
+  @override
+  String sellReasonTrendRising(String slope) {
+    return '7 din ka rujhan oopar ki taraf hai ($slope% / din).';
+  }
+
+  @override
+  String sellReasonTrendFlat(String slope) {
+    return '7 din ka rujhan mustahkam hai ($slope% / din).';
+  }
+
+  @override
+  String sellReasonTrendFalling(String slope) {
+    return '7 din ka rujhan neeche ki taraf hai ($slope% / din).';
+  }
+
+  @override
+  String sellNearestMandiLine(String market, String distance) {
+    return 'Qareebi mandi: $market ($distance)';
+  }
+
+  @override
+  String sellBetterPriceNearby(String market, String delta, String distance) {
+    return '$market mein behtar rate hai (+$delta, $distance)';
+  }
+
+  @override
+  String get sellSaveAlertCta => 'Qeemat Alert Mehfooz Karein';
+
+  @override
+  String sellAlertSavedSnack(String crop, String city) {
+    return '$city mein $crop ka alert save ho gaya';
+  }
+
+  @override
+  String get sellAlertErrorPositive => 'Sifar se zyada sahi raqam likhein';
+
+  @override
+  String sellAlertErrorOutOfRange(String min, String max) {
+    return 'Hadaf $min se $max ke darmiyan hona chahiye (50%–200%)';
+  }
+
+  @override
+  String get sellAlertErrorMaxActive =>
+      'Zyada se zyada 10 active alerts ho sakte hain. Pehle koi purana hatayein.';
+
+  @override
+  String get sellMyAlertsTitle => 'Mere Alerts';
+
+  @override
+  String get sellNoAlertsYet => 'Abhi koi qeemat alert save nahi';
+
+  @override
+  String get sellAlertStatusActive => 'Active';
+
+  @override
+  String get sellAlertStatusTriggered => 'Triggered';
+
+  @override
+  String get sellAlertStatusCancelled => 'Mansookh';
+
+  @override
+  String sellAlertTriggeredDetail(String price, String time) {
+    return '$time par $price tak pahuncha';
+  }
+
+  @override
+  String get sellAlertCancelTooltip => 'Alert mansookh karein';
+
+  @override
+  String get sellAlertDeleteTooltip => 'Alert delete karein';
+
+  @override
+  String get sellDemoControlsTitle => 'Demo Controls';
+
+  @override
+  String get sellDemoControlsSubtitle =>
+      'Alert test karne ke liye mandi mein farzi izafa dikhayein (restart par khatam ho jayega).';
+
+  @override
+  String get sellSimulatePriceHitCta => 'Simulate Price Hit (Demo)';
+
+  @override
+  String get sellResetSimulationCta => 'Simulation Reset Karein';
+
+  @override
+  String homeTriggeredPriceAlert(String crop, String price, String city) {
+    return '$city mein $crop ki qeemat $price tak pahunch gayi: Abhi bechein?';
+  }
+
+  @override
+  String get homeAlertViewAction => 'Dekhein';
 }
