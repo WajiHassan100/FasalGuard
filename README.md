@@ -14,7 +14,7 @@ An Android-first Flutter MVP built for smallholder farmers in Pakistan. FasalGua
 
 - **Framework:** Flutter (`3.47.3`) & Dart (`3.13.x`), Android target (`com.fasalguard.app`), Material 3
 - **State & Navigation:** `flutter_riverpod`, `go_router`
-- **Backend / Auth (M0–M1):** `firebase_core`, `firebase_auth` (anonymous startup sign-in); mocked local phone OTP login (`123456`, no SMS sent)
+- **Backend / Auth & AI (M0–M1, M7):** `firebase_core`, `firebase_auth` (anonymous startup sign-in), `firebase_ai` (`gemini-3.8-flash` tool-calling agent via Firebase AI Logic with no hardcoded keys); mocked local phone OTP login (`123456`, no SMS sent)
 - **Networking & Weather (M3):** `http` calling Open-Meteo `/v1/forecast` (`Asia/Karachi`, no API key/secrets) with 6-hour `SharedPreferences` offline fallback cache
 - **Localization & Persistence:** `flutter_localizations`, `intl`, `shared_preferences` (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR)
 - **Bundled Fonts:** Offline `NotoSans` (Latin) and `NotoNaskhArabic` (Urdu) in `assets/fonts/`
@@ -40,7 +40,7 @@ lib/
     services/     Firebase startup and mock latency helpers
     theme/        Material 3 theme, colors, and spacing tokens
   shared/
-    widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, StatusBanner, EmptyStateCard, ErrorStateCard, PriceLineChart, FasalAppBar, AppShellScaffold, ComingSoonTabScreen
+    widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, StatusBanner, EmptyStateCard, ErrorStateCard, PriceLineChart, AgentActivityTimeline, FasalAppBar, AppShellScaffold, ComingSoonTabScreen
   features/
     onboarding/   Splash, language selection, and onboarding state machine
     auth/         Mock phone login, 6-box OTP input, and local session storage
@@ -53,7 +53,8 @@ lib/
     mandi/        Deterministic demo mandi rates, nearest grain markets (Haversine), PriceTrend, rule-based SellAdvisor, PriceAlerts + evaluator, DemoEventController, Screens 10–11
     weather/      Open-Meteo live forecast, WMO mapping, 6h cache, rule-based SprayAdvisor, DemoWeatherController & effective forecast
     scheduler/    SprayTask persistence, DosagePlanner, SpraySchedulerService (auto-reschedule), 20-entry event log, Screen 8
-    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, crops, rain + price + reschedule alerts, quick actions, and debug /debug/data
+    agent/        AgentModel interface, FirebaseGeminiModel (firebase_ai), 10 tools + safety registry, AgentRunner loop, NumberGuard, SystemInstructionBuilder, AgentSessionNotifier, debug /debug/agent console
+    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, crops, rain + price + reschedule alerts, quick actions, and debug /debug/data & /debug/agent
 ```
 
 ## How to Run Locally
@@ -83,7 +84,7 @@ lib/
 - [x] **R1 — Visual Restyle:** Restyled Material 3 design system (`#1B5E3A` Emerald, `#E5981A` Harvest Gold, `#7A431D` Soil Brown, `#D9383A` Coral Warning, `#E8F5E9` Mint), shared `FasalAppBar`, `StatusBanner`, `SecondaryButton`, and `EmptyStateCard`/`ErrorStateCard`, restyled screens M0–M4 aligned with approved mockups, and 3-language `1.3x` text-scale smoke tests.
 - [x] **M5 — Mandi & Sell Advisor:** Demo mandi markets (`mandi_markets.json`), Haversine nearest-mandi lookup, `PriceLineChart` (`CustomPaint` 7d/30d + scrub), deterministic `PriceTrend` & rule-based `SellAdvisor` (`SELL NOW` / `HOLD` / `NO CONCLUSION`), persisted `PriceAlert`s + `PriceAlertEvaluator`, in-memory `Simulate Price Hit` demo controls, triggered price alerts on Home, Screens 10–11, and 17 new unit/widget tests.
 - [x] **M6 — Smart Spray Scheduler:** `SprayTask` persistence, `DosagePlanner` farm-size calculator, rule-based `SpraySchedulerService` (auto-reschedule on AVOID, 3-move cap, idempotency), 20-entry `RescheduleEvent` log, `DemoWeatherController` & `effectiveWeatherForecastProvider`, Screen 8 week calendar & bottom sheets (`/scheduler`), Home reschedule alerts, and 10 new unit/widget tests.
-- **M7 — Agent Core:** Gemini tool-calling orchestration via Firebase AI Logic.
+- [x] **M7 — Agent Core:** Gemini tool-calling agent via Firebase AI Logic (`firebase_ai`, `gemini-3.8-flash`), `AgentModel` / `FirebaseGeminiModel` with thought-signature preservation, 10 strictly validated read & side-effect tools (zero order/payment tools), `AgentRunner` loop (`maxToolRounds = 6`, timeouts, loop breaker, retries, cancellation, multimodal ready), `NumberGuard` grounding check, `SystemInstructionBuilder`, `AgentSessionNotifier`, shared `AgentActivityTimeline` widget, debug-only `/debug/agent` console, and 24 new unit/widget tests.
 - **M8 — Crop Doctor:** Camera/upload diagnosis and tool execution log (screens 6–7).
 - **M9 — Voice Assistant:** Urdu voice-first conversational hub (screen 9).
 - **M10 — Proactive Alerts & Demo Triggers:** Rain and price-hit simulation controls.
