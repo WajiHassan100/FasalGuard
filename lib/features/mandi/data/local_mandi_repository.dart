@@ -4,6 +4,7 @@ import '../../../core/data/demo_data_policy.dart';
 import '../../../core/services/mock_latency.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../domain/demo_event_controller.dart';
+import '../domain/mandi_market.dart';
 import '../domain/mandi_price_generator.dart';
 import '../domain/mandi_rate.dart';
 import '../domain/mandi_repository.dart';
@@ -20,11 +21,13 @@ class LocalMandiRepository implements MandiRepository {
   }) : _readDemoEvents = readDemoEvents ?? _emptyEvents;
 
   static const String assetPath = 'assets/data/mandi_seed.json';
+  static const String marketsAssetPath = 'assets/data/mandi_markets.json';
 
   final AssetJsonLoader loader;
   final Duration? latencyOverride;
   final DemoEventStateReader _readDemoEvents;
   Map<String, MandiSeedItem>? _cache;
+  List<MandiMarket>? _marketsCache;
 
   static DemoEventState _emptyEvents() => const DemoEventState();
 
@@ -66,14 +69,96 @@ class LocalMandiRepository implements MandiRepository {
     return seed;
   }
 
-  void _requireCity(String cityId) {
-    if (PakistanCities.findById(cityId) == null) {
+  PakistanCity _requireCity(String cityId) {
+    final city = PakistanCities.findById(cityId);
+    if (city == null) {
       throw DataUnavailable(
         'Unknown city id for mandi rates: $cityId',
         entity: 'mandi',
         id: cityId,
       );
     }
+    return city;
+  }
+
+  Future<List<MandiMarket>> _loadMarketsCached() async {
+    if (_marketsCache != null) return _marketsCache!;
+
+    final root = await loader.loadObject(marketsAssetPath);
+    final rawItems = DemoDataPolicy.extractItems(
+      root,
+      assetName: marketsAssetPath,
+    );
+
+    final seenIds = <String>{};
+    final seenCities = <String>{};
+    final markets = <MandiMarket>[];
+
+    for (final json in rawItems) {
+      final market = MandiMarket.fromJson(json);
+      if (!seenIds.add(market.id)) {
+        throw DataUnavailable(
+          'Duplicate mandi market id: ${market.id}',
+          entity: 'mandi_market',
+          id: market.id,
+        );
+      }
+      if (PakistanCities.findById(market.cityId) == null) {
+        throw DataUnavailable(
+          'Mandi market ${market.id} references unknown cityId: ${market.cityId}',
+          entity: 'mandi_market',
+          id: market.id,
+        );
+      }
+      if (!seenCities.add(market.cityId)) {
+        throw DataUnavailable(
+          'Duplicate mandi market for city: ${market.cityId}',
+          entity: 'mandi_market',
+          id: market.id,
+        );
+      }
+      markets.add(market);
+    }
+
+    _marketsCache = List<MandiMarket>.unmodifiable(markets);
+    return _marketsCache!;
+  }
+
+  Future<List<NearestMandiMarket>> _computeNearestMarkets(
+    String cityId, {
+    required int limit,
+  }) async {
+    final origin = _requireCity(cityId);
+    if (limit <= 0) return const [];
+
+    final markets = await _loadMarketsCached();
+    final entries = <NearestMandiMarket>[];
+    for (final market in markets) {
+      final targetCity = _requireCity(market.cityId);
+      final distance = market.cityId == origin.id
+          ? 0.0
+          : haversineKm(
+              origin.latitude,
+              origin.longitude,
+              targetCity.latitude,
+              targetCity.longitude,
+            );
+      entries.add(NearestMandiMarket(market: market, distanceKm: distance));
+    }
+
+    entries.sort((a, b) {
+      if (a.market.cityId == origin.id && b.market.cityId != origin.id) {
+        return -1;
+      }
+      if (b.market.cityId == origin.id && a.market.cityId != origin.id) {
+        return 1;
+      }
+      final cmp = a.distanceKm.compareTo(b.distanceKm);
+      if (cmp != 0) return cmp;
+      return a.market.id.compareTo(b.market.id);
+    });
+
+    return List<NearestMandiMarket>.unmodifiable(entries.take(limit));
   }
 
   @override
@@ -200,5 +285,67 @@ class LocalMandiRepository implements MandiRepository {
       points: List<MandiHistoryPoint>.unmodifiable(points),
       isDemo: true,
     );
+  }
+
+  @override
+  Future<List<MandiMarket>> getMarkets() async {
+    await MockLatency.simulate(
+      minMs: DemoDataPolicy.repositoryLatencyMinMs,
+      maxMs: DemoDataPolicy.repositoryLatencyMaxMs,
+      overrideDuration: latencyOverride,
+    );
+    return _loadMarketsCached();
+  }
+
+  @override
+  Future<List<NearestMandiMarket>> getNearestMarkets(
+    String cityId, {
+    int limit = 4,
+  }) async {
+    await MockLatency.simulate(
+      minMs: DemoDataPolicy.repositoryLatencyMinMs,
+      maxMs: DemoDataPolicy.repositoryLatencyMaxMs,
+      overrideDuration: latencyOverride,
+    );
+    return _computeNearestMarkets(cityId, limit: limit);
+  }
+
+  @override
+  Future<List<MandiMarketRate>> getMarketRates(
+    String cropId,
+    String cityId, {
+    int limit = 4,
+    DateTime? asOf,
+  }) async {
+    await MockLatency.simulate(
+      minMs: DemoDataPolicy.repositoryLatencyMinMs,
+      maxMs: DemoDataPolicy.repositoryLatencyMaxMs,
+      overrideDuration: latencyOverride,
+    );
+
+    final seeds = await _loadCached();
+    final seed = _requireSeed(seeds, cropId);
+    final nearest = await _computeNearestMarkets(cityId, limit: limit);
+    final targetDate = asOf ?? DateTime.now();
+    final demoEvents = _readDemoEvents();
+
+    final results = <MandiMarketRate>[];
+    for (final entry in nearest) {
+      final spike = demoEvents.spikeFor(cropId, entry.market.cityId);
+      final rate = MandiPriceGenerator.generateRate(
+        seed: seed,
+        cityId: entry.market.cityId,
+        date: targetDate,
+        simulatedSpikePrice: spike?.pricePerMaund,
+      );
+      results.add(
+        MandiMarketRate(
+          market: entry.market,
+          rate: rate,
+          distanceKm: entry.distanceKm,
+        ),
+      );
+    }
+    return List<MandiMarketRate>.unmodifiable(results);
   }
 }

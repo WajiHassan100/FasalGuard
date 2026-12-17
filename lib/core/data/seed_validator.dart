@@ -5,6 +5,7 @@ import '../../features/diseases/data/local_treatment_repository.dart';
 import '../../features/diseases/domain/disease.dart';
 import '../../features/diseases/domain/treatment.dart';
 import '../../features/mandi/data/local_mandi_repository.dart';
+import '../../features/mandi/domain/mandi_market.dart';
 import '../../features/mandi/domain/mandi_rate.dart';
 import '../../features/profile/domain/pakistan_cities.dart';
 import '../../features/store/data/local_product_repository.dart';
@@ -21,6 +22,7 @@ class SeedBundle {
     required this.treatments,
     required this.products,
     required this.mandiSeeds,
+    this.mandiMarkets = const [],
   });
 
   final List<Crop> crops;
@@ -28,13 +30,14 @@ class SeedBundle {
   final List<Treatment> treatments;
   final List<Product> products;
   final List<MandiSeedItem> mandiSeeds;
+  final List<MandiMarket> mandiMarkets;
 
   int get cityCount => PakistanCities.all.length;
 }
 
 /// Validates schema, required localizations, and cross-references across all seed assets.
 abstract final class SeedValidator {
-  /// Loads all five bundled seed files through [loader] and validates every invariant.
+  /// Loads all six bundled seed files through [loader] and validates every invariant.
   static Future<SeedBundle> loadAndValidate({
     AssetJsonLoader loader = const RootBundleJsonLoader(),
   }) async {
@@ -49,6 +52,9 @@ abstract final class SeedValidator {
       LocalProductRepository.assetPath,
     );
     final mandiRoot = await loader.loadObject(LocalMandiRepository.assetPath);
+    final mandiMarketsRoot = await loader.loadObject(
+      LocalMandiRepository.marketsAssetPath,
+    );
 
     return validateRawRoots(
       cropsRoot: cropsRoot,
@@ -56,16 +62,18 @@ abstract final class SeedValidator {
       treatmentsRoot: treatmentsRoot,
       productsRoot: productsRoot,
       mandiRoot: mandiRoot,
+      mandiMarketsRoot: mandiMarketsRoot,
     );
   }
 
-  /// Validates already-decoded JSON objects for all five seed files.
+  /// Validates already-decoded JSON objects for bundled seed files.
   static SeedBundle validateRawRoots({
     required Map<String, dynamic> cropsRoot,
     required Map<String, dynamic> diseasesRoot,
     required Map<String, dynamic> treatmentsRoot,
     required Map<String, dynamic> productsRoot,
     required Map<String, dynamic> mandiRoot,
+    Map<String, dynamic>? mandiMarketsRoot,
   }) {
     final crops = _parseCrops(cropsRoot);
     final cropIds = crops.map((c) => c.id).toSet();
@@ -94,6 +102,9 @@ abstract final class SeedValidator {
     }
 
     final mandiSeeds = _parseMandiSeeds(mandiRoot, cropIds);
+    final mandiMarkets = mandiMarketsRoot != null
+        ? _parseMandiMarkets(mandiMarketsRoot)
+        : const <MandiMarket>[];
 
     return SeedBundle(
       crops: List<Crop>.unmodifiable(crops),
@@ -101,6 +112,7 @@ abstract final class SeedValidator {
       treatments: List<Treatment>.unmodifiable(treatments),
       products: List<Product>.unmodifiable(products),
       mandiSeeds: List<MandiSeedItem>.unmodifiable(mandiSeeds),
+      mandiMarkets: List<MandiMarket>.unmodifiable(mandiMarkets),
     );
   }
 
@@ -306,6 +318,53 @@ abstract final class SeedValidator {
         );
       }
       items.add(seed);
+    }
+    return items;
+  }
+
+  static List<MandiMarket> _parseMandiMarkets(Map<String, dynamic> root) {
+    final raw = DemoDataPolicy.extractItems(
+      root,
+      assetName: LocalMandiRepository.marketsAssetPath,
+    );
+    final seenIds = <String>{};
+    final seenCities = <String>{};
+    final items = <MandiMarket>[];
+
+    for (final json in raw) {
+      final market = MandiMarket.fromJson(json);
+      if (!seenIds.add(market.id)) {
+        throw DataUnavailable(
+          'Duplicate mandi market id: ${market.id}',
+          entity: 'mandi_market',
+          id: market.id,
+        );
+      }
+      if (PakistanCities.findById(market.cityId) == null) {
+        throw DataUnavailable(
+          'Mandi market ${market.id} references unknown cityId: ${market.cityId}',
+          entity: 'mandi_market',
+          id: market.id,
+        );
+      }
+      if (!seenCities.add(market.cityId)) {
+        throw DataUnavailable(
+          'Duplicate mandi market for city: ${market.cityId}',
+          entity: 'mandi_market',
+          id: market.id,
+        );
+      }
+      items.add(market);
+    }
+
+    for (final city in PakistanCities.all) {
+      if (!seenCities.contains(city.id)) {
+        throw DataUnavailable(
+          'Missing mandi market for city: ${city.id}',
+          entity: 'mandi_market',
+          id: city.id,
+        );
+      }
     }
     return items;
   }

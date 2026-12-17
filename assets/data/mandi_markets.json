@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "isDemo": true,
+  "generatedNote": "Demo grain market directory for PakistanCities. Placeholder market names for demo evaluation.",
+  "items": [
+    {
+      "id": "mkt_multan",
+      "cityId": "multan",
+      "names": {
+        "en": "Multan Grain Market",
+        "ur": "ملتان غلہ منڈی",
+        "ur_Latn": "Multan Ghalla Mandi"
+      }
+    },
+    {
+      "id": "mkt_lahore",
+      "cityId": "lahore",
+      "names": {
+        "en": "Lahore Grain Market",
+        "ur": "لاہور غلہ منڈی",
+        "ur_Latn": "Lahore Ghalla Mandi"
+      }
+    },
+    {
+      "id": "mkt_faisalabad",
+      "cityId": "faisalabad",
+      "names": {
+        "en": "Faisalabad Grain Market",
+        "ur": "فیصل آباد غلہ منڈی",
+        "ur_Latn": "Faisalabad Ghalla Mandi"
+      }
+    },
+    {
+      "id": "mkt_sahiwal",
+      "cityId": "sahiwal",
+      "names": {
+        "en": "Sahiwal Grain Market",
+        "ur": "ساہیوال غلہ منڈی",
+        "ur_Latn": "Sahiwal Ghalla Mandi"
+      }
+    },
+    {
+      "id": "mkt_bahawalpur",
+      "cityId": "bahawalpur",
+      "names": {
+        "en": "Bahawalpur Grain Market",
+        "ur": "بہاولپور غلہ منڈی",
+        "ur_Latn": "Bahawalpur Ghalla Mandi"
+      }
+    },
+    {
+      "id": "mkt_sargodha",
+      "cityId": "sargodha",
+      "names": {
+        "en": "Sargodha Grain Market",
+        "ur": "سرگودھا غلہ منڈی",
+        "ur_Latn": "Sargodha Ghalla Mandi"
+      }
+    },
+    {
+      "id": "mkt_gujranwala",
+      "cityId": "gujranwala",
+      "names": {
+        "en": "Gujranwala Grain Market",
+        "ur": "گوجرانوالہ غلہ منڈی",
+        "ur_Latn": "Gujranwala Ghalla Mandi"
+      }
+    },
+    {
+      "id": "mkt_hyderabad",
+      "cityId": "hyderabad",
+      "names": {
+        "en": "Hyderabad Grain Market",
+        "ur": "حیدرآباد غلہ منڈی",
+        "ur_Latn": "Hyderabad Ghalla Mandi"
+      }
+    },
+    {
+      "id": "mkt_karachi",
+      "cityId": "karachi",
+      "names": {
+        "en": "Karachi Grain Market",
+        "ur": "کراچی غلہ منڈی",
+        "ur_Latn": "Karachi Ghalla Mandi"
+      }
+    },
+    {
+      "id": "mkt_peshawar",
+      "cityId": "peshawar",
+      "names": {
+        "en": "Peshawar Grain Market",
+        "ur": "پشاور غلہ منڈی",
+        "ur_Latn": "Peshawar Ghalla Mandi"
+      }
+    }
+  ]
+}
