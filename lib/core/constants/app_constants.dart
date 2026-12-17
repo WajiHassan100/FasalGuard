@@ -7,6 +7,7 @@ abstract final class AppRoutes {
   static const String home = '/';
   static const String cropDoctor = '/crop-doctor';
   static const String mandi = '/mandi';
+  static const String mandiAdvisor = '/mandi/advisor';
   static const String store = '/store';
   static const String storeProduct = '/store/product/:id';
   static const String cart = '/cart';
@@ -18,6 +19,13 @@ abstract final class AppRoutes {
 
   static String storeProductPath(String id) => '/store/product/$id';
   static String orderDetailPath(String id) => '/orders/$id';
+  static String mandiAdvisorPath({String? cropId, String? cityId}) {
+    final params = <String, String>{};
+    if (cropId != null && cropId.isNotEmpty) params['cropId'] = cropId;
+    if (cityId != null && cityId.isNotEmpty) params['cityId'] = cityId;
+    if (params.isEmpty) return mandiAdvisor;
+    return Uri(path: mandiAdvisor, queryParameters: params).toString();
+  }
 }
 
 /// Persistent local storage keys used across the application.
@@ -29,4 +37,5 @@ abstract final class AppStorageKeys {
   static const String cartItems = 'cart_items';
   static const String lastDeliveryAddress = 'last_delivery_address';
   static const String demoOrders = 'demo_orders';
+  static const String priceAlerts = 'mandi_price_alerts';
 }

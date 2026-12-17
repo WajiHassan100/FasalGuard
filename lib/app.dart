@@ -5,13 +5,45 @@ import 'core/l10n/generated/app_localizations.dart';
 import 'core/l10n/locale_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/mandi/domain/price_alert_evaluator.dart';
 
 /// Root application widget wired to Riverpod state, GoRouter, and l10n.
-class FasalGuardApp extends ConsumerWidget {
+class FasalGuardApp extends ConsumerStatefulWidget {
   const FasalGuardApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FasalGuardApp> createState() => _FasalGuardAppState();
+}
+
+class _FasalGuardAppState extends ConsumerState<FasalGuardApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    Future.microtask(_evaluateAlerts);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _evaluateAlerts();
+    }
+  }
+
+  Future<void> _evaluateAlerts() async {
+    if (!mounted) return;
+    await ref.read(priceAlertEvaluatorProvider).evaluateAll();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final router = ref.watch(appRouterProvider);
     final appLanguage = ref.watch(localeControllerProvider);
 
