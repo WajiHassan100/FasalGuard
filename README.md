@@ -40,7 +40,7 @@ lib/
     services/     Firebase startup and mock latency helpers
     theme/        Material 3 theme, colors, and spacing tokens
   shared/
-    widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, StatusBanner, EmptyStateCard, ErrorStateCard, FasalAppBar, AppShellScaffold, ComingSoonTabScreen
+    widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, StatusBanner, EmptyStateCard, ErrorStateCard, PriceLineChart, FasalAppBar, AppShellScaffold, ComingSoonTabScreen
   features/
     onboarding/   Splash, language selection, and onboarding state machine
     auth/         Mock phone login, 6-box OTP input, and local session storage
@@ -50,9 +50,9 @@ lib/
     store/        Demo Agri-Store browsing, search, filters, featured partners, product detail
     cart/         Persisted demo cart, StoreRules (Rs. 150 / free >= 5,000), CartService agent facade
     orders/       Cash-on-Delivery price snapshots, simulated tracking stepper, order history
-    mandi/        Deterministic demo mandi price generator, DemoEventController, repository
+    mandi/        Deterministic demo mandi rates, nearest grain markets (Haversine), PriceTrend, rule-based SellAdvisor, PriceAlerts + evaluator, DemoEventController, Screens 10–11
     weather/      Open-Meteo live forecast, WMO mapping, 6h cache, rule-based SprayAdvisor
-    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, crops, alerts, quick actions, and debug /debug/data
+    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, crops, rain + triggered price alerts, quick actions, and debug /debug/data
 ```
 
 ## How to Run Locally
@@ -80,7 +80,7 @@ lib/
 - [x] **M3 — Weather & Home:** `INTERNET` manifest fix, live Open-Meteo 7-day forecast + 6h offline cache, WMO mapping, rule-based `SprayAdvisor` + `rainAlerts`, 5-tab `NavigationBar` shell with voice mic FAB, Home Dashboard (Screen 5), and 20 new unit/widget tests.
 - [x] **M4 — Agri-Store & Cart:** Demo Agri-Storefront (Screen 12) with Urdu/Latin search, category & my-crops filters, sorting, featured partners row, product detail, persisted Cart + `CartService` approval facade, Cash-on-Delivery checkout & simulated Order Tracking/History (Screen 13), and 15 new unit/widget tests.
 - [x] **R1 — Visual Restyle:** Restyled Material 3 design system (`#1B5E3A` Emerald, `#E5981A` Harvest Gold, `#7A431D` Soil Brown, `#D9383A` Coral Warning, `#E8F5E9` Mint), shared `FasalAppBar`, `StatusBanner`, `SecondaryButton`, and `EmptyStateCard`/`ErrorStateCard`, restyled screens M0–M4 aligned with approved mockups, and 3-language `1.3x` text-scale smoke tests.
-- **M5 — Mandi & Sell Advisor:** Filterable mandi rates and target-price alerts (screens 10–11).
+- [x] **M5 — Mandi & Sell Advisor:** Demo mandi markets (`mandi_markets.json`), Haversine nearest-mandi lookup, `PriceLineChart` (`CustomPaint` 7d/30d + scrub), deterministic `PriceTrend` & rule-based `SellAdvisor` (`SELL NOW` / `HOLD` / `NO CONCLUSION`), persisted `PriceAlert`s + `PriceAlertEvaluator`, in-memory `Simulate Price Hit` demo controls, triggered price alerts on Home, Screens 10–11, and 17 new unit/widget tests.
 - **M6 — Smart Spray Scheduler:** Calendar view and rule-based weather rescheduling (screen 8).
 - **M7 — Agent Core:** Gemini tool-calling orchestration via Firebase AI Logic.
 - **M8 — Crop Doctor:** Camera/upload diagnosis and tool execution log (screens 6–7).
