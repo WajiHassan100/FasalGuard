@@ -2120,6 +2120,288 @@ abstract class AppLocalizations {
     String crop,
     String newDate,
   );
+
+  /// No description provided for @agentTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent Activity'**
+  String get agentTimelineTitle;
+
+  /// No description provided for @agentActionTakenBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Action taken'**
+  String get agentActionTakenBadge;
+
+  /// No description provided for @agentStepStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get agentStepStatusRunning;
+
+  /// No description provided for @agentStepStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get agentStepStatusDone;
+
+  /// No description provided for @agentStepStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get agentStepStatusFailed;
+
+  /// No description provided for @agentStepGetFarmProfileRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking farm profile...'**
+  String get agentStepGetFarmProfileRunning;
+
+  /// No description provided for @agentStepGetFarmProfileDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked farm profile'**
+  String get agentStepGetFarmProfileDone;
+
+  /// No description provided for @agentStepGetFarmProfileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read farm profile'**
+  String get agentStepGetFarmProfileFailed;
+
+  /// No description provided for @agentStepGetWeatherRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching weather forecast...'**
+  String get agentStepGetWeatherRunning;
+
+  /// No description provided for @agentStepGetWeatherDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked 7-day forecast'**
+  String get agentStepGetWeatherDone;
+
+  /// No description provided for @agentStepGetWeatherFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather forecast unavailable'**
+  String get agentStepGetWeatherFailed;
+
+  /// No description provided for @agentStepCheckSprayRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking spray suitability...'**
+  String get agentStepCheckSprayRunning;
+
+  /// No description provided for @agentStepCheckSprayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked spray window'**
+  String get agentStepCheckSprayDone;
+
+  /// No description provided for @agentStepCheckSprayFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray suitability check failed'**
+  String get agentStepCheckSprayFailed;
+
+  /// No description provided for @agentStepGetTreatmentRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up treatment & dosage...'**
+  String get agentStepGetTreatmentRunning;
+
+  /// No description provided for @agentStepGetTreatmentDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded demo treatment plan'**
+  String get agentStepGetTreatmentDone;
+
+  /// No description provided for @agentStepGetTreatmentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment lookup failed'**
+  String get agentStepGetTreatmentFailed;
+
+  /// No description provided for @agentStepListProductsRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching Agri-Store products...'**
+  String get agentStepListProductsRunning;
+
+  /// No description provided for @agentStepListProductsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Searched Agri-Store catalog'**
+  String get agentStepListProductsDone;
+
+  /// No description provided for @agentStepListProductsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Agri-Store search failed'**
+  String get agentStepListProductsFailed;
+
+  /// No description provided for @agentStepScheduleSprayRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduling safe spray day...'**
+  String get agentStepScheduleSprayRunning;
+
+  /// No description provided for @agentStepScheduleSprayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled spray task'**
+  String get agentStepScheduleSprayDone;
+
+  /// No description provided for @agentStepScheduleSprayFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not schedule spray'**
+  String get agentStepScheduleSprayFailed;
+
+  /// No description provided for @agentStepAddToCartRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding medicine to cart...'**
+  String get agentStepAddToCartRunning;
+
+  /// No description provided for @agentStepAddToCartDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Added medicine to cart for review'**
+  String get agentStepAddToCartDone;
+
+  /// No description provided for @agentStepAddToCartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add medicine to cart'**
+  String get agentStepAddToCartFailed;
+
+  /// No description provided for @agentStepGetMandiPriceRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking mandi rates...'**
+  String get agentStepGetMandiPriceRunning;
+
+  /// No description provided for @agentStepGetMandiPriceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked demo mandi rates'**
+  String get agentStepGetMandiPriceDone;
+
+  /// No description provided for @agentStepGetMandiPriceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi rates unavailable'**
+  String get agentStepGetMandiPriceFailed;
+
+  /// No description provided for @agentStepGetSellAdviceRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluating Sell / Hold advice...'**
+  String get agentStepGetSellAdviceRunning;
+
+  /// No description provided for @agentStepGetSellAdviceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluated Sell / Hold decision'**
+  String get agentStepGetSellAdviceDone;
+
+  /// No description provided for @agentStepGetSellAdviceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell advice unavailable'**
+  String get agentStepGetSellAdviceFailed;
+
+  /// No description provided for @agentStepCreateAlertRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating mandi price alert...'**
+  String get agentStepCreateAlertRunning;
+
+  /// No description provided for @agentStepCreateAlertDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Created mandi price alert'**
+  String get agentStepCreateAlertDone;
+
+  /// No description provided for @agentStepCreateAlertFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create price alert'**
+  String get agentStepCreateAlertFailed;
+
+  /// No description provided for @agentStepGenericRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running {tool}...'**
+  String agentStepGenericRunning(String tool);
+
+  /// No description provided for @agentStepGenericDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {tool}'**
+  String agentStepGenericDone(String tool);
+
+  /// No description provided for @agentStepGenericFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed {tool}'**
+  String agentStepGenericFailed(String tool);
+
+  /// No description provided for @agentErrorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You appear offline. Please connect to the internet and try again.'**
+  String get agentErrorOffline;
+
+  /// No description provided for @agentErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The advisor took too long to respond. Please try again.'**
+  String get agentErrorTimeout;
+
+  /// No description provided for @agentErrorQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'AI service is busy right now. Please wait a moment and try again.'**
+  String get agentErrorQuota;
+
+  /// No description provided for @agentErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'AI advisor is unavailable right now. Please try again later.'**
+  String get agentErrorUnavailable;
+
+  /// No description provided for @agentErrorSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'This request could not be answered due to safety guidelines.'**
+  String get agentErrorSafety;
+
+  /// No description provided for @agentErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Received an unexpected AI response. Please try again.'**
+  String get agentErrorInvalid;
+
+  /// No description provided for @agentErrorCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Request cancelled.'**
+  String get agentErrorCancelled;
+
+  /// No description provided for @agentUnverifiedFiguresWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Some figures in this reply could not be verified directly against tool outputs. Please confirm key numbers in the app.'**
+  String get agentUnverifiedFiguresWarning;
+
+  /// No description provided for @agentStepLimitWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached maximum tool steps and summarized progress so far.'**
+  String get agentStepLimitWarning;
 }
 
 class _AppLocalizationsDelegate

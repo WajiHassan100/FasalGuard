@@ -1149,6 +1149,165 @@ class AppLocalizationsUr extends AppLocalizations {
   ) {
     return '$oldDate کو $reason: $crop کا سپرے $newDate پر منتقل ہو گیا۔';
   }
+
+  @override
+  String get agentTimelineTitle => 'ایجنٹ کی کارروائی';
+
+  @override
+  String get agentActionTakenBadge => 'عمل مکمل';
+
+  @override
+  String get agentStepStatusRunning => 'جاری';
+
+  @override
+  String get agentStepStatusDone => 'مکمل';
+
+  @override
+  String get agentStepStatusFailed => 'ناکام';
+
+  @override
+  String get agentStepGetFarmProfileRunning => 'فارم پروفائل دیکھ رہے ہیں...';
+
+  @override
+  String get agentStepGetFarmProfileDone => 'فارم پروفائل چیک کر لیا';
+
+  @override
+  String get agentStepGetFarmProfileFailed => 'فارم پروفائل نہیں مل سکی';
+
+  @override
+  String get agentStepGetWeatherRunning => 'موسم کی پیشگوئی دیکھ رہے ہیں...';
+
+  @override
+  String get agentStepGetWeatherDone => '7 دن کے موسم کا جائزہ لے لیا';
+
+  @override
+  String get agentStepGetWeatherFailed => 'موسم کا ڈیٹا دستیاب نہیں';
+
+  @override
+  String get agentStepCheckSprayRunning => 'سپرے کا وقت جانچ رہے ہیں...';
+
+  @override
+  String get agentStepCheckSprayDone => 'سپرے کی موزونیت جانچ لی';
+
+  @override
+  String get agentStepCheckSprayFailed => 'سپرے کا وقت چیک نہ ہو سکا';
+
+  @override
+  String get agentStepGetTreatmentRunning =>
+      'علاج اور مقدار تلاش کر رہے ہیں...';
+
+  @override
+  String get agentStepGetTreatmentDone => 'ڈیمو علاج اور مقدار دیکھ لی';
+
+  @override
+  String get agentStepGetTreatmentFailed => 'علاج کا ریکارڈ نہیں ملا';
+
+  @override
+  String get agentStepListProductsRunning =>
+      'ایگری سٹور میں دوائیں تلاش کر رہے ہیں...';
+
+  @override
+  String get agentStepListProductsDone => 'ایگری سٹور کی فہرست دیکھ لی';
+
+  @override
+  String get agentStepListProductsFailed => 'ایگری سٹور سرچ ناکام رہا';
+
+  @override
+  String get agentStepScheduleSprayRunning =>
+      'محفوظ سپرے کا دن طے کر رہے ہیں...';
+
+  @override
+  String get agentStepScheduleSprayDone => 'سپرے شیڈیول کر دیا گیا';
+
+  @override
+  String get agentStepScheduleSprayFailed => 'سپرے شیڈیول نہ ہو سکا';
+
+  @override
+  String get agentStepAddToCartRunning => 'دوا کارٹ میں شامل کر رہے ہیں...';
+
+  @override
+  String get agentStepAddToCartDone => 'دوا نظر ثانی کے لیے کارٹ میں ڈال دی';
+
+  @override
+  String get agentStepAddToCartFailed => 'دوا کارٹ میں شامل نہ ہو سکی';
+
+  @override
+  String get agentStepGetMandiPriceRunning => 'منڈی کے ریٹ دیکھ رہے ہیں...';
+
+  @override
+  String get agentStepGetMandiPriceDone => 'منڈی کے ڈیمو ریٹ دیکھ لیے';
+
+  @override
+  String get agentStepGetMandiPriceFailed => 'منڈی کا ریٹ دستیاب نہیں';
+
+  @override
+  String get agentStepGetSellAdviceRunning =>
+      'فروخت یا انتظار کا مشورہ جانچ رہے ہیں...';
+
+  @override
+  String get agentStepGetSellAdviceDone => 'فروخت یا انتظار کا فیصلہ جانچ لیا';
+
+  @override
+  String get agentStepGetSellAdviceFailed => 'فروخت کا مشورہ مکمل نہ ہو سکا';
+
+  @override
+  String get agentStepCreateAlertRunning => 'منڈی قیمت الرٹ سیٹ کر رہے ہیں...';
+
+  @override
+  String get agentStepCreateAlertDone => 'قیمت کا الرٹ بنا دیا گیا';
+
+  @override
+  String get agentStepCreateAlertFailed => 'قیمت الرٹ نہ بن سکا';
+
+  @override
+  String agentStepGenericRunning(String tool) {
+    return '$tool چل رہا ہے...';
+  }
+
+  @override
+  String agentStepGenericDone(String tool) {
+    return '$tool مکمل ہوا';
+  }
+
+  @override
+  String agentStepGenericFailed(String tool) {
+    return '$tool ناکام رہا';
+  }
+
+  @override
+  String get agentErrorOffline =>
+      'انٹرنیٹ دستیاب نہیں۔ کنکشن چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get agentErrorTimeout =>
+      'جواب میں زیادہ وقت لگ گیا۔ براہِ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get agentErrorQuota =>
+      'اے آئی سروس اس وقت مصروف ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔';
+
+  @override
+  String get agentErrorUnavailable =>
+      'اے آئی مشیر ابھی دستیاب نہیں ہے۔ براہِ کرم بعد میں کوشش کریں۔';
+
+  @override
+  String get agentErrorSafety =>
+      'حفاظتی اصولوں کی وجہ سے اس سوال کا جواب نہیں دیا جا سکتا۔';
+
+  @override
+  String get agentErrorInvalid =>
+      'غیر متوقع جواب موصول ہوا۔ براہِ کرم دوبارہ پوچھیں۔';
+
+  @override
+  String get agentErrorCancelled => 'درخواست منسوخ کر دی گئی۔';
+
+  @override
+  String get agentUnverifiedFiguresWarning =>
+      'اس جواب میں کچھ اعداد براہِ راست ٹول ڈیٹا سے تصدیق نہیں ہو سکے۔ براہِ کرم اہم اعداد ایپ میں چیک کریں۔';
+
+  @override
+  String get agentStepLimitWarning =>
+      'ایجنٹ نے زیادہ سے زیادہ مراحل مکمل کر کے اب تک کا خلاصہ پیش کیا ہے۔';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -2300,4 +2459,167 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   ) {
     return '$oldDate ko $reason: $crop ka spray $newDate par muntaqil ho gaya.';
   }
+
+  @override
+  String get agentTimelineTitle => 'Agent ki Karawai';
+
+  @override
+  String get agentActionTakenBadge => 'Amal hua';
+
+  @override
+  String get agentStepStatusRunning => 'Jari';
+
+  @override
+  String get agentStepStatusDone => 'Mukammal';
+
+  @override
+  String get agentStepStatusFailed => 'Nakaam';
+
+  @override
+  String get agentStepGetFarmProfileRunning => 'Farm profile dekh rahe hain...';
+
+  @override
+  String get agentStepGetFarmProfileDone => 'Farm profile check kar liya';
+
+  @override
+  String get agentStepGetFarmProfileFailed => 'Farm profile nahi mil saki';
+
+  @override
+  String get agentStepGetWeatherRunning =>
+      'Mausam ki peshgoi dekh rahe hain...';
+
+  @override
+  String get agentStepGetWeatherDone => '7 din ke mausam ka jaiza le liya';
+
+  @override
+  String get agentStepGetWeatherFailed => 'Mausam ka data dastiyab nahi';
+
+  @override
+  String get agentStepCheckSprayRunning => 'Spray ka waqt jaanch rahe hain...';
+
+  @override
+  String get agentStepCheckSprayDone => 'Spray ki mauzooniyat jaanch li';
+
+  @override
+  String get agentStepCheckSprayFailed => 'Spray ka waqt check na ho saka';
+
+  @override
+  String get agentStepGetTreatmentRunning =>
+      'Ilaj aur miqdar dekh rahe hain...';
+
+  @override
+  String get agentStepGetTreatmentDone => 'Demo ilaj aur miqdar dekh li';
+
+  @override
+  String get agentStepGetTreatmentFailed => 'Ilaj ka record nahi mila';
+
+  @override
+  String get agentStepListProductsRunning =>
+      'Agri-Store mein dawayein talaash kar rahe hain...';
+
+  @override
+  String get agentStepListProductsDone => 'Agri-Store ki fehrist dekh li';
+
+  @override
+  String get agentStepListProductsFailed => 'Agri-Store search nakaam raha';
+
+  @override
+  String get agentStepScheduleSprayRunning =>
+      'Mehfooz spray ka din tay kar rahe hain...';
+
+  @override
+  String get agentStepScheduleSprayDone => 'Spray schedule kar diya gaya';
+
+  @override
+  String get agentStepScheduleSprayFailed => 'Spray schedule na ho saka';
+
+  @override
+  String get agentStepAddToCartRunning => 'Dawa cart mein daal rahe hain...';
+
+  @override
+  String get agentStepAddToCartDone => 'Dawa review ke liye cart mein daal di';
+
+  @override
+  String get agentStepAddToCartFailed => 'Dawa cart mein shamil na ho saki';
+
+  @override
+  String get agentStepGetMandiPriceRunning => 'Mandi ke rate dekh rahe hain...';
+
+  @override
+  String get agentStepGetMandiPriceDone => 'Mandi ke demo rate dekh liye';
+
+  @override
+  String get agentStepGetMandiPriceFailed => 'Mandi ka rate dastiyab nahi';
+
+  @override
+  String get agentStepGetSellAdviceRunning =>
+      'Farokht ya intezar ka mashwara dekh rahe hain...';
+
+  @override
+  String get agentStepGetSellAdviceDone =>
+      'Farokht ya intezar ka faisla jaanch liya';
+
+  @override
+  String get agentStepGetSellAdviceFailed =>
+      'Farokht ka mashwara mukammal na ho saka';
+
+  @override
+  String get agentStepCreateAlertRunning =>
+      'Mandi qeemat alert set kar rahe hain...';
+
+  @override
+  String get agentStepCreateAlertDone => 'Qeemat ka alert bana diya gaya';
+
+  @override
+  String get agentStepCreateAlertFailed => 'Qeemat alert na ban saka';
+
+  @override
+  String agentStepGenericRunning(String tool) {
+    return '$tool chal raha hai...';
+  }
+
+  @override
+  String agentStepGenericDone(String tool) {
+    return '$tool mukammal hua';
+  }
+
+  @override
+  String agentStepGenericFailed(String tool) {
+    return '$tool nakaam raha';
+  }
+
+  @override
+  String get agentErrorOffline =>
+      'Internet dastiyab nahi hai. Connection check kar ke dobara koshish karein.';
+
+  @override
+  String get agentErrorTimeout =>
+      'Jawab mein zyada waqt lag gaya. Meherbani farma kar dobara koshish karein.';
+
+  @override
+  String get agentErrorQuota =>
+      'AI service abhi masroof hai. Thori dair baad dobara koshish karein.';
+
+  @override
+  String get agentErrorUnavailable =>
+      'AI advisor abhi dastiyab nahi hai. Thori dair baad koshish karein.';
+
+  @override
+  String get agentErrorSafety =>
+      'Hifazati usoolon ki wajah se is sawal ka jawab nahi diya ja sakta.';
+
+  @override
+  String get agentErrorInvalid =>
+      'Ghair-mutawaqqa jawab mila. Meherbani farma kar dobara poochein.';
+
+  @override
+  String get agentErrorCancelled => 'Darkhwast mansookh kar di gayi.';
+
+  @override
+  String get agentUnverifiedFiguresWarning =>
+      'Is jawab mein kuch numbers tool data se match nahi ho sake. Ahem numbers app mein zaroor check karein.';
+
+  @override
+  String get agentStepLimitWarning =>
+      'Agent apne step limit tak pahunch gaya aur ab tak ka khulasa pesh kiya hai.';
 }

@@ -1151,4 +1151,160 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return '$reason on $oldDate. $crop spray moved to $newDate.';
   }
+
+  @override
+  String get agentTimelineTitle => 'Agent Activity';
+
+  @override
+  String get agentActionTakenBadge => 'Action taken';
+
+  @override
+  String get agentStepStatusRunning => 'Running';
+
+  @override
+  String get agentStepStatusDone => 'Done';
+
+  @override
+  String get agentStepStatusFailed => 'Failed';
+
+  @override
+  String get agentStepGetFarmProfileRunning => 'Checking farm profile...';
+
+  @override
+  String get agentStepGetFarmProfileDone => 'Checked farm profile';
+
+  @override
+  String get agentStepGetFarmProfileFailed => 'Could not read farm profile';
+
+  @override
+  String get agentStepGetWeatherRunning => 'Fetching weather forecast...';
+
+  @override
+  String get agentStepGetWeatherDone => 'Checked 7-day forecast';
+
+  @override
+  String get agentStepGetWeatherFailed => 'Weather forecast unavailable';
+
+  @override
+  String get agentStepCheckSprayRunning => 'Checking spray suitability...';
+
+  @override
+  String get agentStepCheckSprayDone => 'Checked spray window';
+
+  @override
+  String get agentStepCheckSprayFailed => 'Spray suitability check failed';
+
+  @override
+  String get agentStepGetTreatmentRunning => 'Looking up treatment & dosage...';
+
+  @override
+  String get agentStepGetTreatmentDone => 'Loaded demo treatment plan';
+
+  @override
+  String get agentStepGetTreatmentFailed => 'Treatment lookup failed';
+
+  @override
+  String get agentStepListProductsRunning => 'Searching Agri-Store products...';
+
+  @override
+  String get agentStepListProductsDone => 'Searched Agri-Store catalog';
+
+  @override
+  String get agentStepListProductsFailed => 'Agri-Store search failed';
+
+  @override
+  String get agentStepScheduleSprayRunning => 'Scheduling safe spray day...';
+
+  @override
+  String get agentStepScheduleSprayDone => 'Scheduled spray task';
+
+  @override
+  String get agentStepScheduleSprayFailed => 'Could not schedule spray';
+
+  @override
+  String get agentStepAddToCartRunning => 'Adding medicine to cart...';
+
+  @override
+  String get agentStepAddToCartDone => 'Added medicine to cart for review';
+
+  @override
+  String get agentStepAddToCartFailed => 'Could not add medicine to cart';
+
+  @override
+  String get agentStepGetMandiPriceRunning => 'Checking mandi rates...';
+
+  @override
+  String get agentStepGetMandiPriceDone => 'Checked demo mandi rates';
+
+  @override
+  String get agentStepGetMandiPriceFailed => 'Mandi rates unavailable';
+
+  @override
+  String get agentStepGetSellAdviceRunning =>
+      'Evaluating Sell / Hold advice...';
+
+  @override
+  String get agentStepGetSellAdviceDone => 'Evaluated Sell / Hold decision';
+
+  @override
+  String get agentStepGetSellAdviceFailed => 'Sell advice unavailable';
+
+  @override
+  String get agentStepCreateAlertRunning => 'Creating mandi price alert...';
+
+  @override
+  String get agentStepCreateAlertDone => 'Created mandi price alert';
+
+  @override
+  String get agentStepCreateAlertFailed => 'Could not create price alert';
+
+  @override
+  String agentStepGenericRunning(String tool) {
+    return 'Running $tool...';
+  }
+
+  @override
+  String agentStepGenericDone(String tool) {
+    return 'Completed $tool';
+  }
+
+  @override
+  String agentStepGenericFailed(String tool) {
+    return 'Failed $tool';
+  }
+
+  @override
+  String get agentErrorOffline =>
+      'You appear offline. Please connect to the internet and try again.';
+
+  @override
+  String get agentErrorTimeout =>
+      'The advisor took too long to respond. Please try again.';
+
+  @override
+  String get agentErrorQuota =>
+      'AI service is busy right now. Please wait a moment and try again.';
+
+  @override
+  String get agentErrorUnavailable =>
+      'AI advisor is unavailable right now. Please try again later.';
+
+  @override
+  String get agentErrorSafety =>
+      'This request could not be answered due to safety guidelines.';
+
+  @override
+  String get agentErrorInvalid =>
+      'Received an unexpected AI response. Please try again.';
+
+  @override
+  String get agentErrorCancelled => 'Request cancelled.';
+
+  @override
+  String get agentUnverifiedFiguresWarning =>
+      'Some figures in this reply could not be verified directly against tool outputs. Please confirm key numbers in the app.';
+
+  @override
+  String get agentStepLimitWarning =>
+      'Reached maximum tool steps and summarized progress so far.';
 }
