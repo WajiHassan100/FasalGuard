@@ -8,6 +8,7 @@ import '../../features/cart/presentation/cart_screen.dart';
 import '../../features/home/presentation/debug_data_screen.dart';
 import '../../features/home/presentation/home_dashboard_screen.dart';
 import '../../features/mandi/presentation/mandi_rates_screen.dart';
+import '../../features/mandi/presentation/sell_advisor_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_providers.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
@@ -100,6 +101,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.mandi,
                 builder: (context, state) => const MandiRatesScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'advisor',
+                    builder: (context, state) => SellAdvisorScreen(
+                      initialCropId: state.uri.queryParameters['cropId'],
+                      initialCityId: state.uri.queryParameters['cityId'],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
