@@ -29,25 +29,26 @@ class QuickActionTile extends StatelessWidget {
         onTap: onTap,
         padding: const EdgeInsets.all(AppTokens.spaceMd),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: 48,
+              height: 48,
               decoration: BoxDecoration(
-                color: accentColor.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(12),
+                color: accentColor.withValues(alpha: 0.13),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(
                 icon,
                 color: accentColor,
-                size: 24,
+                size: 26,
               ),
             ),
             const SizedBox(height: 10),
             Text(
               label,
+              textAlign: TextAlign.center,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontSize: 16,
                 color: AppColors.textPrimary,

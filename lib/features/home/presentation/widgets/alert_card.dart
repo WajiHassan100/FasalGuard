@@ -69,20 +69,20 @@ class AlertCard extends StatelessWidget {
     );
 
     return AppCard(
-      backgroundColor: AppColors.rainSoft,
-      borderColor: AppColors.rainBlue.withValues(alpha: 0.5),
+      backgroundColor: AppColors.warningSoft,
+      borderColor: AppColors.warningRed.withValues(alpha: 0.45),
       child: Row(
         children: [
           Container(
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: AppColors.rainBlue.withValues(alpha: 0.15),
+              color: AppColors.warningRed.withValues(alpha: 0.14),
               shape: BoxShape.circle,
             ),
             child: const Icon(
-              Icons.water_drop_rounded,
-              color: AppColors.rainBlue,
+              Icons.warning_amber_rounded,
+              color: AppColors.warningRed,
               size: 24,
             ),
           ),
@@ -94,7 +94,7 @@ class AlertCard extends StatelessWidget {
                 currentAlert.precipitationProbabilityMax,
               ),
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: const Color(0xFF0D47A1),
+                color: AppColors.warningText,
                 fontWeight: FontWeight.w600,
               ),
             ),

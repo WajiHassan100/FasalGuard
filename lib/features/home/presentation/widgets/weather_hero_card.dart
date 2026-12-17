@@ -5,6 +5,7 @@ import '../../../../core/l10n/l10n_ext.dart';
 import '../../../../core/l10n/locale_provider.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../shared/widgets/status_banner.dart';
 import '../../../weather/domain/karachi_time.dart';
 import '../../../weather/domain/spray_advisor.dart';
 import '../../../weather/domain/weather_condition.dart';
@@ -26,28 +27,18 @@ class WeatherHeroCard extends StatelessWidget {
 
   List<Color> _gradientFor(WeatherCategory category) {
     return switch (category) {
-      WeatherCategory.clear || WeatherCategory.partlyCloudy => const [
-          Color(0xFF1976D2),
-          Color(0xFF2E7D32),
-        ],
-      WeatherCategory.thunderstorm => const [
-          Color(0xFF263238),
-          Color(0xFF37474F),
-        ],
+      WeatherCategory.clear ||
+      WeatherCategory.partlyCloudy =>
+        AppColors.weatherSunnySkyGradient,
+      WeatherCategory.thunderstorm => AppColors.weatherStormGradient,
       WeatherCategory.rain ||
       WeatherCategory.heavyRain ||
       WeatherCategory.drizzle ||
       WeatherCategory.cloudy ||
       WeatherCategory.fog ||
       WeatherCategory.snow =>
-        const [
-          Color(0xFF455A64),
-          Color(0xFF1E88E5),
-        ],
-      WeatherCategory.unknown => const [
-          Color(0xFF1B5E20),
-          Color(0xFF33691E),
-        ],
+        AppColors.weatherRainGradient,
+      WeatherCategory.unknown => AppColors.weatherClearGradient,
     };
   }
 
@@ -289,63 +280,28 @@ class _SprayStatusBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final isRainAvoid = suitability.level == SpraySuitabilityLevel.avoid &&
         suitability.reasons.contains(SprayReason.rainExpected);
 
-    final (bgColor, borderColor, fgColor, icon) = switch (suitability.level) {
+    final (tone, icon) = switch (suitability.level) {
       SpraySuitabilityLevel.good => (
-          AppColors.successSoft,
-          AppColors.success,
-          AppColors.primaryDark,
+          StatusBannerTone.good,
           Icons.check_circle_rounded,
         ),
       SpraySuitabilityLevel.caution => (
-          AppColors.accentSoft,
-          AppColors.accent,
-          AppColors.textPrimary,
+          StatusBannerTone.caution,
           Icons.warning_amber_rounded,
         ),
-      SpraySuitabilityLevel.avoid => isRainAvoid
-          ? (
-              AppColors.rainSoft,
-              AppColors.rainBlue,
-              const Color(0xFF0D47A1),
-              Icons.umbrella_rounded,
-            )
-          : (
-              AppColors.warningSoft,
-              AppColors.warningRed,
-              AppColors.warningRed,
-              Icons.block_rounded,
-            ),
+      SpraySuitabilityLevel.avoid => (
+          StatusBannerTone.warning,
+          isRainAvoid ? Icons.umbrella_rounded : Icons.block_rounded,
+        ),
     };
 
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppTokens.spaceMd,
-        vertical: 12,
-      ),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: borderColor.withValues(alpha: 0.55)),
-      ),
-      child: Row(
-        children: [
-          Icon(icon, color: fgColor, size: 24),
-          const SizedBox(width: AppTokens.spaceSm + 4),
-          Expanded(
-            child: Text(
-              _buildMessage(l10n),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: fgColor,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
+    return StatusBanner(
+      tone: tone,
+      icon: icon,
+      message: _buildMessage(l10n),
     );
   }
 }
