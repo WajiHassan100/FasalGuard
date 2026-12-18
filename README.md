@@ -14,7 +14,7 @@ An Android-first Flutter MVP built for smallholder farmers in Pakistan. FasalGua
 
 - **Framework:** Flutter (`3.47.3`) & Dart (`3.13.x`), Android target (`com.fasalguard.app`), Material 3
 - **State & Navigation:** `flutter_riverpod`, `go_router`
-- **Backend / Auth & AI (M0–M1, M7):** `firebase_core`, `firebase_auth` (anonymous startup sign-in), `firebase_app_check` (Android Debug / Play Integrity), `firebase_ai` (`gemini-3.5-flash-lite` tool-calling agent via Firebase AI Logic with no hardcoded keys); mocked local phone OTP login (`123456`, no SMS sent)
+- **Backend / Auth & AI (M0–M1, M7, L1a):** `firebase_core`, `firebase_auth` (anonymous startup sign-in), `cloud_firestore` (owner-scoped per-UID user data with 100 MB offline persistence cache), `firebase_app_check` (Android Debug / Play Integrity), `firebase_ai` (`gemini-3.5-flash-lite` tool-calling agent via Firebase AI Logic with no hardcoded keys); mocked local phone OTP login (`123456`, no SMS sent)
 - **Networking & Weather (M3):** `http` calling Open-Meteo `/v1/forecast` (`Asia/Karachi`, no API key/secrets) with 6-hour `SharedPreferences` offline fallback cache
 - **Localization & Persistence:** `flutter_localizations`, `intl`, `shared_preferences` (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR)
 - **Bundled Fonts:** Offline `NotoSans` (Latin) and `NotoNaskhArabic` (Urdu) in `assets/fonts/`
@@ -34,28 +34,28 @@ lib/
   main.dart, app.dart
   core/
     constants/    Route and storage constants
-    data/         LocalizedText, DemoDataPolicy, DataUnavailable, SeedValidator, providers
+    data/         LocalizedText, DemoDataPolicy, DataUnavailable, SeedValidator, FirestorePaths, FirestoreSyncHelper, LocalToCloudMigrator, CloudSyncController, providers
     l10n/         ARB files, generated localizations, Riverpod locale controller
-    router/       GoRouter configuration and onboarding redirects
+    router/       GoRouter configuration and onboarding redirects (including first-launch anonymous sign-in gate)
     services/     Firebase startup and mock latency helpers
     theme/        Material 3 theme, colors, and spacing tokens
   shared/
     widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, StatusBanner, EmptyStateCard, ErrorStateCard, PriceLineChart, AgentActivityTimeline, FasalAppBar, AppShellScaffold, ComingSoonTabScreen
   features/
-    onboarding/   Splash, language selection, and onboarding state machine
+    onboarding/   Splash (with offline sign-in gate), language selection, and onboarding state machine
     auth/         Mock phone login, 6-box OTP input, and local session storage
-    profile/      Farm profile setup, Pakistan cities reference data, and crops
+    profile/      Farm profile setup (FirestoreProfileRepository + SharedPreferences backup), Pakistan cities reference data, and crops
     crops/        Curated crop seed models and CropRepository
     diseases/     Closed-set disease catalog, unverified demo treatments, repositories
     store/        Demo Agri-Store browsing, search, filters, featured partners, product detail
-    cart/         Persisted demo cart, StoreRules (Rs. 150 / free >= 5,000), CartService agent facade
-    orders/       Cash-on-Delivery price snapshots, simulated tracking stepper, order history
-    mandi/        Deterministic demo mandi rates, nearest grain markets (Haversine), PriceTrend, rule-based SellAdvisor, PriceAlerts + evaluator, DemoEventController, Screens 10–11
+    cart/         Persisted cart (FirestoreCartRepository), StoreRules (Rs. 150 / free >= 5,000), CartService agent facade
+    orders/       Cash-on-Delivery price snapshots (FirestoreOrderRepository), simulated tracking stepper, order history
+    mandi/        Deterministic demo mandi rates, nearest grain markets (Haversine), PriceTrend, rule-based SellAdvisor, PriceAlerts (FirestorePriceAlertRepository) + evaluator, DemoEventController, Screens 10–11
     weather/      Open-Meteo live forecast, WMO mapping, 6h cache, rule-based SprayAdvisor, DemoWeatherController & effective forecast
-    scheduler/    SprayTask persistence, DosagePlanner, SpraySchedulerService (auto-reschedule), 20-entry event log, Screen 8
+    scheduler/    SprayTask persistence (FirestoreSprayScheduleRepository), DosagePlanner, SpraySchedulerService (auto-reschedule), 20-entry event log, Screen 8
     agent/        AgentModel interface, FirebaseGeminiModel (firebase_ai), 10 tools + safety registry, AgentRunner loop, NumberGuard, SystemInstructionBuilder, AgentSessionNotifier, debug /debug/agent console
-    crop_doctor/  Closed-label FirebaseDiagnosisModel, DiagnosisService, LocalScanRepository, ScanQuotaStore, PlanVerifier & TreatmentPlanOrchestrator, Screens 6–7 (/crop-doctor & /crop-doctor/result/:scanId)
-    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, scan-derived crop status cards, rain + price + reschedule alerts, quick actions, and debug /debug/data & /debug/agent
+    crop_doctor/  Closed-label FirebaseDiagnosisModel, DiagnosisService, FirestoreScanRepository (metadata-only, 30-cap) + local photos, FirestoreScanQuotaStore, PlanVerifier & TreatmentPlanOrchestrator, Screens 6–7 (/crop-doctor & /crop-doctor/result/:scanId)
+    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, scan-derived crop status cards, rain + price + reschedule alerts, quick actions, and debug /debug/data (with Cloud Sync status) & /debug/agent
 ```
 
 ## How to Run Locally
@@ -81,6 +81,22 @@ lib/
 - **Release builds:** `AndroidPlayIntegrityProvider` is activated. Google Play distribution, Play Console linking, and your signing SHA-256 fingerprint are required for Play Integrity tokens to pass verification.
 - **Sideloaded Release APKs (installed outside Google Play):** Play Integrity does not verify APKs sideloaded directly (`adb install` / file transfer) as Play-distributed builds. Keep App Check **Unenforced** on the **Firebase AI Logic** API in Firebase Console while testing sideloaded release APKs; enable **Enforce** only for builds delivered via Google Play (including Internal Testing tracks).
 
+### Cloud Firestore Sync, Security Rules & Known Limitations
+
+- **Per-UID Cloud Data Model (`users/{uid}`):**
+  - Root `users/{uid}` stores `profile` (`fullName`, `cityId`, `landAcres`, `crops[]`, `createdAt`, `updatedAt`, `schemaVersion: 1`) and a server-only `plan` (`"free"` default or `"pro"`, never writable by client apps).
+  - User subcollections store `sprayTasks/{taskId}`, `rescheduleEvents/{eventId}` (bounded to 20 entries), `priceAlerts/{alertId}`, `cartItems/{productId}`, `orders/{orderId}`, `scans/{scanId}` (metadata only, capped at 30), and `meta/scanQuota` (`month` in `YYYY-MM` `Asia/Karachi`, `used` integer strictly incremented `+1` up to `5` on the free tier).
+- **Offline-First Behavior & One-Time Migration:**
+  - First launch requires network once for anonymous Firebase Auth (`SplashScreen` displays a localized retry gate until signed in). Subsequent launches reuse the cached Firebase user and work offline via Firestore persistence (`100 MB` cache).
+  - All Firestore mutations update in-memory state optimistically without awaiting server acknowledgements so offline usage never blocks the UI.
+  - On first sign-in per UID, `LocalToCloudMigrator` safely uploads existing `SharedPreferences` user records once (under `450` ops/batch) while keeping the local copy intact and tagging `migrated_to_cloud_v1_<uid>`.
+- **Deploying Security Rules & Indexes (`firestore.rules`, `firestore.indexes.json`, `firebase.json`):**
+  - Paste the contents of [`firestore.rules`](firestore.rules) into **Firebase Console → Firestore Database → Rules** and click **Publish**, or deploy with Firebase CLI (`firebase deploy --only firestore`). All queries sort in Dart so no composite indexes are required (`firestore.indexes.json` is intentionally empty).
+- **Known Limitations (L1a):**
+  - Anonymous Firebase Auth preserves the same `uid` across app restarts, **but reinstalling the app or clearing app data generates a new anonymous `uid` and starts cloud data empty** (real phone-number account linking is a future step).
+  - Leaf scan **photos remain local** in the app documents directory (`scans/<id>.jpg`) and are never uploaded to Cloud Storage; `scans/{scanId}` omits `photoPath`, so if a photo file is missing on another install/device, Crop Doctor displays a safe placeholder instead of failing.
+  - Demo phone OTP login stays local only; phone numbers are never written to Firestore (`orders` persist only masked phone digits alongside owner-scoped delivery address).
+
 ## Module Roadmap
 
 - [x] **M0 — Foundation:** Git & gitignore, Android setup (`com.fasalguard.app`), Firebase anonymous auth, Riverpod & GoRouter, Material 3 theme + offline fonts, 3-language l10n (`en` / `ur` / `ur_Latn`), shared UI widgets, foundation check screen.
@@ -93,6 +109,7 @@ lib/
 - [x] **M6 — Smart Spray Scheduler:** `SprayTask` persistence, `DosagePlanner` farm-size calculator, rule-based `SpraySchedulerService` (auto-reschedule on AVOID, 3-move cap, idempotency), 20-entry `RescheduleEvent` log, `DemoWeatherController` & `effectiveWeatherForecastProvider`, Screen 8 week calendar & bottom sheets (`/scheduler`), Home reschedule alerts, and 10 new unit/widget tests.
 - [x] **M7 — Agent Core:** Gemini tool-calling agent via Firebase AI Logic (`firebase_ai`, `gemini-3.5-flash-lite`), `AgentModel` / `FirebaseGeminiModel` with thought-signature preservation, `firebase_app_check` wiring, 10 strictly validated read & side-effect tools (zero order/payment tools), `AgentRunner` loop (`maxToolRounds = 6`, timeouts, loop breaker, retries, cancellation, multimodal ready), `NumberGuard` grounding check, `SystemInstructionBuilder`, `AgentSessionNotifier`, shared `AgentActivityTimeline` widget, debug-only `/debug/agent` console, and 24 new unit/widget tests.
 - [x] **M8 — Crop Doctor:** Closed-set Gemini leaf diagnosis (`DiagnosisModel` + `DiagnosisService`), local photo/scan repository (30-cap) & Asia/Karachi monthly `ScanQuota`, idempotent `add_to_cart`, `PlanVerifier` & `TreatmentPlanOrchestrator` (corrective round + manual fallback actions), Screens 6–7 (`/crop-doctor` & `/crop-doctor/result/:scanId`), Home crop health status integration, and 16 new unit/widget tests.
+- [x] **L1a — Live User Data on Cloud Firestore:** Owner-scoped `users/{uid}` schema & defensive mappers, offline-first non-blocking `Firestore*Repository` suite + server-enforced `FirestoreScanQuotaStore` (`5/month` Asia/Karachi free cap, immutable `plan`), idempotent `LocalToCloudMigrator`, Splash offline sign-in gate, `firestore.rules` + `firestore.indexes.json` + `firebase.json`, and 20 new unit/widget tests.
 - **M9 — Voice Assistant:** Urdu voice-first conversational hub (screen 9).
 - **M10 — Proactive Alerts & Demo Triggers:** Rain and price-hit simulation controls.
 - **M11 — Profile & Premium:** Farm profile and Free vs. Pro subscription plan UI (screen 14).
