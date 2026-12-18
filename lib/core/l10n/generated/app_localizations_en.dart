@@ -238,9 +238,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceAssistantLabel => 'Voice Assistant';
 
   @override
-  String get voiceComingSoon => 'Voice assistant coming soon (Module 9)';
-
-  @override
   String comingInModule(int module) {
     return 'Coming in Module $module';
   }

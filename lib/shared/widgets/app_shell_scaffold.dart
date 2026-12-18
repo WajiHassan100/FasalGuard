@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/constants/app_constants.dart';
 import '../../core/l10n/l10n_ext.dart';
 import '../../core/theme/app_colors.dart';
 
@@ -23,12 +24,7 @@ class AppShellScaffold extends StatelessWidget {
   }
 
   void _onMicTap(BuildContext context) {
-    final l10n = context.l10n;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(l10n.voiceComingSoon)),
-      );
+    context.push(AppRoutes.voice);
   }
 
   @override

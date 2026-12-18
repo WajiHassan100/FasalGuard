@@ -47,12 +47,6 @@ class HomeDashboardScreen extends ConsumerWidget {
     }
   }
 
-  void _showComingSoon(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -379,10 +373,7 @@ class HomeDashboardScreen extends ConsumerWidget {
                               label: l10n.actionVoiceAssistant,
                               icon: Icons.mic_rounded,
                               accentColor: AppColors.primaryDark,
-                              onTap: () => _showComingSoon(
-                                context,
-                                l10n.voiceComingSoon,
-                              ),
+                              onTap: () => context.push(AppRoutes.voice),
                             ),
                           ),
                         ],

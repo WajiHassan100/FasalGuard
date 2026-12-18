@@ -237,9 +237,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get voiceAssistantLabel => 'آواز سے مدد';
 
   @override
-  String get voiceComingSoon => 'آواز سے مدد جلد دستیاب ہوگی (ماڈیول 9)';
-
-  @override
   String comingInModule(int module) {
     return 'ماڈیول $module میں دستیاب ہوگا';
   }
@@ -2385,9 +2382,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get voiceAssistantLabel => 'Awaaz se Madad';
-
-  @override
-  String get voiceComingSoon => 'Awaaz se madad jald aayegi (Module 9)';
 
   @override
   String comingInModule(int module) {

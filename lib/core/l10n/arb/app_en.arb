@@ -102,7 +102,6 @@
   "agriStoreTitle": "Agri-Store",
   "farmerProfileTitle": "My Profile",
   "voiceAssistantLabel": "Voice Assistant",
-  "voiceComingSoon": "Voice assistant coming soon (Module 9)",
   "comingInModule": "Coming in Module {module}",
   "@comingInModule": {
     "placeholders": {

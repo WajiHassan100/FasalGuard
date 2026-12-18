@@ -525,12 +525,6 @@ abstract class AppLocalizations {
   /// **'Voice Assistant'**
   String get voiceAssistantLabel;
 
-  /// No description provided for @voiceComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice assistant coming soon (Module 9)'**
-  String get voiceComingSoon;
-
   /// No description provided for @comingInModule.
   ///
   /// In en, this message translates to:
