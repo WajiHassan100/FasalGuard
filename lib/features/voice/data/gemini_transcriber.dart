@@ -113,7 +113,13 @@ STRICT RULES:
       }
       return result;
     } catch (e) {
-      throw mapFirebaseExecutionException(e);
+      final mapped = mapFirebaseExecutionException(e);
+      if (kDebugMode) {
+        debugPrint(
+          '[GeminiTranscriber] failed type=${mapped.type.name} (${e.runtimeType})',
+        );
+      }
+      throw mapped;
     }
   }
 }

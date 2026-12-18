@@ -63,7 +63,13 @@ class FirebaseGeminiModel implements AgentModel {
       }
       return parsed;
     } catch (e) {
-      throw mapFirebaseExecutionException(e);
+      final mapped = mapFirebaseExecutionException(e);
+      if (kDebugMode) {
+        debugPrint(
+          '[FirebaseGemini] failed type=${mapped.type.name} (${e.runtimeType})',
+        );
+      }
+      throw mapped;
     }
   }
 
