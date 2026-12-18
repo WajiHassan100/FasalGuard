@@ -174,18 +174,26 @@ class VoiceControlsDock extends StatelessWidget {
         VoiceWaveformBars(levels: state.waveformLevels),
         const SizedBox(height: AppTokens.spaceMd),
         Row(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            TextButton.icon(
-              key: const ValueKey('voice_cancel_recording_btn'),
-              onPressed: onCancelListening,
-              icon: const Icon(Icons.close_rounded, size: 20),
-              label: Text(l10n.voiceCancelRecording),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.textSecondary,
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  key: const ValueKey('voice_cancel_recording_btn'),
+                  onPressed: onCancelListening,
+                  icon: const Icon(Icons.close_rounded, size: 20),
+                  label: Text(
+                    l10n.voiceCancelRecording,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.textSecondary,
+                  ),
+                ),
               ),
             ),
-            const SizedBox(width: AppTokens.spaceMd),
+            const SizedBox(width: AppTokens.spaceSm),
             _PrimaryMicCircle(
               key: const ValueKey('voice_stop_recording_btn'),
               icon: Icons.stop_rounded,
@@ -193,13 +201,22 @@ class VoiceControlsDock extends StatelessWidget {
               isActive: true,
               onPressed: onMicTap,
             ),
-            const SizedBox(width: AppTokens.spaceMd),
-            TextButton.icon(
-              onPressed: onMicTap,
-              icon: const Icon(Icons.send_rounded, size: 18),
-              label: Text(l10n.voiceStopAndSend),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.primaryDark,
+            const SizedBox(width: AppTokens.spaceSm),
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: onMicTap,
+                  icon: const Icon(Icons.send_rounded, size: 18),
+                  label: Text(
+                    l10n.voiceStopAndSend,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.primaryDark,
+                  ),
+                ),
               ),
             ),
           ],

@@ -160,13 +160,19 @@ class VoiceController extends Notifier<VoiceControllerState> {
   StreamSubscription<TtsLanguageAvailability>? _urduAvailSub;
 
   SilenceDetector? _detector;
+  VoiceRecorder? _recorder;
+  SpeechOutput? _speechOutput;
   String? _activeTempFilePath;
   bool _finishingCapture = false;
   int _generation = 0;
 
   @override
   VoiceControllerState build() {
+    final recorder = ref.watch(voiceRecorderProvider);
     final speechOutput = ref.watch(speechOutputProvider);
+    _recorder = recorder;
+    _speechOutput = speechOutput;
+
     _ttsStateSub = speechOutput.stateStream.listen((ttsState) {
       if (!ref.mounted) return;
       if (ttsState == SpeechOutputState.idle &&
@@ -187,7 +193,7 @@ class VoiceController extends Notifier<VoiceControllerState> {
 
     ref.onDispose(() {
       _generation += 1;
-      unawaited(_cleanupEverythingOnDispose());
+      unawaited(_cleanupEverythingOnDispose(recorder, speechOutput));
     });
 
     return VoiceControllerState(
@@ -195,29 +201,41 @@ class VoiceController extends Notifier<VoiceControllerState> {
     );
   }
 
-  Future<void> _cleanupEverythingOnDispose() async {
+  Future<void> _cleanupEverythingOnDispose(
+    VoiceRecorder recorder,
+    SpeechOutput speechOutput,
+  ) async {
     await _cancelCaptureSubscriptions();
     await _ttsStateSub?.cancel();
     _ttsStateSub = null;
     await _urduAvailSub?.cancel();
     _urduAvailSub = null;
-    final recorder = ref.read(voiceRecorderProvider);
     final pendingPath = _activeTempFilePath;
     _activeTempFilePath = null;
+    await speechOutput.stop();
     await recorder.cancelAndDiscard();
     await recorder.deleteTempFile(pendingPath);
   }
 
   Future<void> _cancelCaptureSubscriptions() async {
-    await _amplitudeSub?.cancel();
+    final ampSub = _amplitudeSub;
+    final intSub = _interruptionSub;
     _amplitudeSub = null;
-    await _interruptionSub?.cancel();
     _interruptionSub = null;
+    if (ampSub != null) {
+      unawaited(ampSub.cancel());
+    }
+    if (intSub != null) {
+      unawaited(intSub.cancel());
+    }
   }
 
   /// Checks whether the device has a usable Urdu TTS voice installed.
   Future<TtsLanguageAvailability> checkUrduVoiceAvailability() async {
-    final result = await ref.read(speechOutputProvider).checkUrduAvailability();
+    if (!ref.mounted) return TtsLanguageAvailability.unknown;
+    final defaultOutput = ref.read(speechOutputProvider);
+    final speechOutput = _speechOutput ?? defaultOutput;
+    final result = await speechOutput.checkUrduAvailability();
     if (!ref.mounted) return result;
     state = state.copyWith(
       urduTtsAvailability: result,
@@ -408,11 +426,13 @@ class VoiceController extends Notifier<VoiceControllerState> {
     _finishingCapture = false;
     _detector = null;
     await _cancelCaptureSubscriptions();
-    final recorder = ref.read(voiceRecorderProvider);
+    final recorder = _recorder;
     final pendingPath = _activeTempFilePath;
     _activeTempFilePath = null;
-    await recorder.cancelAndDiscard();
-    await recorder.deleteTempFile(pendingPath);
+    if (recorder != null) {
+      await recorder.cancelAndDiscard();
+      await recorder.deleteTempFile(pendingPath);
+    }
     if (!ref.mounted) return;
     state = state.copyWith(
       phase: VoicePhase.idle,
@@ -426,11 +446,13 @@ class VoiceController extends Notifier<VoiceControllerState> {
     _finishingCapture = false;
     _detector = null;
     await _cancelCaptureSubscriptions();
-    final recorder = ref.read(voiceRecorderProvider);
+    final recorder = _recorder;
     final pendingPath = _activeTempFilePath;
     _activeTempFilePath = null;
-    await recorder.cancelAndDiscard();
-    await recorder.deleteTempFile(pendingPath);
+    if (recorder != null) {
+      await recorder.cancelAndDiscard();
+      await recorder.deleteTempFile(pendingPath);
+    }
     if (!ref.mounted) return;
     state = state.copyWith(
       phase: VoicePhase.idle,
@@ -444,14 +466,30 @@ class VoiceController extends Notifier<VoiceControllerState> {
     SilenceEndReason endReason, {
     required int expectedGen,
   }) async {
-    if (_finishingCapture || expectedGen != _generation) return;
+    if (_finishingCapture || expectedGen != _generation || !ref.mounted) return;
     _finishingCapture = true;
-    await _cancelCaptureSubscriptions();
     _detector = null;
 
-    final recorder = ref.read(voiceRecorderProvider);
-    if (endReason == SilenceEndReason.noSpeech ||
-        endReason == SilenceEndReason.tooShort) {
+    final defaultRecorder = ref.read(voiceRecorderProvider);
+    final recorder = _recorder ?? defaultRecorder;
+    final isEmptyOrShort = endReason == SilenceEndReason.noSpeech ||
+        endReason == SilenceEndReason.tooShort;
+    if (!isEmptyOrShort) {
+      state = state.copyWith(
+        phase: VoicePhase.transcribing,
+        clearSilenceSnapshot: true,
+        waveformLevels: const <double>[],
+        clearUiError: true,
+      );
+    }
+
+    await _cancelCaptureSubscriptions();
+    if (!ref.mounted || expectedGen != _generation) {
+      _finishingCapture = false;
+      return;
+    }
+
+    if (isEmptyOrShort) {
       final path = _activeTempFilePath;
       _activeTempFilePath = null;
       await recorder.cancelAndDiscard();
@@ -468,13 +506,6 @@ class VoiceController extends Notifier<VoiceControllerState> {
       );
       return;
     }
-
-    state = state.copyWith(
-      phase: VoicePhase.transcribing,
-      clearSilenceSnapshot: true,
-      waveformLevels: const <double>[],
-      clearUiError: true,
-    );
 
     RecordedAudioClip? clip;
     String? tempPath = _activeTempFilePath;
@@ -804,7 +835,10 @@ class VoiceController extends Notifier<VoiceControllerState> {
 
   /// Stops TTS playback immediately without discarding conversation state.
   Future<void> stopSpeaking() async {
-    await ref.read(speechOutputProvider).stop();
+    final speechOutput = _speechOutput;
+    if (speechOutput != null) {
+      await speechOutput.stop();
+    }
     if (!ref.mounted) return;
     if (state.phase == VoicePhase.speaking) {
       state = state.copyWith(

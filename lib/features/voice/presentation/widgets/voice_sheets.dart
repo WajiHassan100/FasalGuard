@@ -273,44 +273,67 @@ class _VoiceSettingsSheetContent extends ConsumerWidget {
 Future<String?> showVoiceEditTranscriptDialog(
   BuildContext context, {
   required String initialText,
-}) async {
-  final controller = TextEditingController(text: initialText);
-  try {
-    return await showDialog<String>(
-      context: context,
-      builder: (ctx) {
-        final l10n = ctx.l10n;
-        return AlertDialog(
-          title: Text(l10n.voiceEditDialogTitle),
-          content: TextField(
-            key: const ValueKey('voice_edit_transcript_field'),
-            controller: controller,
-            autofocus: true,
-            minLines: 2,
-            maxLines: 4,
-            decoration: InputDecoration(
-              hintText: l10n.voiceEditDialogHint,
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(l10n.voiceCancelButton),
-            ),
-            FilledButton(
-              key: const ValueKey('voice_edit_submit_btn'),
-              onPressed: () {
-                final text = controller.text.trim();
-                if (text.isEmpty) return;
-                Navigator.of(ctx).pop(text);
-              },
-              child: Text(l10n.voiceEditSendButton),
-            ),
-          ],
-        );
-      },
+}) {
+  return showDialog<String>(
+    context: context,
+    builder: (_) => _EditTranscriptDialog(initialText: initialText),
+  );
+}
+
+class _EditTranscriptDialog extends StatefulWidget {
+  const _EditTranscriptDialog({required this.initialText});
+
+  final String initialText;
+
+  @override
+  State<_EditTranscriptDialog> createState() => _EditTranscriptDialogState();
+}
+
+class _EditTranscriptDialogState extends State<_EditTranscriptDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialText);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.voiceEditDialogTitle),
+      content: TextField(
+        key: const ValueKey('voice_edit_transcript_field'),
+        controller: _controller,
+        autofocus: true,
+        minLines: 2,
+        maxLines: 4,
+        decoration: InputDecoration(
+          hintText: l10n.voiceEditDialogHint,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.voiceCancelButton),
+        ),
+        FilledButton(
+          key: const ValueKey('voice_edit_submit_btn'),
+          onPressed: () {
+            final text = _controller.text.trim();
+            if (text.isEmpty) return;
+            Navigator.of(context).pop(text);
+          },
+          child: Text(l10n.voiceEditSendButton),
+        ),
+      ],
     );
-  } finally {
-    controller.dispose();
   }
 }

@@ -180,6 +180,7 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
               steps: event.steps,
               unverifiedFigures: event.unverifiedFigures,
               reachedStepLimit: event.reachedStepLimit,
+              isVoiceOrigin: isVoiceOrigin,
             );
             state = state.copyWith(
               messages: List<AgentChatEntry>.unmodifiable(<AgentChatEntry>[
