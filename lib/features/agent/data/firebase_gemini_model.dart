@@ -89,6 +89,14 @@ class FirebaseGeminiModel implements AgentModel {
           retryable: true,
         );
       }
+      if (lower.contains('firebase_app_check') ||
+          lower.contains('app attestation') ||
+          lower.contains('app check')) {
+        throw AgentError(
+          type: AgentErrorType.modelUnavailable,
+          technicalDetail: e.toString(),
+        );
+      }
       throw AgentError(
         type: AgentErrorType.invalidResponse,
         technicalDetail: e.toString(),
