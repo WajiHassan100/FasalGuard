@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/data/catalog_origin_provider.dart';
 import '../../../../core/data/data_providers.dart';
 import '../../../../core/data/data_unavailable.dart';
 import '../../../../core/l10n/l10n_ext.dart';
@@ -290,6 +291,9 @@ class _AddSpraySheetState extends ConsumerState<_AddSpraySheet> {
         : null;
 
     final dosagePlan = DosagePlanner.fromTreatment(_treatment, acres: acres);
+    final treatmentOrigin = ref.watch(
+      catalogOriginProvider.select((s) => s.treatments ?? s.overall),
+    );
 
     return Padding(
       padding: EdgeInsets.only(
@@ -448,7 +452,12 @@ class _AddSpraySheetState extends ConsumerState<_AddSpraySheet> {
                         ),
                       ),
                       const SizedBox(height: AppTokens.spaceSm),
-                      DemoDataLabel(label: l10n.schedulerDosageDemoDisclaimer),
+                      TreatmentVerificationBanner(
+                        treatment: _treatment!,
+                        unverifiedLabel: l10n.schedulerDosageDemoDisclaimer,
+                      ),
+                      const SizedBox(height: AppTokens.spaceXs + 2),
+                      DataOriginBadge(origin: treatmentOrigin),
                     ],
                   ),
                 ),
@@ -458,6 +467,11 @@ class _AddSpraySheetState extends ConsumerState<_AddSpraySheet> {
                   icon: Icons.info_outline_rounded,
                   message:
                       '${l10n.schedulerManagementReminder}\n${_treatment!.culturalAdvice.resolve(lang)}',
+                ),
+                const SizedBox(height: AppTokens.spaceXs + 2),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: DataOriginBadge(origin: treatmentOrigin),
                 ),
               ],
             ],

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/data/catalog_origin_provider.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
@@ -81,6 +82,11 @@ class _DiagnosisResultScreenState extends ConsumerState<DiagnosisResultScreen> {
     final sprayTasks = ref.watch(sprayTasksProvider);
     final cartItems = ref.watch(cartProvider);
     final farmProfile = ref.watch(farmProfileProvider);
+    final catalogOrigin = ref.watch(
+      catalogOriginProvider.select(
+        (s) => s.treatments ?? s.diseases ?? s.overall,
+      ),
+    );
     final verifier = ref.watch(planVerifierProvider);
     final now = ref.watch(cropDoctorNowProvider)();
 
@@ -182,6 +188,14 @@ class _DiagnosisResultScreenState extends ConsumerState<DiagnosisResultScreen> {
                 cropName: cropName,
                 memoryBytes: isActiveFlow ? flow.pendingBytes : null,
                 photoPath: scan?.photoPath ?? '',
+              ),
+              const SizedBox(height: AppTokens.spaceSm),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: DataOriginBadge(
+                  key: const ValueKey('diagnosis_data_origin_badge'),
+                  origin: catalogOrigin,
+                ),
               ),
               const SizedBox(height: AppTokens.spaceMd),
 
@@ -914,7 +928,10 @@ class _TreatmentPlanCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppTokens.spaceSm),
-          DemoDataLabel(label: l10n.cropDoctorDemoDosageBanner),
+          TreatmentVerificationBanner(
+            treatment: treatment,
+            unverifiedLabel: l10n.cropDoctorDemoDosageBanner,
+          ),
           const SizedBox(height: AppTokens.spaceMd),
           if (!disease.hasChemicalControl) ...[
             StatusBanner(

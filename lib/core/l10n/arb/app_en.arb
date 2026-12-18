@@ -956,5 +956,195 @@
     }
   },
   "splashConnectInternet": "Connect to the internet to set up FasalGuard",
-  "splashSignInRequiredSubtext": "Internet is needed once on first launch to set up your private cloud backup."
+  "splashSignInRequiredSubtext": "Internet is needed once on first launch to set up your private cloud backup.",
+  "dataOriginLive": "Live • Updated {time}",
+  "@dataOriginLive": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dataOriginCached": "Offline copy ({time})",
+  "@dataOriginCached": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dataOriginBundled": "Bundled demo catalogue",
+  "mandiSourceAdminManual": "Admin entry",
+  "mandiSourceDemoGenerator": "Demo generator",
+  "mandiSourceAmisImport": "AMIS import",
+  "mandiSourceLine": "Source: {source}, {date}",
+  "@mandiSourceLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiLastRecordedDate": "Last recorded {date}",
+  "@mandiLastRecordedDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiStaleWarningBanner": "Last recorded {date} — over 3 days old (stale). Alerts and Sell advice are paused.",
+  "@mandiStaleWarningBanner": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mandiChartIncludesDemo": "Chart includes demo data",
+  "mandiNoPriceRecordedTitle": "No price recorded",
+  "mandiNoPriceRecordedBody": "No mandi rate has been recorded for this crop and city yet.",
+  "mandiNoRecentPrice": "No recent price",
+  "treatmentVerifiedBy": "Verified by {name}, {date}",
+  "@treatmentVerifiedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debugAdminStatus": "Admin: {value}",
+  "@debugAdminStatus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "debugAdminYes": "yes",
+  "debugAdminNo": "no",
+  "debugCopyUidLabel": "Copy my UID",
+  "debugUidCopiedMessage": "UID copied to clipboard.",
+  "debugUidUnavailableMessage": "Not signed in yet.",
+  "homeAdminToolsTitle": "Admin tools",
+  "homeAdminToolsSubtitle": "Manage live mandi rates, catalogue & dosages",
+  "adminToolsTitle": "Admin Tools",
+  "adminToolBadge": "Admin tool — writes go live to Cloud Firestore",
+  "adminAccessDeniedTitle": "Admin access required",
+  "adminAccessDeniedBody": "Your account does not have an active entry in admins/{uid}.",
+  "adminSavingLabel": "Saving...",
+  "adminOfflineOrPermissionError": "Save failed (offline or permission denied): {details}",
+  "@adminOfflineOrPermissionError": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMandiSectionTitle": "1. Daily Mandi Prices",
+  "adminMandiSectionSubtitle": "Enter verified PKR/maund rates (Asia/Karachi date).",
+  "adminMandiDateLabel": "Price date (PKT)",
+  "adminMandiLastRecordedHint": "Last: {price} on {date}",
+  "@adminMandiLastRecordedHint": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMandiNoPreviousHint": "No previous entry",
+  "adminMandiSourceNoteLabel": "Source note",
+  "adminMandiSourceNoteDefault": "Admin entry",
+  "adminMandiSaveButton": "Save Today's Prices",
+  "adminMandiInvalidPriceError": "Enter whole numbers between 1 and 1,000,000 PKR (or leave blank to skip).",
+  "adminMandiNoPricesEntered": "Enter at least one crop price to save.",
+  "adminMandiLargeJumpTitle": "Confirm large price change",
+  "adminMandiLargeJumpBody": "These crops differ by more than 30% from the last recorded price:\n{summary}\nSave anyway?",
+  "@adminMandiLargeJumpBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMandiSavedMessage": "Saved {count} mandi price entries to Firestore.",
+  "@adminMandiSavedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminBackfillSectionTitle": "2. Backfill Demo History",
+  "adminBackfillSectionSubtitle": "Generate 30 days of deterministic demo history (ending yesterday) for missing dates only.",
+  "adminBackfillAllCrops": "All crops",
+  "adminBackfillButton": "Backfill 30-Day Demo History",
+  "adminBackfillConfirmTitle": "Write demo history records?",
+  "adminBackfillConfirmBody": "This writes demo_generator records marked isDemo = true for missing dates in the last 30 days. Existing real entries are skipped.",
+  "adminBackfillDoneMessage": "Backfill complete: {written} demo entries written, {skipped} existing dates skipped.",
+  "@adminBackfillDoneMessage": {
+    "placeholders": {
+      "written": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSeedSectionTitle": "3. Seed Catalogue",
+  "adminSeedSectionSubtitle": "Upload validated products, diseases, and treatments to Firestore.",
+  "adminSeedOverwriteSwitch": "Overwrite existing documents",
+  "adminSeedButton": "Seed Catalogue to Firestore",
+  "adminSeedConfirmOverwriteTitle": "Overwrite existing catalogue?",
+  "adminSeedConfirmOverwriteBody": "Existing products, diseases, and treatments in Firestore (including treatment verifications) will be overwritten by bundled data. Continue?",
+  "adminSeedSummary": "Seed complete — Created: {created}, Overwritten: {overwritten}, Skipped: {skipped}, Failed: {failed}.",
+  "@adminSeedSummary": {
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "overwritten": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "adminVerifySectionTitle": "4. Treatment Verification",
+  "adminVerifySectionSubtitle": "Mark demo dosages expert-verified after review with qualified agricultural guidance.",
+  "adminVerifyExpertWarning": "Confirm active ingredient, dose per acre, water volume, and pre-harvest interval with an agricultural expert before verifying.",
+  "adminVerifyStatusVerified": "Verified by {name} on {date}",
+  "@adminVerifyStatusVerified": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVerifyStatusUnverified": "Unverified demo dosage",
+  "adminVerifyButton": "Mark as verified",
+  "adminUnverifyButton": "Remove verification",
+  "adminVerifyDialogTitle": "Confirm Expert Verification",
+  "adminVerifyDialogNameLabel": "Expert / verifier name",
+  "adminVerifyDialogNameHint": "e.g. Dr. Ahmad, Agri Extension Multan",
+  "adminVerifyDialogConfirm": "Verify Dosage",
+  "adminVerifyDoneMessage": "Treatment verification updated in Firestore.",
+  "adminConfirmProceed": "Confirm"
 }

@@ -118,7 +118,7 @@ class MandiRatesData {
     required this.allCrops,
     required this.currentRate,
     required this.history,
-    required this.nearestMarkets,
+    required this.nearestComparisons,
     required this.allCropRatesInCity,
     required this.isSimulated,
   });
@@ -126,11 +126,21 @@ class MandiRatesData {
   final Crop crop;
   final PakistanCity city;
   final List<Crop> allCrops;
-  final MandiRate currentRate;
-  final MandiHistory history;
-  final List<MandiMarketRate> nearestMarkets;
+  final MandiRate? currentRate;
+  final MandiHistory? history;
+  final List<MandiMarketComparison> nearestComparisons;
   final List<MandiRate> allCropRatesInCity;
   final bool isSimulated;
+
+  List<MandiMarketRate> get nearestMarkets => [
+        for (final entry in nearestComparisons)
+          if (entry.rate != null)
+            MandiMarketRate(
+              market: entry.market,
+              rate: entry.rate!,
+              distanceKm: entry.distanceKm,
+            ),
+      ];
 }
 
 final mandiRatesDataProvider = FutureProvider<MandiRatesData>(
@@ -157,13 +167,27 @@ final mandiRatesDataProvider = FutureProvider<MandiRatesData>(
     );
     final city = PakistanCities.findById(cityId) ?? PakistanCities.all.first;
 
-    final currentRate = await mandiRepo.getCurrentPrice(crop.id, city.id);
-    final history = await mandiRepo.getHistory(
-      crop.id,
-      city.id,
-      days: selection.historyDays,
-    );
-    final nearestMarkets = await mandiRepo.getMarketRates(
+    MandiRate? currentRate;
+    try {
+      currentRate = await mandiRepo.getCurrentPrice(crop.id, city.id);
+    } on DataUnavailable catch (err) {
+      if (!err.isNoPriceRecorded) rethrow;
+    }
+
+    MandiHistory? history;
+    if (currentRate != null) {
+      try {
+        history = await mandiRepo.getHistory(
+          crop.id,
+          city.id,
+          days: selection.historyDays,
+        );
+      } on DataUnavailable catch (err) {
+        if (!err.isNoPriceRecorded) rethrow;
+      }
+    }
+
+    final nearestComparisons = await mandiRepo.getNearestMarketComparisons(
       crop.id,
       city.id,
       limit: SellRules.defaultNearestMarketsLimit,
@@ -178,7 +202,7 @@ final mandiRatesDataProvider = FutureProvider<MandiRatesData>(
       allCrops: allCrops,
       currentRate: currentRate,
       history: history,
-      nearestMarkets: nearestMarkets,
+      nearestComparisons: nearestComparisons,
       allCropRatesInCity: allCropRatesInCity,
       isSimulated: simulated,
     );
@@ -196,17 +220,27 @@ class MandiAdvisorData {
     required this.allCrops,
     required this.currentRate,
     required this.history,
-    required this.nearestMarkets,
+    required this.nearestComparisons,
     required this.isSimulated,
   });
 
   final Crop crop;
   final PakistanCity city;
   final List<Crop> allCrops;
-  final MandiRate currentRate;
-  final MandiHistory history;
-  final List<MandiMarketRate> nearestMarkets;
+  final MandiRate? currentRate;
+  final MandiHistory? history;
+  final List<MandiMarketComparison> nearestComparisons;
   final bool isSimulated;
+
+  List<MandiMarketRate> get nearestMarkets => [
+        for (final entry in nearestComparisons)
+          if (entry.rate != null)
+            MandiMarketRate(
+              market: entry.market,
+              rate: entry.rate!,
+              distanceKm: entry.distanceKm,
+            ),
+      ];
 
   MandiMarketRate? get ownMarketRate =>
       nearestMarkets.isEmpty ? null : nearestMarkets.first;
@@ -234,13 +268,27 @@ final mandiAdvisorDataProvider =
         final city =
             PakistanCities.findById(query.cityId) ?? PakistanCities.all.first;
 
-        final currentRate = await mandiRepo.getCurrentPrice(crop.id, city.id);
-        final history = await mandiRepo.getHistory(
-          crop.id,
-          city.id,
-          days: 30,
-        );
-        final nearestMarkets = await mandiRepo.getMarketRates(
+        MandiRate? currentRate;
+        try {
+          currentRate = await mandiRepo.getCurrentPrice(crop.id, city.id);
+        } on DataUnavailable catch (err) {
+          if (!err.isNoPriceRecorded) rethrow;
+        }
+
+        MandiHistory? history;
+        if (currentRate != null) {
+          try {
+            history = await mandiRepo.getHistory(
+              crop.id,
+              city.id,
+              days: 30,
+            );
+          } on DataUnavailable catch (err) {
+            if (!err.isNoPriceRecorded) rethrow;
+          }
+        }
+
+        final nearestComparisons = await mandiRepo.getNearestMarketComparisons(
           crop.id,
           city.id,
           limit: SellRules.defaultNearestMarketsLimit,
@@ -254,7 +302,7 @@ final mandiAdvisorDataProvider =
           allCrops: allCrops,
           currentRate: currentRate,
           history: history,
-          nearestMarkets: nearestMarkets,
+          nearestComparisons: nearestComparisons,
           isSimulated: simulated,
         );
       },

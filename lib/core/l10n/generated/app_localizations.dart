@@ -2900,6 +2900,419 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Internet is needed once on first launch to set up your private cloud backup.'**
   String get splashSignInRequiredSubtext;
+
+  /// No description provided for @dataOriginLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live • Updated {time}'**
+  String dataOriginLive(String time);
+
+  /// No description provided for @dataOriginCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline copy ({time})'**
+  String dataOriginCached(String time);
+
+  /// No description provided for @dataOriginBundled.
+  ///
+  /// In en, this message translates to:
+  /// **'Bundled demo catalogue'**
+  String get dataOriginBundled;
+
+  /// No description provided for @mandiSourceAdminManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin entry'**
+  String get mandiSourceAdminManual;
+
+  /// No description provided for @mandiSourceDemoGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo generator'**
+  String get mandiSourceDemoGenerator;
+
+  /// No description provided for @mandiSourceAmisImport.
+  ///
+  /// In en, this message translates to:
+  /// **'AMIS import'**
+  String get mandiSourceAmisImport;
+
+  /// No description provided for @mandiSourceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}, {date}'**
+  String mandiSourceLine(String source, String date);
+
+  /// No description provided for @mandiLastRecordedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Last recorded {date}'**
+  String mandiLastRecordedDate(String date);
+
+  /// No description provided for @mandiStaleWarningBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Last recorded {date} — over 3 days old (stale). Alerts and Sell advice are paused.'**
+  String mandiStaleWarningBanner(String date);
+
+  /// No description provided for @mandiChartIncludesDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart includes demo data'**
+  String get mandiChartIncludesDemo;
+
+  /// No description provided for @mandiNoPriceRecordedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No price recorded'**
+  String get mandiNoPriceRecordedTitle;
+
+  /// No description provided for @mandiNoPriceRecordedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No mandi rate has been recorded for this crop and city yet.'**
+  String get mandiNoPriceRecordedBody;
+
+  /// No description provided for @mandiNoRecentPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent price'**
+  String get mandiNoRecentPrice;
+
+  /// No description provided for @treatmentVerifiedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified by {name}, {date}'**
+  String treatmentVerifiedBy(String name, String date);
+
+  /// No description provided for @debugAdminStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin: {value}'**
+  String debugAdminStatus(String value);
+
+  /// No description provided for @debugAdminYes.
+  ///
+  /// In en, this message translates to:
+  /// **'yes'**
+  String get debugAdminYes;
+
+  /// No description provided for @debugAdminNo.
+  ///
+  /// In en, this message translates to:
+  /// **'no'**
+  String get debugAdminNo;
+
+  /// No description provided for @debugCopyUidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy my UID'**
+  String get debugCopyUidLabel;
+
+  /// No description provided for @debugUidCopiedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'UID copied to clipboard.'**
+  String get debugUidCopiedMessage;
+
+  /// No description provided for @debugUidUnavailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in yet.'**
+  String get debugUidUnavailableMessage;
+
+  /// No description provided for @homeAdminToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin tools'**
+  String get homeAdminToolsTitle;
+
+  /// No description provided for @homeAdminToolsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage live mandi rates, catalogue & dosages'**
+  String get homeAdminToolsSubtitle;
+
+  /// No description provided for @adminToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Tools'**
+  String get adminToolsTitle;
+
+  /// No description provided for @adminToolBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin tool — writes go live to Cloud Firestore'**
+  String get adminToolBadge;
+
+  /// No description provided for @adminAccessDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin access required'**
+  String get adminAccessDeniedTitle;
+
+  /// No description provided for @adminAccessDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account does not have an active entry in admins/{uid}.'**
+  String adminAccessDeniedBody(Object uid);
+
+  /// No description provided for @adminSavingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get adminSavingLabel;
+
+  /// No description provided for @adminOfflineOrPermissionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Save failed (offline or permission denied): {details}'**
+  String adminOfflineOrPermissionError(String details);
+
+  /// No description provided for @adminMandiSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Daily Mandi Prices'**
+  String get adminMandiSectionTitle;
+
+  /// No description provided for @adminMandiSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter verified PKR/maund rates (Asia/Karachi date).'**
+  String get adminMandiSectionSubtitle;
+
+  /// No description provided for @adminMandiDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price date (PKT)'**
+  String get adminMandiDateLabel;
+
+  /// No description provided for @adminMandiLastRecordedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Last: {price} on {date}'**
+  String adminMandiLastRecordedHint(String price, String date);
+
+  /// No description provided for @adminMandiNoPreviousHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No previous entry'**
+  String get adminMandiNoPreviousHint;
+
+  /// No description provided for @adminMandiSourceNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source note'**
+  String get adminMandiSourceNoteLabel;
+
+  /// No description provided for @adminMandiSourceNoteDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin entry'**
+  String get adminMandiSourceNoteDefault;
+
+  /// No description provided for @adminMandiSaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Today\'s Prices'**
+  String get adminMandiSaveButton;
+
+  /// No description provided for @adminMandiInvalidPriceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole numbers between 1 and 1,000,000 PKR (or leave blank to skip).'**
+  String get adminMandiInvalidPriceError;
+
+  /// No description provided for @adminMandiNoPricesEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least one crop price to save.'**
+  String get adminMandiNoPricesEntered;
+
+  /// No description provided for @adminMandiLargeJumpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm large price change'**
+  String get adminMandiLargeJumpTitle;
+
+  /// No description provided for @adminMandiLargeJumpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These crops differ by more than 30% from the last recorded price:\n{summary}\nSave anyway?'**
+  String adminMandiLargeJumpBody(String summary);
+
+  /// No description provided for @adminMandiSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {count} mandi price entries to Firestore.'**
+  String adminMandiSavedMessage(int count);
+
+  /// No description provided for @adminBackfillSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Backfill Demo History'**
+  String get adminBackfillSectionTitle;
+
+  /// No description provided for @adminBackfillSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate 30 days of deterministic demo history (ending yesterday) for missing dates only.'**
+  String get adminBackfillSectionSubtitle;
+
+  /// No description provided for @adminBackfillAllCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'All crops'**
+  String get adminBackfillAllCrops;
+
+  /// No description provided for @adminBackfillButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Backfill 30-Day Demo History'**
+  String get adminBackfillButton;
+
+  /// No description provided for @adminBackfillConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write demo history records?'**
+  String get adminBackfillConfirmTitle;
+
+  /// No description provided for @adminBackfillConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This writes demo_generator records marked isDemo = true for missing dates in the last 30 days. Existing real entries are skipped.'**
+  String get adminBackfillConfirmBody;
+
+  /// No description provided for @adminBackfillDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Backfill complete: {written} demo entries written, {skipped} existing dates skipped.'**
+  String adminBackfillDoneMessage(int written, int skipped);
+
+  /// No description provided for @adminSeedSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Seed Catalogue'**
+  String get adminSeedSectionTitle;
+
+  /// No description provided for @adminSeedSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload validated products, diseases, and treatments to Firestore.'**
+  String get adminSeedSectionSubtitle;
+
+  /// No description provided for @adminSeedOverwriteSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Overwrite existing documents'**
+  String get adminSeedOverwriteSwitch;
+
+  /// No description provided for @adminSeedButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed Catalogue to Firestore'**
+  String get adminSeedButton;
+
+  /// No description provided for @adminSeedConfirmOverwriteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Overwrite existing catalogue?'**
+  String get adminSeedConfirmOverwriteTitle;
+
+  /// No description provided for @adminSeedConfirmOverwriteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing products, diseases, and treatments in Firestore (including treatment verifications) will be overwritten by bundled data. Continue?'**
+  String get adminSeedConfirmOverwriteBody;
+
+  /// No description provided for @adminSeedSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed complete — Created: {created}, Overwritten: {overwritten}, Skipped: {skipped}, Failed: {failed}.'**
+  String adminSeedSummary(
+    int created,
+    int overwritten,
+    int skipped,
+    int failed,
+  );
+
+  /// No description provided for @adminVerifySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Treatment Verification'**
+  String get adminVerifySectionTitle;
+
+  /// No description provided for @adminVerifySectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark demo dosages expert-verified after review with qualified agricultural guidance.'**
+  String get adminVerifySectionSubtitle;
+
+  /// No description provided for @adminVerifyExpertWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm active ingredient, dose per acre, water volume, and pre-harvest interval with an agricultural expert before verifying.'**
+  String get adminVerifyExpertWarning;
+
+  /// No description provided for @adminVerifyStatusVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified by {name} on {date}'**
+  String adminVerifyStatusVerified(String name, String date);
+
+  /// No description provided for @adminVerifyStatusUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified demo dosage'**
+  String get adminVerifyStatusUnverified;
+
+  /// No description provided for @adminVerifyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as verified'**
+  String get adminVerifyButton;
+
+  /// No description provided for @adminUnverifyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove verification'**
+  String get adminUnverifyButton;
+
+  /// No description provided for @adminVerifyDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Expert Verification'**
+  String get adminVerifyDialogTitle;
+
+  /// No description provided for @adminVerifyDialogNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert / verifier name'**
+  String get adminVerifyDialogNameLabel;
+
+  /// No description provided for @adminVerifyDialogNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Dr. Ahmad, Agri Extension Multan'**
+  String get adminVerifyDialogNameHint;
+
+  /// No description provided for @adminVerifyDialogConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Dosage'**
+  String get adminVerifyDialogConfirm;
+
+  /// No description provided for @adminVerifyDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment verification updated in Firestore.'**
+  String get adminVerifyDoneMessage;
+
+  /// No description provided for @adminConfirmProceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get adminConfirmProceed;
 }
 
 class _AppLocalizationsDelegate

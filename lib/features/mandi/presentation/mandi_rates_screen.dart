@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/data/catalog_origin_provider.dart';
+import '../../../core/data/data_origin.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
@@ -14,6 +16,7 @@ import '../domain/price_alert_evaluator.dart';
 import 'mandi_formatters.dart';
 import 'mandi_providers.dart';
 import 'widgets/mandi_change_badge.dart';
+import 'widgets/mandi_honesty_widgets.dart';
 
 /// Screen 10: Live-style Demo Mandi Rates with city/crop switchers,
 /// custom price trend chart, nearest mandis, and city crop overview.
@@ -36,6 +39,10 @@ class _MandiRatesScreenState extends ConsumerState<MandiRatesScreen> {
 
   Future<void> _refresh() async {
     ref.invalidate(mandiRatesDataProvider);
+    await ref.read(mandiRatesDataProvider.future).then<void>(
+          (_) {},
+          onError: (_, _) {},
+        );
     await ref.read(priceAlertEvaluatorProvider).evaluateAll();
   }
 
@@ -47,6 +54,7 @@ class _MandiRatesScreenState extends ConsumerState<MandiRatesScreen> {
     final selectedCityId = ref.watch(effectiveMandiCityIdProvider);
     final selectedCity =
         PakistanCities.findById(selectedCityId) ?? PakistanCities.all.first;
+    final origin = ref.watch(mandiOriginProvider);
     final asyncData = ref.watch(mandiRatesDataProvider);
 
     final appBarTitle =
@@ -63,7 +71,7 @@ class _MandiRatesScreenState extends ConsumerState<MandiRatesScreen> {
           error: (error, _) => ListView(
             padding: const EdgeInsets.all(AppTokens.spaceMd),
             children: [
-              DemoDataLabel(label: l10n.mandiDemoStrip),
+              MandiHonestyHeader(origin: origin),
               const SizedBox(height: AppTokens.spaceMd),
               ErrorStateCard(
                 message: l10n.mandiLoadError,
@@ -73,11 +81,11 @@ class _MandiRatesScreenState extends ConsumerState<MandiRatesScreen> {
             ],
           ),
           data: (data) {
-            if (data.allCrops.isEmpty || data.allCropRatesInCity.isEmpty) {
+            if (data.allCrops.isEmpty) {
               return ListView(
                 padding: const EdgeInsets.all(AppTokens.spaceMd),
                 children: [
-                  DemoDataLabel(label: l10n.mandiDemoStrip),
+                  MandiHonestyHeader(origin: origin),
                   const SizedBox(height: AppTokens.spaceMd),
                   EmptyStateCard(
                     icon: Icons.trending_up_rounded,
@@ -93,6 +101,7 @@ class _MandiRatesScreenState extends ConsumerState<MandiRatesScreen> {
               data: data,
               lang: lang,
               historyDays: selection.historyDays,
+              origin: origin,
             );
           },
         ),
@@ -106,17 +115,20 @@ class _MandiLoadedView extends ConsumerWidget {
     required this.data,
     required this.lang,
     required this.historyDays,
+    required this.origin,
   });
 
   final MandiRatesData data;
   final AppLanguage lang;
   final int historyDays;
+  final DataOrigin origin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final notifier = ref.read(mandiSelectionProvider.notifier);
-    final points = data.history.points
+    final historyPoints = data.history?.points ?? const [];
+    final points = historyPoints
         .map(
           (p) => PriceChartPoint(
             date: p.date,
@@ -135,7 +147,10 @@ class _MandiLoadedView extends ConsumerWidget {
         AppTokens.spaceXl + 48,
       ),
       children: [
-        DemoDataLabel(label: l10n.mandiDemoStrip),
+        MandiHonestyHeader(
+          origin: origin,
+          currentRate: data.currentRate,
+        ),
         const SizedBox(height: AppTokens.spaceMd),
 
         // City selector + crop selector
@@ -217,66 +232,100 @@ class _MandiLoadedView extends ConsumerWidget {
         ),
         const SizedBox(height: AppTokens.spaceMd),
 
-        // Hero Current Price Card
-        _HeroPriceCard(data: data, lang: lang),
-        const SizedBox(height: AppTokens.spaceMd),
+        if (data.currentRate == null) ...[
+          EmptyStateCard(
+            key: const ValueKey('mandi_no_price_card'),
+            icon: Icons.price_change_outlined,
+            title: l10n.mandiNoPriceRecordedTitle,
+            subtitle: l10n.mandiNoPriceRecordedBody,
+          ),
+          const SizedBox(height: AppTokens.spaceMd),
+        ] else ...[
+          // Hero Current Price Card
+          _HeroPriceCard(data: data, lang: lang),
+          const SizedBox(height: AppTokens.spaceMd),
 
-        // Price History CustomPaint Chart Card
-        AppCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Wrap(
-                spacing: AppTokens.spaceSm,
-                runSpacing: AppTokens.spaceSm,
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(
-                    l10n.mandiChartTitle,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Wrap(
-                    spacing: AppTokens.spaceSm,
-                    children: [
-                      ChoiceChip(
-                        key: const ValueKey('mandi_range_7d'),
-                        label: Text(l10n.mandiSevenDays),
-                        selected: historyDays <= 7,
-                        onSelected: (_) => notifier.setHistoryDays(7),
+          // Price History CustomPaint Chart Card
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Wrap(
+                  spacing: AppTokens.spaceSm,
+                  runSpacing: AppTokens.spaceSm,
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      l10n.mandiChartTitle,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
                       ),
-                      ChoiceChip(
-                        key: const ValueKey('mandi_range_30d'),
-                        label: Text(l10n.mandiThirtyDays),
-                        selected: historyDays > 7,
-                        onSelected: (_) => notifier.setHistoryDays(30),
+                    ),
+                    Wrap(
+                      spacing: AppTokens.spaceSm,
+                      children: [
+                        ChoiceChip(
+                          key: const ValueKey('mandi_range_7d'),
+                          label: Text(l10n.mandiSevenDays),
+                          selected: historyDays <= 7,
+                          onSelected: (_) => notifier.setHistoryDays(7),
+                        ),
+                        ChoiceChip(
+                          key: const ValueKey('mandi_range_30d'),
+                          label: Text(l10n.mandiThirtyDays),
+                          selected: historyDays > 7,
+                          onSelected: (_) => notifier.setHistoryDays(30),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppTokens.spaceMd),
+                PriceLineChart(
+                  points: points,
+                  isDownTrend: isDownTrend,
+                  minLabelPrefix: l10n.mandiChartMin,
+                  maxLabelPrefix: l10n.mandiChartMax,
+                  emptyText: l10n.mandiChartEmpty,
+                  formatValue: (v) =>
+                      MandiFormatters.formatPkr(l10n, v.round()),
+                  formatAxisDate: (d) => MandiFormatters.formatShortAxisDate(
+                    l10n,
+                    d,
+                    isShortRange: historyDays <= 7,
+                  ),
+                  formatScrubDate: (d) =>
+                      MandiFormatters.formatScrubDate(l10n, d),
+                ),
+                if (data.history?.includesDemo == true) ...[
+                  const SizedBox(height: AppTokens.spaceSm),
+                  Row(
+                    key: const ValueKey('mandi_chart_includes_demo'),
+                    children: [
+                      const Icon(
+                        Icons.info_outline_rounded,
+                        size: 16,
+                        color: AppColors.soilBrown,
+                      ),
+                      const SizedBox(width: AppTokens.spaceXs),
+                      Expanded(
+                        child: Text(
+                          l10n.mandiChartIncludesDemo,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: AppColors.soilBrown,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ],
-              ),
-              const SizedBox(height: AppTokens.spaceMd),
-              PriceLineChart(
-                points: points,
-                isDownTrend: isDownTrend,
-                minLabelPrefix: l10n.mandiChartMin,
-                maxLabelPrefix: l10n.mandiChartMax,
-                emptyText: l10n.mandiChartEmpty,
-                formatValue: (v) => MandiFormatters.formatPkr(l10n, v.round()),
-                formatAxisDate: (d) => MandiFormatters.formatShortAxisDate(
-                  l10n,
-                  d,
-                  isShortRange: historyDays <= 7,
-                ),
-                formatScrubDate: (d) =>
-                    MandiFormatters.formatScrubDate(l10n, d),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: AppTokens.spaceMd),
+          const SizedBox(height: AppTokens.spaceMd),
+        ],
 
         // Primary CTA -> Sell-Time Advisor
         PrimaryButton(
@@ -297,7 +346,7 @@ class _MandiLoadedView extends ConsumerWidget {
         // Nearest Mandis List
         SectionHeader(title: l10n.mandiNearestMandisTitle),
         const SizedBox(height: AppTokens.spaceSm),
-        for (final entry in data.nearestMarkets) ...[
+        for (final entry in data.nearestComparisons) ...[
           AppCard(
             key: ValueKey('nearest_mandi_${entry.market.cityId}'),
             borderColor: entry.market.cityId == data.city.id
@@ -330,20 +379,35 @@ class _MandiLoadedView extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: AppTokens.spaceSm),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      MandiFormatters.formatPerMann(l10n, entry.pricePerMaund),
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                if (entry.rate != null)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        MandiFormatters.formatPerMann(
+                          l10n,
+                          entry.rate!.pricePerMaund,
+                        ),
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
+                      const SizedBox(height: AppTokens.spaceXs),
+                      MandiChangeBadge(changePct: entry.rate!.changePct),
+                    ],
+                  )
+                else
+                  Text(
+                    l10n.mandiNoRecentPrice,
+                    key: ValueKey(
+                      'nearest_mandi_no_price_${entry.market.cityId}',
                     ),
-                    const SizedBox(height: AppTokens.spaceXs),
-                    MandiChangeBadge(changePct: entry.changePct),
-                  ],
-                ),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AppColors.textMuted,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
               ],
             ),
           ),
@@ -352,21 +416,23 @@ class _MandiLoadedView extends ConsumerWidget {
         const SizedBox(height: AppTokens.spaceMd),
 
         // All Crops in Selected City
-        SectionHeader(
-          title: l10n.mandiAllCropsInCityTitle(data.city.localizedName(lang)),
-        ),
-        const SizedBox(height: AppTokens.spaceSm),
-        for (final rate in data.allCropRatesInCity) ...[
-          _CityCropRow(
-            crop: _findCrop(data.allCrops, rate.cropId),
-            cropId: rate.cropId,
-            pricePerMaund: rate.pricePerMaund,
-            changePct: rate.changePct,
-            selected: rate.cropId == data.crop.id,
-            lang: lang,
-            onTap: () => notifier.selectCrop(rate.cropId),
+        if (data.allCropRatesInCity.isNotEmpty) ...[
+          SectionHeader(
+            title: l10n.mandiAllCropsInCityTitle(data.city.localizedName(lang)),
           ),
           const SizedBox(height: AppTokens.spaceSm),
+          for (final rate in data.allCropRatesInCity) ...[
+            _CityCropRow(
+              crop: _findCrop(data.allCrops, rate.cropId),
+              cropId: rate.cropId,
+              pricePerMaund: rate.pricePerMaund,
+              changePct: rate.changePct,
+              selected: rate.cropId == data.crop.id,
+              lang: lang,
+              onTap: () => notifier.selectCrop(rate.cropId),
+            ),
+            const SizedBox(height: AppTokens.spaceSm),
+          ],
         ],
       ],
     );
@@ -389,8 +455,8 @@ class _HeroPriceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final rate = data.currentRate;
-    final historyPts = data.history.points;
+    final rate = data.currentRate!;
+    final historyPts = data.history?.points ?? const [];
     final yesterdayPrice = historyPts.length >= 2
         ? historyPts[historyPts.length - 2].pricePerMaund
         : null;
@@ -484,14 +550,17 @@ class _HeroPriceCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              Text(
-                l10n.mandiUpdatedToday,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.textMuted,
+              if (!rate.isStale)
+                Text(
+                  l10n.mandiUpdatedToday,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.textMuted,
+                  ),
                 ),
-              ),
             ],
           ),
+          const SizedBox(height: AppTokens.spaceXs),
+          MandiSourceLine(rate: rate),
         ],
       ),
     );

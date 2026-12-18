@@ -11,8 +11,11 @@ import '../../../core/l10n/locale_provider.dart';
 import '../../agent/presentation/agent_providers.dart';
 import '../../cart/domain/cart_item.dart';
 import '../../cart/presentation/cart_providers.dart';
+import '../../diseases/data/local_disease_repository.dart';
+import '../../diseases/data/local_treatment_repository.dart';
 import '../../diseases/domain/disease.dart';
 import '../../diseases/domain/treatment.dart';
+import '../../profile/domain/crop_type.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
 import '../../scheduler/domain/spray_scheduler_service.dart';
 import '../../scheduler/presentation/scheduler_providers.dart';
@@ -215,29 +218,69 @@ final imagePickerServiceProvider = Provider<ImagePickerService>(
   (ref) => DeviceImagePickerService(),
 );
 
-/// Fast synchronous lookup maps backed by validated [seedBundleProvider].
+/// Live-capable catalog loaders backed by [diseaseRepositoryProvider] and
+/// [treatmentRepositoryProvider] (Firestore with cached/bundled fallback).
+final catalogDiseasesProvider = FutureProvider<List<Disease>>(
+  (ref) async {
+    final diseaseRepo = ref.watch(diseaseRepositoryProvider);
+    if (diseaseRepo is LocalDiseaseRepository) {
+      final bundle = await ref.watch(seedBundleProvider.future);
+      return bundle.diseases;
+    }
+    final seen = <String>{};
+    final result = <Disease>[];
+    for (final crop in CropType.values) {
+      final list = await diseaseRepo.getByCrop(crop.id);
+      for (final disease in list) {
+        if (seen.add(disease.id)) result.add(disease);
+      }
+    }
+    return result;
+  },
+  retry: (_, _) => null,
+);
+
+final catalogTreatmentsProvider = FutureProvider<List<Treatment>>(
+  (ref) async {
+    final treatmentRepo = ref.watch(treatmentRepositoryProvider);
+    if (treatmentRepo is LocalTreatmentRepository) {
+      final bundle = await ref.watch(seedBundleProvider.future);
+      return bundle.treatments;
+    }
+    return treatmentRepo.getAll();
+  },
+  retry: (_, _) => null,
+);
+
+/// Lookup maps combining active repository data with immediate seed readiness.
 final cropDoctorDiseaseMapProvider = Provider<Map<String, Disease>>((ref) {
-  final bundle = ref.watch(seedBundleProvider).asData?.value;
-  if (bundle == null) return const <String, Disease>{};
+  final diseases =
+      ref.watch(catalogDiseasesProvider).asData?.value ??
+      ref.watch(seedBundleProvider).asData?.value.diseases;
+  if (diseases == null) return const <String, Disease>{};
   return Map<String, Disease>.unmodifiable(<String, Disease>{
-    for (final disease in bundle.diseases) disease.id: disease,
+    for (final disease in diseases) disease.id: disease,
   });
 });
 
 final cropDoctorTreatmentByDiseaseMapProvider =
     Provider<Map<String, Treatment>>((ref) {
-  final bundle = ref.watch(seedBundleProvider).asData?.value;
-  if (bundle == null) return const <String, Treatment>{};
+  final treatments =
+      ref.watch(catalogTreatmentsProvider).asData?.value ??
+      ref.watch(seedBundleProvider).asData?.value.treatments;
+  if (treatments == null) return const <String, Treatment>{};
   return Map<String, Treatment>.unmodifiable(<String, Treatment>{
-    for (final treatment in bundle.treatments) treatment.diseaseId: treatment,
+    for (final treatment in treatments) treatment.diseaseId: treatment,
   });
 });
 
 final cropDoctorProductMapProvider = Provider<Map<String, Product>>((ref) {
-  final bundle = ref.watch(seedBundleProvider).asData?.value;
-  if (bundle == null) return const <String, Product>{};
+  final products =
+      ref.watch(catalogProductsProvider).asData?.value ??
+      ref.watch(seedBundleProvider).asData?.value.products;
+  if (products == null) return const <String, Product>{};
   return Map<String, Product>.unmodifiable(<String, Product>{
-    for (final product in bundle.products) product.id: product,
+    for (final product in products) product.id: product,
   });
 });
 

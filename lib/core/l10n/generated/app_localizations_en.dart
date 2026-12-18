@@ -1601,4 +1601,256 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get splashSignInRequiredSubtext =>
       'Internet is needed once on first launch to set up your private cloud backup.';
+
+  @override
+  String dataOriginLive(String time) {
+    return 'Live • Updated $time';
+  }
+
+  @override
+  String dataOriginCached(String time) {
+    return 'Offline copy ($time)';
+  }
+
+  @override
+  String get dataOriginBundled => 'Bundled demo catalogue';
+
+  @override
+  String get mandiSourceAdminManual => 'Admin entry';
+
+  @override
+  String get mandiSourceDemoGenerator => 'Demo generator';
+
+  @override
+  String get mandiSourceAmisImport => 'AMIS import';
+
+  @override
+  String mandiSourceLine(String source, String date) {
+    return 'Source: $source, $date';
+  }
+
+  @override
+  String mandiLastRecordedDate(String date) {
+    return 'Last recorded $date';
+  }
+
+  @override
+  String mandiStaleWarningBanner(String date) {
+    return 'Last recorded $date — over 3 days old (stale). Alerts and Sell advice are paused.';
+  }
+
+  @override
+  String get mandiChartIncludesDemo => 'Chart includes demo data';
+
+  @override
+  String get mandiNoPriceRecordedTitle => 'No price recorded';
+
+  @override
+  String get mandiNoPriceRecordedBody =>
+      'No mandi rate has been recorded for this crop and city yet.';
+
+  @override
+  String get mandiNoRecentPrice => 'No recent price';
+
+  @override
+  String treatmentVerifiedBy(String name, String date) {
+    return 'Verified by $name, $date';
+  }
+
+  @override
+  String debugAdminStatus(String value) {
+    return 'Admin: $value';
+  }
+
+  @override
+  String get debugAdminYes => 'yes';
+
+  @override
+  String get debugAdminNo => 'no';
+
+  @override
+  String get debugCopyUidLabel => 'Copy my UID';
+
+  @override
+  String get debugUidCopiedMessage => 'UID copied to clipboard.';
+
+  @override
+  String get debugUidUnavailableMessage => 'Not signed in yet.';
+
+  @override
+  String get homeAdminToolsTitle => 'Admin tools';
+
+  @override
+  String get homeAdminToolsSubtitle =>
+      'Manage live mandi rates, catalogue & dosages';
+
+  @override
+  String get adminToolsTitle => 'Admin Tools';
+
+  @override
+  String get adminToolBadge => 'Admin tool — writes go live to Cloud Firestore';
+
+  @override
+  String get adminAccessDeniedTitle => 'Admin access required';
+
+  @override
+  String adminAccessDeniedBody(Object uid) {
+    return 'Your account does not have an active entry in admins/$uid.';
+  }
+
+  @override
+  String get adminSavingLabel => 'Saving...';
+
+  @override
+  String adminOfflineOrPermissionError(String details) {
+    return 'Save failed (offline or permission denied): $details';
+  }
+
+  @override
+  String get adminMandiSectionTitle => '1. Daily Mandi Prices';
+
+  @override
+  String get adminMandiSectionSubtitle =>
+      'Enter verified PKR/maund rates (Asia/Karachi date).';
+
+  @override
+  String get adminMandiDateLabel => 'Price date (PKT)';
+
+  @override
+  String adminMandiLastRecordedHint(String price, String date) {
+    return 'Last: $price on $date';
+  }
+
+  @override
+  String get adminMandiNoPreviousHint => 'No previous entry';
+
+  @override
+  String get adminMandiSourceNoteLabel => 'Source note';
+
+  @override
+  String get adminMandiSourceNoteDefault => 'Admin entry';
+
+  @override
+  String get adminMandiSaveButton => 'Save Today\'s Prices';
+
+  @override
+  String get adminMandiInvalidPriceError =>
+      'Enter whole numbers between 1 and 1,000,000 PKR (or leave blank to skip).';
+
+  @override
+  String get adminMandiNoPricesEntered =>
+      'Enter at least one crop price to save.';
+
+  @override
+  String get adminMandiLargeJumpTitle => 'Confirm large price change';
+
+  @override
+  String adminMandiLargeJumpBody(String summary) {
+    return 'These crops differ by more than 30% from the last recorded price:\n$summary\nSave anyway?';
+  }
+
+  @override
+  String adminMandiSavedMessage(int count) {
+    return 'Saved $count mandi price entries to Firestore.';
+  }
+
+  @override
+  String get adminBackfillSectionTitle => '2. Backfill Demo History';
+
+  @override
+  String get adminBackfillSectionSubtitle =>
+      'Generate 30 days of deterministic demo history (ending yesterday) for missing dates only.';
+
+  @override
+  String get adminBackfillAllCrops => 'All crops';
+
+  @override
+  String get adminBackfillButton => 'Backfill 30-Day Demo History';
+
+  @override
+  String get adminBackfillConfirmTitle => 'Write demo history records?';
+
+  @override
+  String get adminBackfillConfirmBody =>
+      'This writes demo_generator records marked isDemo = true for missing dates in the last 30 days. Existing real entries are skipped.';
+
+  @override
+  String adminBackfillDoneMessage(int written, int skipped) {
+    return 'Backfill complete: $written demo entries written, $skipped existing dates skipped.';
+  }
+
+  @override
+  String get adminSeedSectionTitle => '3. Seed Catalogue';
+
+  @override
+  String get adminSeedSectionSubtitle =>
+      'Upload validated products, diseases, and treatments to Firestore.';
+
+  @override
+  String get adminSeedOverwriteSwitch => 'Overwrite existing documents';
+
+  @override
+  String get adminSeedButton => 'Seed Catalogue to Firestore';
+
+  @override
+  String get adminSeedConfirmOverwriteTitle => 'Overwrite existing catalogue?';
+
+  @override
+  String get adminSeedConfirmOverwriteBody =>
+      'Existing products, diseases, and treatments in Firestore (including treatment verifications) will be overwritten by bundled data. Continue?';
+
+  @override
+  String adminSeedSummary(
+    int created,
+    int overwritten,
+    int skipped,
+    int failed,
+  ) {
+    return 'Seed complete — Created: $created, Overwritten: $overwritten, Skipped: $skipped, Failed: $failed.';
+  }
+
+  @override
+  String get adminVerifySectionTitle => '4. Treatment Verification';
+
+  @override
+  String get adminVerifySectionSubtitle =>
+      'Mark demo dosages expert-verified after review with qualified agricultural guidance.';
+
+  @override
+  String get adminVerifyExpertWarning =>
+      'Confirm active ingredient, dose per acre, water volume, and pre-harvest interval with an agricultural expert before verifying.';
+
+  @override
+  String adminVerifyStatusVerified(String name, String date) {
+    return 'Verified by $name on $date';
+  }
+
+  @override
+  String get adminVerifyStatusUnverified => 'Unverified demo dosage';
+
+  @override
+  String get adminVerifyButton => 'Mark as verified';
+
+  @override
+  String get adminUnverifyButton => 'Remove verification';
+
+  @override
+  String get adminVerifyDialogTitle => 'Confirm Expert Verification';
+
+  @override
+  String get adminVerifyDialogNameLabel => 'Expert / verifier name';
+
+  @override
+  String get adminVerifyDialogNameHint =>
+      'e.g. Dr. Ahmad, Agri Extension Multan';
+
+  @override
+  String get adminVerifyDialogConfirm => 'Verify Dosage';
+
+  @override
+  String get adminVerifyDoneMessage =>
+      'Treatment verification updated in Firestore.';
+
+  @override
+  String get adminConfirmProceed => 'Confirm';
 }

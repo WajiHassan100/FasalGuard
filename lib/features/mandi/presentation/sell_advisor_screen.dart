@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/data/catalog_origin_provider.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
@@ -14,6 +15,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../crops/domain/crop.dart';
 import '../../profile/domain/pakistan_cities.dart';
+import '../../weather/domain/karachi_time.dart';
 import '../domain/demo_event_controller.dart';
 import '../domain/price_alert.dart';
 import '../domain/price_alert_evaluator.dart';
@@ -22,6 +24,7 @@ import '../domain/sell_rules.dart';
 import 'mandi_formatters.dart';
 import 'mandi_providers.dart';
 import 'widgets/mandi_change_badge.dart';
+import 'widgets/mandi_honesty_widgets.dart';
 
 /// Screen 11: Rule-based Sell-Time Advisor with target price slider/steppers,
 /// explainable Sell Now / Hold / No Conclusion decision, persisted price alerts,
@@ -128,6 +131,8 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
   }
 
   Future<void> _saveAlert(MandiAdvisorData data, AppLanguage lang) async {
+    final currentRate = data.currentRate;
+    if (currentRate == null) return;
     final l10n = context.l10n;
     final parsed = int.tryParse(_targetController.text.trim()) ?? 0;
 
@@ -135,7 +140,7 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
           cropId: data.crop.id,
           cityId: data.city.id,
           targetPrice: parsed,
-          currentPrice: data.currentRate.pricePerMaund,
+          currentPrice: currentRate.pricePerMaund,
         );
     if (!mounted) return;
 
@@ -173,12 +178,14 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
   }
 
   Future<void> _simulateHit(MandiAdvisorData data) async {
+    final currentRate = data.currentRate;
+    if (currentRate == null) return;
     final typed = int.tryParse(_targetController.text.trim());
     final target = (typed != null && typed > 0)
         ? typed
         : (_targetPrice != null && _targetPrice! > 0
               ? _targetPrice!
-              : _defaultTargetFor(data.currentRate.pricePerMaund));
+              : _defaultTargetFor(currentRate.pricePerMaund));
 
     ref.read(demoEventControllerProvider.notifier).simulatePriceHit(
           cropId: data.crop.id,
@@ -197,6 +204,7 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final lang = ref.watch(localeControllerProvider);
+    final origin = ref.watch(mandiOriginProvider);
     final query = (cropId: _cropId, cityId: _cityId);
     final asyncData = ref.watch(mandiAdvisorDataProvider(query));
     final alerts = ref.watch(priceAlertsProvider);
@@ -218,7 +226,7 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
         error: (_, _) => ListView(
           padding: const EdgeInsets.all(AppTokens.spaceMd),
           children: [
-            DemoDataLabel(label: l10n.mandiDemoStrip),
+            MandiHonestyHeader(origin: origin),
             const SizedBox(height: AppTokens.spaceMd),
             ErrorStateCard(
               message: l10n.mandiLoadError,
@@ -228,21 +236,37 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
           ],
         ),
         data: (data) {
-          final currentPrice = data.currentRate.pricePerMaund;
-          _syncTargetOnce(currentPrice);
-          final activeTarget =
-              int.tryParse(_targetController.text.trim()) ??
-              _targetPrice ??
-              _defaultTargetFor(currentPrice);
+          final currentRate = data.currentRate;
+          if (currentRate != null) {
+            _syncTargetOnce(currentRate.pricePerMaund);
+          }
 
-          final decision = SellAdvisor.evaluate(
-            currentPrice: currentPrice,
-            targetPrice: activeTarget,
-            history: data.history.points,
-            nearestRates: data.nearestMarkets,
-            localCityId: data.city.id,
-          );
+          final activeTarget = currentRate == null
+              ? 0
+              : (int.tryParse(_targetController.text.trim()) ??
+                    _targetPrice ??
+                    _defaultTargetFor(currentRate.pricePerMaund));
 
+          final decision = currentRate == null
+              ? SellAdvisor.evaluate(
+                  currentPrice: 0,
+                  targetPrice: 0,
+                  history: const [],
+                  nearestRates: data.nearestMarkets,
+                  localCityId: data.city.id,
+                  asOf: KarachiTime.karachiDay(DateTime.now()),
+                )
+              : SellAdvisor.evaluate(
+                  currentPrice: currentRate.pricePerMaund,
+                  targetPrice: activeTarget,
+                  history: data.history?.points ?? const [],
+                  nearestRates: data.nearestMarkets,
+                  localCityId: data.city.id,
+                  asOf: KarachiTime.karachiDay(DateTime.now()),
+                  isStale: currentRate.isStale,
+                );
+
+          final currentPrice = currentRate?.pricePerMaund ?? 0;
           final sliderMin = math.max(
             50.0,
             (currentPrice * SellRules.targetSliderMinRatio).roundToDouble(),
@@ -253,14 +277,15 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
           );
           final sliderValue =
               activeTarget.toDouble().clamp(sliderMin, sliderMax);
-          final progressRatio = activeTarget > 0
+          final progressRatio = activeTarget > 0 && currentPrice > 0
               ? (currentPrice / activeTarget).clamp(0.0, 1.0)
               : 0.0;
 
           final (minAllowed, maxAllowed) =
               PriceAlertValidator.allowedTargetRange(currentPrice);
           final inlineRangeWarning = _validationError ??
-              (activeTarget > 0 &&
+              (currentRate != null &&
+                      activeTarget > 0 &&
                       (activeTarget < minAllowed || activeTarget > maxAllowed)
                   ? l10n.sellAlertErrorOutOfRange(
                       MandiFormatters.formatPkr(l10n, minAllowed),
@@ -276,7 +301,10 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
               AppTokens.spaceXl,
             ),
             children: [
-              DemoDataLabel(label: l10n.mandiDemoStrip),
+              MandiHonestyHeader(
+                origin: origin,
+                currentRate: currentRate,
+              ),
               const SizedBox(height: AppTokens.spaceMd),
 
               // Crop & City selectors
@@ -340,34 +368,51 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
               ),
               const SizedBox(height: AppTokens.spaceMd),
 
-              // Target Price Input, Steppers, Slider & Progress
-              AppCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Wrap(
-                      spacing: AppTokens.spaceSm,
-                      runSpacing: AppTokens.spaceXs,
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          l10n.sellCurrentPriceLabel,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(color: AppColors.textSecondary),
-                        ),
-                        Text(
-                          MandiFormatters.formatPerMann(l10n, currentPrice),
-                          key: const ValueKey('advisor_current_price'),
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                        if (data.isSimulated)
-                          SimulatedEventBadge(
-                            label: l10n.mandiSimulatedBadge,
+              if (currentRate == null) ...[
+                EmptyStateCard(
+                  key: const ValueKey('advisor_no_price_card'),
+                  icon: Icons.price_change_outlined,
+                  title: l10n.mandiNoPriceRecordedTitle,
+                  subtitle: l10n.mandiNoPriceRecordedBody,
+                ),
+                const SizedBox(height: AppTokens.spaceMd),
+                _DecisionCard(
+                  decision: decision,
+                  data: data,
+                  lang: lang,
+                ),
+                const SizedBox(height: AppTokens.spaceLg),
+              ] else ...[
+                // Target Price Input, Steppers, Slider & Progress
+                AppCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Wrap(
+                        spacing: AppTokens.spaceSm,
+                        runSpacing: AppTokens.spaceXs,
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            l10n.sellCurrentPriceLabel,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(color: AppColors.textSecondary),
                           ),
-                      ],
-                    ),
+                          Text(
+                            MandiFormatters.formatPerMann(l10n, currentPrice),
+                            key: const ValueKey('advisor_current_price'),
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          if (data.isSimulated)
+                            SimulatedEventBadge(
+                              label: l10n.mandiSimulatedBadge,
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppTokens.spaceXs),
+                      MandiSourceLine(rate: currentRate),
                     const SizedBox(height: AppTokens.spaceMd),
                     Text(
                       l10n.sellTargetPriceLabel,
@@ -577,6 +622,7 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
                 ),
               ),
               const SizedBox(height: AppTokens.spaceLg),
+              ],
 
               // Persisted Alerts List
               SectionHeader(title: l10n.sellMyAlertsTitle),

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/data/catalog_origin_provider.dart';
+import '../../../core/data/data_origin.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
@@ -72,6 +74,9 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
     final l10n = context.l10n;
     final language = ref.watch(localeControllerProvider);
     final detailAsync = ref.watch(productDetailProvider(widget.productId));
+    final productsOrigin = ref.watch(
+      catalogOriginProvider.select((s) => s.products ?? s.overall),
+    );
     final cartCount = ref.watch(cartCountProvider);
 
     return Scaffold(
@@ -127,7 +132,18 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                DemoDataLabel(label: l10n.storeDemoStrip),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: DataOriginBadge(
+                    key: const ValueKey('product_detail_origin_badge'),
+                    origin: productsOrigin,
+                  ),
+                ),
+                if (product.isDemo ||
+                    productsOrigin.type == DataOriginType.bundledFallback) ...[
+                  const SizedBox(height: AppTokens.spaceXs + 2),
+                  DemoDataLabel(label: l10n.storeDemoStrip),
+                ],
                 const SizedBox(height: AppTokens.spaceMd),
                 ProductVisualTile(
                   iconKey: product.iconKey,

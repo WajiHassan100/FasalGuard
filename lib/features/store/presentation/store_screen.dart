@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/data/catalog_origin_provider.dart';
+import '../../../core/data/data_providers.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
@@ -11,6 +13,7 @@ import '../../../shared/widgets/shared_widgets.dart';
 import '../../cart/domain/cart_action_result.dart';
 import '../../cart/presentation/cart_providers.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
+import '../data/firestore_product_repository.dart';
 import '../domain/product.dart';
 import '../domain/store_query.dart';
 import 'store_providers.dart';
@@ -101,6 +104,9 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     final language = ref.watch(localeControllerProvider);
     final filter = ref.watch(storeFilterProvider);
     final catalogAsync = ref.watch(storeCatalogViewProvider);
+    final productsOrigin = ref.watch(
+      catalogOriginProvider.select((s) => s.products ?? s.overall),
+    );
     final cartItems = ref.watch(cartProvider);
     final cartCount = ref.watch(cartCountProvider);
     final profile = ref.watch(farmProfileProvider);
@@ -140,6 +146,10 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: () async {
+          final repo = ref.read(productRepositoryProvider);
+          if (repo is FirestoreProductRepository) {
+            repo.invalidateCache();
+          }
           ref.invalidate(catalogProductsProvider);
           await ref.read(catalogProductsProvider.future);
         },
@@ -157,6 +167,14 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: DataOriginBadge(
+                        key: const ValueKey('store_data_origin_badge'),
+                        origin: productsOrigin,
+                      ),
+                    ),
+                    const SizedBox(height: AppTokens.spaceXs + 2),
                     DemoDataLabel(label: l10n.storeDemoStrip),
                     const SizedBox(height: AppTokens.spaceMd),
                     TextField(
@@ -222,7 +240,13 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                   ),
                   sliver: SliverToBoxAdapter(
                     child: _StoreErrorCard(
-                      onRetry: () => ref.invalidate(catalogProductsProvider),
+                      onRetry: () {
+                        final repo = ref.read(productRepositoryProvider);
+                        if (repo is FirestoreProductRepository) {
+                          repo.invalidateCache();
+                        }
+                        ref.invalidate(catalogProductsProvider);
+                      },
                     ),
                   ),
                 ),
