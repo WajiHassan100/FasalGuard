@@ -22,25 +22,40 @@ class PriceTrendResult {
   final int pointsUsed;
 }
 
-/// Pure rule-based price trend calculator using ordinary least-squares slope.
+/// Pure rule-based price trend calculator using ordinary least-squares slope
+/// over actual calendar-day offsets (tolerant of missing entry days).
 abstract final class PriceTrend {
-  static PriceTrendResult compute(List<MandiHistoryPoint> history) {
-    if (history.length < 2) {
+  static DateTime _dayOnly(DateTime dt) => DateTime.utc(dt.year, dt.month, dt.day);
+
+  static PriceTrendResult compute(
+    List<MandiHistoryPoint> history, {
+    DateTime? asOf,
+  }) {
+    final sorted = List<MandiHistoryPoint>.of(history)
+      ..sort((a, b) => a.date.compareTo(b.date));
+
+    if (asOf != null) {
+      final cutoff = _dayOnly(asOf);
+      sorted.removeWhere((p) => _dayOnly(p.date).isAfter(cutoff));
+    }
+
+    if (sorted.length < 2) {
       return PriceTrendResult(
         direction: TrendDirection.flat,
         slopePctPerDay: 0.0,
-        pointsUsed: history.length,
+        pointsUsed: sorted.length,
       );
     }
 
-    final windowSize = math.min(history.length, SellRules.trendWindowDays);
-    final window = history.sublist(history.length - windowSize);
+    final windowSize = math.min(sorted.length, SellRules.trendWindowDays);
+    final window = sorted.sublist(sorted.length - windowSize);
+    final baseDay = _dayOnly(window.first.date);
 
     var sumX = 0.0;
     var sumY = 0.0;
-    for (var i = 0; i < window.length; i++) {
-      sumX += i;
-      sumY += window[i].pricePerMaund;
+    for (final point in window) {
+      sumX += _dayOnly(point.date).difference(baseDay).inDays.toDouble();
+      sumY += point.pricePerMaund;
     }
 
     final n = window.length.toDouble();
@@ -57,9 +72,10 @@ abstract final class PriceTrend {
 
     var numerator = 0.0;
     var denominator = 0.0;
-    for (var i = 0; i < window.length; i++) {
-      final dx = i - xMean;
-      final dy = window[i].pricePerMaund - yMean;
+    for (final point in window) {
+      final dx =
+          _dayOnly(point.date).difference(baseDay).inDays.toDouble() - xMean;
+      final dy = point.pricePerMaund - yMean;
       numerator += dx * dy;
       denominator += dx * dx;
     }

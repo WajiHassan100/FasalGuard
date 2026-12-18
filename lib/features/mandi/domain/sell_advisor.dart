@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../weather/domain/karachi_time.dart';
 import 'mandi_market.dart';
 import 'mandi_rate.dart';
 import 'price_trend.dart';
@@ -11,6 +12,7 @@ enum SellDecisionType { sellNow, hold, noConclusion }
 /// Structured machine-readable reason codes mapped to localized UI copy.
 enum SellReason {
   insufficientData,
+  staleData,
   invalidInput,
   targetReached,
   nearTargetAndFalling,
@@ -62,14 +64,27 @@ class SellDecision {
 
 /// Pure, rule-based Sell-Time Advisor (no AI, no network, no fabricated values).
 abstract final class SellAdvisor {
+  static DateTime _dayOnly(DateTime dt) => DateTime.utc(dt.year, dt.month, dt.day);
+
   static SellDecision evaluate({
     required int currentPrice,
     required int targetPrice,
     required List<MandiHistoryPoint> history,
     List<MandiMarketRate> nearestRates = const [],
     String? localCityId,
+    DateTime? asOf,
+    bool? isStale,
   }) {
-    final trend = PriceTrend.compute(history);
+    final sorted = List<MandiHistoryPoint>.of(history)
+      ..sort((a, b) => a.date.compareTo(b.date));
+
+    final referenceDay = asOf != null
+        ? KarachiTime.karachiDay(asOf)
+        : (sorted.isNotEmpty
+            ? _dayOnly(sorted.last.date)
+            : KarachiTime.karachiDay(DateTime.now()));
+
+    final trend = PriceTrend.compute(sorted, asOf: asOf);
     final betterNearby = (localCityId != null && currentPrice > 0)
         ? findBetterPriceNearby(
             localPricePerMaund: currentPrice,
@@ -89,9 +104,36 @@ abstract final class SellAdvisor {
       );
     }
 
-    if (history.length < SellRules.minHistoryPoints) {
-      final gapAmount = targetPrice - currentPrice;
-      final gapPercent = (gapAmount / targetPrice) * 100.0;
+    final gapAmount = targetPrice - currentPrice;
+    final gapPercent = (gapAmount / targetPrice) * 100.0;
+
+    final latestAgeDays = sorted.isNotEmpty
+        ? referenceDay.difference(_dayOnly(sorted.last.date)).inDays
+        : 0;
+    final effectiveIsStale =
+        isStale ?? (sorted.isNotEmpty && latestAgeDays > SellRules.staleAfterDays);
+
+    if (effectiveIsStale) {
+      return SellDecision(
+        type: SellDecisionType.noConclusion,
+        reasons: const [SellReason.staleData],
+        gapAmount: gapAmount,
+        gapPercent: gapPercent,
+        trend: trend,
+        betterPriceNearby: betterNearby,
+      );
+    }
+
+    final recentUniqueDays = <DateTime>{};
+    for (final point in sorted) {
+      final day = _dayOnly(point.date);
+      final diff = referenceDay.difference(day).inDays;
+      if (diff >= 0 && diff <= SellRules.recentWindowDays) {
+        recentUniqueDays.add(day);
+      }
+    }
+
+    if (recentUniqueDays.length < SellRules.minHistoryPoints) {
       return SellDecision(
         type: SellDecisionType.noConclusion,
         reasons: const [SellReason.insufficientData],
@@ -102,8 +144,6 @@ abstract final class SellAdvisor {
       );
     }
 
-    final gapAmount = targetPrice - currentPrice;
-    final gapPercent = (gapAmount / targetPrice) * 100.0;
     final trendReason = _trendReason(trend.direction);
 
     if (currentPrice >= targetPrice) {

@@ -790,7 +790,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get sellReasonInsufficientData =>
-      'فیصلے کے لیے کم از کم 7 دن کی قیمتوں کا ریکارڈ درکار ہے۔';
+      'فیصلے کے لیے پچھلے 14 دنوں میں کم از کم 5 دن کی قیمتوں کا ریکارڈ درکار ہے۔';
+
+  @override
+  String get sellReasonStaleData =>
+      'آخری درج شدہ قیمت 3 دن سے زیادہ پرانی ہے — فیصلے سے پہلے نیا منڈی ریٹ آنے دیں۔';
 
   @override
   String get sellReasonInvalidInput =>
@@ -2389,7 +2393,11 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get sellReasonInsufficientData =>
-      'Faisle ke liye kam az kam 7 din ka qeemat record zaroori hai.';
+      'Faisle ke liye pichle 14 dinon mein kam az kam 5 din ka qeemat record zaroori hai.';
+
+  @override
+  String get sellReasonStaleData =>
+      'Aakhri darj qeemat 3 din se zyada purani hai — faisle se pehle naya mandi rate aane dein.';
 
   @override
   String get sellReasonInvalidInput =>

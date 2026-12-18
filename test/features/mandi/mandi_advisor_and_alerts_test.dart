@@ -239,8 +239,8 @@ void main() {
       expect(flat.direction, TrendDirection.flat);
     });
 
-    test('SellAdvisor returns noConclusion when < 7 points or invalid inputs', () {
-      final shortHistory = _makeHistory([3500, 3520, 3540, 3560, 3580, 3600]);
+    test('SellAdvisor returns noConclusion when < 5 points in 14d or invalid inputs', () {
+      final shortHistory = _makeHistory([3500, 3520, 3540, 3560]);
       final fewPointsDecision = SellAdvisor.evaluate(
         currentPrice: 3600,
         targetPrice: 3800,

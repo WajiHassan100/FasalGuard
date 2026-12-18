@@ -845,6 +845,7 @@ class _DecisionCard extends StatelessWidget {
     final absSlope = decision.trend.slopePctPerDay.abs().toStringAsFixed(1);
     return switch (reason) {
       SellReason.insufficientData => l10n.sellReasonInsufficientData,
+      SellReason.staleData => l10n.sellReasonStaleData,
       SellReason.invalidInput => l10n.sellReasonInvalidInput,
       SellReason.targetReached => l10n.sellReasonTargetReached,
       SellReason.nearTargetAndFalling => l10n.sellReasonNearTargetAndFalling,

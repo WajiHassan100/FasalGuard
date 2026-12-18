@@ -791,7 +791,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellReasonInsufficientData =>
-      'Not enough daily price history (need at least 7 days) to decide.';
+      'Not enough recent price history (need at least 5 recorded days in the last 14 days).';
+
+  @override
+  String get sellReasonStaleData =>
+      'Latest recorded price is more than 3 days old — wait for a fresh mandi update before deciding.';
 
   @override
   String get sellReasonInvalidInput =>

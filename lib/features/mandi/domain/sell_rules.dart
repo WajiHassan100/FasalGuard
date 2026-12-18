@@ -6,7 +6,8 @@ abstract final class SellRules {
   SellRules._();
 
   static const int trendWindowDays = 7;
-  static const int minHistoryPoints = 7;
+  static const int recentWindowDays = 14;
+  static const int minHistoryPoints = 5;
   static const int staleAfterDays = 3;
 
   /// If price is at least 97% of target and falling, advise selling now.

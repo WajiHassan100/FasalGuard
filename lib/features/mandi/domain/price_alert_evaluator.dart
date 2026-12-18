@@ -183,6 +183,7 @@ class PriceAlertEvaluator {
           alert.cityId,
           asOf: evalTime,
         );
+        if (rate.isStale) continue;
         rateCache[key] = rate.pricePerMaund;
       } on DataUnavailable {
         continue;
