@@ -17,7 +17,10 @@ class Disease {
     required this.isDemo,
   });
 
-  factory Disease.fromJson(Map<String, dynamic> json) {
+  factory Disease.fromJson(
+    Map<String, dynamic> json, {
+    bool requireDemoSeed = true,
+  }) {
     final id = json['id'];
     if (id is! String || id.trim().isEmpty) {
       throw const DataUnavailable('Missing disease id', entity: 'disease');
@@ -92,9 +95,10 @@ class Disease {
       );
     }
 
-    if (json['isDemo'] != true) {
+    final rawIsDemo = json['isDemo'];
+    if (rawIsDemo is! bool || (requireDemoSeed && rawIsDemo != true)) {
       throw DataUnavailable(
-        'Disease must mark isDemo: true',
+        'Invalid or missing disease isDemo flag',
         entity: 'disease',
         id: id,
       );
@@ -108,7 +112,7 @@ class Disease {
       symptoms: List<LocalizedText>.unmodifiable(symptoms),
       severityLevels: List<String>.unmodifiable(severityLevels),
       hasChemicalControl: hasChemicalControl,
-      isDemo: true,
+      isDemo: rawIsDemo,
     );
   }
 

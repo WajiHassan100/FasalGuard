@@ -16,15 +16,16 @@ class Dosage {
     dynamic raw, {
     required String treatmentId,
   }) {
-    if (raw is! Map<String, dynamic>) {
+    if (raw is! Map) {
       throw DataUnavailable(
         'Missing or invalid dosagePerAcre object',
         entity: 'treatment',
         id: treatmentId,
       );
     }
-    final amount = raw['amount'];
-    final unit = raw['unit'];
+    final map = Map<String, dynamic>.from(raw);
+    final amount = map['amount'];
+    final unit = map['unit'];
     if (amount is! num || amount <= 0) {
       throw DataUnavailable(
         'Invalid dosage amount',
@@ -44,9 +45,14 @@ class Dosage {
 
   final double amount;
   final String unit;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'amount': amount,
+        'unit': unit,
+      };
 }
 
-/// Curated demo treatment plan linked to a [Disease].
+/// Curated or expert-verified treatment plan linked to a [Disease].
 @immutable
 class Treatment {
   const Treatment({
@@ -65,9 +71,14 @@ class Treatment {
     required this.verified,
     required this.sourceNote,
     required this.isDemo,
+    this.verifiedBy,
+    this.verifiedAt,
   });
 
-  factory Treatment.fromJson(Map<String, dynamic> json) {
+  factory Treatment.fromJson(
+    Map<String, dynamic> json, {
+    bool requireDemoSeed = true,
+  }) {
     final id = json['id'];
     if (id is! String || id.trim().isEmpty) {
       throw const DataUnavailable('Missing treatment id', entity: 'treatment');
@@ -139,12 +150,27 @@ class Treatment {
     }
 
     final verified = json['verified'];
-    if (verified is! bool || verified != false) {
+    if (verified is! bool || (requireDemoSeed && verified != false)) {
       throw DataUnavailable(
         'Treatment verified flag must be false for demo data',
         entity: 'treatment',
         id: id,
       );
+    }
+
+    final rawVerifiedBy = json['verifiedBy'];
+    final verifiedBy =
+        rawVerifiedBy is String && rawVerifiedBy.trim().isNotEmpty
+            ? rawVerifiedBy.trim()
+            : null;
+    final rawVerifiedAt = json['verifiedAt'];
+    final DateTime? verifiedAt;
+    if (rawVerifiedAt is DateTime) {
+      verifiedAt = rawVerifiedAt.toUtc();
+    } else if (rawVerifiedAt is String && rawVerifiedAt.trim().isNotEmpty) {
+      verifiedAt = DateTime.tryParse(rawVerifiedAt.trim())?.toUtc();
+    } else {
+      verifiedAt = null;
     }
 
     final sourceNote = json['sourceNote'];
@@ -155,7 +181,8 @@ class Treatment {
         id: id,
       );
     }
-    if (sourceNote.trim() != DemoDataPolicy.defaultDosageSourceNote) {
+    if (requireDemoSeed &&
+        sourceNote.trim() != DemoDataPolicy.defaultDosageSourceNote) {
       throw DataUnavailable(
         'Treatment sourceNote does not match policy warning',
         entity: 'treatment',
@@ -163,9 +190,10 @@ class Treatment {
       );
     }
 
-    if (json['isDemo'] != true) {
+    final rawIsDemo = json['isDemo'];
+    if (rawIsDemo is! bool || (requireDemoSeed && rawIsDemo != true)) {
       throw DataUnavailable(
-        'Treatment must mark isDemo: true',
+        'Invalid or missing treatment isDemo flag',
         entity: 'treatment',
         id: id,
       );
@@ -201,7 +229,9 @@ class Treatment {
       ),
       verified: verified,
       sourceNote: sourceNote.trim(),
-      isDemo: true,
+      isDemo: rawIsDemo,
+      verifiedBy: verified ? verifiedBy : null,
+      verifiedAt: verified ? verifiedAt : null,
     );
   }
 
@@ -220,7 +250,42 @@ class Treatment {
   final bool verified;
   final String sourceNote;
   final bool isDemo;
+  final String? verifiedBy;
+  final DateTime? verifiedAt;
 
   bool get hasChemicalMedicine =>
       medicineProductIds.isNotEmpty && dosagePerAcre != null;
+
+  Treatment copyWith({
+    bool? verified,
+    String? sourceNote,
+    bool? isDemo,
+    String? verifiedBy,
+    DateTime? verifiedAt,
+    bool clearVerificationMetadata = false,
+  }) {
+    return Treatment(
+      id: id,
+      diseaseId: diseaseId,
+      medicineProductIds: medicineProductIds,
+      activeIngredient: activeIngredient,
+      dosagePerAcre: dosagePerAcre,
+      waterPerAcreLitres: waterPerAcreLitres,
+      applicationIntervalDays: applicationIntervalDays,
+      maxApplications: maxApplications,
+      preHarvestIntervalDays: preHarvestIntervalDays,
+      bestSprayConditions: bestSprayConditions,
+      safetyNotes: safetyNotes,
+      culturalAdvice: culturalAdvice,
+      verified: verified ?? this.verified,
+      sourceNote: sourceNote ?? this.sourceNote,
+      isDemo: isDemo ?? this.isDemo,
+      verifiedBy: clearVerificationMetadata
+          ? null
+          : (verifiedBy ?? this.verifiedBy),
+      verifiedAt: clearVerificationMetadata
+          ? null
+          : (verifiedAt ?? this.verifiedAt),
+    );
+  }
 }

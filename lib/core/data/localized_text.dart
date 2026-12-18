@@ -18,7 +18,7 @@ class LocalizedText {
     String? id,
     String fieldName = 'names',
   }) {
-    if (raw is! Map<String, dynamic>) {
+    if (raw is! Map) {
       throw DataUnavailable(
         'Missing or invalid localized object for $fieldName',
         entity: entity,
@@ -26,9 +26,10 @@ class LocalizedText {
       );
     }
 
-    final en = raw['en'];
-    final ur = raw['ur'];
-    final urLatn = raw['ur_Latn'];
+    final map = Map<String, dynamic>.from(raw);
+    final en = map['en'];
+    final ur = map['ur'];
+    final urLatn = map['ur_Latn'];
 
     if (en is! String || en.trim().isEmpty) {
       throw DataUnavailable(

@@ -8,9 +8,13 @@ class DataUnavailable implements Exception {
     this.id,
   });
 
+  static const String noPriceRecordedReason = 'noPriceRecorded';
+
   final String reason;
   final String? entity;
   final String? id;
+
+  bool get isNoPriceRecorded => reason == noPriceRecordedReason;
 
   @override
   String toString() {

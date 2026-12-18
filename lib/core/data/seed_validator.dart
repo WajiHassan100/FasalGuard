@@ -75,6 +75,16 @@ abstract final class SeedValidator {
     required Map<String, dynamic> mandiRoot,
     Map<String, dynamic>? mandiMarketsRoot,
   }) {
+    for (final city in PakistanCities.all) {
+      if (city.id.contains('_')) {
+        throw DataUnavailable(
+          'City id must not contain underscores: ${city.id}',
+          entity: 'city',
+          id: city.id,
+        );
+      }
+    }
+
     final crops = _parseCrops(cropsRoot);
     final cropIds = crops.map((c) => c.id).toSet();
 
@@ -125,6 +135,13 @@ abstract final class SeedValidator {
     final items = <Crop>[];
     for (final json in raw) {
       final crop = Crop.fromJson(json);
+      if (crop.id.contains('_')) {
+        throw DataUnavailable(
+          'Crop id must not contain underscores: ${crop.id}',
+          entity: 'crop',
+          id: crop.id,
+        );
+      }
       if (!seenIds.add(crop.id)) {
         throw DataUnavailable(
           'Duplicate crop id: ${crop.id}',

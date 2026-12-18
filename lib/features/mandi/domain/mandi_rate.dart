@@ -95,6 +95,52 @@ class MandiSeedItem {
   final bool isDemo;
 }
 
+/// Origin channel of a stored mandi rate record.
+enum MandiPriceSource {
+  adminManual('admin_manual'),
+  demoGenerator('demo_generator'),
+  amisImport('amis_import');
+
+  const MandiPriceSource(this.id);
+
+  final String id;
+
+  static MandiPriceSource? tryFromId(Object? raw) {
+    if (raw is! String) return null;
+    final trimmed = raw.trim();
+    for (final value in values) {
+      if (value.id == trimmed) return value;
+    }
+    return null;
+  }
+}
+
+/// Raw daily price document stored under `mandi_prices/{cropId}_{cityId}_{yyyy-MM-dd}`.
+@immutable
+class MandiPriceEntry {
+  const MandiPriceEntry({
+    required this.cropId,
+    required this.cityId,
+    required this.date,
+    required this.pricePerMaund,
+    required this.source,
+    required this.isDemo,
+    required this.enteredAt,
+    this.sourceNote,
+  });
+
+  final String cropId;
+  final String cityId;
+  final String date;
+  final int pricePerMaund;
+  final MandiPriceSource source;
+  final String? sourceNote;
+  final bool isDemo;
+  final DateTime enteredAt;
+
+  String get docId => '${cropId}_${cityId}_$date';
+}
+
 /// Daily market price snapshot for a `(cropId, cityId)` pair.
 @immutable
 class MandiRate {
@@ -106,6 +152,9 @@ class MandiRate {
     required this.changePct,
     required this.isDemo,
     this.isSimulatedSpike = false,
+    this.source = MandiPriceSource.demoGenerator,
+    this.sourceNote,
+    this.isStale = false,
   });
 
   final String cropId;
@@ -115,6 +164,9 @@ class MandiRate {
   final double changePct;
   final bool isDemo;
   final bool isSimulatedSpike;
+  final MandiPriceSource source;
+  final String? sourceNote;
+  final bool isStale;
 }
 
 /// One historical day point inside [MandiHistory].
@@ -125,26 +177,38 @@ class MandiHistoryPoint {
     required this.pricePerMaund,
     required this.isDemo,
     this.isSimulatedSpike = false,
+    this.source = MandiPriceSource.demoGenerator,
+    this.sourceNote,
   });
 
   final DateTime date;
   final int pricePerMaund;
   final bool isDemo;
   final bool isSimulatedSpike;
+  final MandiPriceSource source;
+  final String? sourceNote;
 }
 
 /// Multi-day historical price series for a `(cropId, cityId)` pair.
 @immutable
 class MandiHistory {
-  const MandiHistory({
+  MandiHistory({
     required this.cropId,
     required this.cityId,
     required this.points,
     required this.isDemo,
-  });
+    DateTime? asOf,
+    this.isStale = false,
+    bool? includesDemo,
+  })  : asOf = asOf ?? (points.isNotEmpty ? points.last.date : null),
+        includesDemo =
+            includesDemo ?? (isDemo || points.any((point) => point.isDemo));
 
   final String cropId;
   final String cityId;
   final List<MandiHistoryPoint> points;
   final bool isDemo;
+  final DateTime? asOf;
+  final bool isStale;
+  final bool includesDemo;
 }

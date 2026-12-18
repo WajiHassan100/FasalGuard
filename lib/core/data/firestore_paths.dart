@@ -22,6 +22,12 @@ abstract final class FirestorePaths {
   static const String metaSubcollection = 'meta';
   static const String scanQuotaDocId = 'scanQuota';
 
+  static const String catalogProductsCollection = 'catalog_products';
+  static const String catalogDiseasesCollection = 'catalog_diseases';
+  static const String catalogTreatmentsCollection = 'catalog_treatments';
+  static const String mandiPricesCollection = 'mandi_prices';
+  static const String adminsCollection = 'admins';
+
   static String userDoc(String uid) => '$usersCollection/$uid';
 
   static String sprayTasks(String uid) =>
@@ -58,4 +64,30 @@ abstract final class FirestorePaths {
 
   static String scanQuotaDoc(String uid) =>
       '${userDoc(uid)}/$metaSubcollection/$scanQuotaDocId';
+
+  static String catalogProductDoc(String productId) =>
+      '$catalogProductsCollection/$productId';
+
+  static String catalogDiseaseDoc(String diseaseId) =>
+      '$catalogDiseasesCollection/$diseaseId';
+
+  static String catalogTreatmentDoc(String diseaseId) =>
+      '$catalogTreatmentsCollection/$diseaseId';
+
+  static String mandiPriceDocId(
+    String cropId,
+    String cityId,
+    String yyyyMmDd,
+  ) => '${cropId}_${cityId}_$yyyyMmDd';
+
+  static String mandiPricePrefix(String cropId, String cityId) =>
+      '${cropId}_${cityId}_';
+
+  static String mandiPriceDoc(
+    String cropId,
+    String cityId,
+    String yyyyMmDd,
+  ) => '$mandiPricesCollection/${mandiPriceDocId(cropId, cityId, yyyyMmDd)}';
+
+  static String adminDoc(String uid) => '$adminsCollection/$uid';
 }

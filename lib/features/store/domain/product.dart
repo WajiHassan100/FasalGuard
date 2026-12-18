@@ -51,7 +51,10 @@ class Product {
     required this.isDemo,
   });
 
-  factory Product.fromJson(Map<String, dynamic> json) {
+  factory Product.fromJson(
+    Map<String, dynamic> json, {
+    bool requireDemoSeed = true,
+  }) {
     final id = json['id'];
     if (id is! String || id.trim().isEmpty) {
       throw const DataUnavailable('Missing product id', entity: 'product');
@@ -107,7 +110,9 @@ class Product {
         id: id,
       );
     }
-    if (rating is! num || rating < 3.5 || rating > 4.9) {
+    final minRating = requireDemoSeed ? 3.5 : 0.0;
+    final maxRating = requireDemoSeed ? 4.9 : 5.0;
+    if (rating is! num || rating < minRating || rating > maxRating) {
       throw DataUnavailable('Invalid rating', entity: 'product', id: id);
     }
     if (reviewCount is! int || reviewCount < 0) {
@@ -172,9 +177,10 @@ class Product {
     if (iconKey is! String || iconKey.trim().isEmpty) {
       throw DataUnavailable('Missing iconKey', entity: 'product', id: id);
     }
-    if (json['isDemo'] != true) {
+    final rawIsDemo = json['isDemo'];
+    if (rawIsDemo is! bool || (requireDemoSeed && rawIsDemo != true)) {
       throw DataUnavailable(
-        'Product must mark isDemo: true',
+        'Invalid or missing product isDemo flag',
         entity: 'product',
         id: id,
       );
@@ -198,7 +204,7 @@ class Product {
       relatedDiseaseIds: List<String>.unmodifiable(relatedDiseaseIds),
       relatedCropIds: List<String>.unmodifiable(relatedCropIds),
       iconKey: iconKey.trim(),
-      isDemo: true,
+      isDemo: rawIsDemo,
     );
   }
 
