@@ -1,0 +1,396 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isNumber(value) {
+      return value is int || value is float;
+    }
+
+    function isNonEmptyString(value, minLen, maxLen) {
+      return value is string && value.size() >= minLen && value.size() <= maxLen;
+    }
+
+    // Must stay synchronized with FirestorePaths.freeMonthlyScanLimit (5).
+    function freeScanLimit() {
+      return 5;
+    }
+
+    function userPlan(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid))
+          && ('plan' in get(/databases/$(database)/documents/users/$(uid)).data)
+          ? get(/databases/$(database)/documents/users/$(uid)).data.plan
+          : 'free';
+    }
+
+    function validProfileMap(p) {
+      return p is map
+          && p.keys().hasAll([
+            'fullName',
+            'cityId',
+            'landAcres',
+            'crops',
+            'createdAt',
+            'updatedAt',
+            'schemaVersion'
+          ])
+          && p.keys().hasOnly([
+            'fullName',
+            'cityId',
+            'landAcres',
+            'crops',
+            'createdAt',
+            'updatedAt',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(p.fullName, 2, 60)
+          && isNonEmptyString(p.cityId, 2, 40)
+          && isNumber(p.landAcres) && p.landAcres >= 0.5 && p.landAcres <= 500
+          && p.crops is list && p.crops.size() >= 1 && p.crops.size() <= 5
+          && p.createdAt is timestamp
+          && p.updatedAt is timestamp
+          && p.schemaVersion == 1;
+    }
+
+    function validUserDoc(d) {
+      return d.keys().hasAll(['schemaVersion'])
+          && d.keys().hasOnly(['profile', 'schemaVersion', 'plan'])
+          && d.schemaVersion == 1
+          && (!('profile' in d) || validProfileMap(d.profile));
+    }
+
+    function validSprayTask(d, taskId) {
+      return d.keys().hasAll([
+            'id',
+            'cropId',
+            'acres',
+            'scheduledDate',
+            'window',
+            'status',
+            'originalDate',
+            'rescheduleCount',
+            'createdBy',
+            'createdAt',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'id',
+            'cropId',
+            'diseaseId',
+            'productId',
+            'medicine',
+            'dosage',
+            'acres',
+            'scheduledDate',
+            'window',
+            'status',
+            'originalDate',
+            'rescheduleCount',
+            'lastRescheduleReason',
+            'createdBy',
+            'agentReason',
+            'createdAt',
+            'completedAt',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.id, 1, 120) && d.id == taskId
+          && isNonEmptyString(d.cropId, 1, 40)
+          && (!('diseaseId' in d) || isNonEmptyString(d.diseaseId, 1, 80))
+          && (!('productId' in d) || isNonEmptyString(d.productId, 1, 80))
+          && (!('medicine' in d) || d.medicine is map)
+          && (!('dosage' in d) || d.dosage is map)
+          && isNumber(d.acres) && d.acres >= 0.5 && d.acres <= 500
+          && d.scheduledDate is timestamp
+          && d.window in ['morning', 'evening']
+          && d.status in ['scheduled', 'rescheduled', 'completed', 'cancelled', 'needsAttention']
+          && d.originalDate is timestamp
+          && d.rescheduleCount is int && d.rescheduleCount >= 0 && d.rescheduleCount <= 20
+          && (!('lastRescheduleReason' in d)
+              || d.lastRescheduleReason in ['rain', 'wind', 'heat', 'noData', 'manual', 'noSafeDayInForecast'])
+          && d.createdBy in ['user', 'agent']
+          && (!('agentReason' in d) || (d.agentReason is string && d.agentReason.size() <= 500))
+          && d.createdAt is timestamp
+          && (!('completedAt' in d) || d.completedAt is timestamp)
+          && d.schemaVersion == 1;
+    }
+
+    function validRescheduleEvent(d) {
+      return d.keys().hasAll([
+            'taskId',
+            'cropId',
+            'oldDate',
+            'newDate',
+            'reason',
+            'at',
+            'isSimulated',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'taskId',
+            'cropId',
+            'oldDate',
+            'newDate',
+            'reason',
+            'at',
+            'isSimulated',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.taskId, 1, 120)
+          && isNonEmptyString(d.cropId, 1, 40)
+          && d.oldDate is timestamp
+          && d.newDate is timestamp
+          && d.reason in ['rain', 'wind', 'heat', 'noData', 'manual', 'noSafeDayInForecast']
+          && d.at is timestamp
+          && d.isSimulated is bool
+          && d.schemaVersion == 1;
+    }
+
+    function validPriceAlert(d, alertId) {
+      return d.keys().hasAll([
+            'id',
+            'cropId',
+            'cityId',
+            'targetPrice',
+            'createdAt',
+            'status',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'id',
+            'cropId',
+            'cityId',
+            'targetPrice',
+            'createdAt',
+            'status',
+            'triggeredAt',
+            'triggeredPrice',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.id, 1, 120) && d.id == alertId
+          && isNonEmptyString(d.cropId, 1, 40)
+          && isNonEmptyString(d.cityId, 1, 40)
+          && d.targetPrice is int && d.targetPrice > 0 && d.targetPrice <= 1000000
+          && d.createdAt is timestamp
+          && d.status in ['active', 'triggered', 'cancelled']
+          && (!('triggeredAt' in d) || d.triggeredAt is timestamp)
+          && (!('triggeredPrice' in d)
+              || (d.triggeredPrice is int && d.triggeredPrice > 0 && d.triggeredPrice <= 1000000))
+          && d.schemaVersion == 1;
+    }
+
+    function validCartItem(d, productId) {
+      return d.keys().hasAll([
+            'productId',
+            'quantity',
+            'addedAt',
+            'source',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'productId',
+            'quantity',
+            'addedAt',
+            'source',
+            'agentReason',
+            'diseaseId',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.productId, 1, 80) && d.productId == productId
+          && d.quantity is int && d.quantity >= 1 && d.quantity <= 10
+          && d.addedAt is timestamp
+          && d.source in ['user', 'agent']
+          && (!('agentReason' in d) || (d.agentReason is string && d.agentReason.size() <= 500))
+          && (!('diseaseId' in d) || isNonEmptyString(d.diseaseId, 1, 80))
+          && d.schemaVersion == 1;
+    }
+
+    function validOrder(d, orderId) {
+      return d.keys().hasAll([
+            'id',
+            'placedAt',
+            'items',
+            'subtotal',
+            'deliveryFee',
+            'total',
+            'paymentMethod',
+            'deliveryAddress',
+            'city',
+            'contactPhoneMasked',
+            'isDemo',
+            'manualAdvanceSteps',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'id',
+            'placedAt',
+            'items',
+            'subtotal',
+            'deliveryFee',
+            'total',
+            'paymentMethod',
+            'deliveryAddress',
+            'city',
+            'contactPhoneMasked',
+            'isDemo',
+            'manualAdvanceSteps',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.id, 1, 80) && d.id == orderId
+          && d.placedAt is timestamp
+          && d.items is list && d.items.size() >= 1 && d.items.size() <= 50
+          && d.subtotal is int && d.subtotal >= 0
+          && d.deliveryFee is int && d.deliveryFee >= 0
+          && d.total is int && d.total == d.subtotal + d.deliveryFee
+          && d.paymentMethod == 'cashOnDelivery'
+          && isNonEmptyString(d.deliveryAddress, 5, 300)
+          && isNonEmptyString(d.city, 1, 80)
+          && d.contactPhoneMasked is string && d.contactPhoneMasked.size() <= 40
+          && d.isDemo is bool
+          && d.manualAdvanceSteps is int && d.manualAdvanceSteps >= 0 && d.manualAdvanceSteps <= 10
+          && d.schemaVersion == 1;
+    }
+
+    function validScan(d, scanId) {
+      return d.keys().hasAll([
+            'id',
+            'cropId',
+            'outcome',
+            'label',
+            'confidence',
+            'severity',
+            'createdAt',
+            'planStatus',
+            'cartProductIds',
+            'steps',
+            'missingSteps',
+            'reasonCodes',
+            'unverifiedFigures',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'id',
+            'cropId',
+            'outcome',
+            'diseaseId',
+            'label',
+            'confidence',
+            'severity',
+            'createdAt',
+            'planStatus',
+            'sprayTaskId',
+            'cartProductIds',
+            'summary',
+            'steps',
+            'missingSteps',
+            'reasonCodes',
+            'unverifiedFigures',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.id, 1, 120) && d.id == scanId
+          && isNonEmptyString(d.cropId, 1, 40)
+          && d.outcome in ['diseased', 'healthy', 'notSure']
+          && (!('diseaseId' in d) || isNonEmptyString(d.diseaseId, 1, 80))
+          && isNonEmptyString(d.label, 1, 80)
+          && isNumber(d.confidence) && d.confidence >= 0 && d.confidence <= 1
+          && d.severity in ['low', 'medium', 'high']
+          && d.createdAt is timestamp
+          && d.planStatus in ['complete', 'partial', 'not_needed', 'failed']
+          && (!('sprayTaskId' in d) || isNonEmptyString(d.sprayTaskId, 1, 120))
+          && d.cartProductIds is list && d.cartProductIds.size() <= 10
+          && (!('summary' in d) || (d.summary is string && d.summary.size() <= 2000))
+          && d.steps is list && d.steps.size() <= 20
+          && d.missingSteps is list && d.missingSteps.size() <= 10
+          && d.reasonCodes is list && d.reasonCodes.size() <= 10
+          && d.unverifiedFigures is bool
+          && d.schemaVersion == 1;
+    }
+
+    function validScanQuota(d) {
+      return d.keys().hasAll(['month', 'used', 'schemaVersion'])
+          && d.keys().hasOnly(['month', 'used', 'schemaVersion'])
+          && d.month is string
+          && d.month.matches('^[0-9]{4}-(0[1-9]|1[0-2])$')
+          && d.used is int
+          && d.used >= 0
+          && d.schemaVersion == 1;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+          && validUserDoc(request.resource.data)
+          && !('plan' in request.resource.data);
+      allow update: if isOwner(uid)
+          && validUserDoc(request.resource.data)
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['plan']);
+      allow delete: if false;
+
+      match /sprayTasks/{taskId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+            && validSprayTask(request.resource.data, taskId);
+      }
+
+      match /rescheduleEvents/{eventId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+            && validRescheduleEvent(request.resource.data);
+      }
+
+      match /priceAlerts/{alertId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+            && validPriceAlert(request.resource.data, alertId);
+      }
+
+      match /cartItems/{productId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+            && validCartItem(request.resource.data, productId);
+      }
+
+      match /orders/{orderId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+            && validOrder(request.resource.data, orderId);
+      }
+
+      match /scans/{scanId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+            && validScan(request.resource.data, scanId);
+      }
+
+      match /meta/scanQuota {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+            && validScanQuota(request.resource.data)
+            && request.resource.data.used >= 0
+            && request.resource.data.used <= 1
+            && (userPlan(uid) == 'pro' || request.resource.data.used <= freeScanLimit());
+        allow update: if isOwner(uid)
+            && validScanQuota(request.resource.data)
+            && (
+              (request.resource.data.month == resource.data.month
+                  && request.resource.data.used == resource.data.used + 1)
+              || (request.resource.data.month > resource.data.month
+                  && request.resource.data.used >= 0
+                  && request.resource.data.used <= 1)
+            )
+            && (userPlan(uid) == 'pro' || request.resource.data.used <= freeScanLimit());
+        allow delete: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
