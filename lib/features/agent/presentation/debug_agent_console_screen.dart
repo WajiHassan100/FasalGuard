@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
@@ -125,6 +127,13 @@ class _DebugAgentConsoleScreenState
       appBar: FasalAppBar.light(
         title: 'Debug Agent Console',
         actions: [
+          if (kDebugMode)
+            IconButton(
+              key: const ValueKey('agent_console_open_tts_spike_btn'),
+              tooltip: 'Gemini TTS Spike',
+              onPressed: () => context.push(AppRoutes.debugTts),
+              icon: const Icon(Icons.record_voice_over_outlined),
+            ),
           IconButton(
             key: const ValueKey('agent_console_clear_btn'),
             tooltip: 'Clear session',

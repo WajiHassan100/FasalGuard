@@ -19,7 +19,9 @@ String? resolveOnboardingRedirect({
   }
 
   if (kDebugMode &&
-      (location == AppRoutes.debugData || location == AppRoutes.debugAgent)) {
+      (location == AppRoutes.debugData ||
+          location == AppRoutes.debugAgent ||
+          location == AppRoutes.debugTts)) {
     return null;
   }
 

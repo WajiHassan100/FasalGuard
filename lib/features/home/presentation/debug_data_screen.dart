@@ -1,7 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/data/cloud_sync_service.dart';
 import '../../../core/data/data_providers.dart';
 import '../../../core/data/firestore_providers.dart';
@@ -102,6 +105,17 @@ class DebugDataScreen extends ConsumerWidget {
             ListTile(title: Text('Treatments: ${bundle.treatments.length}')),
             ListTile(title: Text('Products: ${bundle.products.length}')),
             ListTile(title: Text('Cities: ${bundle.cityCount}')),
+            if (kDebugMode) ...[
+              const Divider(),
+              ListTile(
+                key: const ValueKey('debug_open_tts_spike_tile'),
+                leading: const Icon(Icons.graphic_eq_rounded),
+                title: const Text('Gemini TTS Spike (M9b)'),
+                subtitle: const Text('Debug Urdu audio latency & quality test'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push(AppRoutes.debugTts),
+              ),
+            ],
             const Divider(),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),

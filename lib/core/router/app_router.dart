@@ -22,6 +22,7 @@ import '../../features/profile/presentation/farm_profile_setup_screen.dart';
 import '../../features/scheduler/presentation/spray_scheduler_screen.dart';
 import '../../features/store/presentation/product_detail_screen.dart';
 import '../../features/store/presentation/store_screen.dart';
+import '../../features/voice/presentation/debug_tts_spike_screen.dart';
 import '../../features/voice/presentation/voice_assistant_screen.dart';
 import '../../shared/widgets/app_shell_scaffold.dart';
 import '../../shared/widgets/coming_soon_tab_screen.dart';
@@ -194,6 +195,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         GoRoute(
           path: AppRoutes.debugAgent,
           builder: (context, state) => const DebugAgentConsoleScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.debugTts,
+          builder: (context, state) => const DebugTtsSpikeScreen(),
         ),
       ],
     ],
