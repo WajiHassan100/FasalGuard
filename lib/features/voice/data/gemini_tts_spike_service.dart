@@ -6,9 +6,9 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' show ClientException;
-import 'package:path_provider/path_provider.dart';
 
 import '../domain/wav_encoder.dart';
+import 'audioplayers_wav_player.dart';
 
 /// Fixed debug-spike test sentence definition (M9b Part 1).
 @immutable
@@ -103,7 +103,7 @@ class GeminiTtsSpikeService {
     AudioPlayer? audioPlayer,
     this.requestTimeout = const Duration(seconds: 25),
   })  : _firebaseAI = firebaseAI ?? FirebaseAI.googleAI(),
-        _player = audioPlayer ?? AudioPlayer();
+        _wavPlayer = AudioplayersWavPlayer(audioPlayer: audioPlayer);
 
   static const List<GeminiTtsModelCandidate> modelCandidates =
       <GeminiTtsModelCandidate>[
@@ -175,14 +175,12 @@ class GeminiTtsSpikeService {
   ];
 
   final FirebaseAI _firebaseAI;
-  final AudioPlayer _player;
+  final AudioplayersWavPlayer _wavPlayer;
   final Duration requestTimeout;
 
-  StreamSubscription<void>? _completeSub;
-  String? _activeTempWavPath;
   bool _disposed = false;
 
-  Stream<PlayerState> get playerStateStream => _player.onPlayerStateChanged;
+  Stream<PlayerState> get playerStateStream => _wavPlayer.playerStateStream;
 
   /// Generates audio for [sentence] via `FirebaseAI.googleAI()`, plays the
   /// WAV-wrapped audio cleanly, and returns non-PII diagnostic metrics.
@@ -354,7 +352,7 @@ class GeminiTtsSpikeService {
         );
       }
 
-      final playbackOutcome = await _playWavWithFallback(wavBytes);
+      final playbackOutcome = await _wavPlayer.playWavBytes(wavBytes);
       return GeminiTtsSpikeResult(
         sentenceId: sentence.id,
         modelId: modelId,
@@ -371,8 +369,10 @@ class GeminiTtsSpikeService {
         safetySummary: safetySummary,
         promptTokens: promptTokens,
         outputTokens: outputTokens,
-        errorType: playbackOutcome.errorType,
-        errorSummary: playbackOutcome.errorSummary,
+        errorType: playbackOutcome.ok
+            ? null
+            : GeminiTtsSpikeErrorType.playbackFailed,
+        errorSummary: playbackOutcome.errorDetail,
       );
     } catch (e) {
       stopwatch.stop();
@@ -404,81 +404,12 @@ class GeminiTtsSpikeService {
     }
   }
 
-  Future<({
-    String? method,
-    GeminiTtsSpikeErrorType? errorType,
-    String? errorSummary,
-  })> _playWavWithFallback(Uint8List wavBytes) async {
-    await _completeSub?.cancel();
-    _completeSub = null;
-
-    // Option 1: Try in-memory BytesSource first (no disk file needed).
-    try {
-      await _player.play(BytesSource(wavBytes, mimeType: 'audio/wav'));
-      return (
-        method: 'BytesSource (in-memory)',
-        errorType: null,
-        errorSummary: null,
-      );
-    } catch (_) {
-      // Fall through cleanly to temp cache WAV file if device MediaPlayer rejects BytesSource.
-    }
-
-    // Option 2: Cache temp .wav file deleted immediately on completion/stop/dispose.
-    try {
-      final tempDir = await getTemporaryDirectory();
-      final filePath =
-          '${tempDir.path}${Platform.pathSeparator}tts_spike_${DateTime.now().microsecondsSinceEpoch}.wav';
-      final file = File(filePath);
-      await file.writeAsBytes(wavBytes, flush: true);
-      _activeTempWavPath = filePath;
-      _completeSub = _player.onPlayerComplete.listen((_) {
-        unawaited(_deleteActiveTempFile());
-      });
-      await _player.play(DeviceFileSource(filePath, mimeType: 'audio/wav'));
-      return (
-        method: 'Temp cache .wav (auto-deleted)',
-        errorType: null,
-        errorSummary: null,
-      );
-    } catch (e) {
-      await _deleteActiveTempFile();
-      return (
-        method: null,
-        errorType: GeminiTtsSpikeErrorType.playbackFailed,
-        errorSummary: 'Audio playback failed (${e.runtimeType}).',
-      );
-    }
-  }
-
-  Future<void> _deleteActiveTempFile() async {
-    final path = _activeTempWavPath;
-    _activeTempWavPath = null;
-    if (path == null || path.isEmpty) return;
-    try {
-      final file = File(path);
-      if (file.existsSync()) {
-        await file.delete();
-      }
-    } catch (_) {}
-  }
-
-  Future<void> stopPlayback() async {
-    await _completeSub?.cancel();
-    _completeSub = null;
-    try {
-      await _player.stop();
-    } catch (_) {}
-    await _deleteActiveTempFile();
-  }
+  Future<void> stopPlayback() => _wavPlayer.stop();
 
   Future<void> dispose() async {
     if (_disposed) return;
     _disposed = true;
-    await stopPlayback();
-    try {
-      await _player.dispose();
-    } catch (_) {}
+    await _wavPlayer.dispose();
   }
 
   static ({GeminiTtsSpikeErrorType type, String summary}) _classifyError(
