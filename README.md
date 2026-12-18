@@ -14,7 +14,7 @@ An Android-first Flutter MVP built for smallholder farmers in Pakistan. FasalGua
 
 - **Framework:** Flutter (`3.47.3`) & Dart (`3.13.x`), Android target (`com.fasalguard.app`), Material 3
 - **State & Navigation:** `flutter_riverpod`, `go_router`
-- **Backend / Auth & AI (M0–M1, M7, L1a):** `firebase_core`, `firebase_auth` (anonymous startup sign-in), `cloud_firestore` (owner-scoped per-UID user data with 100 MB offline persistence cache), `firebase_app_check` (Android Debug / Play Integrity), `firebase_ai` (`gemini-3.5-flash-lite` tool-calling agent via Firebase AI Logic with no hardcoded keys); mocked local phone OTP login (`123456`, no SMS sent)
+- **Backend / Auth & AI (M0–M1, M7, L1a–L1b):** `firebase_core`, `firebase_auth` (anonymous startup sign-in), `cloud_firestore` (owner-scoped per-UID user data + live catalog & mandi prices with 100 MB offline cache), `firebase_app_check` (Android Debug / Play Integrity), `firebase_ai` (`gemini-3.5-flash-lite` tool-calling agent via Firebase AI Logic with no hardcoded keys); mocked local phone OTP login (`123456`, no SMS sent)
 - **Networking & Weather (M3):** `http` calling Open-Meteo `/v1/forecast` (`Asia/Karachi`, no API key/secrets) with 6-hour `SharedPreferences` offline fallback cache
 - **Localization & Persistence:** `flutter_localizations`, `intl`, `shared_preferences` (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR)
 - **Bundled Fonts:** Offline `NotoSans` (Latin) and `NotoNaskhArabic` (Urdu) in `assets/fonts/`
@@ -40,22 +40,23 @@ lib/
     services/     Firebase startup and mock latency helpers
     theme/        Material 3 theme, colors, and spacing tokens
   shared/
-    widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, StatusBanner, EmptyStateCard, ErrorStateCard, PriceLineChart, AgentActivityTimeline, FasalAppBar, AppShellScaffold, ComingSoonTabScreen
+    widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, DataOriginBadge, TreatmentVerificationBanner, StatusBanner, EmptyStateCard, ErrorStateCard, PriceLineChart, AgentActivityTimeline, FasalAppBar, AppShellScaffold, ComingSoonTabScreen
   features/
     onboarding/   Splash (with offline sign-in gate), language selection, and onboarding state machine
     auth/         Mock phone login, 6-box OTP input, and local session storage
     profile/      Farm profile setup (FirestoreProfileRepository + SharedPreferences backup), Pakistan cities reference data, and crops
     crops/        Curated crop seed models and CropRepository
-    diseases/     Closed-set disease catalog, unverified demo treatments, repositories
-    store/        Demo Agri-Store browsing, search, filters, featured partners, product detail
+    diseases/     Closed-set disease catalog, Firestore/demo treatments with expert verification, repositories
+    store/        Agri-Store browsing (FirestoreProductRepository + DataOrigin), search, filters, featured partners, product detail
     cart/         Persisted cart (FirestoreCartRepository), StoreRules (Rs. 150 / free >= 5,000), CartService agent facade
     orders/       Cash-on-Delivery price snapshots (FirestoreOrderRepository), simulated tracking stepper, order history
-    mandi/        Deterministic demo mandi rates, nearest grain markets (Haversine), PriceTrend, rule-based SellAdvisor, PriceAlerts (FirestorePriceAlertRepository) + evaluator, DemoEventController, Screens 10–11
+    mandi/        Firestore mandi rates (prefixed doc-ID queries), gap-tolerant PriceTrend, stale-aware SellAdvisor, nearest markets, PriceAlerts & evaluator, DemoEventController, Screens 10–11
     weather/      Open-Meteo live forecast, WMO mapping, 6h cache, rule-based SprayAdvisor, DemoWeatherController & effective forecast
     scheduler/    SprayTask persistence (FirestoreSprayScheduleRepository), DosagePlanner, SpraySchedulerService (auto-reschedule), 20-entry event log, Screen 8
     agent/        AgentModel interface, FirebaseGeminiModel (firebase_ai), 10 tools + safety registry, AgentRunner loop, NumberGuard, SystemInstructionBuilder, AgentSessionNotifier, debug /debug/agent console
     crop_doctor/  Closed-label FirebaseDiagnosisModel, DiagnosisService, FirestoreScanRepository (metadata-only, 30-cap) + local photos, FirestoreScanQuotaStore, PlanVerifier & TreatmentPlanOrchestrator, Screens 6–7 (/crop-doctor & /crop-doctor/result/:scanId)
-    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, scan-derived crop status cards, rain + price + reschedule alerts, quick actions, and debug /debug/data (with Cloud Sync status) & /debug/agent
+    admin/        Owner-gated AdminRepository / FirestoreAdminService, isAdminProvider, /admin console (mandi entry, backfill, catalog seed, treatment verification)
+    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, scan-derived crop status cards, rain + price + reschedule alerts, quick actions, Admin tile (admins only), and debug /debug/data (with Cloud Sync & Admin status) & /debug/agent
 ```
 
 ## How to Run Locally
@@ -97,6 +98,21 @@ lib/
   - Leaf scan **photos remain local** in the app documents directory (`scans/<id>.jpg`) and are never uploaded to Cloud Storage; `scans/{scanId}` omits `photoPath`, so if a photo file is missing on another install/device, Crop Doctor displays a safe placeholder instead of failing.
   - Demo phone OTP login stays local only; phone numbers are never written to Firestore (`orders` persist only masked phone digits alongside owner-scoped delivery address).
 
+### Live Catalogue, Mandi Prices & Admin Workflow (L1b)
+
+- **Shared Live Collections & Honesty Model:**
+  - `catalog_products/{productId}`, `catalog_diseases/{diseaseId}`, and `catalog_treatments/{diseaseId}` read server-first (`6 s` timeout) via `FirestoreCatalogLoader`, falling back to Firestore offline cache (`Offline copy (<time>)`) and finally the bundled JSON (`Bundled demo catalogue`), surfaced in the UI via `DataOriginBadge`. Fictional partner brand products retain `isDemo: true`, and orders remain demo-only.
+  - `catalog_treatments/{diseaseId}` adds optional `verifiedBy` and `verifiedAt`; verified treatments display `Verified by <name>, <date>` instead of the unverified demo dosage warning (and agent tools pass verification metadata through).
+  - `mandi_prices/{cropId}_{cityId}_{yyyy-MM-dd}` stores daily `PKR/maund` entries with `source` (`admin_manual`, `demo_generator`, `amis_import`), optional `sourceNote`, and `isDemo == (source == "demo_generator")`. Queries filter via `FieldPath.documentId` prefix ranges (no composite indexes needed). Missing entries raise `DataUnavailable.noPriceRecorded` (`No price recorded` UI, never guessed prices), and charts containing any `demo_generator` point display `Chart includes demo data`.
+  - **Gap-Tolerant Trend & 3-Day Staleness (`SellRules`):** `PriceTrend` regresses against actual calendar-day offsets across gaps (`14`-day window, minimum `5` distinct recorded days). Prices older than `3` Asia/Karachi calendar days are marked stale (`Last recorded <date>` warning), forcing `SellAdvisor` to return `No conclusion (staleData)` and pausing `PriceAlertEvaluator`.
+- **Owner Admin Allowlist (`admins/{uid}`):**
+  - Client checks admin access strictly via `admins/{uid}` `get` (`allow list, create, update, delete: if false` in [`firestore.rules`](firestore.rules)). Non-admin users never see the Home **Admin tools** tile and `/admin` shows a locked view. All admin writes wait for explicit server acknowledgment.
+- **First-Time Console Setup & Daily 5-Minute Routine:**
+  1. Publish [`firestore.rules`](firestore.rules) in **Firebase Console → Firestore Database → Rules**.
+  2. Open **Debug Seed Data** in the app (`Copy my UID`, never shown in plain text) and create `admins/<your_uid>` in Firebase Console with any field (e.g. `role: "admin"`).
+  3. Restart or open the app as admin → tap **Admin tools** on Home → run **Seed Catalogue** (and optionally **Backfill Demo History** to populate missing chart days as `demo_generator` without touching real entries).
+  4. **Daily 5-minute routine:** Open **Admin tools**, pick your city and today's Asia/Karachi date, enter real crop prices (PKR/maund), and tap **Save Today's Prices** (jumps >30% require confirmation; records save with `source: "admin_manual"`, `isDemo: false`).
+
 ## Module Roadmap
 
 - [x] **M0 — Foundation:** Git & gitignore, Android setup (`com.fasalguard.app`), Firebase anonymous auth, Riverpod & GoRouter, Material 3 theme + offline fonts, 3-language l10n (`en` / `ur` / `ur_Latn`), shared UI widgets, foundation check screen.
@@ -110,6 +126,7 @@ lib/
 - [x] **M7 — Agent Core:** Gemini tool-calling agent via Firebase AI Logic (`firebase_ai`, `gemini-3.5-flash-lite`), `AgentModel` / `FirebaseGeminiModel` with thought-signature preservation, `firebase_app_check` wiring, 10 strictly validated read & side-effect tools (zero order/payment tools), `AgentRunner` loop (`maxToolRounds = 6`, timeouts, loop breaker, retries, cancellation, multimodal ready), `NumberGuard` grounding check, `SystemInstructionBuilder`, `AgentSessionNotifier`, shared `AgentActivityTimeline` widget, debug-only `/debug/agent` console, and 24 new unit/widget tests.
 - [x] **M8 — Crop Doctor:** Closed-set Gemini leaf diagnosis (`DiagnosisModel` + `DiagnosisService`), local photo/scan repository (30-cap) & Asia/Karachi monthly `ScanQuota`, idempotent `add_to_cart`, `PlanVerifier` & `TreatmentPlanOrchestrator` (corrective round + manual fallback actions), Screens 6–7 (`/crop-doctor` & `/crop-doctor/result/:scanId`), Home crop health status integration, and 16 new unit/widget tests.
 - [x] **L1a — Live User Data on Cloud Firestore:** Owner-scoped `users/{uid}` schema & defensive mappers, offline-first non-blocking `Firestore*Repository` suite + server-enforced `FirestoreScanQuotaStore` (`5/month` Asia/Karachi free cap, immutable `plan`), idempotent `LocalToCloudMigrator`, Splash offline sign-in gate, `firestore.rules` + `firestore.indexes.json` + `firebase.json`, and 20 new unit/widget tests.
+- [x] **L1b — Live Catalogue, Mandi Prices & Admin Tools:** Firestore `catalog_*` (`DataOriginBadge`, treatment `verifiedBy`/`verifiedAt`), `mandi_prices` (`FieldPath.documentId` prefix queries, `source` & `includesDemo`, 3-day PKT staleness, `No price recorded` honesty), gap-tolerant `PriceTrend` & `5-in-14d` `SellAdvisor`, owner-only `admins/{uid}` + `/admin` tools console (daily prices w/ >30% confirm, demo backfill, idempotent seed, verify/unverify), hardened `firestore.rules`, and comprehensive unit/widget test suites.
 - **M9 — Voice Assistant:** Urdu voice-first conversational hub (screen 9).
 - **M10 — Proactive Alerts & Demo Triggers:** Rain and price-hit simulation controls.
 - **M11 — Profile & Premium:** Farm profile and Free vs. Pro subscription plan UI (screen 14).
