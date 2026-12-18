@@ -41,6 +41,23 @@ enum TtsSpeedOption {
   }
 }
 
+/// Preferred spoken Urdu synthesis mode.
+enum VoiceQualityOption {
+  betterOnline('better_online'),
+  phoneVoice('phone_voice');
+
+  const VoiceQualityOption(this.id);
+
+  final String id;
+
+  static VoiceQualityOption fromId(String? raw) {
+    for (final value in values) {
+      if (value.id == raw) return value;
+    }
+    return VoiceQualityOption.betterOnline;
+  }
+}
+
 /// Persisted farmer preferences and privacy disclosure flag for Voice Assistant.
 @immutable
 class VoiceSettings {
@@ -48,18 +65,21 @@ class VoiceSettings {
     this.silenceTimeout = SilenceTimeoutOption.sec20,
     this.autoSpeakVoiceReplies = true,
     this.speechSpeed = TtsSpeedOption.normal,
+    this.voiceQuality = VoiceQualityOption.betterOnline,
     this.voiceConsentAccepted = false,
   });
 
   final SilenceTimeoutOption silenceTimeout;
   final bool autoSpeakVoiceReplies;
   final TtsSpeedOption speechSpeed;
+  final VoiceQualityOption voiceQuality;
   final bool voiceConsentAccepted;
 
   VoiceSettings copyWith({
     SilenceTimeoutOption? silenceTimeout,
     bool? autoSpeakVoiceReplies,
     TtsSpeedOption? speechSpeed,
+    VoiceQualityOption? voiceQuality,
     bool? voiceConsentAccepted,
   }) {
     return VoiceSettings(
@@ -67,6 +87,7 @@ class VoiceSettings {
       autoSpeakVoiceReplies:
           autoSpeakVoiceReplies ?? this.autoSpeakVoiceReplies,
       speechSpeed: speechSpeed ?? this.speechSpeed,
+      voiceQuality: voiceQuality ?? this.voiceQuality,
       voiceConsentAccepted: voiceConsentAccepted ?? this.voiceConsentAccepted,
     );
   }
@@ -79,6 +100,7 @@ class VoiceSettingsStore {
   static const String keySilenceTimeout = 'voice_silence_timeout';
   static const String keyAutoSpeak = 'voice_auto_speak';
   static const String keySpeechSpeed = 'voice_speech_speed';
+  static const String keyVoiceQuality = 'voice_quality';
   static const String keyVoiceConsent = 'voice_privacy_consent_accepted';
   static const String keyMicAskedBefore = 'voice_mic_asked_before';
 
@@ -93,6 +115,9 @@ class VoiceSettingsStore {
       ),
       autoSpeakVoiceReplies: prefs.getBool(keyAutoSpeak) ?? true,
       speechSpeed: TtsSpeedOption.fromId(prefs.getString(keySpeechSpeed)),
+      voiceQuality: VoiceQualityOption.fromId(
+        prefs.getString(keyVoiceQuality),
+      ),
       voiceConsentAccepted: prefs.getBool(keyVoiceConsent) ?? false,
     );
   }
@@ -103,6 +128,7 @@ class VoiceSettingsStore {
     await prefs.setString(keySilenceTimeout, settings.silenceTimeout.id);
     await prefs.setBool(keyAutoSpeak, settings.autoSpeakVoiceReplies);
     await prefs.setString(keySpeechSpeed, settings.speechSpeed.id);
+    await prefs.setString(keyVoiceQuality, settings.voiceQuality.id);
     await prefs.setBool(keyVoiceConsent, settings.voiceConsentAccepted);
   }
 
