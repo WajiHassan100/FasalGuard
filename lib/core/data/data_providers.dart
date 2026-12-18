@@ -8,6 +8,7 @@ import '../../features/diseases/data/local_disease_repository.dart';
 import '../../features/diseases/data/local_treatment_repository.dart';
 import '../../features/diseases/domain/disease_repository.dart';
 import '../../features/diseases/domain/treatment_repository.dart';
+import '../../features/mandi/data/firestore_mandi_repository.dart';
 import '../../features/mandi/data/local_mandi_repository.dart';
 import '../../features/mandi/domain/demo_event_controller.dart';
 import '../../features/mandi/domain/mandi_repository.dart';
@@ -105,8 +106,21 @@ final productRepositoryProvider = Provider<ProductRepository>((ref) {
 });
 
 final mandiRepositoryProvider = Provider<MandiRepository>((ref) {
+  final firestore = ref.watch(firebaseFirestoreProvider);
+  final loader = ref.watch(assetJsonLoaderProvider);
+  if (firestore != null) {
+    final prefs = ref.watch(sharedPreferencesProvider);
+    final originNotifier = ref.read(mandiOriginProvider.notifier);
+    return FirestoreMandiRepository(
+      firestore: firestore,
+      loader: loader,
+      preferences: prefs,
+      readDemoEvents: () => ref.read(demoEventControllerProvider),
+      onOriginResolved: originNotifier.setOrigin,
+    );
+  }
   return LocalMandiRepository(
-    loader: ref.watch(assetJsonLoaderProvider),
+    loader: loader,
     latencyOverride: ref.watch(dataLatencyOverrideProvider),
     readDemoEvents: () => ref.read(demoEventControllerProvider),
   );

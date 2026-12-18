@@ -77,3 +77,19 @@ final catalogOriginProvider =
     NotifierProvider<CatalogOriginNotifier, CatalogOriginState>(
   CatalogOriginNotifier.new,
 );
+
+/// Live / Offline-cached origin state for Cloud Firestore mandi rates.
+class MandiOriginNotifier extends Notifier<DataOrigin> {
+  @override
+  DataOrigin build() => const DataOrigin(type: DataOriginType.live);
+
+  void setOrigin(DataOrigin origin) {
+    if (!ref.mounted) return;
+    if (state == origin) return;
+    state = origin;
+  }
+}
+
+final mandiOriginProvider = NotifierProvider<MandiOriginNotifier, DataOrigin>(
+  MandiOriginNotifier.new,
+);

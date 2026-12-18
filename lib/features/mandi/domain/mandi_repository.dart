@@ -35,4 +35,11 @@ abstract interface class MandiRepository {
     int limit = 4,
     DateTime? asOf,
   });
+
+  Future<List<MandiMarketComparison>> getNearestMarketComparisons(
+    String cropId,
+    String cityId, {
+    int limit = 4,
+    DateTime? asOf,
+  });
 }

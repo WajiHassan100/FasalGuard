@@ -99,3 +99,17 @@ class MandiMarketRate {
   double get changePct => rate.changePct;
   bool get isDemo => market.isDemo && rate.isDemo;
 }
+
+/// Nearest mandi comparison entry where [rate] is null if no recent price exists.
+@immutable
+class MandiMarketComparison {
+  const MandiMarketComparison({
+    required this.market,
+    required this.distanceKm,
+    this.rate,
+  });
+
+  final MandiMarket market;
+  final double distanceKm;
+  final MandiRate? rate;
+}

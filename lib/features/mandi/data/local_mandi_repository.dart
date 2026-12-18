@@ -348,4 +348,28 @@ class LocalMandiRepository implements MandiRepository {
     }
     return List<MandiMarketRate>.unmodifiable(results);
   }
+
+  @override
+  Future<List<MandiMarketComparison>> getNearestMarketComparisons(
+    String cropId,
+    String cityId, {
+    int limit = 4,
+    DateTime? asOf,
+  }) async {
+    final rates = await getMarketRates(
+      cropId,
+      cityId,
+      limit: limit,
+      asOf: asOf,
+    );
+    return List<MandiMarketComparison>.unmodifiable(
+      rates.map(
+        (item) => MandiMarketComparison(
+          market: item.market,
+          distanceKm: item.distanceKm,
+          rate: item.rate,
+        ),
+      ),
+    );
+  }
 }
