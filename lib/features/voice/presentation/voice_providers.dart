@@ -11,14 +11,19 @@ import '../../profile/presentation/farm_profile_provider.dart';
 import '../../weather/domain/demo_weather_controller.dart';
 import '../../weather/domain/weather_forecast.dart';
 import '../../weather/presentation/weather_providers.dart';
+import '../data/audioplayers_wav_player.dart';
+import '../data/firebase_gemini_tts_client.dart';
 import '../data/gemini_transcriber.dart';
+import '../data/gemini_tts_output.dart';
 import '../data/record_package_recorder.dart';
 import '../data/system_tts_output.dart';
+import '../domain/gemini_tts_client.dart';
 import '../domain/speech_output.dart';
 import '../domain/speech_transcriber.dart';
 import '../domain/voice_confirmation_gate.dart';
 import '../domain/voice_recorder.dart';
 import '../domain/voice_settings.dart';
+import '../domain/wav_audio_player.dart';
 
 /// Builds a voice-scoped [AgentRunner] wrapping a gated [AgentToolRegistry].
 typedef VoiceRunnerFactory = AgentRunner Function(AgentToolRegistry registry);
@@ -58,6 +63,13 @@ class VoiceSettingsNotifier extends Notifier<VoiceSettings> {
     await ref.read(voiceSettingsStoreProvider).save(next);
   }
 
+  Future<void> setVoiceQuality(VoiceQualityOption quality) async {
+    if (state.voiceQuality == quality) return;
+    final next = state.copyWith(voiceQuality: quality);
+    state = next;
+    await ref.read(voiceSettingsStoreProvider).save(next);
+  }
+
   Future<void> acceptPrivacyConsent() async {
     if (state.voiceConsentAccepted) return;
     final next = state.copyWith(voiceConsentAccepted: true);
@@ -86,9 +98,33 @@ final speechTranscriberProvider = Provider<SpeechTranscriber>((ref) {
   );
 });
 
-/// System Text-to-Speech backend with strict Urdu voice availability detection.
-final speechOutputProvider = Provider<SpeechOutput>((ref) {
+/// Online Gemini TTS synthesizer (`gemini-3.8-flash-tts`, `Puck`, `ur-PK`).
+final geminiTtsClientProvider = Provider<GeminiTtsClient>((ref) {
+  return FirebaseGeminiTtsClient();
+});
+
+/// Shared WAV playback adapter (in-memory BytesSource + auto-deleted temp cache fallback).
+final wavAudioPlayerProvider = Provider<WavAudioPlayer>((ref) {
+  final player = AudioplayersWavPlayer();
+  ref.onDispose(() => unawaited(player.dispose()));
+  return player;
+});
+
+/// Device system Text-to-Speech fallback backend.
+final systemSpeechOutputProvider = Provider<SpeechOutput>((ref) {
   final tts = SystemTtsOutput();
+  ref.onDispose(() => unawaited(tts.dispose()));
+  return tts;
+});
+
+/// Hybrid SpeechOutput: online Gemini TTS for Urdu when selected, system TTS fallback & English.
+final speechOutputProvider = Provider<SpeechOutput>((ref) {
+  final tts = GeminiTtsOutput(
+    geminiClient: ref.watch(geminiTtsClientProvider),
+    wavPlayer: ref.watch(wavAudioPlayerProvider),
+    fallback: ref.watch(systemSpeechOutputProvider),
+    readVoiceQuality: () => ref.read(voiceSettingsProvider).voiceQuality,
+  );
   ref.onDispose(() => unawaited(tts.dispose()));
   return tts;
 });

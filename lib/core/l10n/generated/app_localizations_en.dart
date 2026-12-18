@@ -1881,6 +1881,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceSpeedNormal => 'Normal';
 
   @override
+  String get voiceSettingsQualityLabel => 'Voice quality';
+
+  @override
+  String get voiceQualityBetterOnline => 'Better (online)';
+
+  @override
+  String get voiceQualityPhoneVoice => 'Phone voice';
+
+  @override
   String get voiceClearConversation => 'Clear conversation';
 
   @override

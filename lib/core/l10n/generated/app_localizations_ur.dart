@@ -1882,6 +1882,15 @@ class AppLocalizationsUr extends AppLocalizations {
   String get voiceSpeedNormal => 'عام';
 
   @override
+  String get voiceSettingsQualityLabel => 'آواز کا معیار';
+
+  @override
+  String get voiceQualityBetterOnline => 'بہتر (آن لائن)';
+
+  @override
+  String get voiceQualityPhoneVoice => 'فون کی آواز';
+
+  @override
   String get voiceClearConversation => 'گفتگو صاف کریں';
 
   @override
@@ -4040,6 +4049,15 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get voiceSpeedNormal => 'Aam';
+
+  @override
+  String get voiceSettingsQualityLabel => 'Awaaz ka meyar';
+
+  @override
+  String get voiceQualityBetterOnline => 'Behtar (online)';
+
+  @override
+  String get voiceQualityPhoneVoice => 'Phone ki awaaz';
 
   @override
   String get voiceClearConversation => 'Guftagu saaf karein';

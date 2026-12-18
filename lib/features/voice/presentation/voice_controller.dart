@@ -165,6 +165,7 @@ class VoiceController extends Notifier<VoiceControllerState> {
   String? _activeTempFilePath;
   bool _finishingCapture = false;
   int _generation = 0;
+  int _speechToken = 0;
 
   @override
   VoiceControllerState build() {
@@ -784,6 +785,7 @@ class VoiceController extends Notifier<VoiceControllerState> {
     }
 
     final gen = _generation;
+    final speechToken = ++_speechToken;
     final speechOutput = ref.read(speechOutputProvider);
     final settings = ref.read(voiceSettingsProvider);
     final replyLangCode = entry.isVoiceOrigin
@@ -802,7 +804,9 @@ class VoiceController extends Notifier<VoiceControllerState> {
       speed: settings.speechSpeed,
     );
 
-    if (!ref.mounted || gen != _generation) return;
+    if (!ref.mounted || gen != _generation || speechToken != _speechToken) {
+      return;
+    }
 
     if (res.missingUrduVoice) {
       state = state.copyWith(
@@ -835,6 +839,7 @@ class VoiceController extends Notifier<VoiceControllerState> {
 
   /// Stops TTS playback immediately without discarding conversation state.
   Future<void> stopSpeaking() async {
+    _speechToken += 1;
     final speechOutput = _speechOutput;
     if (speechOutput != null) {
       await speechOutput.stop();

@@ -3368,6 +3368,24 @@ abstract class AppLocalizations {
   /// **'Normal'**
   String get voiceSpeedNormal;
 
+  /// No description provided for @voiceSettingsQualityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice quality'**
+  String get voiceSettingsQualityLabel;
+
+  /// No description provided for @voiceQualityBetterOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Better (online)'**
+  String get voiceQualityBetterOnline;
+
+  /// No description provided for @voiceQualityPhoneVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone voice'**
+  String get voiceQualityPhoneVoice;
+
   /// No description provided for @voiceClearConversation.
   ///
   /// In en, this message translates to:

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -185,6 +187,39 @@ class _VoiceSettingsSheetContent extends ConsumerWidget {
                   ),
                   selected: settings.speechSpeed == speed,
                   onSelected: (_) => settingsNotifier.setSpeechSpeed(speed),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppTokens.spaceMd),
+          Text(
+            l10n.voiceSettingsQualityLabel,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: AppTokens.spaceSm),
+          Wrap(
+            spacing: AppTokens.spaceSm,
+            children: [
+              for (final quality in VoiceQualityOption.values)
+                ChoiceChip(
+                  key: ValueKey('voice_quality_opt_${quality.id}'),
+                  label: Text(
+                    quality == VoiceQualityOption.betterOnline
+                        ? l10n.voiceQualityBetterOnline
+                        : l10n.voiceQualityPhoneVoice,
+                  ),
+                  selected: settings.voiceQuality == quality,
+                  onSelected: (_) async {
+                    await settingsNotifier.setVoiceQuality(quality);
+                    if (!context.mounted) return;
+                    unawaited(
+                      ref
+                          .read(voiceControllerProvider.notifier)
+                          .checkUrduVoiceAvailability(),
+                    );
+                  },
                 ),
             ],
           ),
