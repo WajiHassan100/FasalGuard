@@ -14,10 +14,12 @@ class ToolExecutionContext {
   ToolExecutionContext({
     required this.localeCode,
     DateTime Function()? now,
+    this.inputMode = AgentInputMode.text,
   }) : now = now ?? DateTime.now;
 
   final String localeCode;
   final DateTime Function() now;
+  final AgentInputMode inputMode;
 
   AppLanguage get language {
     return switch (localeCode) {

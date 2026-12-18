@@ -21,12 +21,12 @@ class NumberGuardResult {
 /// points, calendar day numbers, or counts) are intentionally permitted.
 abstract final class NumberGuard {
   static final RegExp _currencyPrefixPattern = RegExp(
-    r'(?:Rs\.?|PKR|روپے)\s*([0-9]+(?:\.[0-9]+)?)',
+    r'(?:Rs\.?|PKR\b|rupees?\b|rupay\b|rupaiy?e?\b|روپے|روپیہ)\s*([0-9]+(?:\.[0-9]+)?)',
     caseSensitive: false,
   );
 
   static final RegExp _unitSuffixPattern = RegExp(
-    r'([0-9]+(?:\.[0-9]+)?)\s*(%|°\s*C|C\b|ml\b|mL\b|g\b|kg\b|mm\b|km/h\b|km\b|L\b|l\b|litres?\b|PKR\b|Rs\.?\b|روپے|فیصد|ملی\s*لیٹر|لیٹر|کلو|کلومیٹر)',
+    r'([0-9]+(?:\.[0-9]+)?)\s*(?:%|°\s*C\b|°|Rs\.?(?=\s|$|[.,،۔?!])|\b(?:C|ml|mL|g|kg|km/h|km|mm|L|l|PKR|Rs|rupees?|rupay|rupaiy?e?|percent|per\s+cent|fisad|feesad|millilitres?|milliliters?|litres?|liters?|grams?|kilograms?|kilo|millimetres?|millimeters?|kilometres?\s+per\s+hour|kilometers?\s+per\s+hour|kilometres?|kilometers?|degrees?\s+(?:Celsius|centigrade)|degrees?|Celsius|centigrade|maunds?|mann|man|acres?|aikad|ekad)\b|روپے|روپیہ|فیصد|ملی\s*لیٹر|لیٹر|ملی\s*میٹر|کلو\s*گرام|کلومیٹر\s+فی\s+گھنٹہ|کلومیٹر|کلو|گرام|ڈگری\s*(?:سینٹی\s*گریڈ)?|من|ایکڑ)',
     caseSensitive: false,
   );
 

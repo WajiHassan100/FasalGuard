@@ -86,6 +86,8 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
     String text, {
     List<AgentImageInput> images = const <AgentImageInput>[],
     String? systemContextHints,
+    AgentInputMode inputMode = AgentInputMode.text,
+    String? localeOverride,
   }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty && images.isEmpty) return;
@@ -95,7 +97,8 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
     _subscription = null;
 
     final nowTime = ref.read(agentNowProvider)();
-    final localeCode = ref.read(localeControllerProvider).storageCode;
+    final localeCode =
+        localeOverride ?? ref.read(localeControllerProvider).storageCode;
     final runner = ref.read(agentRunnerProvider);
 
     _entryCounter += 1;
@@ -125,6 +128,7 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
       locale: localeCode,
       history: priorHistory,
       systemContextHints: systemContextHints,
+      inputMode: inputMode,
     );
 
     final doneCompleter = Completer<void>();

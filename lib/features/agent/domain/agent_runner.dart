@@ -113,6 +113,7 @@ class AgentRunner {
       final systemInstruction = SystemInstructionBuilder.build(
         locale: request.locale,
         extraHints: request.systemContextHints,
+        inputMode: request.inputMode,
       );
       final declarations = registry.declarations;
 
@@ -245,6 +246,7 @@ class AgentRunner {
         final toolContext = ToolExecutionContext(
           localeCode: request.locale,
           now: _now,
+          inputMode: request.inputMode,
         );
 
         for (final call in turn.functionCalls) {

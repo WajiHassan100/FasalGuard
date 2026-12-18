@@ -3,6 +3,9 @@ import 'package:flutter/foundation.dart';
 /// Conversation role for agent messages.
 enum AgentRole { user, model, function }
 
+/// Origin channel of an agent user turn (`text` typed vs `voice` spoken).
+enum AgentInputMode { text, voice }
+
 /// Image bytes paired with MIME type for multimodal agent inputs (e.g. M8 leaf photos).
 @immutable
 class AgentImageInput {

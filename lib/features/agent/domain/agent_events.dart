@@ -80,6 +80,7 @@ class AgentRequest {
     this.images = const <AgentImageInput>[],
     this.history = const <AgentMessage>[],
     this.systemContextHints,
+    this.inputMode = AgentInputMode.text,
   });
 
   final String userText;
@@ -87,6 +88,7 @@ class AgentRequest {
   final String locale;
   final List<AgentMessage> history;
   final String? systemContextHints;
+  final AgentInputMode inputMode;
 }
 
 /// Streamed lifecycle events emitted by [AgentRunner.run].

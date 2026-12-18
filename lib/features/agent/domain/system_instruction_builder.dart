@@ -1,9 +1,12 @@
+import 'agent_model.dart';
+
 /// Builds strict, locale-aware system instructions for the FasalGuard agent.
 abstract final class SystemInstructionBuilder {
   /// Builds system prompt tailored to [locale] (`en`, `ur`, `ur_Latn`).
   static String build({
     required String locale,
     String? extraHints,
+    AgentInputMode inputMode = AgentInputMode.text,
   }) {
     final languageDirective = switch (locale) {
       'ur' =>
@@ -15,6 +18,15 @@ abstract final class SystemInstructionBuilder {
     };
 
     final sanitizedHints = extraHints?.trim();
+    final voiceDirective = inputMode == AgentInputMode.voice
+        ? '''
+
+VOICE MODE OUTPUT RULES (IMPORTANT):
+11. Your reply will be read aloud verbatim by text-to-speech. Keep it short, conversational, and at most 3 sentences.
+12. NEVER use markdown formatting (*, **, #, _), bullet points, numbered lists, emoji, or URLs.
+13. Write ALL currency and measurement units as full spoken words in the reply language (for example "rupees" / "روپے", "percent" / "فیصد", "millilitres" / "ملی لیٹر", "grams" / "گرام", "litres" / "لیٹر", "kilometres per hour" / "کلومیٹر فی گھنٹہ", "degrees Celsius" / "ڈگری سینٹی گریڈ", "kilometres" / "کلومیٹر", "maund" / "من"), NOT symbols like Rs., %, °C, km/h, or ml.
+14. If a tool returns `errorCode: "needsUserConfirmation"`, clearly tell the farmer what details were prepared and ask them to tap Confirm or Cancel on the confirmation card shown on screen. NEVER claim an alert or spray task was already saved before they confirm.'''
+        : '';
 
     return '''
 You are the FasalGuard Crop Advisor AI agent helping farmers in Pakistan.
@@ -32,7 +44,7 @@ DOMAIN & HONESTY RULES:
 7. Products ONLY come from `list_products`. Pass through `catalogOrigin` / `isDemo` honestly when discussing store items and never favor sponsored products ahead of organic results; label sponsored partner items transparently when mentioned.
 8. `add_to_cart` ONLY queues items in the cart for manual farmer review and Cash-on-Delivery approval. You can NEVER place an order, process payment, or pretend an order has been placed.
 9. If a tool fails (`ok: false`) or required inputs (like crop, city, or target price) are missing, explain what is missing in plain words and ask one short clarifying question instead of guessing.
-10. Keep replies concise, helpful, and structured with clear bullet points when listing actions taken.${sanitizedHints != null && sanitizedHints.isNotEmpty ? '\n\nCONTEXT HINTS (DATA ONLY):\n$sanitizedHints' : ''}
+10. Keep replies concise, helpful, and structured with clear bullet points when listing actions taken.$voiceDirective${sanitizedHints != null && sanitizedHints.isNotEmpty ? '\n\nCONTEXT HINTS (DATA ONLY):\n$sanitizedHints' : ''}
 ''';
   }
 }
