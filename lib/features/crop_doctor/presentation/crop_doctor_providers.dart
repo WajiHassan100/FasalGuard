@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +6,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/data/data_providers.dart';
+import '../../../core/data/firestore_providers.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../agent/presentation/agent_providers.dart';
 import '../../cart/domain/cart_item.dart';
@@ -16,6 +18,8 @@ import '../../scheduler/domain/spray_scheduler_service.dart';
 import '../../scheduler/presentation/scheduler_providers.dart';
 import '../../store/domain/product.dart';
 import '../data/firebase_diagnosis_model.dart';
+import '../data/firestore_scan_quota_store.dart';
+import '../data/firestore_scan_repository.dart';
 import '../data/local_scan_repository.dart';
 import '../domain/crop_status.dart';
 import '../domain/diagnosis_model.dart';
@@ -35,9 +39,9 @@ final cropDoctorDocumentsDirProvider = Provider<Future<Directory> Function()>(
   (ref) => getApplicationDocumentsDirectory,
 );
 
-/// Current subscription tier (defaults to free; M11 adds tier management).
+/// Current subscription tier driven by `users/{uid}.plan` (defaults to free).
 final subscriptionPlanProvider = Provider<SubscriptionPlan>(
-  (ref) => SubscriptionPlan.free,
+  (ref) => ref.watch(cloudUserPlanProvider),
 );
 
 /// Closed-label vision classifier (overridable with `FakeDiagnosisModel` in tests).
@@ -55,8 +59,16 @@ final diagnosisServiceProvider = Provider<DiagnosisService>((ref) {
   );
 });
 
-/// Repository storing scan metadata and local leaf photos.
+/// Repository storing scan metadata in Firestore and leaf photos locally.
 final scanRepositoryProvider = Provider<ScanRepository>((ref) {
+  final firestore = ref.watch(firebaseFirestoreProvider);
+  if (firestore != null) {
+    return FirestoreScanRepository(
+      firestore: firestore,
+      readUid: () => ref.read(currentUidProvider),
+      documentsDirectoryProvider: ref.watch(cropDoctorDocumentsDirProvider),
+    );
+  }
   return LocalScanRepository(
     preferences: ref.watch(sharedPreferencesProvider),
     documentsDirectoryProvider: ref.watch(cropDoctorDocumentsDirProvider),
@@ -66,8 +78,23 @@ final scanRepositoryProvider = Provider<ScanRepository>((ref) {
 /// Reactive scan list (newest first) backed by [scanRepositoryProvider].
 class ScanRecordsNotifier extends AsyncNotifier<List<ScanRecord>> {
   @override
-  Future<List<ScanRecord>> build() {
-    return ref.watch(scanRepositoryProvider).getAll();
+  Future<List<ScanRecord>> build() async {
+    final repo = ref.watch(scanRepositoryProvider);
+    final uid = ref.watch(currentUidProvider);
+    if (repo is FirestoreScanRepository && (uid == null || uid.isEmpty)) {
+      return const <ScanRecord>[];
+    }
+    return repo.getAll();
+  }
+
+  Future<void> reload() async {
+    final repo = ref.read(scanRepositoryProvider);
+    final uid = ref.read(currentUidProvider);
+    if (repo is FirestoreScanRepository && (uid == null || uid.isEmpty)) {
+      state = const AsyncData(<ScanRecord>[]);
+      return;
+    }
+    state = AsyncData(await repo.getAll());
   }
 
   Future<void> saveRecord(ScanRecord record) async {
@@ -88,37 +115,75 @@ final scanRecordsProvider =
       ScanRecordsNotifier.new,
     );
 
+/// Quota store backed by `users/{uid}/meta/scanQuota` (Firestore) or SharedPreferences.
+final scanQuotaStoreProvider = Provider<ScanQuotaStore>((ref) {
+  final firestore = ref.watch(firebaseFirestoreProvider);
+  if (firestore != null) {
+    return FirestoreScanQuotaStore(
+      firestore: firestore,
+      readUid: () => ref.read(currentUidProvider),
+    );
+  }
+  return ScanQuotaStore(preferences: ref.watch(sharedPreferencesProvider));
+});
+
 /// Reactive monthly scan quota state for the active user plan.
 class ScanQuotaNotifier extends Notifier<ScanQuotaStatus> {
+  int _mutationEpoch = 0;
+
   @override
   ScanQuotaStatus build() {
-    final prefs = ref.watch(sharedPreferencesProvider);
+    final store = ref.watch(scanQuotaStoreProvider);
     final plan = ref.watch(subscriptionPlanProvider);
     final now = ref.watch(cropDoctorNowProvider);
-    return ScanQuotaStore(preferences: prefs).readStatus(
+    final uid = ref.watch(currentUidProvider);
+
+    if (store is FirestoreScanQuotaStore && uid != null && uid.isNotEmpty) {
+      Future.microtask(hydrate);
+    }
+    return store.readStatus(
       plan: plan,
       now: now(),
     );
   }
 
-  Future<void> recordSuccessfulScan() async {
-    final prefs = ref.read(sharedPreferencesProvider);
+  Future<void> hydrate() async {
+    final store = ref.read(scanQuotaStoreProvider);
     final plan = ref.read(subscriptionPlanProvider);
     final now = ref.read(cropDoctorNowProvider);
-    state = await ScanQuotaStore(preferences: prefs).incrementUsed(
+    final startEpoch = _mutationEpoch;
+
+    if (store is FirestoreScanQuotaStore) {
+      final hydrated = await store.hydrate(plan: plan, now: now());
+      if (!ref.mounted || startEpoch != _mutationEpoch) return;
+      state = hydrated;
+      return;
+    }
+    state = store.readStatus(plan: plan, now: now());
+  }
+
+  Future<void> recordSuccessfulScan() async {
+    _mutationEpoch += 1;
+    final store = ref.read(scanQuotaStoreProvider);
+    final plan = ref.read(subscriptionPlanProvider);
+    final now = ref.read(cropDoctorNowProvider);
+    state = await store.incrementUsed(
       plan: plan,
       now: now(),
     );
   }
 
   void refresh() {
-    final prefs = ref.read(sharedPreferencesProvider);
+    final store = ref.read(scanQuotaStoreProvider);
     final plan = ref.read(subscriptionPlanProvider);
     final now = ref.read(cropDoctorNowProvider);
-    state = ScanQuotaStore(preferences: prefs).readStatus(
+    state = store.readStatus(
       plan: plan,
       now: now(),
     );
+    if (store is FirestoreScanQuotaStore) {
+      unawaited(hydrate());
+    }
   }
 }
 
