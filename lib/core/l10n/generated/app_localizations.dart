@@ -2870,6 +2870,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold your camera steady 15–20 cm from one leaf in bright daylight, fill the frame cleanly, and avoid shadows. If symptoms spread, consult your local agriculture extension officer.'**
   String get cropDoctorRetakeTipsBody;
+
+  /// No description provided for @homeCropStatusHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get homeCropStatusHealthy;
+
+  /// No description provided for @homeCropStatusNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention: {disease}'**
+  String homeCropStatusNeedsAttention(String disease);
 }
 
 class _AppLocalizationsDelegate

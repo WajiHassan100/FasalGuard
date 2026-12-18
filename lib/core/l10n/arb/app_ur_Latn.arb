@@ -458,5 +458,7 @@
   "cropDoctorReasonLowConfidence": "Alamat saaf nahi hain aur bharosa muqarrar had se kam hai.",
   "cropDoctorReasonUnknownLabel": "Alamat hamari fehrist ki bimariyon se mehfooz tareeqe se match nahi kartin.",
   "cropDoctorRetakeTipsTitle": "Saaf tasveer lene ka tareeqa",
-  "cropDoctorRetakeTipsBody": "Din ki roshni mein ek patte ke qareeb camera rakh kar bina hilaye saaf tasveer lein. Masla barqarar rahe to ilaqai zarai mahir se rabta karein."
+  "cropDoctorRetakeTipsBody": "Din ki roshni mein ek patte ke qareeb camera rakh kar bina hilaye saaf tasveer lein. Masla barqarar rahe to ilaqai zarai mahir se rabta karein.",
+  "homeCropStatusHealthy": "Sehatmand",
+  "homeCropStatusNeedsAttention": "Tawajjoh darkar: {disease}"
 }

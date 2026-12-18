@@ -1582,6 +1582,14 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get cropDoctorRetakeTipsBody =>
       'دن کی روشنی میں ایک پتے کے قریب کیمرہ رکھ کر بغیر ہلائے صاف تصویر لیں۔ مسئلہ برقرار رہے تو مقامی زرعی افسر سے مشورہ کریں۔';
+
+  @override
+  String get homeCropStatusHealthy => 'صحت مند';
+
+  @override
+  String homeCropStatusNeedsAttention(String disease) {
+    return 'توجہ درکار: $disease';
+  }
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -3175,4 +3183,12 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get cropDoctorRetakeTipsBody =>
       'Din ki roshni mein ek patte ke qareeb camera rakh kar bina hilaye saaf tasveer lein. Masla barqarar rahe to ilaqai zarai mahir se rabta karein.';
+
+  @override
+  String get homeCropStatusHealthy => 'Sehatmand';
+
+  @override
+  String homeCropStatusNeedsAttention(String disease) {
+    return 'Tawajjoh darkar: $disease';
+  }
 }

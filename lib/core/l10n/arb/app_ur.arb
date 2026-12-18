@@ -458,5 +458,7 @@
   "cropDoctorReasonLowConfidence": "علامات واضح نہیں ہیں اور یقین کی سطح کم ہے۔",
   "cropDoctorReasonUnknownLabel": "علامات ہماری فہرست کی بیماریوں سے واضح طور پر میل نہیں کھاتیں۔",
   "cropDoctorRetakeTipsTitle": "صاف تصویر لینے کے طریقے",
-  "cropDoctorRetakeTipsBody": "دن کی روشنی میں ایک پتے کے قریب کیمرہ رکھ کر بغیر ہلائے صاف تصویر لیں۔ مسئلہ برقرار رہے تو مقامی زرعی افسر سے مشورہ کریں۔"
+  "cropDoctorRetakeTipsBody": "دن کی روشنی میں ایک پتے کے قریب کیمرہ رکھ کر بغیر ہلائے صاف تصویر لیں۔ مسئلہ برقرار رہے تو مقامی زرعی افسر سے مشورہ کریں۔",
+  "homeCropStatusHealthy": "صحت مند",
+  "homeCropStatusNeedsAttention": "توجہ درکار: {disease}"
 }

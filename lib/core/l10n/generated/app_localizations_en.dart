@@ -1581,4 +1581,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cropDoctorRetakeTipsBody =>
       'Hold your camera steady 15–20 cm from one leaf in bright daylight, fill the frame cleanly, and avoid shadows. If symptoms spread, consult your local agriculture extension officer.';
+
+  @override
+  String get homeCropStatusHealthy => 'Healthy';
+
+  @override
+  String homeCropStatusNeedsAttention(String disease) {
+    return 'Needs attention: $disease';
+  }
 }

@@ -10,6 +10,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../auth/presentation/auth_session_provider.dart';
+import '../../crop_doctor/presentation/crop_doctor_providers.dart';
 import '../../mandi/domain/price_alert_evaluator.dart';
 import '../../mandi/presentation/mandi_formatters.dart';
 import '../../onboarding/presentation/onboarding_providers.dart';
@@ -63,6 +64,8 @@ class HomeDashboardScreen extends ConsumerWidget {
     final triggeredPriceAlerts = ref.watch(triggeredAlertsProvider);
     final recentRescheduleEvents = ref.watch(recentRescheduleEventsProvider);
     final weatherSimState = ref.watch(demoWeatherControllerProvider);
+    final cropStatuses = ref.watch(cropStatusMapProvider);
+    final diseasesById = ref.watch(cropDoctorDiseaseMapProvider);
 
     final firstName = _firstNameOf(profile?.fullName ?? '');
     final cityName = profile != null
@@ -239,7 +242,21 @@ class HomeDashboardScreen extends ConsumerWidget {
                       const SizedBox(height: AppTokens.spaceLg),
                       SectionHeader(title: l10n.myCropsTitle),
                       const SizedBox(height: AppTokens.spaceSm),
-                      MyCropsStrip(cropIds: profile.crops),
+                      MyCropsStrip(
+                        cropIds: profile.crops,
+                        cropStatuses: cropStatuses,
+                        diseasesById: diseasesById,
+                        activeLanguage: activeLanguage,
+                        onCropTap: (cropId, latestScan) {
+                          if (latestScan != null) {
+                            context.push(
+                              AppRoutes.cropDoctorResultPath(latestScan.id),
+                            );
+                          } else {
+                            context.go(AppRoutes.cropDoctor);
+                          }
+                        },
+                      ),
                     ],
                     if (weatherAsync.hasValue ||
                         triggeredPriceAlerts.isNotEmpty ||
