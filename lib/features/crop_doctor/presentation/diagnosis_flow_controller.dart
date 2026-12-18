@@ -90,9 +90,10 @@ class DiagnosisFlowController extends Notifier<DiagnosisFlowState> {
 
   @override
   DiagnosisFlowState build() {
+    final orchestrator = ref.read(treatmentPlanOrchestratorProvider);
     ref.onDispose(() {
       _planSubscription?.cancel();
-      ref.read(treatmentPlanOrchestratorProvider).cancelActiveRun();
+      orchestrator.cancelActiveRun();
     });
     return const DiagnosisFlowState();
   }

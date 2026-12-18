@@ -71,6 +71,7 @@ class _CropDoctorScreenState extends ConsumerState<CropDoctorScreen> {
     final l10n = context.l10n;
     return showModalBottomSheet<bool>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: AppColors.card,
       shape: const RoundedRectangleBorder(
@@ -81,7 +82,7 @@ class _CropDoctorScreenState extends ConsumerState<CropDoctorScreen> {
       builder: (sheetCtx) {
         final theme = Theme.of(sheetCtx);
         return SafeArea(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppTokens.spaceLg),
             child: Column(
               mainAxisSize: MainAxisSize.min,

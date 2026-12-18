@@ -128,6 +128,7 @@ class PersistedPlanStep {
       finishedAt: finishedAt,
       errorCode: errorCode,
       elapsedMs: elapsedMs,
+      doneByUser: doneByUser,
     );
   }
 
