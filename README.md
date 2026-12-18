@@ -74,6 +74,12 @@ lib/
    ```
    - **Demo Login:** Enter any Pakistani mobile number (`3XXXXXXXXX` or `03XXXXXXXXX`) and use demo code `123456` (no SMS is sent). Use **Reset onboarding** in debug mode to replay the first-launch flow.
 
+### Firebase App Check Setup (Debug vs. Sideloaded Release)
+
+- **Debug builds (`kDebugMode`):** `firebase_startup_service.dart` activates `AndroidDebugProvider`. On first launch, check `adb logcat` for `DebugAppCheckProvider` and register the printed device UUID under **Firebase Console → App Check → Apps → Manage debug tokens** (never commit tokens to source control).
+- **Release builds:** `AndroidPlayIntegrityProvider` is activated. Google Play distribution, Play Console linking, and your signing SHA-256 fingerprint are required for Play Integrity tokens to pass verification.
+- **Sideloaded Release APKs (installed outside Google Play):** Play Integrity does not verify APKs sideloaded directly (`adb install` / file transfer) as Play-distributed builds. Keep App Check **Unenforced** on the **Firebase AI Logic** API in Firebase Console while testing sideloaded release APKs; enable **Enforce** only for builds delivered via Google Play (including Internal Testing tracks).
+
 ## Module Roadmap
 
 - [x] **M0 — Foundation:** Git & gitignore, Android setup (`com.fasalguard.app`), Firebase anonymous auth, Riverpod & GoRouter, Material 3 theme + offline fonts, 3-language l10n (`en` / `ur` / `ur_Latn`), shared UI widgets, foundation check screen.
