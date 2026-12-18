@@ -34,11 +34,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     _timer = Timer(const Duration(milliseconds: 1200), () {
       if (!mounted) return;
       setState(() => _minTimeElapsed = true);
-      _maybeAdvance();
+      unawaited(_maybeAdvance());
     });
   }
 
-  void _maybeAdvance() {
+  Future<void> _maybeAdvance() async {
     if (!mounted || !_minTimeElapsed) return;
     final requiresAuthGate = ref.read(requiresCloudAuthGateProvider);
     final uid = ref.read(currentUidProvider);
@@ -46,10 +46,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
     if (!requiresAuthGate || isSignedIn) {
       if (isSignedIn) {
-        unawaited(
-          ref.read(cloudSyncControllerProvider.notifier).syncForCurrentUser(),
-        );
+        await ref
+            .read(cloudSyncControllerProvider.notifier)
+            .syncForCurrentUser()
+            .timeout(const Duration(seconds: 8), onTimeout: () {});
       }
+      if (!mounted) return;
       ref.read(splashCompletedProvider.notifier).markCompleted();
     }
   }
@@ -91,7 +93,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
     ref.listen<String?>(currentUidProvider, (_, next) {
       if (next != null && next.trim().isNotEmpty) {
-        _maybeAdvance();
+        unawaited(_maybeAdvance());
       }
     });
 

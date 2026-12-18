@@ -70,7 +70,7 @@ class FirestoreScanQuotaStore implements ScanQuotaStore {
     final snap = await FirestoreSyncHelper.getDocCacheSafe(
       firestore.doc(FirestorePaths.scanQuotaDoc(uid)),
     );
-    if (startEpoch != _epoch) {
+    if (startEpoch != _epoch || snap == null) {
       return readStatus(plan: plan, now: now);
     }
 

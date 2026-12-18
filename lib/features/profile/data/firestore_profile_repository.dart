@@ -48,6 +48,9 @@ class FirestoreProfileRepository implements ProfileRepository {
     final doc = await FirestoreSyncHelper.getDocCacheSafe(
       firestore.doc(FirestorePaths.userDoc(uid)),
     );
+    if (doc == null) {
+      return null;
+    }
     final parsed = ProfileFirestoreMapper.fromFirestore(doc.data());
     if (startEpoch == _localMutationEpoch) {
       _cachedProfile = parsed?.profile;

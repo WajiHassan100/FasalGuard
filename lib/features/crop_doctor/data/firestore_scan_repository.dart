@@ -126,7 +126,7 @@ class FirestoreScanRepository implements ScanRepository {
     final doc = await FirestoreSyncHelper.getDocCacheSafe(
       firestore.doc(FirestorePaths.scanDoc(uid, id)),
     );
-    final data = doc.data();
+    final data = doc?.data();
     if (data == null) return null;
     final scansDir = await _scansDir();
     final localPath = await _resolveLocalPhotoPath(scansDir, id);

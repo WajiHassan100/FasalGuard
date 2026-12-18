@@ -89,6 +89,34 @@ class _HangingWriteFirestore extends FakeFirebaseFirestore {
   WriteBatch batch() => _HangingWriteBatch(writeGate);
 }
 
+// ignore: subtype_of_sealed_class
+class _UnavailableCacheDocumentReference extends Fake
+    implements DocumentReference<Map<String, dynamic>> {
+  _UnavailableCacheDocumentReference(this._path);
+
+  final String _path;
+
+  @override
+  String get path => _path;
+
+  @override
+  Future<DocumentSnapshot<Map<String, dynamic>>> get([
+    GetOptions? options,
+  ]) async {
+    throw FirebaseException(
+      plugin: 'cloud_firestore',
+      code: 'unavailable',
+      message: 'Failed to get document from cache.',
+    );
+  }
+}
+
+class _UnavailableCacheFirestore extends FakeFirebaseFirestore {
+  @override
+  DocumentReference<Map<String, dynamic>> doc(String path) =>
+      _UnavailableCacheDocumentReference(path);
+}
+
 void main() {
   const testUid = 'anon_farmer_001';
   final baseTime = DateTime.utc(2026, 5, 1, 9, 0);
@@ -637,6 +665,30 @@ void main() {
       expect(proStatus.usedThisMonth, 7);
       expect(proStatus.isUnlimited, isTrue);
       expect(proStatus.canScan, isTrue);
+    });
+
+    test('getDocCacheSafe handles cold offline cache misses without throwing unavailable', () async {
+      final offlineFirestore = _UnavailableCacheFirestore();
+      final profileRepo = FirestoreProfileRepository(
+        firestore: offlineFirestore,
+        readUid: () => testUid,
+      );
+      final quotaStore = FirestoreScanQuotaStore(
+        firestore: offlineFirestore,
+        readUid: () => testUid,
+      );
+      final scanRepo = FirestoreScanRepository(
+        firestore: offlineFirestore,
+        readUid: () => testUid,
+      );
+
+      expect(await profileRepo.hydrate(), isNull);
+      expect(
+        (await quotaStore.hydrate(plan: SubscriptionPlan.free, now: baseTime))
+            .usedThisMonth,
+        0,
+      );
+      expect(await scanRepo.getById('missing_scan'), isNull);
     });
   });
 }

@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/cart/presentation/cart_providers.dart';
 import '../../features/crop_doctor/presentation/crop_doctor_providers.dart';
@@ -31,6 +33,7 @@ class CloudSyncStatus {
 /// Coordinates one-time local->Firestore migration and post-sign-in hydration.
 class CloudSyncController extends Notifier<CloudSyncStatus> {
   String? _inFlightUid;
+  Future<void>? _inFlightFuture;
 
   @override
   CloudSyncStatus build() {
@@ -44,16 +47,27 @@ class CloudSyncController extends Notifier<CloudSyncStatus> {
     );
   }
 
-  Future<void> syncForCurrentUser() async {
+  Future<void> syncForCurrentUser() {
     final uid = ref.read(currentUidProvider);
     final firestore = ref.read(firebaseFirestoreProvider);
     final prefs = ref.read(sharedPreferencesProvider);
     if (uid == null || uid.trim().isEmpty || firestore == null) {
-      return;
+      return Future<void>.value();
     }
-    if (_inFlightUid == uid) return;
+    if (_inFlightUid == uid && _inFlightFuture != null) {
+      return _inFlightFuture!;
+    }
     _inFlightUid = uid;
+    final future = _runSyncForUser(uid, firestore, prefs);
+    _inFlightFuture = future;
+    return future;
+  }
 
+  Future<void> _runSyncForUser(
+    String uid,
+    FirebaseFirestore firestore,
+    SharedPreferences? prefs,
+  ) async {
     try {
       CloudMigrationOutcome? outcome;
       if (prefs != null) {
@@ -90,6 +104,7 @@ class CloudSyncController extends Notifier<CloudSyncStatus> {
     } finally {
       if (_inFlightUid == uid) {
         _inFlightUid = null;
+        _inFlightFuture = null;
       }
     }
   }

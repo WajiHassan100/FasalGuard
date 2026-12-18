@@ -9,7 +9,7 @@ import 'firestore_paths.dart';
 abstract final class FirestoreSyncHelper {
   FirestoreSyncHelper._();
 
-  static const Duration _readCacheTimeout = Duration(seconds: 3);
+  static const Duration _readCacheTimeout = Duration(seconds: 6);
 
   /// Tracks locally initiated Firestore write futures not yet acknowledged.
   static final ValueNotifier<int> pendingLocalWrites = ValueNotifier<int>(0);
@@ -36,18 +36,40 @@ abstract final class FirestoreSyncHelper {
   }
 
   /// Reads a document preferring fresh state when online, bounded cleanly so offline
-  /// calls resolve quickly from Firestore's local cache.
-  static Future<DocumentSnapshot<Map<String, dynamic>>> getDocCacheSafe(
+  /// calls resolve quickly from Firestore's local cache (or null on cold cache miss).
+  static Future<DocumentSnapshot<Map<String, dynamic>>?> getDocCacheSafe(
     DocumentReference<Map<String, dynamic>> ref,
   ) async {
     try {
       return await ref.get().timeout(_readCacheTimeout);
     } on TimeoutException {
-      return ref.get(const GetOptions(source: Source.cache));
+      return _readDocFromCacheSafely(ref);
+    } on FirebaseException catch (e) {
+      if (e.code == 'unavailable') {
+        return _readDocFromCacheSafely(ref);
+      }
+      rethrow;
     }
   }
 
-  /// Reads a query preferring fresh state when online, falling back to cache on timeout.
+  static Future<DocumentSnapshot<Map<String, dynamic>>?>
+      _readDocFromCacheSafely(
+    DocumentReference<Map<String, dynamic>> ref,
+  ) async {
+    try {
+      return await ref.get(const GetOptions(source: Source.cache));
+    } on FirebaseException catch (e) {
+      if (e.code == 'unavailable') {
+        if (kDebugMode) {
+          debugPrint('[FirestoreRead] cache miss on offline read (${ref.path})');
+        }
+        return null;
+      }
+      rethrow;
+    }
+  }
+
+  /// Reads a query preferring fresh state when online, falling back to cache on timeout/offline.
   static Future<QuerySnapshot<Map<String, dynamic>>> getQueryCacheSafe(
     Query<Map<String, dynamic>> query,
   ) async {
@@ -55,6 +77,11 @@ abstract final class FirestoreSyncHelper {
       return await query.get().timeout(_readCacheTimeout);
     } on TimeoutException {
       return query.get(const GetOptions(source: Source.cache));
+    } on FirebaseException catch (e) {
+      if (e.code == 'unavailable') {
+        return query.get(const GetOptions(source: Source.cache));
+      }
+      rethrow;
     }
   }
 
