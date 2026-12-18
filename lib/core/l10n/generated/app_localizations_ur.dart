@@ -1695,9 +1695,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get adminAccessDeniedTitle => 'Admin access required';
 
   @override
-  String adminAccessDeniedBody(Object uid) {
-    return 'Your account does not have an active entry in admins/$uid.';
-  }
+  String get adminAccessDeniedBody =>
+      'Your account does not have an active admin entry in Firestore.';
 
   @override
   String get adminSavingLabel => 'Saving...';
@@ -3560,9 +3559,8 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get adminAccessDeniedTitle => 'Admin access required';
 
   @override
-  String adminAccessDeniedBody(Object uid) {
-    return 'Your account does not have an active entry in admins/$uid.';
-  }
+  String get adminAccessDeniedBody =>
+      'Your account does not have an active admin entry in Firestore.';
 
   @override
   String get adminSavingLabel => 'Saving...';

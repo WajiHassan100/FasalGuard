@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/data/cloud_sync_service.dart';
 import '../../../core/data/data_providers.dart';
+import '../../../core/data/firestore_providers.dart';
 import '../../../core/data/firestore_sync_helper.dart';
 import '../../../core/data/seed_validator.dart';
+import '../../../core/l10n/l10n_ext.dart';
+import '../../../features/admin/presentation/admin_providers.dart';
 import '../../../features/mandi/domain/mandi_rate.dart';
 import '../../../shared/widgets/demo_data_label.dart';
 
@@ -18,9 +22,12 @@ class DebugDataScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final seedAsync = ref.watch(seedBundleProvider);
     final mandiAsync = ref.watch(_debugMandiSampleProvider);
     final cloudSync = ref.watch(cloudSyncControllerProvider);
+    final isAdmin = ref.watch(isAdminProvider).asData?.value ?? false;
+    final currentUid = ref.watch(currentUidProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Debug Seed Data')),
@@ -56,6 +63,36 @@ class DebugDataScreen extends ConsumerWidget {
                   ),
                 );
               },
+            ),
+            ListTile(
+              key: const ValueKey('debug_admin_status'),
+              title: Text(
+                l10n.debugAdminStatus(
+                  isAdmin ? l10n.debugAdminYes : l10n.debugAdminNo,
+                ),
+              ),
+              trailing: OutlinedButton.icon(
+                key: const ValueKey('debug_copy_uid_button'),
+                onPressed: () async {
+                  if (currentUid == null || currentUid.trim().isEmpty) {
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(content: Text(l10n.debugUidUnavailableMessage)),
+                      );
+                    return;
+                  }
+                  await Clipboard.setData(ClipboardData(text: currentUid));
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(content: Text(l10n.debugUidCopiedMessage)),
+                    );
+                },
+                icon: const Icon(Icons.copy_rounded, size: 18),
+                label: Text(l10n.debugCopyUidLabel),
+              ),
             ),
             ListTile(title: Text('Crops: ${bundle.crops.length}')),
             ListTile(title: Text('Diseases: ${bundle.diseases.length}')),

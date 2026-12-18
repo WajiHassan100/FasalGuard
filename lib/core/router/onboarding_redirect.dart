@@ -47,7 +47,8 @@ bool _isCompletedUserAllowedRoute(String location) {
       location == AppRoutes.cart ||
       location == AppRoutes.orders ||
       location == AppRoutes.profile ||
-      location == AppRoutes.farmSetup) {
+      location == AppRoutes.farmSetup ||
+      location == AppRoutes.admin) {
     return true;
   }
   return location.startsWith('${AppRoutes.store}/product/') ||

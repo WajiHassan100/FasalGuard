@@ -10,6 +10,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../auth/presentation/auth_session_provider.dart';
+import '../../admin/presentation/admin_providers.dart';
 import '../../crop_doctor/presentation/crop_doctor_providers.dart';
 import '../../mandi/domain/price_alert_evaluator.dart';
 import '../../mandi/presentation/mandi_formatters.dart';
@@ -66,6 +67,7 @@ class HomeDashboardScreen extends ConsumerWidget {
     final weatherSimState = ref.watch(demoWeatherControllerProvider);
     final cropStatuses = ref.watch(cropStatusMapProvider);
     final diseasesById = ref.watch(cropDoctorDiseaseMapProvider);
+    final isAdmin = ref.watch(isAdminProvider).asData?.value ?? false;
 
     final firstName = _firstNameOf(profile?.fullName ?? '');
     final cityName = profile != null
@@ -386,6 +388,56 @@ class HomeDashboardScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
+                    if (isAdmin) ...[
+                      const SizedBox(height: AppTokens.spaceLg),
+                      AppCard(
+                        key: const ValueKey('home_admin_tools_tile'),
+                        borderColor: AppColors.primary.withValues(alpha: 0.45),
+                        onTap: () => context.push(AppRoutes.admin),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(
+                                color: AppColors.primarySoft,
+                                borderRadius: BorderRadius.circular(
+                                  AppTokens.chipRadius,
+                                ),
+                              ),
+                              child: const Icon(
+                                Icons.admin_panel_settings_outlined,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            const SizedBox(width: AppTokens.spaceMd),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l10n.homeAdminToolsTitle,
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(fontWeight: FontWeight.w700),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    l10n.homeAdminToolsSubtitle,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Icon(
+                              Icons.chevron_right_rounded,
+                              color: AppColors.textSecondary,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     if (kDebugMode) ...[
                       const SizedBox(height: AppTokens.spaceLg),
                       Wrap(

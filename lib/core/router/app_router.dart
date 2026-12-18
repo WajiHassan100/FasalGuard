@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/agent/presentation/debug_agent_console_screen.dart';
+import '../../features/admin/presentation/admin_tools_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/cart/presentation/cart_screen.dart';
 import '../../features/crop_doctor/presentation/crop_doctor_screen.dart';
@@ -175,6 +176,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => OrderTrackingScreen(
           orderId: state.pathParameters['id']!,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.admin,
+        builder: (context, state) => const AdminToolsScreen(),
       ),
       if (kDebugMode) ...[
         GoRoute(

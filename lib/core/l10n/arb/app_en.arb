@@ -1037,7 +1037,7 @@
   "adminToolsTitle": "Admin Tools",
   "adminToolBadge": "Admin tool — writes go live to Cloud Firestore",
   "adminAccessDeniedTitle": "Admin access required",
-  "adminAccessDeniedBody": "Your account does not have an active entry in admins/{uid}.",
+  "adminAccessDeniedBody": "Your account does not have an active admin entry in Firestore.",
   "adminSavingLabel": "Saving...",
   "adminOfflineOrPermissionError": "Save failed (offline or permission denied): {details}",
   "@adminOfflineOrPermissionError": {

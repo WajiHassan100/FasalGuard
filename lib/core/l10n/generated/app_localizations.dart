@@ -3054,8 +3054,8 @@ abstract class AppLocalizations {
   /// No description provided for @adminAccessDeniedBody.
   ///
   /// In en, this message translates to:
-  /// **'Your account does not have an active entry in admins/{uid}.'**
-  String adminAccessDeniedBody(Object uid);
+  /// **'Your account does not have an active admin entry in Firestore.'**
+  String get adminAccessDeniedBody;
 
   /// No description provided for @adminSavingLabel.
   ///
