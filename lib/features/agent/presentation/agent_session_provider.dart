@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../domain/agent_events.dart';
 import '../domain/agent_model.dart';
+import '../domain/agent_runner.dart';
 import 'agent_providers.dart';
 
 /// Single turn message displayed in an interactive agent session.
@@ -20,6 +21,7 @@ class AgentChatEntry {
     this.steps = const <AgentStep>[],
     this.unverifiedFigures = false,
     this.reachedStepLimit = false,
+    this.isVoiceOrigin = false,
   });
 
   final String id;
@@ -30,6 +32,7 @@ class AgentChatEntry {
   final List<AgentStep> steps;
   final bool unverifiedFigures;
   final bool reachedStepLimit;
+  final bool isVoiceOrigin;
 }
 
 /// In-memory conversation & live tool-execution state for [AgentSessionNotifier].
@@ -70,6 +73,9 @@ class AgentSessionState {
 /// Manages an active in-memory conversation with FasalGuard's tool-calling agent.
 class AgentSessionNotifier extends Notifier<AgentSessionState> {
   StreamSubscription<AgentEvent>? _subscription;
+  AgentRunner? _activeRunner;
+  ({List<AgentChatEntry> messages, List<AgentMessage> modelHistory})?
+      _lastTurnSnapshot;
   int _entryCounter = 0;
 
   @override
@@ -77,6 +83,7 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
     ref.onDispose(() {
       unawaited(_subscription?.cancel());
       _subscription = null;
+      _activeRunner = null;
     });
     return const AgentSessionState();
   }
@@ -88,6 +95,8 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
     String? systemContextHints,
     AgentInputMode inputMode = AgentInputMode.text,
     String? localeOverride,
+    AgentRunner? runnerOverride,
+    bool isVoiceOrigin = false,
   }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty && images.isEmpty) return;
@@ -99,7 +108,14 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
     final nowTime = ref.read(agentNowProvider)();
     final localeCode =
         localeOverride ?? ref.read(localeControllerProvider).storageCode;
-    final runner = ref.read(agentRunnerProvider);
+    final defaultRunner = ref.read(agentRunnerProvider);
+    final runner = runnerOverride ?? defaultRunner;
+    _activeRunner = runner;
+
+    _lastTurnSnapshot = (
+      messages: state.messages,
+      modelHistory: state.modelHistory,
+    );
 
     _entryCounter += 1;
     final userEntry = AgentChatEntry(
@@ -108,6 +124,7 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
       text: trimmed,
       timestamp: nowTime,
       imageCount: images.length,
+      isVoiceOrigin: isVoiceOrigin,
     );
 
     final priorHistory = state.modelHistory;
@@ -175,12 +192,14 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
               clearError: true,
             );
           case AgentFailed(:final error, :final steps):
+            _activeRunner = null;
             state = state.copyWith(
               activeSteps: steps,
               isRunning: false,
               error: error,
             );
           case AgentFinished():
+            _activeRunner = null;
             if (state.isRunning) {
               state = state.copyWith(isRunning: false);
             }
@@ -191,6 +210,7 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
       },
       onError: (Object err) {
         if (!ref.mounted) return;
+        _activeRunner = null;
         state = state.copyWith(
           isRunning: false,
           error: err is AgentError
@@ -206,6 +226,7 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
       },
       onDone: () {
         _subscription = null;
+        _activeRunner = null;
         if (!doneCompleter.isCompleted) {
           doneCompleter.complete();
         }
@@ -215,15 +236,77 @@ class AgentSessionNotifier extends Notifier<AgentSessionState> {
     await doneCompleter.future;
   }
 
+  /// Appends a real confirmed tool execution step and short assistant confirmation note.
+  void appendConfirmationResult({
+    required AgentStep step,
+    required String displayText,
+    required String modelNoteText,
+  }) {
+    final nowTime = ref.read(agentNowProvider)();
+    _entryCounter += 1;
+    final entry = AgentChatEntry(
+      id: 'entry_${nowTime.microsecondsSinceEpoch}_$_entryCounter',
+      isUser: false,
+      text: displayText,
+      timestamp: nowTime,
+      steps: List<AgentStep>.unmodifiable(<AgentStep>[step]),
+      isVoiceOrigin: true,
+    );
+    state = state.copyWith(
+      messages: List<AgentChatEntry>.unmodifiable(<AgentChatEntry>[
+        ...state.messages,
+        entry,
+      ]),
+      modelHistory: List<AgentMessage>.unmodifiable(<AgentMessage>[
+        ...state.modelHistory,
+        AgentMessage.userText(modelNoteText),
+        AgentMessage.model(<AgentPart>[AgentTextPart(displayText)]),
+      ]),
+      clearError: true,
+    );
+  }
+
+  /// Informs the model history that the farmer cancelled a pending confirmation request.
+  void appendCancellationNote({
+    required String modelNoteText,
+    required String ackText,
+  }) {
+    state = state.copyWith(
+      modelHistory: List<AgentMessage>.unmodifiable(<AgentMessage>[
+        ...state.modelHistory,
+        AgentMessage.userText(modelNoteText),
+        AgentMessage.model(<AgentPart>[AgentTextPart(ackText)]),
+      ]),
+    );
+  }
+
+  /// Rewinds back to immediately before the most recent user turn.
+  bool rewindLastUserTurn() {
+    final snapshot = _lastTurnSnapshot;
+    if (state.isRunning || snapshot == null) return false;
+    state = state.copyWith(
+      messages: snapshot.messages,
+      modelHistory: snapshot.modelHistory,
+      activeSteps: const <AgentStep>[],
+      clearError: true,
+    );
+    _lastTurnSnapshot = null;
+    return true;
+  }
+
   /// Cancels any currently running turn.
   void cancel() {
     if (!state.isRunning) return;
-    ref.read(agentRunnerProvider).cancel();
+    final defaultRunner = ref.read(agentRunnerProvider);
+    (_activeRunner ?? defaultRunner).cancel();
   }
 
   /// Clears conversation history and steps in memory (also cancelling any run).
   Future<void> clear() async {
-    ref.read(agentRunnerProvider).cancel();
+    final defaultRunner = ref.read(agentRunnerProvider);
+    (_activeRunner ?? defaultRunner).cancel();
+    _activeRunner = null;
+    _lastTurnSnapshot = null;
     await _subscription?.cancel();
     _subscription = null;
     if (!ref.mounted) return;
