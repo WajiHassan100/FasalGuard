@@ -3313,6 +3313,539 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm'**
   String get adminConfirmProceed;
+
+  /// No description provided for @voiceSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Settings'**
+  String get voiceSettingsTitle;
+
+  /// No description provided for @voiceSettingsSilenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause before sending'**
+  String get voiceSettingsSilenceLabel;
+
+  /// No description provided for @voiceSilenceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'1.5 s'**
+  String get voiceSilenceShort;
+
+  /// No description provided for @voiceSilenceDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'2.0 s'**
+  String get voiceSilenceDefault;
+
+  /// No description provided for @voiceSilenceLong.
+  ///
+  /// In en, this message translates to:
+  /// **'3.0 s'**
+  String get voiceSilenceLong;
+
+  /// No description provided for @voiceSilenceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual only'**
+  String get voiceSilenceManual;
+
+  /// No description provided for @voiceSettingsAutoSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak replies aloud'**
+  String get voiceSettingsAutoSpeak;
+
+  /// No description provided for @voiceSettingsSpeedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking speed'**
+  String get voiceSettingsSpeedLabel;
+
+  /// No description provided for @voiceSpeedSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow'**
+  String get voiceSpeedSlow;
+
+  /// No description provided for @voiceSpeedNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get voiceSpeedNormal;
+
+  /// No description provided for @voiceClearConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear conversation'**
+  String get voiceClearConversation;
+
+  /// No description provided for @voiceClearConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear conversation?'**
+  String get voiceClearConfirmTitle;
+
+  /// No description provided for @voiceClearConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the current chat from this screen. Saved alerts, sprays, and cart items stay safe.'**
+  String get voiceClearConfirmBody;
+
+  /// No description provided for @voiceViewPrivacyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy notice'**
+  String get voiceViewPrivacyNotice;
+
+  /// No description provided for @voicePrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Assistant Privacy'**
+  String get voicePrivacyTitle;
+
+  /// No description provided for @voicePrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your voice is sent to Google\'s AI to understand your question. FasalGuard does not keep recordings.'**
+  String get voicePrivacyBody;
+
+  /// No description provided for @voicePrivacyAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept & continue'**
+  String get voicePrivacyAccept;
+
+  /// No description provided for @voicePrivacyCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get voicePrivacyCancel;
+
+  /// No description provided for @voiceEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your crop & mandi assistant'**
+  String get voiceEmptyTitle;
+
+  /// No description provided for @voiceEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the microphone and speak naturally in Urdu or English. Short thinking pauses will not cut you off.'**
+  String get voiceEmptySubtitle;
+
+  /// No description provided for @voiceSuggestionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Try asking'**
+  String get voiceSuggestionsLabel;
+
+  /// No description provided for @voiceSuggestionSpray.
+  ///
+  /// In en, this message translates to:
+  /// **'Should I spray tomorrow?'**
+  String get voiceSuggestionSpray;
+
+  /// No description provided for @voiceSuggestionWheatRate.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wheat rate in Multan?'**
+  String get voiceSuggestionWheatRate;
+
+  /// No description provided for @voiceSuggestionSprayMildew.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule a spray for wheat leaf rust'**
+  String get voiceSuggestionSprayMildew;
+
+  /// No description provided for @voiceSuggestionMedicinePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'How much is propiconazole?'**
+  String get voiceSuggestionMedicinePrice;
+
+  /// No description provided for @voiceUrduScriptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In Roman Urdu mode, voice replies are written and spoken in Urdu script for clearer pronunciation.'**
+  String get voiceUrduScriptHint;
+
+  /// No description provided for @voiceYouSaidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You said'**
+  String get voiceYouSaidLabel;
+
+  /// No description provided for @voiceTypedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get voiceTypedLabel;
+
+  /// No description provided for @voiceEditResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong? Edit and resend'**
+  String get voiceEditResend;
+
+  /// No description provided for @voiceEditDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your question'**
+  String get voiceEditDialogTitle;
+
+  /// No description provided for @voiceEditDialogHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix what you said and send again'**
+  String get voiceEditDialogHint;
+
+  /// No description provided for @voiceEditSendButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get voiceEditSendButton;
+
+  /// No description provided for @voiceAssistantReplyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'FasalGuard reply'**
+  String get voiceAssistantReplyLabel;
+
+  /// No description provided for @voicePlayReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get voicePlayReply;
+
+  /// No description provided for @voiceStopPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get voiceStopPlayback;
+
+  /// No description provided for @voiceListenAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen anyway'**
+  String get voiceListenAnyway;
+
+  /// No description provided for @voiceUnverifiedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply contains unverified numbers — read carefully before acting.'**
+  String get voiceUnverifiedNotice;
+
+  /// No description provided for @voiceWhatIDidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What I did ({count})'**
+  String voiceWhatIDidTitle(int count);
+
+  /// No description provided for @voiceActionAddedToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to cart for review'**
+  String get voiceActionAddedToCart;
+
+  /// No description provided for @voiceActionViewCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Cart'**
+  String get voiceActionViewCart;
+
+  /// No description provided for @voiceActionSprayScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray task saved'**
+  String get voiceActionSprayScheduled;
+
+  /// No description provided for @voiceActionViewScheduler.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Scheduler'**
+  String get voiceActionViewScheduler;
+
+  /// No description provided for @voiceActionAlertCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Price alert saved'**
+  String get voiceActionAlertCreated;
+
+  /// No description provided for @voiceActionViewMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Advisor'**
+  String get voiceActionViewMandi;
+
+  /// No description provided for @voiceConfirmAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm price alert'**
+  String get voiceConfirmAlertTitle;
+
+  /// No description provided for @voiceConfirmSprayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm spray schedule'**
+  String get voiceConfirmSprayTitle;
+
+  /// No description provided for @voiceConfirmTargetDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} ({city}) • Target Rs. {target}/maund (current Rs. {current})'**
+  String voiceConfirmTargetDetail(
+    String crop,
+    String city,
+    int target,
+    int current,
+  );
+
+  /// No description provided for @voiceConfirmSprayDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} • {date} ({window})'**
+  String voiceConfirmSprayDetail(String crop, String date, String window);
+
+  /// No description provided for @voiceConfirmSprayUnsafeWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'No ideal window in forecast yet — double-check weather before spraying.'**
+  String get voiceConfirmSprayUnsafeWarning;
+
+  /// No description provided for @voiceConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get voiceConfirmButton;
+
+  /// No description provided for @voiceCancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get voiceCancelButton;
+
+  /// No description provided for @voiceStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get voiceStatusConfirmed;
+
+  /// No description provided for @voiceStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get voiceStatusCancelled;
+
+  /// No description provided for @voiceStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save'**
+  String get voiceStatusFailed;
+
+  /// No description provided for @voiceConfirmationDoneAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Done! Price alert saved.'**
+  String get voiceConfirmationDoneAlert;
+
+  /// No description provided for @voiceConfirmationDoneSpray.
+  ///
+  /// In en, this message translates to:
+  /// **'Done! Spray scheduled.'**
+  String get voiceConfirmationDoneSpray;
+
+  /// No description provided for @agentStepWaitingConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for confirmation'**
+  String get agentStepWaitingConfirmation;
+
+  /// No description provided for @voiceUrduMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Urdu voice is not installed on this phone. You can still read the answers.'**
+  String get voiceUrduMissingTitle;
+
+  /// No description provided for @voiceUrduMissingSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone Settings -> Accessibility / Text-to-speech -> Google Speech Services -> Install Urdu voice data.'**
+  String get voiceUrduMissingSteps;
+
+  /// No description provided for @voiceUrduMissingOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open TTS settings'**
+  String get voiceUrduMissingOpenSettings;
+
+  /// No description provided for @voiceUrduMissingRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get voiceUrduMissingRecheck;
+
+  /// No description provided for @voicePhaseCheckingPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking microphone access...'**
+  String get voicePhaseCheckingPermission;
+
+  /// No description provided for @voicePhaseListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening... take your time'**
+  String get voicePhaseListening;
+
+  /// No description provided for @voicePhasePausedCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending in {seconds}s... speak to continue'**
+  String voicePhasePausedCountdown(int seconds);
+
+  /// No description provided for @voicePhaseManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap stop when you finish speaking'**
+  String get voicePhaseManualHint;
+
+  /// No description provided for @voicePhaseTranscribing.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding your voice...'**
+  String get voicePhaseTranscribing;
+
+  /// No description provided for @voicePhaseThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking farm tools...'**
+  String get voicePhaseThinking;
+
+  /// No description provided for @voicePhaseSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking reply...'**
+  String get voicePhaseSpeaking;
+
+  /// No description provided for @voiceStopAndSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get voiceStopAndSend;
+
+  /// No description provided for @voiceCancelRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get voiceCancelRecording;
+
+  /// No description provided for @voiceTypeToggleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a question instead'**
+  String get voiceTypeToggleLabel;
+
+  /// No description provided for @voiceTypeInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your question...'**
+  String get voiceTypeInputHint;
+
+  /// No description provided for @voiceMicButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to speak'**
+  String get voiceMicButtonLabel;
+
+  /// No description provided for @voiceErrMicDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission is needed to use voice. Allow access or type below.'**
+  String get voiceErrMicDenied;
+
+  /// No description provided for @voiceErrMicPermanentlyDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission is disabled in Settings. Open Settings to enable it, or type below.'**
+  String get voiceErrMicPermanentlyDenied;
+
+  /// No description provided for @voiceOpenAppSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get voiceOpenAppSettings;
+
+  /// No description provided for @voiceErrRecorderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the microphone recorder. Please try again or type below.'**
+  String get voiceErrRecorderFailed;
+
+  /// No description provided for @voiceErrTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording was too short. Please speak clearly and try again.'**
+  String get voiceErrTooShort;
+
+  /// No description provided for @voiceErrNoSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech heard. Move closer to the mic and try again.'**
+  String get voiceErrNoSpeech;
+
+  /// No description provided for @voiceErrUnclearAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not clearly hear your question. Please try again or type it.'**
+  String get voiceErrUnclearAudio;
+
+  /// No description provided for @voiceErrInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording stopped because another app or call used audio.'**
+  String get voiceErrInterrupted;
+
+  /// No description provided for @voiceErrOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet connection needed to understand voice. Check connection and retry.'**
+  String get voiceErrOffline;
+
+  /// No description provided for @voiceErrTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice request timed out. Please try again.'**
+  String get voiceErrTimeout;
+
+  /// No description provided for @voiceErrRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice service is busy right now. Wait a moment and try again.'**
+  String get voiceErrRateLimited;
+
+  /// No description provided for @voiceErrBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not process that audio. Please rephrase your question.'**
+  String get voiceErrBlocked;
+
+  /// No description provided for @voiceErrModelUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice service is temporarily unavailable. Try again shortly.'**
+  String get voiceErrModelUnavailable;
+
+  /// No description provided for @voiceErrTranscriptionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not turn audio into text. Please try again.'**
+  String get voiceErrTranscriptionFailed;
+
+  /// No description provided for @voiceErrToolFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete that action. Please try again.'**
+  String get voiceErrToolFailed;
 }
 
 class _AppLocalizationsDelegate

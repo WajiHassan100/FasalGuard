@@ -1852,4 +1852,303 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminConfirmProceed => 'Confirm';
+
+  @override
+  String get voiceSettingsTitle => 'Voice Settings';
+
+  @override
+  String get voiceSettingsSilenceLabel => 'Pause before sending';
+
+  @override
+  String get voiceSilenceShort => '1.5 s';
+
+  @override
+  String get voiceSilenceDefault => '2.0 s';
+
+  @override
+  String get voiceSilenceLong => '3.0 s';
+
+  @override
+  String get voiceSilenceManual => 'Manual only';
+
+  @override
+  String get voiceSettingsAutoSpeak => 'Speak replies aloud';
+
+  @override
+  String get voiceSettingsSpeedLabel => 'Speaking speed';
+
+  @override
+  String get voiceSpeedSlow => 'Slow';
+
+  @override
+  String get voiceSpeedNormal => 'Normal';
+
+  @override
+  String get voiceClearConversation => 'Clear conversation';
+
+  @override
+  String get voiceClearConfirmTitle => 'Clear conversation?';
+
+  @override
+  String get voiceClearConfirmBody =>
+      'This removes the current chat from this screen. Saved alerts, sprays, and cart items stay safe.';
+
+  @override
+  String get voiceViewPrivacyNotice => 'Privacy notice';
+
+  @override
+  String get voicePrivacyTitle => 'Voice Assistant Privacy';
+
+  @override
+  String get voicePrivacyBody =>
+      'Your voice is sent to Google\'s AI to understand your question. FasalGuard does not keep recordings.';
+
+  @override
+  String get voicePrivacyAccept => 'Accept & continue';
+
+  @override
+  String get voicePrivacyCancel => 'Cancel';
+
+  @override
+  String get voiceEmptyTitle => 'Ask your crop & mandi assistant';
+
+  @override
+  String get voiceEmptySubtitle =>
+      'Tap the microphone and speak naturally in Urdu or English. Short thinking pauses will not cut you off.';
+
+  @override
+  String get voiceSuggestionsLabel => 'Try asking';
+
+  @override
+  String get voiceSuggestionSpray => 'Should I spray tomorrow?';
+
+  @override
+  String get voiceSuggestionWheatRate => 'What is wheat rate in Multan?';
+
+  @override
+  String get voiceSuggestionSprayMildew =>
+      'Schedule a spray for wheat leaf rust';
+
+  @override
+  String get voiceSuggestionMedicinePrice => 'How much is propiconazole?';
+
+  @override
+  String get voiceUrduScriptHint =>
+      'In Roman Urdu mode, voice replies are written and spoken in Urdu script for clearer pronunciation.';
+
+  @override
+  String get voiceYouSaidLabel => 'You said';
+
+  @override
+  String get voiceTypedLabel => 'You';
+
+  @override
+  String get voiceEditResend => 'Wrong? Edit and resend';
+
+  @override
+  String get voiceEditDialogTitle => 'Edit your question';
+
+  @override
+  String get voiceEditDialogHint => 'Fix what you said and send again';
+
+  @override
+  String get voiceEditSendButton => 'Send';
+
+  @override
+  String get voiceAssistantReplyLabel => 'FasalGuard reply';
+
+  @override
+  String get voicePlayReply => 'Listen';
+
+  @override
+  String get voiceStopPlayback => 'Stop';
+
+  @override
+  String get voiceListenAnyway => 'Listen anyway';
+
+  @override
+  String get voiceUnverifiedNotice =>
+      'Reply contains unverified numbers — read carefully before acting.';
+
+  @override
+  String voiceWhatIDidTitle(int count) {
+    return 'What I did ($count)';
+  }
+
+  @override
+  String get voiceActionAddedToCart => 'Added to cart for review';
+
+  @override
+  String get voiceActionViewCart => 'Open Cart';
+
+  @override
+  String get voiceActionSprayScheduled => 'Spray task saved';
+
+  @override
+  String get voiceActionViewScheduler => 'Open Scheduler';
+
+  @override
+  String get voiceActionAlertCreated => 'Price alert saved';
+
+  @override
+  String get voiceActionViewMandi => 'Open Advisor';
+
+  @override
+  String get voiceConfirmAlertTitle => 'Confirm price alert';
+
+  @override
+  String get voiceConfirmSprayTitle => 'Confirm spray schedule';
+
+  @override
+  String voiceConfirmTargetDetail(
+    String crop,
+    String city,
+    int target,
+    int current,
+  ) {
+    return '$crop ($city) • Target Rs. $target/maund (current Rs. $current)';
+  }
+
+  @override
+  String voiceConfirmSprayDetail(String crop, String date, String window) {
+    return '$crop • $date ($window)';
+  }
+
+  @override
+  String get voiceConfirmSprayUnsafeWarning =>
+      'No ideal window in forecast yet — double-check weather before spraying.';
+
+  @override
+  String get voiceConfirmButton => 'Confirm';
+
+  @override
+  String get voiceCancelButton => 'Cancel';
+
+  @override
+  String get voiceStatusConfirmed => 'Confirmed';
+
+  @override
+  String get voiceStatusCancelled => 'Cancelled';
+
+  @override
+  String get voiceStatusFailed => 'Could not save';
+
+  @override
+  String get voiceConfirmationDoneAlert => 'Done! Price alert saved.';
+
+  @override
+  String get voiceConfirmationDoneSpray => 'Done! Spray scheduled.';
+
+  @override
+  String get agentStepWaitingConfirmation => 'Waiting for confirmation';
+
+  @override
+  String get voiceUrduMissingTitle =>
+      'Urdu voice is not installed on this phone. You can still read the answers.';
+
+  @override
+  String get voiceUrduMissingSteps =>
+      'Open phone Settings -> Accessibility / Text-to-speech -> Google Speech Services -> Install Urdu voice data.';
+
+  @override
+  String get voiceUrduMissingOpenSettings => 'Open TTS settings';
+
+  @override
+  String get voiceUrduMissingRecheck => 'Check again';
+
+  @override
+  String get voicePhaseCheckingPermission => 'Checking microphone access...';
+
+  @override
+  String get voicePhaseListening => 'Listening... take your time';
+
+  @override
+  String voicePhasePausedCountdown(int seconds) {
+    return 'Sending in ${seconds}s... speak to continue';
+  }
+
+  @override
+  String get voicePhaseManualHint => 'Tap stop when you finish speaking';
+
+  @override
+  String get voicePhaseTranscribing => 'Understanding your voice...';
+
+  @override
+  String get voicePhaseThinking => 'Checking farm tools...';
+
+  @override
+  String get voicePhaseSpeaking => 'Speaking reply...';
+
+  @override
+  String get voiceStopAndSend => 'Finish';
+
+  @override
+  String get voiceCancelRecording => 'Cancel';
+
+  @override
+  String get voiceTypeToggleLabel => 'Type a question instead';
+
+  @override
+  String get voiceTypeInputHint => 'Type your question...';
+
+  @override
+  String get voiceMicButtonLabel => 'Tap to speak';
+
+  @override
+  String get voiceErrMicDenied =>
+      'Microphone permission is needed to use voice. Allow access or type below.';
+
+  @override
+  String get voiceErrMicPermanentlyDenied =>
+      'Microphone permission is disabled in Settings. Open Settings to enable it, or type below.';
+
+  @override
+  String get voiceOpenAppSettings => 'Open Settings';
+
+  @override
+  String get voiceErrRecorderFailed =>
+      'Could not start the microphone recorder. Please try again or type below.';
+
+  @override
+  String get voiceErrTooShort =>
+      'Recording was too short. Please speak clearly and try again.';
+
+  @override
+  String get voiceErrNoSpeech =>
+      'No speech heard. Move closer to the mic and try again.';
+
+  @override
+  String get voiceErrUnclearAudio =>
+      'Could not clearly hear your question. Please try again or type it.';
+
+  @override
+  String get voiceErrInterrupted =>
+      'Recording stopped because another app or call used audio.';
+
+  @override
+  String get voiceErrOffline =>
+      'Internet connection needed to understand voice. Check connection and retry.';
+
+  @override
+  String get voiceErrTimeout => 'Voice request timed out. Please try again.';
+
+  @override
+  String get voiceErrRateLimited =>
+      'Voice service is busy right now. Wait a moment and try again.';
+
+  @override
+  String get voiceErrBlocked =>
+      'Could not process that audio. Please rephrase your question.';
+
+  @override
+  String get voiceErrModelUnavailable =>
+      'Voice service is temporarily unavailable. Try again shortly.';
+
+  @override
+  String get voiceErrTranscriptionFailed =>
+      'Could not turn audio into text. Please try again.';
+
+  @override
+  String get voiceErrToolFailed =>
+      'Could not complete that action. Please try again.';
 }

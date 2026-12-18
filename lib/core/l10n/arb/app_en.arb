@@ -1146,5 +1146,122 @@
   "adminVerifyDialogNameHint": "e.g. Dr. Ahmad, Agri Extension Multan",
   "adminVerifyDialogConfirm": "Verify Dosage",
   "adminVerifyDoneMessage": "Treatment verification updated in Firestore.",
-  "adminConfirmProceed": "Confirm"
+  "adminConfirmProceed": "Confirm",
+  "voiceSettingsTitle": "Voice Settings",
+  "voiceSettingsSilenceLabel": "Pause before sending",
+  "voiceSilenceShort": "1.5 s",
+  "voiceSilenceDefault": "2.0 s",
+  "voiceSilenceLong": "3.0 s",
+  "voiceSilenceManual": "Manual only",
+  "voiceSettingsAutoSpeak": "Speak replies aloud",
+  "voiceSettingsSpeedLabel": "Speaking speed",
+  "voiceSpeedSlow": "Slow",
+  "voiceSpeedNormal": "Normal",
+  "voiceClearConversation": "Clear conversation",
+  "voiceClearConfirmTitle": "Clear conversation?",
+  "voiceClearConfirmBody": "This removes the current chat from this screen. Saved alerts, sprays, and cart items stay safe.",
+  "voiceViewPrivacyNotice": "Privacy notice",
+  "voicePrivacyTitle": "Voice Assistant Privacy",
+  "voicePrivacyBody": "Your voice is sent to Google's AI to understand your question. FasalGuard does not keep recordings.",
+  "voicePrivacyAccept": "Accept & continue",
+  "voicePrivacyCancel": "Cancel",
+  "voiceEmptyTitle": "Ask your crop & mandi assistant",
+  "voiceEmptySubtitle": "Tap the microphone and speak naturally in Urdu or English. Short thinking pauses will not cut you off.",
+  "voiceSuggestionsLabel": "Try asking",
+  "voiceSuggestionSpray": "Should I spray tomorrow?",
+  "voiceSuggestionWheatRate": "What is wheat rate in Multan?",
+  "voiceSuggestionSprayMildew": "Schedule a spray for wheat leaf rust",
+  "voiceSuggestionMedicinePrice": "How much is propiconazole?",
+  "voiceUrduScriptHint": "In Roman Urdu mode, voice replies are written and spoken in Urdu script for clearer pronunciation.",
+  "voiceYouSaidLabel": "You said",
+  "voiceTypedLabel": "You",
+  "voiceEditResend": "Wrong? Edit and resend",
+  "voiceEditDialogTitle": "Edit your question",
+  "voiceEditDialogHint": "Fix what you said and send again",
+  "voiceEditSendButton": "Send",
+  "voiceAssistantReplyLabel": "FasalGuard reply",
+  "voicePlayReply": "Listen",
+  "voiceStopPlayback": "Stop",
+  "voiceListenAnyway": "Listen anyway",
+  "voiceUnverifiedNotice": "Reply contains unverified numbers — read carefully before acting.",
+  "voiceWhatIDidTitle": "What I did ({count})",
+  "@voiceWhatIDidTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceActionAddedToCart": "Added to cart for review",
+  "voiceActionViewCart": "Open Cart",
+  "voiceActionSprayScheduled": "Spray task saved",
+  "voiceActionViewScheduler": "Open Scheduler",
+  "voiceActionAlertCreated": "Price alert saved",
+  "voiceActionViewMandi": "Open Advisor",
+  "voiceConfirmAlertTitle": "Confirm price alert",
+  "voiceConfirmSprayTitle": "Confirm spray schedule",
+  "voiceConfirmTargetDetail": "{crop} ({city}) • Target Rs. {target}/maund (current Rs. {current})",
+  "@voiceConfirmTargetDetail": {
+    "placeholders": {
+      "crop": { "type": "String" },
+      "city": { "type": "String" },
+      "target": { "type": "int" },
+      "current": { "type": "int" }
+    }
+  },
+  "voiceConfirmSprayDetail": "{crop} • {date} ({window})",
+  "@voiceConfirmSprayDetail": {
+    "placeholders": {
+      "crop": { "type": "String" },
+      "date": { "type": "String" },
+      "window": { "type": "String" }
+    }
+  },
+  "voiceConfirmSprayUnsafeWarning": "No ideal window in forecast yet — double-check weather before spraying.",
+  "voiceConfirmButton": "Confirm",
+  "voiceCancelButton": "Cancel",
+  "voiceStatusConfirmed": "Confirmed",
+  "voiceStatusCancelled": "Cancelled",
+  "voiceStatusFailed": "Could not save",
+  "voiceConfirmationDoneAlert": "Done! Price alert saved.",
+  "voiceConfirmationDoneSpray": "Done! Spray scheduled.",
+  "agentStepWaitingConfirmation": "Waiting for confirmation",
+  "voiceUrduMissingTitle": "Urdu voice is not installed on this phone. You can still read the answers.",
+  "voiceUrduMissingSteps": "Open phone Settings -> Accessibility / Text-to-speech -> Google Speech Services -> Install Urdu voice data.",
+  "voiceUrduMissingOpenSettings": "Open TTS settings",
+  "voiceUrduMissingRecheck": "Check again",
+  "voicePhaseCheckingPermission": "Checking microphone access...",
+  "voicePhaseListening": "Listening... take your time",
+  "voicePhasePausedCountdown": "Sending in {seconds}s... speak to continue",
+  "@voicePhasePausedCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "voicePhaseManualHint": "Tap stop when you finish speaking",
+  "voicePhaseTranscribing": "Understanding your voice...",
+  "voicePhaseThinking": "Checking farm tools...",
+  "voicePhaseSpeaking": "Speaking reply...",
+  "voiceStopAndSend": "Finish",
+  "voiceCancelRecording": "Cancel",
+  "voiceTypeToggleLabel": "Type a question instead",
+  "voiceTypeInputHint": "Type your question...",
+  "voiceMicButtonLabel": "Tap to speak",
+  "voiceErrMicDenied": "Microphone permission is needed to use voice. Allow access or type below.",
+  "voiceErrMicPermanentlyDenied": "Microphone permission is disabled in Settings. Open Settings to enable it, or type below.",
+  "voiceOpenAppSettings": "Open Settings",
+  "voiceErrRecorderFailed": "Could not start the microphone recorder. Please try again or type below.",
+  "voiceErrTooShort": "Recording was too short. Please speak clearly and try again.",
+  "voiceErrNoSpeech": "No speech heard. Move closer to the mic and try again.",
+  "voiceErrUnclearAudio": "Could not clearly hear your question. Please try again or type it.",
+  "voiceErrInterrupted": "Recording stopped because another app or call used audio.",
+  "voiceErrOffline": "Internet connection needed to understand voice. Check connection and retry.",
+  "voiceErrTimeout": "Voice request timed out. Please try again.",
+  "voiceErrRateLimited": "Voice service is busy right now. Wait a moment and try again.",
+  "voiceErrBlocked": "Could not process that audio. Please rephrase your question.",
+  "voiceErrModelUnavailable": "Voice service is temporarily unavailable. Try again shortly.",
+  "voiceErrTranscriptionFailed": "Could not turn audio into text. Please try again.",
+  "voiceErrToolFailed": "Could not complete that action. Please try again."
 }

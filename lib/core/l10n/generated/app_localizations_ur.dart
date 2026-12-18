@@ -1853,6 +1853,305 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get adminConfirmProceed => 'Confirm';
+
+  @override
+  String get voiceSettingsTitle => 'آواز کی ترتیبات';
+
+  @override
+  String get voiceSettingsSilenceLabel => 'بھیجنے سے پہلے وقفہ';
+
+  @override
+  String get voiceSilenceShort => '1.5 سیکنڈ';
+
+  @override
+  String get voiceSilenceDefault => '2.0 سیکنڈ';
+
+  @override
+  String get voiceSilenceLong => '3.0 سیکنڈ';
+
+  @override
+  String get voiceSilenceManual => 'صرف دستی';
+
+  @override
+  String get voiceSettingsAutoSpeak => 'جواب آواز سے سنائیں';
+
+  @override
+  String get voiceSettingsSpeedLabel => 'بولنے کی رفتار';
+
+  @override
+  String get voiceSpeedSlow => 'آہستہ';
+
+  @override
+  String get voiceSpeedNormal => 'عام';
+
+  @override
+  String get voiceClearConversation => 'گفتگو صاف کریں';
+
+  @override
+  String get voiceClearConfirmTitle => 'گفتگو صاف کریں؟';
+
+  @override
+  String get voiceClearConfirmBody =>
+      'اس اسکرین کی حالیہ گفتگو ہٹ جائے گی۔ آپ کے محفوظ الرٹ، اسپرے اور کارٹ محفوظ رہیں گے۔';
+
+  @override
+  String get voiceViewPrivacyNotice => 'رازداری کا نوٹس';
+
+  @override
+  String get voicePrivacyTitle => 'وائس اسسٹنٹ رازداری';
+
+  @override
+  String get voicePrivacyBody =>
+      'آپ کا سوال سمجھنے کے لیے آپ کی آواز گوگل اے آئی کو بھیجی جاتی ہے۔ فصل گارڈ ریکارڈنگ محفوظ نہیں رکھتا۔';
+
+  @override
+  String get voicePrivacyAccept => 'منظور کریں اور جاری رکھیں';
+
+  @override
+  String get voicePrivacyCancel => 'منسوخ کریں';
+
+  @override
+  String get voiceEmptyTitle => 'اپنے کھیت اور منڈی کا سوال پوچھیں';
+
+  @override
+  String get voiceEmptySubtitle =>
+      'مائیک دبائیں اور اردو یا انگریزی میں آرام سے بولیں۔ سوچنے کا مختصر وقفہ بات نہیں کاٹے گا۔';
+
+  @override
+  String get voiceSuggestionsLabel => 'مثال کے سوالات';
+
+  @override
+  String get voiceSuggestionSpray => 'کیا کل اسپرے کرنا صحیح رہے گا؟';
+
+  @override
+  String get voiceSuggestionWheatRate => 'ملتان میں گندم کا ریٹ کیا ہے؟';
+
+  @override
+  String get voiceSuggestionSprayMildew =>
+      'گندم کی پتی کے زنگ کے لیے اسپرے طے کریں';
+
+  @override
+  String get voiceSuggestionMedicinePrice => 'پروپیکونازول کی قیمت کیا ہے؟';
+
+  @override
+  String get voiceUrduScriptHint =>
+      'رومن اردو میں واضح تلفظ کے لیے آواز کے جواب اردو رسم الخط میں لکھے اور سنائے جاتے ہیں۔';
+
+  @override
+  String get voiceYouSaidLabel => 'آپ نے کہا';
+
+  @override
+  String get voiceTypedLabel => 'آپ';
+
+  @override
+  String get voiceEditResend => 'غلط لکھا گیا؟ درست کر کے دوبارہ بھیجیں';
+
+  @override
+  String get voiceEditDialogTitle => 'اپنا سوال درست کریں';
+
+  @override
+  String get voiceEditDialogHint => 'لکھائی درست کر کے دوبارہ بھیجیں';
+
+  @override
+  String get voiceEditSendButton => 'بھیجیں';
+
+  @override
+  String get voiceAssistantReplyLabel => 'فصل گارڈ کا جواب';
+
+  @override
+  String get voicePlayReply => 'سنیں';
+
+  @override
+  String get voiceStopPlayback => 'روکیں';
+
+  @override
+  String get voiceListenAnyway => 'پھر بھی سنیں';
+
+  @override
+  String get voiceUnverifiedNotice =>
+      'جواب میں غیر تصدیق شدہ نمبر شامل ہیں — عمل سے پہلے دھیان سے پڑھیں۔';
+
+  @override
+  String voiceWhatIDidTitle(int count) {
+    return 'میں نے کیا کیا ($count)';
+  }
+
+  @override
+  String get voiceActionAddedToCart => 'منظوری کے لیے کارٹ میں شامل';
+
+  @override
+  String get voiceActionViewCart => 'کارٹ دیکھیں';
+
+  @override
+  String get voiceActionSprayScheduled => 'اسپرے شیڈول محفوظ ہو گیا';
+
+  @override
+  String get voiceActionViewScheduler => 'شیڈولر کھولیں';
+
+  @override
+  String get voiceActionAlertCreated => 'قیمت کا الرٹ محفوظ ہو گیا';
+
+  @override
+  String get voiceActionViewMandi => 'ایڈوائزر کھولیں';
+
+  @override
+  String get voiceConfirmAlertTitle => 'قیمت الرٹ کی تصدیق کریں';
+
+  @override
+  String get voiceConfirmSprayTitle => 'اسپرے شیڈول کی تصدیق کریں';
+
+  @override
+  String voiceConfirmTargetDetail(
+    String crop,
+    String city,
+    int target,
+    int current,
+  ) {
+    return '$crop ($city) • ہدف $target روپے فی من (موجودہ $current روپے)';
+  }
+
+  @override
+  String voiceConfirmSprayDetail(String crop, String date, String window) {
+    return '$crop • $date ($window)';
+  }
+
+  @override
+  String get voiceConfirmSprayUnsafeWarning =>
+      'موسم میں ابھی موزوں وقت نہیں ملا — اسپرے سے پہلے موسم دوبارہ چیک کریں۔';
+
+  @override
+  String get voiceConfirmButton => 'تصدیق کریں';
+
+  @override
+  String get voiceCancelButton => 'منسوخ کریں';
+
+  @override
+  String get voiceStatusConfirmed => 'تصدیق ہو گئی';
+
+  @override
+  String get voiceStatusCancelled => 'منسوخ کر دیا گیا';
+
+  @override
+  String get voiceStatusFailed => 'محفوظ نہ ہو سکا';
+
+  @override
+  String get voiceConfirmationDoneAlert => 'ہو گیا! قیمت کا الرٹ محفوظ ہو گیا۔';
+
+  @override
+  String get voiceConfirmationDoneSpray => 'ہو گیا! اسپرے شیڈول کر دیا گیا۔';
+
+  @override
+  String get agentStepWaitingConfirmation => 'آپ کی تصدیق کا انتظار ہے';
+
+  @override
+  String get voiceUrduMissingTitle =>
+      'اس فون پر اردو آواز انسٹال نہیں ہے۔ آپ جواب پڑھ کر دیکھ سکتے ہیں۔';
+
+  @override
+  String get voiceUrduMissingSteps =>
+      'فون کی Settings -> Accessibility / Text-to-speech -> Google Speech Services کھول کر Urdu voice data انسٹال کریں۔';
+
+  @override
+  String get voiceUrduMissingOpenSettings => 'TTS سیٹنگز کھولیں';
+
+  @override
+  String get voiceUrduMissingRecheck => 'دوبارہ چیک کریں';
+
+  @override
+  String get voicePhaseCheckingPermission => 'مائیک کی اجازت چیک ہو رہی ہے...';
+
+  @override
+  String get voicePhaseListening => 'سن رہے ہیں... آرام سے بولیں';
+
+  @override
+  String voicePhasePausedCountdown(int seconds) {
+    return '$seconds سیکنڈ میں بھیجا جا رہا ہے... جاری رکھنے کے لیے بولیں';
+  }
+
+  @override
+  String get voicePhaseManualHint => 'بات مکمل ہونے پر روکنے کا بٹن دبائیں';
+
+  @override
+  String get voicePhaseTranscribing => 'آپ کی بات سمجھی جا رہی ہے...';
+
+  @override
+  String get voicePhaseThinking => 'کھیت کی تفصیل چیک ہو رہی ہے...';
+
+  @override
+  String get voicePhaseSpeaking => 'جواب سنایا جا رہا ہے...';
+
+  @override
+  String get voiceStopAndSend => 'مکمل';
+
+  @override
+  String get voiceCancelRecording => 'منسوخ';
+
+  @override
+  String get voiceTypeToggleLabel => 'سوال ٹائپ کریں';
+
+  @override
+  String get voiceTypeInputHint => 'اپنا سوال یہاں لکھیں...';
+
+  @override
+  String get voiceMicButtonLabel => 'بولنے کے لیے دبائیں';
+
+  @override
+  String get voiceErrMicDenied =>
+      'آواز سے بات کرنے کے لیے مائیک کی اجازت درکار ہے۔ اجازت دیں یا نیچے ٹائپ کریں۔';
+
+  @override
+  String get voiceErrMicPermanentlyDenied =>
+      'سیٹنگز میں مائیک بند ہے۔ سیٹنگز کھول کر اجازت دیں یا نیچے سوال لکھیں۔';
+
+  @override
+  String get voiceOpenAppSettings => 'سیٹنگز کھولیں';
+
+  @override
+  String get voiceErrRecorderFailed =>
+      'ریکارڈنگ شروع نہ ہو سکی۔ دوبارہ کوشش کریں یا نیچے لکھیں۔';
+
+  @override
+  String get voiceErrTooShort =>
+      'ریکارڈنگ بہت مختصر تھی۔ پورا جملہ واضح بول کر دوبارہ کوشش کریں۔';
+
+  @override
+  String get voiceErrNoSpeech =>
+      'کوئی آواز سنائی نہیں دی۔ مائیک کے قریب بول کر دوبارہ کوشش کریں۔';
+
+  @override
+  String get voiceErrUnclearAudio =>
+      'آواز صاف سمجھ نہیں آئی۔ دوبارہ بولیں یا اپنا سوال لکھ دیں۔';
+
+  @override
+  String get voiceErrInterrupted =>
+      'کال یا دوسری ایپ کی وجہ سے ریکارڈنگ رک گئی۔';
+
+  @override
+  String get voiceErrOffline =>
+      'آواز سمجھنے کے لیے انٹرنیٹ درکار ہے۔ کنیکشن چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get voiceErrTimeout =>
+      'جواب آنے میں زیادہ وقت لگ گیا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get voiceErrRateLimited =>
+      'سروس ابھی مصروف ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔';
+
+  @override
+  String get voiceErrBlocked =>
+      'یہ آڈیو پروسیس نہیں ہو سکی۔ سوال دوسرے الفاظ میں پوچھیں۔';
+
+  @override
+  String get voiceErrModelUnavailable =>
+      'وائس سروس عارضی طور پر دستیاب نہیں۔ تھوڑی دیر بعد کوشش کریں۔';
+
+  @override
+  String get voiceErrTranscriptionFailed =>
+      'آواز کو تحریر میں نہ بدلا جا سکا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get voiceErrToolFailed => 'یہ عمل مکمل نہ ہو سکا۔ دوبارہ کوشش کریں۔';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -3717,4 +4016,306 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get adminConfirmProceed => 'Confirm';
+
+  @override
+  String get voiceSettingsTitle => 'Awaaz ki Settings';
+
+  @override
+  String get voiceSettingsSilenceLabel => 'Bhejne se pehle waqfa';
+
+  @override
+  String get voiceSilenceShort => '1.5 s';
+
+  @override
+  String get voiceSilenceDefault => '2.0 s';
+
+  @override
+  String get voiceSilenceLong => '3.0 s';
+
+  @override
+  String get voiceSilenceManual => 'Sirf manual';
+
+  @override
+  String get voiceSettingsAutoSpeak => 'Jawab awaaz se sunayein';
+
+  @override
+  String get voiceSettingsSpeedLabel => 'Bolne ki raftaar';
+
+  @override
+  String get voiceSpeedSlow => 'Aahista';
+
+  @override
+  String get voiceSpeedNormal => 'Aam';
+
+  @override
+  String get voiceClearConversation => 'Guftagu saaf karein';
+
+  @override
+  String get voiceClearConfirmTitle => 'Guftagu saaf karein?';
+
+  @override
+  String get voiceClearConfirmBody =>
+      'Is screen ki haaliya guftagu hat jayegi. Aap ke mehfooz alerts, spray aur cart mehfooz rahenge.';
+
+  @override
+  String get voiceViewPrivacyNotice => 'Privacy notice';
+
+  @override
+  String get voicePrivacyTitle => 'Voice Assistant Privacy';
+
+  @override
+  String get voicePrivacyBody =>
+      'Aap ka sawal samajhne ke liye aap ki awaaz Google AI ko bheji jati hai. FasalGuard recordings mehfooz nahi rakhta.';
+
+  @override
+  String get voicePrivacyAccept => 'Qabool karein aur jari rakhein';
+
+  @override
+  String get voicePrivacyCancel => 'Cancel';
+
+  @override
+  String get voiceEmptyTitle => 'Apne khet aur mandi ka sawal poochein';
+
+  @override
+  String get voiceEmptySubtitle =>
+      'Mic dabayein aur Urdu ya English mein aaraam se bolein. Sochne ka chhota waqfa baat nahi kaatega.';
+
+  @override
+  String get voiceSuggestionsLabel => 'Yeh pooch kar dekhein';
+
+  @override
+  String get voiceSuggestionSpray => 'Kya kal spray karna theek rahega?';
+
+  @override
+  String get voiceSuggestionWheatRate => 'Multan mein gandum ka rate kya hai?';
+
+  @override
+  String get voiceSuggestionSprayMildew =>
+      'Gandum ke leaf rust ke liye spray schedule karein';
+
+  @override
+  String get voiceSuggestionMedicinePrice => 'Propiconazole ki qeemat kya hai?';
+
+  @override
+  String get voiceUrduScriptHint =>
+      'Roman Urdu mode mein saaf talaffuz ke liye awaaz ke jawab Urdu rasm-ul-khat mein likhe aur sunaye jate hain.';
+
+  @override
+  String get voiceYouSaidLabel => 'Aap ne kaha';
+
+  @override
+  String get voiceTypedLabel => 'Aap';
+
+  @override
+  String get voiceEditResend => 'Ghalat samjha? Edit kar ke dobara bhejein';
+
+  @override
+  String get voiceEditDialogTitle => 'Apna sawal theek karein';
+
+  @override
+  String get voiceEditDialogHint => 'Likhai durust kar ke dobara bhejein';
+
+  @override
+  String get voiceEditSendButton => 'Bhejein';
+
+  @override
+  String get voiceAssistantReplyLabel => 'FasalGuard ka jawab';
+
+  @override
+  String get voicePlayReply => 'Sunein';
+
+  @override
+  String get voiceStopPlayback => 'Rokein';
+
+  @override
+  String get voiceListenAnyway => 'Phir bhi sunein';
+
+  @override
+  String get voiceUnverifiedNotice =>
+      'Jawab mein gair-tasdeeq shuda numbers hain — amal se pehle dhyan se parhein.';
+
+  @override
+  String voiceWhatIDidTitle(int count) {
+    return 'Maine kya kiya ($count)';
+  }
+
+  @override
+  String get voiceActionAddedToCart => 'Manzoori ke liye cart mein shamil';
+
+  @override
+  String get voiceActionViewCart => 'Cart dekhein';
+
+  @override
+  String get voiceActionSprayScheduled => 'Spray schedule mehfooz ho gaya';
+
+  @override
+  String get voiceActionViewScheduler => 'Scheduler kholein';
+
+  @override
+  String get voiceActionAlertCreated => 'Qeemat alert mehfooz ho gaya';
+
+  @override
+  String get voiceActionViewMandi => 'Advisor kholein';
+
+  @override
+  String get voiceConfirmAlertTitle => 'Qeemat alert ki tasdeeq karein';
+
+  @override
+  String get voiceConfirmSprayTitle => 'Spray schedule ki tasdeeq karein';
+
+  @override
+  String voiceConfirmTargetDetail(
+    String crop,
+    String city,
+    int target,
+    int current,
+  ) {
+    return '$crop ($city) • Hadaf Rs. $target/mann (mojooda Rs. $current)';
+  }
+
+  @override
+  String voiceConfirmSprayDetail(String crop, String date, String window) {
+    return '$crop • $date ($window)';
+  }
+
+  @override
+  String get voiceConfirmSprayUnsafeWarning =>
+      'Mausam mein abhi behtareen waqt nahi mila — spray se pehle mausam dobara check karein.';
+
+  @override
+  String get voiceConfirmButton => 'Tasdeeq karein';
+
+  @override
+  String get voiceCancelButton => 'Cancel';
+
+  @override
+  String get voiceStatusConfirmed => 'Tasdeeq ho gayi';
+
+  @override
+  String get voiceStatusCancelled => 'Cancel ho gaya';
+
+  @override
+  String get voiceStatusFailed => 'Mehfooz nahi ho saka';
+
+  @override
+  String get voiceConfirmationDoneAlert =>
+      'Ho gaya! Qeemat ka alert mehfooz ho gaya.';
+
+  @override
+  String get voiceConfirmationDoneSpray => 'Ho gaya! Spray schedule ho gaya.';
+
+  @override
+  String get agentStepWaitingConfirmation => 'Aap ki tasdeeq ka intezar hai';
+
+  @override
+  String get voiceUrduMissingTitle =>
+      'Is phone par Urdu awaaz install nahi hai. Aap jawab parh kar dekh sakte hain.';
+
+  @override
+  String get voiceUrduMissingSteps =>
+      'Phone ki Settings -> Accessibility / Text-to-speech -> Google Speech Services khol kar Urdu voice data install karein.';
+
+  @override
+  String get voiceUrduMissingOpenSettings => 'TTS Settings kholein';
+
+  @override
+  String get voiceUrduMissingRecheck => 'Dobara check karein';
+
+  @override
+  String get voicePhaseCheckingPermission =>
+      'Mic ki ijazat check ho rahi hai...';
+
+  @override
+  String get voicePhaseListening => 'Sun rahe hain... aaraam se bolein';
+
+  @override
+  String voicePhasePausedCountdown(int seconds) {
+    return '${seconds}s mein bhej rahe hain... jari rakhne ke liye bolein';
+  }
+
+  @override
+  String get voicePhaseManualHint => 'Baat khatam hone par finish dabayein';
+
+  @override
+  String get voicePhaseTranscribing => 'Aap ki baat samjhi ja rahi hai...';
+
+  @override
+  String get voicePhaseThinking => 'Khet ki maloomat check ho rahi hai...';
+
+  @override
+  String get voicePhaseSpeaking => 'Jawab sunaya ja raha hai...';
+
+  @override
+  String get voiceStopAndSend => 'Mukammal';
+
+  @override
+  String get voiceCancelRecording => 'Cancel';
+
+  @override
+  String get voiceTypeToggleLabel => 'Sawal type karein';
+
+  @override
+  String get voiceTypeInputHint => 'Apna sawal yahan likhein...';
+
+  @override
+  String get voiceMicButtonLabel => 'Bolne ke liye dabayein';
+
+  @override
+  String get voiceErrMicDenied =>
+      'Awaaz ke liye mic ki ijazat zaroori hai. Ijazat dein ya neeche type karein.';
+
+  @override
+  String get voiceErrMicPermanentlyDenied =>
+      'Settings mein mic band hai. Settings khol kar ijazat dein ya neeche sawal likhein.';
+
+  @override
+  String get voiceOpenAppSettings => 'Settings kholein';
+
+  @override
+  String get voiceErrRecorderFailed =>
+      'Recording shuru nahi ho saki. Dobara koshish karein ya neeche likhein.';
+
+  @override
+  String get voiceErrTooShort =>
+      'Recording bohot chhoti thi. Poora jumla saaf bol kar dobara koshish karein.';
+
+  @override
+  String get voiceErrNoSpeech =>
+      'Koi awaaz sunai nahi di. Mic ke qareeb bol kar dobara koshish karein.';
+
+  @override
+  String get voiceErrUnclearAudio =>
+      'Awaaz saaf samajh nahi aayi. Dobara bolein ya sawal type karein.';
+
+  @override
+  String get voiceErrInterrupted =>
+      'Call ya kisi aur app ki wajah se recording ruk gayi.';
+
+  @override
+  String get voiceErrOffline =>
+      'Awaaz samajhne ke liye internet zaroori hai. Connection check kar ke retry karein.';
+
+  @override
+  String get voiceErrTimeout =>
+      'Jawab mein zyada waqt lag gaya. Dobara koshish karein.';
+
+  @override
+  String get voiceErrRateLimited =>
+      'Service abhi masroof hai. Thori der baad dobara koshish karein.';
+
+  @override
+  String get voiceErrBlocked =>
+      'Yeh audio process nahi ho saki. Sawal doosre alfaaz mein poochein.';
+
+  @override
+  String get voiceErrModelUnavailable =>
+      'Voice service arzi taur par dastiyab nahi. Thori der baad try karein.';
+
+  @override
+  String get voiceErrTranscriptionFailed =>
+      'Awaaz text mein nahi badal saki. Dobara koshish karein.';
+
+  @override
+  String get voiceErrToolFailed =>
+      'Yeh amal mukammal nahi ho saka. Dobara koshish karein.';
 }

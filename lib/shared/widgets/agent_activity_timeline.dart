@@ -6,6 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../features/agent/domain/agent_events.dart';
 import '../../features/agent/domain/agent_model.dart';
+import '../../features/voice/domain/voice_confirmation_gate.dart';
 import '../../features/weather/domain/karachi_time.dart';
 import 'app_card.dart';
 
@@ -29,7 +30,11 @@ class AgentActivityTimeline extends StatelessWidget {
 
   /// Maps a tracked [AgentStep] to a farmer-friendly localized step label.
   static String stepTitle(AppLocalizations l10n, AgentStep step) {
-    final base = switch ((step.toolName, step.status)) {
+    final isWaitingConfirm = step.status == AgentStepStatus.failed &&
+        step.errorCode == VoiceConfirmationGate.needsUserConfirmationCode;
+    final base = isWaitingConfirm
+        ? l10n.agentStepWaitingConfirmation
+        : switch ((step.toolName, step.status)) {
       ('diagnose_leaf', AgentStepStatus.running) =>
         l10n.agentStepDiagnoseLeafRunning,
       ('diagnose_leaf', AgentStepStatus.done) =>
@@ -240,17 +245,22 @@ class _TimelineStepRow extends StatelessWidget {
           ),
         );
       case AgentStepStatus.failed:
+        final isWaitingConfirm =
+            step.errorCode == VoiceConfirmationGate.needsUserConfirmationCode;
         node = Container(
           width: 26,
           height: 26,
-          decoration: const BoxDecoration(
-            color: AppColors.warningRed,
+          decoration: BoxDecoration(
+            color: isWaitingConfirm ? AppColors.accentSoft : AppColors.warningRed,
             shape: BoxShape.circle,
+            border: isWaitingConfirm
+                ? Border.all(color: AppColors.accent, width: 1.5)
+                : null,
           ),
-          child: const Icon(
-            Icons.close_rounded,
+          child: Icon(
+            isWaitingConfirm ? Icons.hourglass_top_rounded : Icons.close_rounded,
             size: 16,
-            color: Colors.white,
+            color: isWaitingConfirm ? AppColors.soilBrown : Colors.white,
           ),
         );
     }
@@ -280,9 +290,14 @@ class _TimelineStepRow extends StatelessWidget {
                 Text(
                   label,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: step.status == AgentStepStatus.failed
+                    color: step.status == AgentStepStatus.failed &&
+                            step.errorCode !=
+                                VoiceConfirmationGate.needsUserConfirmationCode
                         ? AppColors.warningText
-                        : AppColors.textPrimary,
+                        : (step.errorCode ==
+                                VoiceConfirmationGate.needsUserConfirmationCode
+                            ? AppColors.soilBrown
+                            : AppColors.textPrimary),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
