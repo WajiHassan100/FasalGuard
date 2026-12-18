@@ -1,0 +1,144 @@
+import 'dart:io';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../../../core/constants/app_constants.dart';
+import '../../../core/data/data_providers.dart';
+import '../../../core/l10n/locale_provider.dart';
+import '../../agent/presentation/agent_providers.dart';
+import '../../profile/presentation/farm_profile_provider.dart';
+import '../data/firebase_diagnosis_model.dart';
+import '../data/local_scan_repository.dart';
+import '../domain/crop_status.dart';
+import '../domain/diagnosis_model.dart';
+import '../domain/diagnosis_service.dart';
+import '../domain/scan_quota.dart';
+import '../domain/scan_record.dart';
+import '../domain/scan_repository.dart';
+
+/// Injectable clock for Crop Doctor scans and monthly quota rollover.
+final cropDoctorNowProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Injectable directory provider so tests can override file storage cleanly.
+final cropDoctorDocumentsDirProvider = Provider<Future<Directory> Function()>(
+  (ref) => getApplicationDocumentsDirectory,
+);
+
+/// Current subscription tier (defaults to free; M11 adds tier management).
+final subscriptionPlanProvider = Provider<SubscriptionPlan>(
+  (ref) => SubscriptionPlan.free,
+);
+
+/// Closed-label vision classifier (overridable with `FakeDiagnosisModel` in tests).
+final diagnosisModelProvider = Provider<DiagnosisModel>((ref) {
+  return FirebaseDiagnosisModel(
+    httpClient: ref.watch(agentHttpClientProvider),
+  );
+});
+
+/// Rule-guarded Crop Doctor diagnosis service.
+final diagnosisServiceProvider = Provider<DiagnosisService>((ref) {
+  return DiagnosisService(
+    model: ref.watch(diagnosisModelProvider),
+    diseaseRepository: ref.watch(diseaseRepositoryProvider),
+  );
+});
+
+/// Repository storing scan metadata and local leaf photos.
+final scanRepositoryProvider = Provider<ScanRepository>((ref) {
+  return LocalScanRepository(
+    preferences: ref.watch(sharedPreferencesProvider),
+    documentsDirectoryProvider: ref.watch(cropDoctorDocumentsDirProvider),
+  );
+});
+
+/// Reactive scan list (newest first) backed by [scanRepositoryProvider].
+class ScanRecordsNotifier extends AsyncNotifier<List<ScanRecord>> {
+  @override
+  Future<List<ScanRecord>> build() {
+    return ref.watch(scanRepositoryProvider).getAll();
+  }
+
+  Future<void> saveRecord(ScanRecord record) async {
+    final repo = ref.read(scanRepositoryProvider);
+    await repo.upsert(record);
+    state = AsyncData(await repo.getAll());
+  }
+
+  Future<void> deleteRecord(String id) async {
+    final repo = ref.read(scanRepositoryProvider);
+    await repo.delete(id);
+    state = AsyncData(await repo.getAll());
+  }
+}
+
+final scanRecordsProvider =
+    AsyncNotifierProvider<ScanRecordsNotifier, List<ScanRecord>>(
+      ScanRecordsNotifier.new,
+    );
+
+/// Reactive monthly scan quota state for the active user plan.
+class ScanQuotaNotifier extends Notifier<ScanQuotaStatus> {
+  @override
+  ScanQuotaStatus build() {
+    final prefs = ref.watch(sharedPreferencesProvider);
+    final plan = ref.watch(subscriptionPlanProvider);
+    final now = ref.watch(cropDoctorNowProvider);
+    return ScanQuotaStore(preferences: prefs).readStatus(
+      plan: plan,
+      now: now(),
+    );
+  }
+
+  Future<void> recordSuccessfulScan() async {
+    final prefs = ref.read(sharedPreferencesProvider);
+    final plan = ref.read(subscriptionPlanProvider);
+    final now = ref.read(cropDoctorNowProvider);
+    state = await ScanQuotaStore(preferences: prefs).incrementUsed(
+      plan: plan,
+      now: now(),
+    );
+  }
+
+  void refresh() {
+    final prefs = ref.read(sharedPreferencesProvider);
+    final plan = ref.read(subscriptionPlanProvider);
+    final now = ref.read(cropDoctorNowProvider);
+    state = ScanQuotaStore(preferences: prefs).readStatus(
+      plan: plan,
+      now: now(),
+    );
+  }
+}
+
+final scanQuotaProvider = NotifierProvider<ScanQuotaNotifier, ScanQuotaStatus>(
+  ScanQuotaNotifier.new,
+);
+
+/// Tracks whether the farmer accepted the one-time leaf photo AI disclosure.
+class AiPhotoConsentNotifier extends Notifier<bool> {
+  @override
+  bool build() {
+    final prefs = ref.watch(sharedPreferencesProvider);
+    return prefs?.getBool(AppStorageKeys.aiPhotoConsentAccepted) ?? false;
+  }
+
+  Future<void> accept() async {
+    final prefs = ref.read(sharedPreferencesProvider);
+    await prefs?.setBool(AppStorageKeys.aiPhotoConsentAccepted, true);
+    state = true;
+  }
+}
+
+final aiPhotoConsentProvider = NotifierProvider<AiPhotoConsentNotifier, bool>(
+  AiPhotoConsentNotifier.new,
+);
+
+/// Per-crop health status map derived from the farmer's latest scan per crop.
+final cropStatusMapProvider = Provider<Map<String, CropStatus>>((ref) {
+  final profile = ref.watch(farmProfileProvider);
+  final scans = ref.watch(scanRecordsProvider).asData?.value ?? const <ScanRecord>[];
+  final cropIds = profile?.crops ?? const <String>[];
+  return deriveCropStatuses(cropIds: cropIds, scans: scans);
+});

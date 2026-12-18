@@ -50,4 +50,7 @@ abstract final class AppStorageKeys {
   static const String priceAlerts = 'mandi_price_alerts';
   static const String sprayTasks = 'spray_tasks';
   static const String sprayRescheduleLog = 'spray_reschedule_log';
+  static const String scanRecords = 'crop_doctor_scans';
+  static const String scanMonthlyQuota = 'crop_doctor_monthly_quota';
+  static const String aiPhotoConsentAccepted = 'crop_doctor_ai_consent';
 }
