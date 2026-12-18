@@ -1,5 +1,12 @@
 rules_version = '2';
 
+// REQUIRED FIREBASE CONSOLE SETUP FOR ADMIN TOOLS (Module L1b):
+// 1. Open Firebase Console -> Firestore Database -> Data.
+// 2. Create a root collection named `admins`.
+// 3. Copy your app UID from Debug Seed Data ("Copy my UID") and create a
+//    document with ID = <your_uid> and at least one field (for example:
+//    role: "admin"). Never allow client writes to `admins`.
+
 service cloud.firestore {
   match /databases/{database}/documents {
     function isSignedIn() {
@@ -8,6 +15,11 @@ service cloud.firestore {
 
     function isOwner(uid) {
       return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+          && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
     function isNumber(value) {
@@ -320,6 +332,245 @@ service cloud.firestore {
           && d.used is int
           && d.used >= 0
           && d.schemaVersion == 1;
+    }
+
+    function validLocalizedText(m, maxLen) {
+      return m is map
+          && m.keys().hasAll(['en', 'ur', 'ur_Latn'])
+          && m.keys().hasOnly(['en', 'ur', 'ur_Latn'])
+          && isNonEmptyString(m.en, 1, maxLen)
+          && isNonEmptyString(m.ur, 1, maxLen)
+          && isNonEmptyString(m.ur_Latn, 1, maxLen);
+    }
+
+    function validCatalogProduct(d, productId) {
+      return d.keys().hasAll([
+            'id',
+            'names',
+            'category',
+            'packSize',
+            'unit',
+            'pricePkr',
+            'rating',
+            'reviewCount',
+            'brandName',
+            'sponsored',
+            'inStock',
+            'deliveryDays',
+            'relatedDiseaseIds',
+            'relatedCropIds',
+            'iconKey',
+            'isDemo',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'id',
+            'names',
+            'category',
+            'activeIngredient',
+            'packSize',
+            'unit',
+            'pricePkr',
+            'rating',
+            'reviewCount',
+            'brandName',
+            'sponsored',
+            'partnerLabel',
+            'inStock',
+            'deliveryDays',
+            'relatedDiseaseIds',
+            'relatedCropIds',
+            'iconKey',
+            'isDemo',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.id, 1, 80) && d.id == productId
+          && validLocalizedText(d.names, 200)
+          && d.category in ['pesticide', 'fungicide', 'insecticide', 'fertilizer', 'seed']
+          && (!('activeIngredient' in d) || isNonEmptyString(d.activeIngredient, 1, 200))
+          && isNumber(d.packSize) && d.packSize > 0 && d.packSize <= 100000
+          && isNonEmptyString(d.unit, 1, 40)
+          && d.pricePkr is int && d.pricePkr >= 1 && d.pricePkr <= 10000000
+          && isNumber(d.rating) && d.rating >= 0 && d.rating <= 5
+          && d.reviewCount is int && d.reviewCount >= 0 && d.reviewCount <= 1000000
+          && isNonEmptyString(d.brandName, 1, 120)
+          && d.sponsored is bool
+          && (!('partnerLabel' in d) || validLocalizedText(d.partnerLabel, 120))
+          && d.inStock is bool
+          && d.deliveryDays is int && d.deliveryDays >= 0 && d.deliveryDays <= 60
+          && d.relatedDiseaseIds is list && d.relatedDiseaseIds.size() <= 30
+          && d.relatedCropIds is list && d.relatedCropIds.size() <= 10
+          && isNonEmptyString(d.iconKey, 1, 60)
+          && d.isDemo is bool
+          && d.schemaVersion == 1;
+    }
+
+    function validCatalogDisease(d, diseaseId) {
+      return d.keys().hasAll([
+            'id',
+            'cropId',
+            'aiLabel',
+            'names',
+            'symptoms',
+            'severityLevels',
+            'hasChemicalControl',
+            'isDemo',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'id',
+            'cropId',
+            'aiLabel',
+            'names',
+            'symptoms',
+            'severityLevels',
+            'hasChemicalControl',
+            'isDemo',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.id, 1, 80) && d.id == diseaseId
+          && isNonEmptyString(d.cropId, 1, 40)
+          && isNonEmptyString(d.aiLabel, 1, 80)
+          && validLocalizedText(d.names, 200)
+          && d.symptoms is list && d.symptoms.size() >= 1 && d.symptoms.size() <= 15
+          && d.severityLevels is list && d.severityLevels.size() >= 1 && d.severityLevels.size() <= 5
+          && d.hasChemicalControl is bool
+          && d.isDemo is bool
+          && d.schemaVersion == 1;
+    }
+
+    function validCatalogTreatment(d, docId) {
+      return d.keys().hasAll([
+            'id',
+            'diseaseId',
+            'medicineProductIds',
+            'maxApplications',
+            'preHarvestIntervalDays',
+            'bestSprayConditions',
+            'safetyNotes',
+            'culturalAdvice',
+            'verified',
+            'sourceNote',
+            'isDemo',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'id',
+            'diseaseId',
+            'medicineProductIds',
+            'activeIngredient',
+            'dosagePerAcre',
+            'waterPerAcreLitres',
+            'applicationIntervalDays',
+            'maxApplications',
+            'preHarvestIntervalDays',
+            'bestSprayConditions',
+            'safetyNotes',
+            'culturalAdvice',
+            'verified',
+            'verifiedBy',
+            'verifiedAt',
+            'sourceNote',
+            'isDemo',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.id, 1, 80)
+          && isNonEmptyString(d.diseaseId, 1, 80) && d.diseaseId == docId
+          && d.medicineProductIds is list && d.medicineProductIds.size() <= 20
+          && (!('activeIngredient' in d) || isNonEmptyString(d.activeIngredient, 1, 200))
+          && (!('dosagePerAcre' in d)
+              || (d.dosagePerAcre is map
+                  && d.dosagePerAcre.keys().hasAll(['amount', 'unit'])
+                  && d.dosagePerAcre.keys().hasOnly(['amount', 'unit'])
+                  && isNumber(d.dosagePerAcre.amount) && d.dosagePerAcre.amount > 0
+                  && isNonEmptyString(d.dosagePerAcre.unit, 1, 40)))
+          && (!('waterPerAcreLitres' in d)
+              || (d.waterPerAcreLitres is int && d.waterPerAcreLitres >= 0 && d.waterPerAcreLitres <= 10000))
+          && (!('applicationIntervalDays' in d)
+              || (d.applicationIntervalDays is int && d.applicationIntervalDays >= 0 && d.applicationIntervalDays <= 365))
+          && d.maxApplications is int && d.maxApplications >= 0 && d.maxApplications <= 20
+          && d.preHarvestIntervalDays is int && d.preHarvestIntervalDays >= 0 && d.preHarvestIntervalDays <= 365
+          && validLocalizedText(d.bestSprayConditions, 500)
+          && validLocalizedText(d.safetyNotes, 500)
+          && validLocalizedText(d.culturalAdvice, 1000)
+          && d.verified is bool
+          && (!('verifiedBy' in d) || isNonEmptyString(d.verifiedBy, 1, 120))
+          && (!('verifiedAt' in d) || d.verifiedAt is timestamp)
+          && (!d.verified || (('verifiedBy' in d) && ('verifiedAt' in d)))
+          && isNonEmptyString(d.sourceNote, 1, 300)
+          && d.isDemo is bool
+          && d.schemaVersion == 1;
+    }
+
+    function validMandiPrice(d, priceId) {
+      return d.keys().hasAll([
+            'cropId',
+            'cityId',
+            'date',
+            'pricePerMaund',
+            'source',
+            'isDemo',
+            'enteredAt',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'cropId',
+            'cityId',
+            'date',
+            'pricePerMaund',
+            'source',
+            'sourceNote',
+            'isDemo',
+            'enteredAt',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.cropId, 1, 40) && !d.cropId.matches('.*_.*')
+          && isNonEmptyString(d.cityId, 1, 40) && !d.cityId.matches('.*_.*')
+          && d.date is string
+          && d.date.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+          && priceId == d.cropId + '_' + d.cityId + '_' + d.date
+          && d.pricePerMaund is int
+          && d.pricePerMaund >= 1
+          && d.pricePerMaund <= 1000000
+          && d.source in ['admin_manual', 'demo_generator', 'amis_import']
+          && (!('sourceNote' in d) || isNonEmptyString(d.sourceNote, 1, 200))
+          && d.isDemo is bool
+          && d.isDemo == (d.source == 'demo_generator')
+          && d.enteredAt is timestamp
+          && d.schemaVersion == 1;
+    }
+
+    match /admins/{uid} {
+      allow get: if isOwner(uid);
+      allow list, create, update, delete: if false;
+    }
+
+    match /catalog_products/{productId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin()
+          && validCatalogProduct(request.resource.data, productId);
+      allow delete: if isAdmin();
+    }
+
+    match /catalog_diseases/{diseaseId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin()
+          && validCatalogDisease(request.resource.data, diseaseId);
+      allow delete: if isAdmin();
+    }
+
+    match /catalog_treatments/{diseaseId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin()
+          && validCatalogTreatment(request.resource.data, diseaseId);
+      allow delete: if isAdmin();
+    }
+
+    match /mandi_prices/{priceId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin()
+          && validMandiPrice(request.resource.data, priceId);
+      allow delete: if isAdmin();
     }
 
     match /users/{uid} {
