@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/data/data_providers.dart';
 import '../../../core/data/data_unavailable.dart';
+import '../../../core/data/firestore_providers.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../store/domain/product.dart';
 import '../data/cart_repository.dart';
+import '../data/firestore_cart_repository.dart';
 import '../domain/cart_action_result.dart';
 import '../domain/cart_item.dart';
 import '../domain/cart_service.dart';
@@ -12,6 +16,13 @@ import '../domain/cart_totals.dart';
 
 /// Provides the active [CartRepository] implementation.
 final cartRepositoryProvider = Provider<CartRepository>((ref) {
+  final firestore = ref.watch(firebaseFirestoreProvider);
+  if (firestore != null) {
+    return FirestoreCartRepository(
+      firestore: firestore,
+      readUid: () => ref.read(currentUidProvider),
+    );
+  }
   final prefs = ref.watch(sharedPreferencesProvider);
   return SharedPreferencesCartRepository(prefs);
 });
@@ -26,10 +37,37 @@ class _RemovedCartEntry {
 /// Holds and mutates the farmer's persisted demo shopping cart.
 class CartNotifier extends Notifier<List<CartItem>> {
   _RemovedCartEntry? _lastRemoved;
+  int _mutationEpoch = 0;
 
   @override
   List<CartItem> build() {
-    return ref.watch(cartRepositoryProvider).loadItems();
+    final repo = ref.watch(cartRepositoryProvider);
+    final uid = ref.watch(currentUidProvider);
+    if (repo is FirestoreCartRepository) {
+      if (uid != null && uid.isNotEmpty) {
+        Future.microtask(reload);
+      }
+      return repo.loadItems();
+    }
+    return repo.loadItems();
+  }
+
+  Future<void> reload() async {
+    final repo = ref.read(cartRepositoryProvider);
+    final startEpoch = _mutationEpoch;
+    if (repo is FirestoreCartRepository) {
+      final loaded = await repo.hydrate();
+      if (!ref.mounted || startEpoch != _mutationEpoch) return;
+      state = loaded;
+      return;
+    }
+    state = repo.loadItems();
+  }
+
+  Future<void> _commitCartState(List<CartItem> next) async {
+    _mutationEpoch += 1;
+    state = next;
+    await ref.read(cartRepositoryProvider).saveItems(next);
   }
 
   /// Adds [quantity] units of [productId] to the cart after verifying availability.
@@ -80,8 +118,7 @@ class CartNotifier extends Notifier<List<CartItem>> {
         diseaseId: source == CartItemSource.agent ? trimmedDisease : null,
       );
       final next = List<CartItem>.unmodifiable([...state, newItem]);
-      state = next;
-      await ref.read(cartRepositoryProvider).saveItems(next);
+      await _commitCartState(next);
       return CartActionResult(
         status: hitMax ? CartActionStatus.maxReached : CartActionStatus.added,
         productId: productId,
@@ -113,8 +150,7 @@ class CartNotifier extends Notifier<List<CartItem>> {
     final mutable = List<CartItem>.of(state);
     mutable[existingIndex] = updatedItem;
     final next = List<CartItem>.unmodifiable(mutable);
-    state = next;
-    await ref.read(cartRepositoryProvider).saveItems(next);
+    await _commitCartState(next);
 
     return CartActionResult(
       status: hitMax ? CartActionStatus.maxReached : CartActionStatus.updated,
@@ -169,8 +205,7 @@ class CartNotifier extends Notifier<List<CartItem>> {
     final mutable = List<CartItem>.of(state);
     mutable[existingIndex] = existing.copyWith(quantity: quantity);
     final next = List<CartItem>.unmodifiable(mutable);
-    state = next;
-    await ref.read(cartRepositoryProvider).saveItems(next);
+    await _commitCartState(next);
 
     return CartActionResult(
       status: CartActionStatus.updated,
@@ -194,8 +229,7 @@ class CartNotifier extends Notifier<List<CartItem>> {
 
     final mutable = List<CartItem>.of(state)..removeAt(existingIndex);
     final next = List<CartItem>.unmodifiable(mutable);
-    state = next;
-    await ref.read(cartRepositoryProvider).saveItems(next);
+    await _commitCartState(next);
 
     return CartActionResult(
       status: CartActionStatus.removed,
@@ -224,8 +258,7 @@ class CartNotifier extends Notifier<List<CartItem>> {
     }
 
     final next = List<CartItem>.unmodifiable(mutable);
-    state = next;
-    await ref.read(cartRepositoryProvider).saveItems(next);
+    await _commitCartState(next);
 
     return CartActionResult(
       status: CartActionStatus.restored,
@@ -237,6 +270,7 @@ class CartNotifier extends Notifier<List<CartItem>> {
   /// Empties the cart and clears persisted storage.
   Future<void> clear() async {
     _lastRemoved = null;
+    _mutationEpoch += 1;
     state = const <CartItem>[];
     await ref.read(cartRepositoryProvider).clear();
   }

@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/data/data_providers.dart';
+import '../../../core/data/firestore_providers.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../cart/presentation/cart_providers.dart';
+import '../data/firestore_order_repository.dart';
 import '../data/order_repository.dart';
 import '../domain/order.dart';
 import '../domain/place_order.dart';
@@ -38,7 +40,15 @@ final orderTickerProvider =
 
 /// Provides the active [OrderRepository] implementation.
 final orderRepositoryProvider = Provider<OrderRepository>((ref) {
+  final firestore = ref.watch(firebaseFirestoreProvider);
   final prefs = ref.watch(sharedPreferencesProvider);
+  if (firestore != null) {
+    return FirestoreOrderRepository(
+      firestore: firestore,
+      readUid: () => ref.read(currentUidProvider),
+      preferences: prefs,
+    );
+  }
   return SharedPreferencesOrderRepository(prefs);
 });
 
@@ -46,6 +56,7 @@ final orderRepositoryProvider = Provider<OrderRepository>((ref) {
 class LastDeliveryAddressNotifier extends Notifier<String> {
   @override
   String build() {
+    ref.watch(ordersProvider);
     return ref.watch(orderRepositoryProvider).loadLastDeliveryAddress() ?? '';
   }
 
@@ -63,12 +74,35 @@ final lastDeliveryAddressProvider =
 
 /// Holds persisted demo orders sorted newest-first.
 class OrdersNotifier extends Notifier<List<Order>> {
+  int _mutationEpoch = 0;
+
   @override
   List<Order> build() {
-    return ref.watch(orderRepositoryProvider).loadOrders();
+    final repo = ref.watch(orderRepositoryProvider);
+    final uid = ref.watch(currentUidProvider);
+    if (repo is FirestoreOrderRepository) {
+      if (uid != null && uid.isNotEmpty) {
+        Future.microtask(reload);
+      }
+      return repo.loadOrders();
+    }
+    return repo.loadOrders();
+  }
+
+  Future<void> reload() async {
+    final repo = ref.read(orderRepositoryProvider);
+    final startEpoch = _mutationEpoch;
+    if (repo is FirestoreOrderRepository) {
+      final loaded = await repo.hydrate();
+      if (!ref.mounted || startEpoch != _mutationEpoch) return;
+      state = loaded;
+      return;
+    }
+    state = repo.loadOrders();
   }
 
   Future<void> addOrder(Order order) async {
+    _mutationEpoch += 1;
     final next = [
       order,
       ...state.where((e) => e.id != order.id),
@@ -87,6 +121,7 @@ class OrdersNotifier extends Notifier<List<Order>> {
     final derived = deriveOrderStatus(current, now);
     if (derived == OrderStatus.delivered) return;
 
+    _mutationEpoch += 1;
     final updated = current.copyWith(
       manualAdvanceSteps: current.manualAdvanceSteps + 1,
     );
@@ -97,6 +132,7 @@ class OrdersNotifier extends Notifier<List<Order>> {
   }
 
   Future<void> clearAll() async {
+    _mutationEpoch += 1;
     state = const <Order>[];
     await ref.read(orderRepositoryProvider).clearAll();
   }
