@@ -80,10 +80,16 @@ void main() {
       expect(find.text('Assalam o Alaikum, Ali'), findsOneWidget);
       expect(find.byType(NavigationBar), findsOneWidget);
 
-      // Tapping floating mic shows localized coming-soon snackbar.
+      // Tapping floating mic navigates directly to full-screen Voice Assistant.
       await tester.tap(find.byKey(const ValueKey('shell_voice_mic_fab')));
       await tester.pumpAndSettle();
-      expect(find.text('Voice assistant coming soon (Module 9)'), findsOneWidget);
+      expect(find.byKey(const ValueKey('voice_mic_btn')), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
+
+      // Navigate back to HomeDashboardScreen before testing language switch & reset.
+      await tester.tap(find.byType(BackButtonIcon));
+      await tester.pumpAndSettle();
+      expect(find.byType(NavigationBar), findsOneWidget);
 
       // Switching language flips RTL for Urdu and LTR for Roman Urdu.
       await container
