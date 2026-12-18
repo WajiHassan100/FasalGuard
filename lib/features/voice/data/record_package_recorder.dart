@@ -110,11 +110,11 @@ class RecordPackageRecorder implements VoiceRecorder {
       sampleRate: VoiceRules.sampleRateHz,
       numChannels: VoiceRules.numChannels,
       autoGain: true,
-      echoCancel: true,
-      noiseSuppress: true,
+      echoCancel: false,
+      noiseSuppress: false,
       audioInterruption: AudioInterruptionMode.pause,
       androidConfig: AndroidRecordConfig(
-        audioSource: AndroidAudioSource.voiceRecognition,
+        audioSource: AndroidAudioSource.mic,
       ),
     );
 

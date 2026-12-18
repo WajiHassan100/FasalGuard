@@ -12,6 +12,7 @@ import '../domain/speech_output.dart';
 import '../domain/speech_transcriber.dart';
 import '../domain/voice_confirmation_gate.dart';
 import '../domain/voice_recorder.dart';
+import '../domain/voice_rules.dart';
 import 'voice_providers.dart';
 
 /// Live state machine phase for the Voice Assistant flow.
@@ -378,6 +379,7 @@ class VoiceController extends Notifier<VoiceControllerState> {
               _finishCapture(
                 snapshot.endReason ?? SilenceEndReason.silenceTimeout,
                 expectedGen: gen,
+                captureElapsed: snapshot.elapsed,
               ),
             );
           }
@@ -418,6 +420,8 @@ class VoiceController extends Notifier<VoiceControllerState> {
     await _finishCapture(
       snapshot?.endReason ?? SilenceEndReason.manualStop,
       expectedGen: _generation,
+      manualStop: true,
+      captureElapsed: snapshot?.elapsed ?? Duration.zero,
     );
   }
 
@@ -466,15 +470,26 @@ class VoiceController extends Notifier<VoiceControllerState> {
   Future<void> _finishCapture(
     SilenceEndReason endReason, {
     required int expectedGen,
+    bool manualStop = false,
+    Duration captureElapsed = Duration.zero,
   }) async {
     if (_finishingCapture || expectedGen != _generation || !ref.mounted) return;
     _finishingCapture = true;
+    final snapshot = _detector?.currentSnapshot;
     _detector = null;
+
+    if (kDebugMode) {
+      debugPrint(
+        '[VoiceController] capture end reason=${endReason.name} manual=$manualStop elapsedMs=${captureElapsed.inMilliseconds} speechMs=${snapshot?.speechDuration.inMilliseconds ?? 0} floorDb=${snapshot?.noiseFloorDb.toStringAsFixed(1)} threshDb=${snapshot?.startThresholdDb.toStringAsFixed(1)}',
+      );
+    }
 
     final defaultRecorder = ref.read(voiceRecorderProvider);
     final recorder = _recorder ?? defaultRecorder;
     final isEmptyOrShort = endReason == SilenceEndReason.noSpeech ||
-        endReason == SilenceEndReason.tooShort;
+        (endReason == SilenceEndReason.tooShort &&
+            (!manualStop ||
+                captureElapsed < VoiceRules.minManualRecordingDuration));
     if (!isEmptyOrShort) {
       state = state.copyWith(
         phase: VoicePhase.transcribing,

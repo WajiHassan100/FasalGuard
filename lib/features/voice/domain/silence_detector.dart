@@ -116,19 +116,44 @@ class SilenceDetector {
 
     final elapsed = timestamp.difference(_startedAt!);
     final clampedDb = _sanitizeDb(dbfs);
+    final rawDb = clampedDb ?? VoiceRules.minNoiseFloorDb;
 
     if (!_calibrated) {
-      if (elapsed <= calibrationDuration) {
-        if (clampedDb != null) {
-          _calibrationSamples.add(clampedDb);
-          _noiseFloorDb = _computeNoiseFloor(_calibrationSamples);
+      if (_calibrationSamples.isNotEmpty &&
+          elapsed >= const Duration(milliseconds: 100)) {
+        final quietFloor = _calibrationSamples.reduce(math.min);
+        if (rawDb >= quietFloor + VoiceRules.speechStartMarginDb &&
+            rawDb >= VoiceRules.minEarlySpeechDb) {
+          // Farmer began speaking before 400 ms elapsed: lock the quiet baseline
+          // so opening speech does not inflate the ambient noise floor.
+          _noiseFloorDb = quietFloor.clamp(
+            VoiceRules.minNoiseFloorDb,
+            VoiceRules.maxNoiseFloorDb,
+          );
+          _calibrated = true;
         }
-      } else {
-        if (_calibrationSamples.isNotEmpty) {
-          _noiseFloorDb = _computeNoiseFloor(_calibrationSamples);
-        }
-        _calibrated = true;
       }
+      if (!_calibrated) {
+        if (elapsed <= calibrationDuration) {
+          if (clampedDb != null) {
+            _calibrationSamples.add(clampedDb);
+            _noiseFloorDb = _computeNoiseFloor(_calibrationSamples);
+          }
+        } else {
+          if (_calibrationSamples.isNotEmpty) {
+            _noiseFloorDb = _computeNoiseFloor(_calibrationSamples);
+          }
+          _calibrated = true;
+        }
+      }
+    } else if (_stage == SilenceStage.waitingForSpeech &&
+        clampedDb != null &&
+        clampedDb < _noiseFloorDb) {
+      // Smoothly track downward if an opening hardware pop raised the floor.
+      _noiseFloorDb = ((_noiseFloorDb * 0.7) + (clampedDb * 0.3)).clamp(
+        VoiceRules.minNoiseFloorDb,
+        VoiceRules.maxNoiseFloorDb,
+      );
     }
 
     if (elapsed >= maxRecordingDuration) {
@@ -139,15 +164,11 @@ class SilenceDetector {
       return _buildSnapshot(timestamp);
     }
 
-    final db = clampedDb ?? VoiceRules.minNoiseFloorDb;
+    final db = rawDb;
 
     switch (_stage) {
       case SilenceStage.waitingForSpeech:
-        // Allow immediate speech entry even late in calibration if signal clearly jumps.
-        final allowEarlyJump =
-            elapsed >= const Duration(milliseconds: 200) &&
-            db >= _startThresholdDb + 4.0;
-        if ((_calibrated || allowEarlyJump) && db >= _startThresholdDb) {
+        if (_calibrated && db >= _startThresholdDb) {
           _stage = SilenceStage.speaking;
           _silenceStartedAt = null;
           _speechDuration += delta > Duration.zero
@@ -237,9 +258,13 @@ class SilenceDetector {
   static double _computeNoiseFloor(List<double> samples) {
     if (samples.isEmpty) return VoiceRules.fallbackNoiseFloorDb;
     final sorted = List<double>.of(samples)..sort();
-    // Median ambient level reduces sensitivity to a brief opening click.
-    final mid = sorted[sorted.length ~/ 2];
-    return mid.clamp(VoiceRules.minNoiseFloorDb, VoiceRules.maxNoiseFloorDb);
+    // 20th percentile resists opening speech bursts while keeping steady noise accurate.
+    final idx = (sorted.length * 0.2).floor().clamp(0, sorted.length - 1);
+    final percentile20 = sorted[idx];
+    return percentile20.clamp(
+      VoiceRules.minNoiseFloorDb,
+      VoiceRules.maxNoiseFloorDb,
+    );
   }
 
   static double _normalizeLevel(double dbfs) {

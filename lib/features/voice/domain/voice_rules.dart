@@ -14,18 +14,21 @@ abstract final class VoiceRules {
   static const Duration calibrationDuration = Duration(milliseconds: 400);
 
   /// Adaptive speech start margin above calibrated ambient noise floor (dBFS).
-  static const double speechStartMarginDb = 11.0;
+  static const double speechStartMarginDb = 7.5;
 
   /// Lower hysteresis margin to sustain active speech across brief dips (dBFS).
-  static const double speechSustainMarginDb = 5.5;
+  static const double speechSustainMarginDb = 3.5;
+
+  /// Minimum dBFS level required to break calibration early on immediate speech.
+  static const double minEarlySpeechDb = -44.0;
 
   /// Bounds keeping adaptive noise floor calibration realistic across rooms.
   static const double minNoiseFloorDb = -65.0;
-  static const double maxNoiseFloorDb = -22.0;
-  static const double fallbackNoiseFloorDb = -50.0;
-  static const double minStartThresholdDb = -52.0;
-  static const double maxStartThresholdDb = -10.0;
-  static const double maxSustainThresholdDb = -15.0;
+  static const double maxNoiseFloorDb = -28.0;
+  static const double fallbackNoiseFloorDb = -52.0;
+  static const double minStartThresholdDb = -54.0;
+  static const double maxStartThresholdDb = -16.0;
+  static const double maxSustainThresholdDb = -20.0;
 
   /// Default pause tolerance so farmers can think briefly without being cut off.
   static const Duration defaultSilenceTimeout = Duration(seconds: 2);
@@ -34,6 +37,11 @@ abstract final class VoiceRules {
 
   /// Speech shorter than this is treated as too brief / accidental tap.
   static const Duration minSpeechDuration = Duration(milliseconds: 400);
+
+  /// Minimum total duration when the farmer taps Stop manually before sending.
+  static const Duration minManualRecordingDuration = Duration(
+    milliseconds: 450,
+  );
 
   /// If no speech begins within this window, stop with a friendly retry message.
   static const Duration noSpeechTimeout = Duration(seconds: 8);

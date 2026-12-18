@@ -22,6 +22,7 @@ import 'package:fasalguard/features/profile/presentation/farm_profile_provider.d
 import 'package:fasalguard/features/scheduler/domain/spray_task.dart';
 import 'package:fasalguard/features/scheduler/presentation/scheduler_providers.dart';
 import 'package:fasalguard/features/voice/domain/speech_output.dart';
+import 'package:fasalguard/features/voice/domain/speech_transcriber.dart';
 import 'package:fasalguard/features/voice/domain/voice_confirmation_gate.dart';
 import 'package:fasalguard/features/voice/domain/voice_recorder.dart';
 import 'package:fasalguard/features/voice/domain/voice_settings.dart';
@@ -527,6 +528,41 @@ void main() {
       expect(msgs.length, 2);
       expect(msgs.first.text, 'correct question');
       expect(msgs.last.text, 'Reply for edited transcript');
+    });
+
+    test('manual Stop submits soft speech (>=450 ms elapsed) even if amplitude stayed below auto-threshold', () async {
+      final model = FakeAgentModel(
+        scriptedOutcomes: <Object>[
+          const AgentModelTurn(text: 'آج موسم صاف ہے۔'),
+        ],
+      );
+      final rig = await _setupVoiceContainer(
+        seeds,
+        agentModel: model,
+        initialLocale: 'ur',
+      );
+      rig.transcriber.nextResult = const TranscriptionResult(
+        transcript: 'آج موسم کیسا ہے',
+        isSpeech: true,
+        language: DetectedSpeechLanguage.ur,
+        unclear: false,
+      );
+      addTearDown(rig.container.dispose);
+      final ctrl = rig.container.read(voiceControllerProvider.notifier);
+
+      await ctrl.onMicPressed();
+      for (var ms = 0; ms <= 600; ms += 100) {
+        rig.recorder.emitAmplitude(-49.0);
+        await Future<void>.delayed(Duration.zero);
+        rig.shiftNow(const Duration(milliseconds: 100));
+      }
+      await ctrl.stopListeningManually();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      final msgs = rig.container.read(agentSessionProvider).messages;
+      expect(msgs.length, 2);
+      expect(msgs.first.text, 'آج موسم کیسا ہے');
+      expect(rig.container.read(voiceControllerProvider).uiError, isNull);
     });
   });
 }

@@ -153,6 +153,37 @@ void main() {
       expect(stopped.endReason, SilenceEndReason.manualStop);
       expect(stopped.hasValidSpeech, isTrue);
     });
+
+    test('does not poison noise floor when farmer speaks inside opening 400 ms', () {
+      final detector = SilenceDetector();
+      // Opening 0..100 ms quiet room, then farmer starts talking at 200 ms.
+      feedRange(detector, startMs: 0, endMs: 100, dbfs: -52.0);
+      feedRange(detector, startMs: 200, endMs: 700, dbfs: -24.0);
+
+      expect(detector.currentSnapshot.stage, SilenceStage.speaking);
+      expect(detector.currentSnapshot.noiseFloorDb, -52.0);
+      expect(detector.currentSnapshot.hasValidSpeech, isTrue);
+    });
+
+    test('picks up softer conversational speech (+8 dB) cleanly', () {
+      final detector = SilenceDetector();
+      feedRange(detector, startMs: 0, endMs: 400, dbfs: -48.0);
+      feedRange(detector, startMs: 500, endMs: 1000, dbfs: -40.0);
+
+      expect(detector.currentSnapshot.stage, SilenceStage.speaking);
+      expect(detector.currentSnapshot.hasValidSpeech, isTrue);
+    });
+
+    test('recovers downward from an opening hardware mic pop', () {
+      final detector = SilenceDetector();
+      detector.addSample(-18.0, t0);
+      feedRange(detector, startMs: 100, endMs: 400, dbfs: -52.0);
+      expect(detector.currentSnapshot.noiseFloorDb, -52.0);
+
+      // Even moderate voice after calibration (-36 dBFS) triggers immediately.
+      feedRange(detector, startMs: 500, endMs: 900, dbfs: -36.0);
+      expect(detector.currentSnapshot.stage, SilenceStage.speaking);
+    });
   });
 
   group('TranscriptionResult, Reply Locale, and SpeechSanitizer', () {
