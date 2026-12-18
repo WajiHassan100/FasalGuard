@@ -8,7 +8,12 @@ String? resolveOnboardingRedirect({
   required String location,
   required OnboardingStep step,
   required bool splashCompleted,
+  bool cloudAuthBlocked = false,
 }) {
+  if (cloudAuthBlocked) {
+    return location == AppRoutes.splash ? null : AppRoutes.splash;
+  }
+
   if (location == AppRoutes.splash) {
     return splashCompleted ? step.targetRoute : null;
   }

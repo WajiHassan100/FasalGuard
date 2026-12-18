@@ -1589,4 +1589,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeCropStatusNeedsAttention(String disease) {
     return 'Needs attention: $disease';
   }
+
+  @override
+  String get splashConnectInternet =>
+      'Connect to the internet to set up FasalGuard';
+
+  @override
+  String get splashSignInRequiredSubtext =>
+      'Internet is needed once on first launch to set up your private cloud backup.';
 }

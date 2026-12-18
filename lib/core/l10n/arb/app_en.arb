@@ -953,5 +953,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "splashConnectInternet": "Connect to the internet to set up FasalGuard",
+  "splashSignInRequiredSubtext": "Internet is needed once on first launch to set up your private cloud backup."
 }

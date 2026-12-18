@@ -2882,6 +2882,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs attention: {disease}'**
   String homeCropStatusNeedsAttention(String disease);
+
+  /// No description provided for @splashConnectInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to set up FasalGuard'**
+  String get splashConnectInternet;
+
+  /// No description provided for @splashSignInRequiredSubtext.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet is needed once on first launch to set up your private cloud backup.'**
+  String get splashSignInRequiredSubtext;
 }
 
 class _AppLocalizationsDelegate

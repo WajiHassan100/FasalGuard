@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/data/cloud_sync_service.dart';
+import 'core/data/firestore_providers.dart';
 import 'core/l10n/generated/app_localizations.dart';
 import 'core/l10n/locale_provider.dart';
 import 'core/router/app_router.dart';
@@ -24,7 +26,10 @@ class _FasalGuardAppState extends ConsumerState<FasalGuardApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    Future.microtask(_evaluateAlerts);
+    Future.microtask(() async {
+      await ref.read(cloudSyncControllerProvider.notifier).syncForCurrentUser();
+      await _evaluateAlerts();
+    });
   }
 
   @override
@@ -51,6 +56,11 @@ class _FasalGuardAppState extends ConsumerState<FasalGuardApp>
   Widget build(BuildContext context) {
     final router = ref.watch(appRouterProvider);
     final appLanguage = ref.watch(localeControllerProvider);
+    ref.listen<String?>(currentUidProvider, (prev, next) {
+      if (next != null && next != prev && next.trim().isNotEmpty) {
+        ref.read(cloudSyncControllerProvider.notifier).syncForCurrentUser();
+      }
+    });
     ref.listen<AsyncValue<WeatherForecast>>(
       effectiveWeatherForecastProvider,
       (_, next) {

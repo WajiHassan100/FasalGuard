@@ -4,13 +4,18 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/data/cloud_sync_service.dart';
+import '../../../core/data/firestore_providers.dart';
 import '../../../core/l10n/l10n_ext.dart';
+import '../../../core/services/firebase_startup_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../shared/widgets/primary_button.dart';
 import 'onboarding_providers.dart';
 
 /// Screen 1: Deep emerald startup splash with vector leaf/wheat pattern,
-/// vector shield-and-leaf mark, white branding, and thin progress bar.
+/// vector shield-and-leaf mark, white branding, thin progress bar, and
+/// first-launch anonymous sign-in offline gate with Retry.
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
@@ -20,14 +25,53 @@ class SplashScreen extends ConsumerStatefulWidget {
 
 class _SplashScreenState extends ConsumerState<SplashScreen> {
   Timer? _timer;
+  bool _minTimeElapsed = false;
+  bool _retrying = false;
 
   @override
   void initState() {
     super.initState();
     _timer = Timer(const Duration(milliseconds: 1200), () {
       if (!mounted) return;
-      ref.read(splashCompletedProvider.notifier).markCompleted();
+      setState(() => _minTimeElapsed = true);
+      _maybeAdvance();
     });
+  }
+
+  void _maybeAdvance() {
+    if (!mounted || !_minTimeElapsed) return;
+    final requiresAuthGate = ref.read(requiresCloudAuthGateProvider);
+    final uid = ref.read(currentUidProvider);
+    final isSignedIn = uid != null && uid.trim().isNotEmpty;
+
+    if (!requiresAuthGate || isSignedIn) {
+      if (isSignedIn) {
+        unawaited(
+          ref.read(cloudSyncControllerProvider.notifier).syncForCurrentUser(),
+        );
+      }
+      ref.read(splashCompletedProvider.notifier).markCompleted();
+    }
+  }
+
+  Future<void> _retrySignIn() async {
+    if (_retrying) return;
+    setState(() => _retrying = true);
+    try {
+      final ok = await ref
+          .read(firebaseStartupControllerProvider.notifier)
+          .retryAnonymousSignIn();
+      if (!mounted) return;
+      if (ok) {
+        await ref.read(cloudSyncControllerProvider.notifier).syncForCurrentUser();
+        if (!mounted) return;
+        ref.read(splashCompletedProvider.notifier).markCompleted();
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _retrying = false);
+      }
+    }
   }
 
   @override
@@ -40,6 +84,16 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final requiresAuthGate = ref.watch(requiresCloudAuthGateProvider);
+    final uid = ref.watch(currentUidProvider);
+    final isSignedIn = uid != null && uid.trim().isNotEmpty;
+    final showOfflineGate = _minTimeElapsed && requiresAuthGate && !isSignedIn;
+
+    ref.listen<String?>(currentUidProvider, (_, next) {
+      if (next != null && next.trim().isNotEmpty) {
+        _maybeAdvance();
+      }
+    });
 
     return Scaffold(
       backgroundColor: AppColors.primaryDark,
@@ -65,7 +119,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           ),
           SafeArea(
             child: Center(
-              child: Padding(
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.all(AppTokens.spaceLg),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -90,29 +144,78 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                       ),
                     ),
                     const SizedBox(height: AppTokens.spaceXl),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 220),
-                      child: ClipRRect(
-                        borderRadius:
-                            BorderRadius.circular(AppTokens.pillRadius),
-                        child: LinearProgressIndicator(
-                          minHeight: 5,
-                          backgroundColor: Colors.white.withValues(alpha: 0.2),
-                          valueColor: const AlwaysStoppedAnimation<Color>(
-                            AppColors.accent,
+                    if (!showOfflineGate) ...[
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 220),
+                        child: ClipRRect(
+                          borderRadius:
+                              BorderRadius.circular(AppTokens.pillRadius),
+                          child: LinearProgressIndicator(
+                            minHeight: 5,
+                            backgroundColor: Colors.white.withValues(alpha: 0.2),
+                            valueColor: const AlwaysStoppedAnimation<Color>(
+                              AppColors.accent,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: AppTokens.spaceMd),
-                    Text(
-                      l10n.splashLoading,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontSize: 15,
-                        color: Colors.white.withValues(alpha: 0.85),
+                      const SizedBox(height: AppTokens.spaceMd),
+                      Text(
+                        l10n.splashLoading,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontSize: 15,
+                          color: Colors.white.withValues(alpha: 0.85),
+                        ),
                       ),
-                    ),
+                    ] else ...[
+                      Container(
+                        key: const ValueKey('splash_offline_gate_card'),
+                        constraints: const BoxConstraints(maxWidth: 360),
+                        padding: const EdgeInsets.all(AppTokens.spaceMd),
+                        decoration: BoxDecoration(
+                          color: AppColors.card,
+                          borderRadius:
+                              BorderRadius.circular(AppTokens.cardRadius),
+                          boxShadow: AppTokens.cardShadow,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const Icon(
+                              Icons.wifi_off_rounded,
+                              size: 36,
+                              color: AppColors.soilBrown,
+                            ),
+                            const SizedBox(height: AppTokens.spaceSm + 4),
+                            Text(
+                              l10n.splashConnectInternet,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: AppColors.textPrimary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: AppTokens.spaceSm),
+                            Text(
+                              l10n.splashSignInRequiredSubtext,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                            const SizedBox(height: AppTokens.spaceMd),
+                            PrimaryButton(
+                              key: const ValueKey('splash_retry_signin_btn'),
+                              label: l10n.retryLabel,
+                              icon: Icons.refresh_rounded,
+                              isLoading: _retrying,
+                              onPressed: _retrySignIn,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),

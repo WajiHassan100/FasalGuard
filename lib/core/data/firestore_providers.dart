@@ -19,6 +19,11 @@ final firebaseFirestoreProvider = Provider<FirebaseFirestore?>((ref) {
   return FirebaseFirestore.instance;
 });
 
+/// Whether routing must gate at Splash until anonymous cloud auth succeeds.
+final requiresCloudAuthGateProvider = Provider<bool>((ref) {
+  return ref.watch(firebaseFirestoreProvider) != null;
+});
+
 /// Live stream of the active Firebase user's UID across restarts and retries.
 final authUidStreamProvider = StreamProvider<String?>((ref) {
   final auth = ref.watch(firebaseAuthProvider);

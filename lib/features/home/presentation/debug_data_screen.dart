@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/data/cloud_sync_service.dart';
 import '../../../core/data/data_providers.dart';
+import '../../../core/data/firestore_sync_helper.dart';
 import '../../../core/data/seed_validator.dart';
 import '../../../features/mandi/domain/mandi_rate.dart';
 import '../../../shared/widgets/demo_data_label.dart';
@@ -18,6 +20,7 @@ class DebugDataScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final seedAsync = ref.watch(seedBundleProvider);
     final mandiAsync = ref.watch(_debugMandiSampleProvider);
+    final cloudSync = ref.watch(cloudSyncControllerProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Debug Seed Data')),
@@ -37,6 +40,23 @@ class DebugDataScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             const ListTile(title: Text('Seed data valid: yes')),
+            ValueListenableBuilder<int>(
+              valueListenable: FirestoreSyncHelper.pendingLocalWrites,
+              builder: (context, pendingWrites, _) {
+                final signedText = cloudSync.isSignedIn
+                    ? 'signed in'
+                    : 'not signed in';
+                final migratedText = cloudSync.isMigrated
+                    ? 'migrated'
+                    : 'not migrated';
+                return ListTile(
+                  key: const ValueKey('debug_cloud_sync_status'),
+                  title: Text(
+                    'Cloud sync: $signedText / $migratedText / pending writes: $pendingWrites',
+                  ),
+                );
+              },
+            ),
             ListTile(title: Text('Crops: ${bundle.crops.length}')),
             ListTile(title: Text('Diseases: ${bundle.diseases.length}')),
             ListTile(title: Text('Treatments: ${bundle.treatments.length}')),

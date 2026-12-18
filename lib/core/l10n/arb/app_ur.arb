@@ -460,5 +460,7 @@
   "cropDoctorRetakeTipsTitle": "صاف تصویر لینے کے طریقے",
   "cropDoctorRetakeTipsBody": "دن کی روشنی میں ایک پتے کے قریب کیمرہ رکھ کر بغیر ہلائے صاف تصویر لیں۔ مسئلہ برقرار رہے تو مقامی زرعی افسر سے مشورہ کریں۔",
   "homeCropStatusHealthy": "صحت مند",
-  "homeCropStatusNeedsAttention": "توجہ درکار: {disease}"
+  "homeCropStatusNeedsAttention": "توجہ درکار: {disease}",
+  "splashConnectInternet": "فصل گارڈ سیٹ اپ کرنے کے لیے انٹرنیٹ سے منسلک ہوں",
+  "splashSignInRequiredSubtext": "آپ کا محفوظ کلاؤڈ بیک اپ بنانے کے لیے پہلی بار انٹرنیٹ درکار ہے۔"
 }

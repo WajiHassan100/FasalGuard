@@ -460,5 +460,7 @@
   "cropDoctorRetakeTipsTitle": "Saaf tasveer lene ka tareeqa",
   "cropDoctorRetakeTipsBody": "Din ki roshni mein ek patte ke qareeb camera rakh kar bina hilaye saaf tasveer lein. Masla barqarar rahe to ilaqai zarai mahir se rabta karein.",
   "homeCropStatusHealthy": "Sehatmand",
-  "homeCropStatusNeedsAttention": "Tawajjoh darkar: {disease}"
+  "homeCropStatusNeedsAttention": "Tawajjoh darkar: {disease}",
+  "splashConnectInternet": "FasalGuard setup karne ke liye internet se connect karein",
+  "splashSignInRequiredSubtext": "Aap ka private cloud backup banane ke liye pehli dafa internet zaroori hai."
 }

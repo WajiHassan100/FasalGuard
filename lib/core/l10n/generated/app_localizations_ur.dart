@@ -1590,6 +1590,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String homeCropStatusNeedsAttention(String disease) {
     return 'توجہ درکار: $disease';
   }
+
+  @override
+  String get splashConnectInternet =>
+      'فصل گارڈ سیٹ اپ کرنے کے لیے انٹرنیٹ سے منسلک ہوں';
+
+  @override
+  String get splashSignInRequiredSubtext =>
+      'آپ کا محفوظ کلاؤڈ بیک اپ بنانے کے لیے پہلی بار انٹرنیٹ درکار ہے۔';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -3191,4 +3199,12 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String homeCropStatusNeedsAttention(String disease) {
     return 'Tawajjoh darkar: $disease';
   }
+
+  @override
+  String get splashConnectInternet =>
+      'FasalGuard setup karne ke liye internet se connect karein';
+
+  @override
+  String get splashSignInRequiredSubtext =>
+      'Aap ka private cloud backup banane ke liye pehli dafa internet zaroori hai.';
 }

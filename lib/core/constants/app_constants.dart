@@ -55,4 +55,5 @@ abstract final class AppStorageKeys {
   static const String scanRecords = 'crop_doctor_scans';
   static const String scanMonthlyQuota = 'crop_doctor_monthly_quota';
   static const String aiPhotoConsentAccepted = 'crop_doctor_ai_consent';
+  static const String migratedToCloudV1Prefix = 'migrated_to_cloud_v1_';
 }

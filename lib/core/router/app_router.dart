@@ -24,6 +24,7 @@ import '../../features/store/presentation/store_screen.dart';
 import '../../shared/widgets/app_shell_scaffold.dart';
 import '../../shared/widgets/coming_soon_tab_screen.dart';
 import '../constants/app_constants.dart';
+import '../data/firestore_providers.dart';
 import '../l10n/l10n_ext.dart';
 import 'onboarding_redirect.dart';
 
@@ -37,16 +38,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
   ref.listen(onboardingStatusProvider, (_, _) => refreshNotifier.refresh());
   ref.listen(splashCompletedProvider, (_, _) => refreshNotifier.refresh());
+  ref.listen(currentUidProvider, (_, _) => refreshNotifier.refresh());
+  ref.listen(requiresCloudAuthGateProvider, (_, _) => refreshNotifier.refresh());
   ref.onDispose(refreshNotifier.dispose);
 
   final router = GoRouter(
     initialLocation: AppRoutes.splash,
     refreshListenable: refreshNotifier,
     redirect: (context, state) {
+      final requiresAuth = ref.read(requiresCloudAuthGateProvider);
+      final uid = ref.read(currentUidProvider);
+      final cloudAuthBlocked = requiresAuth && (uid == null || uid.trim().isEmpty);
       return resolveOnboardingRedirect(
         location: state.matchedLocation,
         step: ref.read(onboardingStatusProvider),
         splashCompleted: ref.read(splashCompletedProvider),
+        cloudAuthBlocked: cloudAuthBlocked,
       );
     },
     routes: [
