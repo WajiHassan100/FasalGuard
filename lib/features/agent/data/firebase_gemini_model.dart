@@ -2,9 +2,37 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:firebase_ai/firebase_ai.dart';
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 
 import '../domain/agent_config.dart';
 import '../domain/agent_model.dart';
+
+class _DebugHttpTimingClient extends http.BaseClient {
+  _DebugHttpTimingClient(this._inner);
+
+  final http.Client _inner;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    final sw = Stopwatch()..start();
+    debugPrint(
+      '[FirebaseAIHttp] -> ${request.method} ${request.url.host}${request.url.path}',
+    );
+    try {
+      final response = await _inner.send(request);
+      debugPrint(
+        '[FirebaseAIHttp] <- status=${response.statusCode} ms=${sw.elapsedMilliseconds}',
+      );
+      return response;
+    } catch (e) {
+      debugPrint(
+        '[FirebaseAIHttp] !! error=${e.runtimeType} ms=${sw.elapsedMilliseconds}',
+      );
+      rethrow;
+    }
+  }
+}
 
 /// [AgentModel] implementation backed by Firebase AI Logic (`firebase_ai`).
 ///
@@ -13,10 +41,15 @@ import '../domain/agent_model.dart';
 class FirebaseGeminiModel implements AgentModel {
   FirebaseGeminiModel({
     FirebaseAI? firebaseAI,
+    http.Client? httpClient,
     this.modelName = AgentConfig.modelName,
-  }) : _firebaseAI = firebaseAI ?? FirebaseAI.googleAI();
+  }) : _firebaseAI = firebaseAI ?? FirebaseAI.googleAI(),
+       _httpClient = httpClient == null
+           ? null
+           : (kDebugMode ? _DebugHttpTimingClient(httpClient) : httpClient);
 
   final FirebaseAI _firebaseAI;
+  final http.Client? _httpClient;
   final String modelName;
 
   static final List<SafetySetting> _safetySettings = <SafetySetting>[
@@ -53,13 +86,26 @@ class FirebaseGeminiModel implements AgentModel {
               ),
             ],
       systemInstruction: Content.system(systemInstruction),
+      httpClient: _httpClient,
     );
 
     final mappedContents = contents.map(_toContent).toList(growable: false);
+    final sw = kDebugMode ? (Stopwatch()..start()) : null;
+    if (kDebugMode) {
+      debugPrint(
+        '[FirebaseGemini] start model=$modelName turns=${mappedContents.length} tools=${tools.length}',
+      );
+    }
 
     try {
       final response = await model.generateContent(mappedContents);
-      return _parseResponse(response);
+      final parsed = _parseResponse(response);
+      if (kDebugMode) {
+        debugPrint(
+          '[FirebaseGemini] ok ms=${sw!.elapsedMilliseconds} calls=${parsed.functionCalls.length} finish=${parsed.finishReasonCode}',
+        );
+      }
+      return parsed;
     } on AgentError {
       rethrow;
     } on TimeoutException catch (e) {

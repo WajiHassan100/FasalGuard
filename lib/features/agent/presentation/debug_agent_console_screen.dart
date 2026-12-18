@@ -22,11 +22,43 @@ class DebugAgentConsoleScreen extends ConsumerStatefulWidget {
     'Check wheat_leaf_rust treatment, schedule a safe spray, and add recommended medicine to cart',
   ];
 
+  static const List<String> samplePromptsUr = <String>[
+    'میرے شہر میں میری فصلوں کے لیے 7 دن کا موسم اور سپرے کا وقت چیک کریں',
+    'کپاس کا منڈی ریٹ بتائیں اور 8500 روپے پر بیچنے کا مشورہ دیں',
+    'گندم کے پتوں کے زنگ کا علاج دیکھیں، محفوظ سپرے شیڈیول کریں اور دوا کارٹ میں ڈالیں',
+  ];
+
+  static const List<String> samplePromptsRomanUr = <String>[
+    'Mere shehar mein meri faslon ke liye 7 din ka mausam aur spray waqt check karein',
+    'Kapas ka mandi rate batayein aur Rs. 8,500 par bechne ka mashwara dein',
+    'Gandum ke wheat_leaf_rust ka ilaj dekhein, mehfooz spray schedule karein aur dawa cart mein daalein',
+  ];
+
+  static List<String> promptsFor(AppLanguage language) => switch (language) {
+        AppLanguage.english => samplePrompts,
+        AppLanguage.urdu => samplePromptsUr,
+        AppLanguage.romanUrdu => samplePromptsRomanUr,
+      };
+
   static const List<String> sampleChipLabels = <String>[
     'Weather + Spray Check',
     'Mandi + Sell Advice (Rs. 8,500)',
     'Multi-step: Treatment + Spray + Cart',
   ];
+
+  static List<String> chipLabelsFor(AppLanguage language) => switch (language) {
+        AppLanguage.english => sampleChipLabels,
+        AppLanguage.urdu => const <String>[
+          'موسم + سپرے چیک',
+          'منڈی + مشورہ (8,500)',
+          'مکمل کارروائی: علاج + سپرے + کارٹ',
+        ],
+        AppLanguage.romanUrdu => const <String>[
+          'Mausam + Spray Check',
+          'Mandi + Mashwara (Rs. 8,500)',
+          'Ilaj + Spray + Cart',
+        ],
+      };
 
   @override
   ConsumerState<DebugAgentConsoleScreen> createState() =>
@@ -114,8 +146,9 @@ class _DebugAgentConsoleScreenState
               onRawToggleChanged: (val) =>
                   setState(() => _showRawToolDetails = val),
               isRunning: session.isRunning,
-              onSampleTap: (index) =>
-                  _sendPrompt(DebugAgentConsoleScreen.samplePrompts[index]),
+              onSampleTap: (index) => _sendPrompt(
+                DebugAgentConsoleScreen.promptsFor(activeLang)[index],
+              ),
             ),
             Expanded(
               child: session.messages.isEmpty &&
@@ -284,7 +317,9 @@ class _ConsoleToolbar extends StatelessWidget {
             child: Row(
               children: [
                 for (var i = 0;
-                    i < DebugAgentConsoleScreen.sampleChipLabels.length;
+                    i <
+                        DebugAgentConsoleScreen.chipLabelsFor(activeLang)
+                            .length;
                     i++) ...[
                   ActionChip(
                     key: ValueKey('agent_sample_chip_$i'),
@@ -293,10 +328,14 @@ class _ConsoleToolbar extends StatelessWidget {
                       size: 16,
                       color: AppColors.primary,
                     ),
-                    label: Text(DebugAgentConsoleScreen.sampleChipLabels[i]),
+                    label: Text(
+                      DebugAgentConsoleScreen.chipLabelsFor(activeLang)[i],
+                    ),
                     onPressed: isRunning ? null : () => onSampleTap(i),
                   ),
-                  if (i < DebugAgentConsoleScreen.sampleChipLabels.length - 1)
+                  if (i <
+                      DebugAgentConsoleScreen.chipLabelsFor(activeLang).length -
+                          1)
                     const SizedBox(width: AppTokens.spaceSm),
                 ],
               ],

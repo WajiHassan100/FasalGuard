@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 
 import '../../../core/data/data_providers.dart';
 import '../../cart/presentation/cart_providers.dart';
@@ -27,9 +31,22 @@ import '../domain/agent_tool_registry.dart';
 /// Injectable clock for agent runner & timestamps.
 final agentNowProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
+/// HTTP client dedicated to Gemini calls with bounded connect and keep-alive
+/// timeouts so idle mobile NAT connections never hang across turns.
+final agentHttpClientProvider = Provider<http.Client>((ref) {
+  final inner = HttpClient()
+    ..connectionTimeout = const Duration(seconds: 10)
+    ..idleTimeout = const Duration(seconds: 3);
+  final client = IOClient(inner);
+  ref.onDispose(client.close);
+  return client;
+});
+
 /// LLM backend adapter used by [AgentRunner]; overridable with `FakeAgentModel` in tests.
 final agentModelProvider = Provider<AgentModel>((ref) {
-  return FirebaseGeminiModel();
+  return FirebaseGeminiModel(
+    httpClient: ref.watch(agentHttpClientProvider),
+  );
 });
 
 /// Registry of all 10 FasalGuard agent tools wired to existing app services.
