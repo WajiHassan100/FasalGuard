@@ -54,7 +54,8 @@ lib/
     weather/      Open-Meteo live forecast, WMO mapping, 6h cache, rule-based SprayAdvisor, DemoWeatherController & effective forecast
     scheduler/    SprayTask persistence, DosagePlanner, SpraySchedulerService (auto-reschedule), 20-entry event log, Screen 8
     agent/        AgentModel interface, FirebaseGeminiModel (firebase_ai), 10 tools + safety registry, AgentRunner loop, NumberGuard, SystemInstructionBuilder, AgentSessionNotifier, debug /debug/agent console
-    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, crops, rain + price + reschedule alerts, quick actions, and debug /debug/data & /debug/agent
+    crop_doctor/  Closed-label FirebaseDiagnosisModel, DiagnosisService, LocalScanRepository, ScanQuotaStore, PlanVerifier & TreatmentPlanOrchestrator, Screens 6–7 (/crop-doctor & /crop-doctor/result/:scanId)
+    home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, scan-derived crop status cards, rain + price + reschedule alerts, quick actions, and debug /debug/data & /debug/agent
 ```
 
 ## How to Run Locally
@@ -91,7 +92,7 @@ lib/
 - [x] **M5 — Mandi & Sell Advisor:** Demo mandi markets (`mandi_markets.json`), Haversine nearest-mandi lookup, `PriceLineChart` (`CustomPaint` 7d/30d + scrub), deterministic `PriceTrend` & rule-based `SellAdvisor` (`SELL NOW` / `HOLD` / `NO CONCLUSION`), persisted `PriceAlert`s + `PriceAlertEvaluator`, in-memory `Simulate Price Hit` demo controls, triggered price alerts on Home, Screens 10–11, and 17 new unit/widget tests.
 - [x] **M6 — Smart Spray Scheduler:** `SprayTask` persistence, `DosagePlanner` farm-size calculator, rule-based `SpraySchedulerService` (auto-reschedule on AVOID, 3-move cap, idempotency), 20-entry `RescheduleEvent` log, `DemoWeatherController` & `effectiveWeatherForecastProvider`, Screen 8 week calendar & bottom sheets (`/scheduler`), Home reschedule alerts, and 10 new unit/widget tests.
 - [x] **M7 — Agent Core:** Gemini tool-calling agent via Firebase AI Logic (`firebase_ai`, `gemini-3.5-flash-lite`), `AgentModel` / `FirebaseGeminiModel` with thought-signature preservation, `firebase_app_check` wiring, 10 strictly validated read & side-effect tools (zero order/payment tools), `AgentRunner` loop (`maxToolRounds = 6`, timeouts, loop breaker, retries, cancellation, multimodal ready), `NumberGuard` grounding check, `SystemInstructionBuilder`, `AgentSessionNotifier`, shared `AgentActivityTimeline` widget, debug-only `/debug/agent` console, and 24 new unit/widget tests.
-- **M8 — Crop Doctor:** Camera/upload diagnosis and tool execution log (screens 6–7).
+- [x] **M8 — Crop Doctor:** Closed-set Gemini leaf diagnosis (`DiagnosisModel` + `DiagnosisService`), local photo/scan repository (30-cap) & Asia/Karachi monthly `ScanQuota`, idempotent `add_to_cart`, `PlanVerifier` & `TreatmentPlanOrchestrator` (corrective round + manual fallback actions), Screens 6–7 (`/crop-doctor` & `/crop-doctor/result/:scanId`), Home crop health status integration, and 16 new unit/widget tests.
 - **M9 — Voice Assistant:** Urdu voice-first conversational hub (screen 9).
 - **M10 — Proactive Alerts & Demo Triggers:** Rain and price-hit simulation controls.
 - **M11 — Profile & Premium:** Farm profile and Free vs. Pro subscription plan UI (screen 14).
