@@ -85,4 +85,29 @@ abstract final class FirestoreSyncHelper {
     if (trimmed.length <= maxLength) return trimmed;
     return trimmed.substring(0, maxLength);
   }
+
+  /// Writes [upserts] and removes [deletions] in <= 450-op Firestore batches.
+  static Future<void> commitCollectionDiff({
+    required FirebaseFirestore firestore,
+    required String collectionPath,
+    required Map<String, Map<String, dynamic>> upserts,
+    Iterable<String> deletions = const <String>[],
+  }) async {
+    final collection = firestore.collection(collectionPath);
+    final operations = <void Function(WriteBatch batch)>[
+      for (final entry in upserts.entries)
+        (batch) => batch.set(collection.doc(entry.key), entry.value),
+      for (final id in deletions) (batch) => batch.delete(collection.doc(id)),
+    ];
+
+    const maxOps = 450;
+    for (var i = 0; i < operations.length; i += maxOps) {
+      final batch = firestore.batch();
+      final end = (i + maxOps < operations.length) ? i + maxOps : operations.length;
+      for (var j = i; j < end; j++) {
+        operations[j](batch);
+      }
+      await batch.commit();
+    }
+  }
 }

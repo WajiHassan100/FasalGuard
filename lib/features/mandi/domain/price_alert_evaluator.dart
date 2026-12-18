@@ -4,12 +4,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/data/data_providers.dart';
 import '../../../core/data/data_unavailable.dart';
+import '../../../core/data/firestore_providers.dart';
 import '../../../core/l10n/locale_provider.dart';
+import '../data/firestore_price_alert_repository.dart';
 import '../data/price_alert_repository.dart';
 import 'mandi_rate.dart';
 import 'price_alert.dart';
 
 final priceAlertRepositoryProvider = Provider<PriceAlertRepository>((ref) {
+  final firestore = ref.watch(firebaseFirestoreProvider);
+  if (firestore != null) {
+    return FirestorePriceAlertRepository(
+      firestore: firestore,
+      readUid: () => ref.read(currentUidProvider),
+    );
+  }
   final prefs = ref.watch(sharedPreferencesProvider);
   return SharedPreferencesPriceAlertRepository(prefs);
 });
@@ -21,10 +30,13 @@ class PriceAlertsNotifier extends Notifier<List<PriceAlert>> {
   @override
   List<PriceAlert> build() {
     final repo = ref.watch(priceAlertRepositoryProvider);
+    final uid = ref.watch(currentUidProvider);
     if (repo is SharedPreferencesPriceAlertRepository) {
       return repo.readSync();
     }
-    Future.microtask(reload);
+    if (uid != null && uid.isNotEmpty) {
+      Future.microtask(reload);
+    }
     return const [];
   }
 
