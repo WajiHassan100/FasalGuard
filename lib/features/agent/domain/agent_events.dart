@@ -21,6 +21,7 @@ class AgentStep {
     this.isTruncatedResult = false,
     this.debugArgs,
     this.debugResultBytes,
+    this.doneByUser = false,
   });
 
   final String id;
@@ -33,6 +34,9 @@ class AgentStep {
   final String? errorCode;
   final int? elapsedMs;
   final bool isTruncatedResult;
+
+  /// True when the farmer completed this step manually (e.g. fallback button).
+  final bool doneByUser;
 
   /// Populated strictly in memory for the debug-only Agent Console toggle.
   final Map<String, Object?>? debugArgs;
@@ -47,6 +51,7 @@ class AgentStep {
     int? elapsedMs,
     bool? isTruncatedResult,
     int? debugResultBytes,
+    bool? doneByUser,
   }) {
     return AgentStep(
       id: id,
@@ -61,6 +66,7 @@ class AgentStep {
       isTruncatedResult: isTruncatedResult ?? this.isTruncatedResult,
       debugArgs: debugArgs,
       debugResultBytes: debugResultBytes ?? this.debugResultBytes,
+      doneByUser: doneByUser ?? this.doneByUser,
     );
   }
 }

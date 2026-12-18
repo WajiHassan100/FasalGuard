@@ -2402,6 +2402,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reached maximum tool steps and summarized progress so far.'**
   String get agentStepLimitWarning;
+
+  /// No description provided for @agentDoneByYouBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Done by you'**
+  String get agentDoneByYouBadge;
+
+  /// No description provided for @agentStepDiagnoseLeafRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing leaf photo...'**
+  String get agentStepDiagnoseLeafRunning;
+
+  /// No description provided for @agentStepDiagnoseLeafDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzed leaf photo'**
+  String get agentStepDiagnoseLeafDone;
+
+  /// No description provided for @agentStepDiagnoseLeafFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf photo analysis failed'**
+  String get agentStepDiagnoseLeafFailed;
 }
 
 class _AppLocalizationsDelegate

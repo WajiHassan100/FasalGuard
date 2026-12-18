@@ -380,5 +380,9 @@
   "agentErrorInvalid": "غیر متوقع جواب موصول ہوا۔ براہِ کرم دوبارہ پوچھیں۔",
   "agentErrorCancelled": "درخواست منسوخ کر دی گئی۔",
   "agentUnverifiedFiguresWarning": "اس جواب میں کچھ اعداد براہِ راست ٹول ڈیٹا سے تصدیق نہیں ہو سکے۔ براہِ کرم اہم اعداد ایپ میں چیک کریں۔",
-  "agentStepLimitWarning": "ایجنٹ نے زیادہ سے زیادہ مراحل مکمل کر کے اب تک کا خلاصہ پیش کیا ہے۔"
+  "agentStepLimitWarning": "ایجنٹ نے زیادہ سے زیادہ مراحل مکمل کر کے اب تک کا خلاصہ پیش کیا ہے۔",
+  "agentDoneByYouBadge": "آپ نے مکمل کیا",
+  "agentStepDiagnoseLeafRunning": "پتے کی تصویر کا معائنہ جاری ہے...",
+  "agentStepDiagnoseLeafDone": "پتے کی تصویر کا معائنہ مکمل",
+  "agentStepDiagnoseLeafFailed": "پتے کی تصویر کا معائنہ ناکام"
 }

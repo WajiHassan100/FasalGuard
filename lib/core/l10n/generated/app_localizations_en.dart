@@ -1307,4 +1307,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get agentStepLimitWarning =>
       'Reached maximum tool steps and summarized progress so far.';
+
+  @override
+  String get agentDoneByYouBadge => 'Done by you';
+
+  @override
+  String get agentStepDiagnoseLeafRunning => 'Analyzing leaf photo...';
+
+  @override
+  String get agentStepDiagnoseLeafDone => 'Analyzed leaf photo';
+
+  @override
+  String get agentStepDiagnoseLeafFailed => 'Leaf photo analysis failed';
 }

@@ -30,6 +30,12 @@ class AgentActivityTimeline extends StatelessWidget {
   /// Maps a tracked [AgentStep] to a farmer-friendly localized step label.
   static String stepTitle(AppLocalizations l10n, AgentStep step) {
     final base = switch ((step.toolName, step.status)) {
+      ('diagnose_leaf', AgentStepStatus.running) =>
+        l10n.agentStepDiagnoseLeafRunning,
+      ('diagnose_leaf', AgentStepStatus.done) =>
+        l10n.agentStepDiagnoseLeafDone,
+      ('diagnose_leaf', AgentStepStatus.failed) =>
+        l10n.agentStepDiagnoseLeafFailed,
       ('get_farm_profile', AgentStepStatus.running) =>
         l10n.agentStepGetFarmProfileRunning,
       ('get_farm_profile', AgentStepStatus.done) =>
@@ -296,7 +302,41 @@ class _TimelineStepRow extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (step.sideEffect && step.status == AgentStepStatus.done)
+                    if (step.doneByUser && step.status == AgentStepStatus.done)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.primarySoft,
+                          borderRadius:
+                              BorderRadius.circular(AppTokens.chipRadius),
+                          border: Border.all(
+                            color: AppColors.primary,
+                            width: 1,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.person_outline_rounded,
+                              size: 13,
+                              color: AppColors.primaryDark,
+                            ),
+                            const SizedBox(width: 3),
+                            Text(
+                              l10n.agentDoneByYouBadge,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: AppColors.primaryDark,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    else if (step.sideEffect && step.status == AgentStepStatus.done)
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,

@@ -7,15 +7,21 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/data/data_providers.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../agent/presentation/agent_providers.dart';
+import '../../cart/domain/cart_item.dart';
+import '../../cart/presentation/cart_providers.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
+import '../../scheduler/domain/spray_scheduler_service.dart';
+import '../../scheduler/presentation/scheduler_providers.dart';
 import '../data/firebase_diagnosis_model.dart';
 import '../data/local_scan_repository.dart';
 import '../domain/crop_status.dart';
 import '../domain/diagnosis_model.dart';
 import '../domain/diagnosis_service.dart';
+import '../domain/plan_verifier.dart';
 import '../domain/scan_quota.dart';
 import '../domain/scan_record.dart';
 import '../domain/scan_repository.dart';
+import '../domain/treatment_plan_orchestrator.dart';
 
 /// Injectable clock for Crop Doctor scans and monthly quota rollover.
 final cropDoctorNowProvider = Provider<DateTime Function()>((ref) => DateTime.now);
@@ -141,4 +147,35 @@ final cropStatusMapProvider = Provider<Map<String, CropStatus>>((ref) {
   final scans = ref.watch(scanRecordsProvider).asData?.value ?? const <ScanRecord>[];
   final cropIds = profile?.crops ?? const <String>[];
   return deriveCropStatuses(cropIds: cropIds, scans: scans);
+});
+
+/// Verifies agent-created spray tasks & cart additions against real app state.
+final planVerifierProvider = Provider<PlanVerifier>(
+  (ref) => const PlanVerifier(),
+);
+
+/// Autonomous post-diagnosis planner orchestrating agent rounds, verification, and fallbacks.
+final treatmentPlanOrchestratorProvider = Provider<TreatmentPlanOrchestrator>((ref) {
+  return TreatmentPlanOrchestrator(
+    model: ref.watch(agentModelProvider),
+    baseRegistry: ref.watch(agentToolRegistryProvider),
+    diseaseRepository: ref.watch(diseaseRepositoryProvider),
+    treatmentRepository: ref.watch(treatmentRepositoryProvider),
+    productRepository: ref.watch(productRepositoryProvider),
+    spraySchedulerService: ref.watch(spraySchedulerServiceProvider),
+    addProductManuallyToCart: (productId, quantity, diseaseId) =>
+        ref.read(cartProvider.notifier).add(
+              productId,
+              quantity: quantity,
+              source: CartItemSource.user,
+              diseaseId: diseaseId,
+            ),
+    readSprayTasks: () => ref.read(sprayTasksProvider),
+    readCartItems: () => ref.read(cartProvider),
+    readFarmProfile: () => ref.read(farmProfileProvider),
+    scanRepositorySave: (scan) =>
+        ref.read(scanRecordsProvider.notifier).saveRecord(scan),
+    verifier: ref.watch(planVerifierProvider),
+    now: () => ref.read(cropDoctorNowProvider)(),
+  );
 });

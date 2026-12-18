@@ -380,5 +380,9 @@
   "agentErrorInvalid": "Ghair-mutawaqqa jawab mila. Meherbani farma kar dobara poochein.",
   "agentErrorCancelled": "Darkhwast mansookh kar di gayi.",
   "agentUnverifiedFiguresWarning": "Is jawab mein kuch numbers tool data se match nahi ho sake. Ahem numbers app mein zaroor check karein.",
-  "agentStepLimitWarning": "Agent apne step limit tak pahunch gaya aur ab tak ka khulasa pesh kiya hai."
+  "agentStepLimitWarning": "Agent apne step limit tak pahunch gaya aur ab tak ka khulasa pesh kiya hai.",
+  "agentDoneByYouBadge": "Aap ne mukammal kiya",
+  "agentStepDiagnoseLeafRunning": "Pattay ki tasveer check ki ja rahi hai...",
+  "agentStepDiagnoseLeafDone": "Pattay ki tasveer check ho gayi",
+  "agentStepDiagnoseLeafFailed": "Pattay ki tasveer check na ho saki"
 }

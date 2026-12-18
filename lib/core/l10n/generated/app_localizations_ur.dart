@@ -1308,6 +1308,19 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get agentStepLimitWarning =>
       'ایجنٹ نے زیادہ سے زیادہ مراحل مکمل کر کے اب تک کا خلاصہ پیش کیا ہے۔';
+
+  @override
+  String get agentDoneByYouBadge => 'آپ نے مکمل کیا';
+
+  @override
+  String get agentStepDiagnoseLeafRunning =>
+      'پتے کی تصویر کا معائنہ جاری ہے...';
+
+  @override
+  String get agentStepDiagnoseLeafDone => 'پتے کی تصویر کا معائنہ مکمل';
+
+  @override
+  String get agentStepDiagnoseLeafFailed => 'پتے کی تصویر کا معائنہ ناکام';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -2622,4 +2635,18 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get agentStepLimitWarning =>
       'Agent apne step limit tak pahunch gaya aur ab tak ka khulasa pesh kiya hai.';
+
+  @override
+  String get agentDoneByYouBadge => 'Aap ne mukammal kiya';
+
+  @override
+  String get agentStepDiagnoseLeafRunning =>
+      'Pattay ki tasveer check ki ja rahi hai...';
+
+  @override
+  String get agentStepDiagnoseLeafDone => 'Pattay ki tasveer check ho gayi';
+
+  @override
+  String get agentStepDiagnoseLeafFailed =>
+      'Pattay ki tasveer check na ho saki';
 }

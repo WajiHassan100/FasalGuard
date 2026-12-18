@@ -794,5 +794,9 @@
   "agentErrorInvalid": "Received an unexpected AI response. Please try again.",
   "agentErrorCancelled": "Request cancelled.",
   "agentUnverifiedFiguresWarning": "Some figures in this reply could not be verified directly against tool outputs. Please confirm key numbers in the app.",
-  "agentStepLimitWarning": "Reached maximum tool steps and summarized progress so far."
+  "agentStepLimitWarning": "Reached maximum tool steps and summarized progress so far.",
+  "agentDoneByYouBadge": "Done by you",
+  "agentStepDiagnoseLeafRunning": "Analyzing leaf photo...",
+  "agentStepDiagnoseLeafDone": "Analyzed leaf photo",
+  "agentStepDiagnoseLeafFailed": "Leaf photo analysis failed"
 }
