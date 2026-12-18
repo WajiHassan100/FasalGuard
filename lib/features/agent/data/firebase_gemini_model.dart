@@ -1,38 +1,10 @@
-import 'dart:async';
-import 'dart:io';
-
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../domain/agent_config.dart';
 import '../domain/agent_model.dart';
-
-class _DebugHttpTimingClient extends http.BaseClient {
-  _DebugHttpTimingClient(this._inner);
-
-  final http.Client _inner;
-
-  @override
-  Future<http.StreamedResponse> send(http.BaseRequest request) async {
-    final sw = Stopwatch()..start();
-    debugPrint(
-      '[FirebaseAIHttp] -> ${request.method} ${request.url.host}${request.url.path}',
-    );
-    try {
-      final response = await _inner.send(request);
-      debugPrint(
-        '[FirebaseAIHttp] <- status=${response.statusCode} ms=${sw.elapsedMilliseconds}',
-      );
-      return response;
-    } catch (e) {
-      debugPrint(
-        '[FirebaseAIHttp] !! error=${e.runtimeType} ms=${sw.elapsedMilliseconds}',
-      );
-      rethrow;
-    }
-  }
-}
+import 'firebase_ai_helpers.dart';
 
 /// [AgentModel] implementation backed by Firebase AI Logic (`firebase_ai`).
 ///
@@ -44,24 +16,11 @@ class FirebaseGeminiModel implements AgentModel {
     http.Client? httpClient,
     this.modelName = AgentConfig.modelName,
   }) : _firebaseAI = firebaseAI ?? FirebaseAI.googleAI(),
-       _httpClient = httpClient == null
-           ? null
-           : (kDebugMode ? _DebugHttpTimingClient(httpClient) : httpClient);
+       _httpClient = wrapDebugHttpTimingClient(httpClient);
 
   final FirebaseAI _firebaseAI;
   final http.Client? _httpClient;
   final String modelName;
-
-  static final List<SafetySetting> _safetySettings = <SafetySetting>[
-    SafetySetting(HarmCategory.harassment, HarmBlockThreshold.medium, null),
-    SafetySetting(HarmCategory.hateSpeech, HarmBlockThreshold.medium, null),
-    SafetySetting(HarmCategory.sexuallyExplicit, HarmBlockThreshold.medium, null),
-    SafetySetting(
-      HarmCategory.dangerousContent,
-      HarmBlockThreshold.medium,
-      null,
-    ),
-  ];
 
   @override
   Future<AgentModelTurn> generate({
@@ -74,7 +33,7 @@ class FirebaseGeminiModel implements AgentModel {
       generationConfig: GenerationConfig(
         maxOutputTokens: AgentConfig.maxOutputTokens,
       ),
-      safetySettings: _safetySettings,
+      safetySettings: defaultFirebaseSafetySettings,
       tools: tools.isEmpty
           ? null
           : <Tool>[
@@ -103,78 +62,14 @@ class FirebaseGeminiModel implements AgentModel {
         );
       }
       return parsed;
-    } on AgentError {
-      rethrow;
-    } on TimeoutException catch (e) {
-      throw AgentError(
-        type: AgentErrorType.timeout,
-        technicalDetail: e.message ?? 'Model request timed out',
-        retryable: true,
-      );
-    } on SocketException catch (e) {
-      throw AgentError(
-        type: AgentErrorType.offline,
-        technicalDetail: e.message,
-        retryable: true,
-      );
-    } on FirebaseAIException catch (e) {
-      throw _mapFirebaseAIException(e);
     } catch (e) {
-      final lower = e.toString().toLowerCase();
-      if (lower.contains('socketexception') ||
-          lower.contains('failed host lookup') ||
-          lower.contains('network is unreachable') ||
-          lower.contains('connection closed') ||
-          lower.contains('clientexception')) {
-        throw const AgentError(
-          type: AgentErrorType.offline,
-          technicalDetail: 'Network unreachable while calling Gemini',
-          retryable: true,
-        );
-      }
-      if (lower.contains('firebase_app_check') ||
-          lower.contains('app attestation') ||
-          lower.contains('app check')) {
-        throw AgentError(
-          type: AgentErrorType.modelUnavailable,
-          technicalDetail: e.toString(),
-        );
-      }
-      throw AgentError(
-        type: AgentErrorType.invalidResponse,
-        technicalDetail: e.toString(),
-      );
+      throw mapFirebaseExecutionException(e);
     }
   }
 
   AgentModelTurn _parseResponse(GenerateContentResponse response) {
-    if (response.promptFeedback?.blockReason != null) {
-      throw AgentError(
-        type: AgentErrorType.blockedBySafety,
-        technicalDetail:
-            'Prompt blocked: ${response.promptFeedback?.blockReason}',
-      );
-    }
-
-    if (response.candidates.isEmpty) {
-      throw const AgentError(
-        type: AgentErrorType.invalidResponse,
-        technicalDetail: 'No candidates returned by model',
-      );
-    }
-
-    final candidate = response.candidates.first;
+    final candidate = ensureResponseNotBlocked(response);
     final finishReason = candidate.finishReason;
-    if (finishReason == FinishReason.safety ||
-        finishReason == FinishReason.recitation ||
-        finishReason == FinishReason.blocklist ||
-        finishReason == FinishReason.prohibitedContent ||
-        finishReason == FinishReason.spii) {
-      throw AgentError(
-        type: AgentErrorType.blockedBySafety,
-        technicalDetail: 'Candidate blocked: $finishReason',
-      );
-    }
 
     if (finishReason == FinishReason.malformedFunctionCall ||
         finishReason == FinishReason.unexpectedToolCall ||
@@ -199,7 +94,7 @@ class FirebaseGeminiModel implements AgentModel {
     try {
       text = response.text;
     } on FirebaseAIException catch (e) {
-      throw _mapFirebaseAIException(e);
+      throw mapFirebaseAIException(e);
     }
 
     if ((text == null || text.trim().isEmpty) && calls.isEmpty) {
@@ -223,74 +118,6 @@ class FirebaseGeminiModel implements AgentModel {
       rawPlatformContent: candidate.content,
       usage: usage,
       finishReasonCode: finishReason?.toString(),
-    );
-  }
-
-  AgentError _mapFirebaseAIException(FirebaseAIException error) {
-    if (error is QuotaExceeded) {
-      return AgentError(
-        type: AgentErrorType.quotaOrRateLimited,
-        technicalDetail: error.message,
-        retryable: true,
-      );
-    }
-    if (error is ServiceApiNotEnabled ||
-        error is UnsupportedUserLocation ||
-        error is InvalidApiKey) {
-      return AgentError(
-        type: AgentErrorType.modelUnavailable,
-        technicalDetail: error.message,
-      );
-    }
-
-    final lower = error.message.toLowerCase();
-    if (lower.contains('safety') ||
-        lower.contains('blocked') ||
-        lower.contains('recitation')) {
-      return AgentError(
-        type: AgentErrorType.blockedBySafety,
-        technicalDetail: error.message,
-      );
-    }
-    if (lower.contains('429') ||
-        lower.contains('rate limit') ||
-        lower.contains('resource_exhausted') ||
-        lower.contains('quota')) {
-      return AgentError(
-        type: AgentErrorType.quotaOrRateLimited,
-        technicalDetail: error.message,
-        retryable: true,
-      );
-    }
-    if (lower.contains('503') ||
-        lower.contains('500') ||
-        lower.contains('unavailable') ||
-        lower.contains('overloaded')) {
-      return AgentError(
-        type: AgentErrorType.modelUnavailable,
-        technicalDetail: error.message,
-        retryable: true,
-      );
-    }
-    if (lower.contains('timeout') || lower.contains('deadline_exceeded')) {
-      return AgentError(
-        type: AgentErrorType.timeout,
-        technicalDetail: error.message,
-        retryable: true,
-      );
-    }
-    if (lower.contains('network') ||
-        lower.contains('socket') ||
-        lower.contains('host lookup')) {
-      return AgentError(
-        type: AgentErrorType.offline,
-        technicalDetail: error.message,
-        retryable: true,
-      );
-    }
-    return AgentError(
-      type: AgentErrorType.modelUnavailable,
-      technicalDetail: error.message,
     );
   }
 
