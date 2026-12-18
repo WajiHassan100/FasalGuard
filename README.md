@@ -16,6 +16,7 @@ An Android-first Flutter MVP built for smallholder farmers in Pakistan. FasalGua
 - **State & Navigation:** `flutter_riverpod`, `go_router`
 - **Backend / Auth & AI (M0–M1, M7, L1a–L1b):** `firebase_core`, `firebase_auth` (anonymous startup sign-in), `cloud_firestore` (owner-scoped per-UID user data + live catalog & mandi prices with 100 MB offline cache), `firebase_app_check` (Android Debug / Play Integrity), `firebase_ai` (`gemini-3.5-flash-lite` tool-calling agent via Firebase AI Logic with no hardcoded keys); mocked local phone OTP login (`123456`, no SMS sent)
 - **Networking & Weather (M3):** `http` calling Open-Meteo `/v1/forecast` (`Asia/Karachi`, no API key/secrets) with 6-hour `SharedPreferences` offline fallback cache
+- **Voice Capture & Speech (M9):** `record` (`AudioEncoder.wav`, 16 kHz mono PCM16 with custom pause-tolerant `SilenceDetector`) + `flutter_tts` (system Text-to-Speech with honest Urdu voice pack detection via `RECORD_AUDIO` and `TTS_SERVICE` manifest entries)
 - **Localization & Persistence:** `flutter_localizations`, `intl`, `shared_preferences` (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR)
 - **Bundled Fonts:** Offline `NotoSans` (Latin) and `NotoNaskhArabic` (Urdu) in `assets/fonts/`
 
@@ -55,6 +56,7 @@ lib/
     scheduler/    SprayTask persistence (FirestoreSprayScheduleRepository), DosagePlanner, SpraySchedulerService (auto-reschedule), 20-entry event log, Screen 8
     agent/        AgentModel interface, FirebaseGeminiModel (firebase_ai), 10 tools + safety registry, AgentRunner loop, NumberGuard, SystemInstructionBuilder, AgentSessionNotifier, debug /debug/agent console
     crop_doctor/  Closed-label FirebaseDiagnosisModel, DiagnosisService, FirestoreScanRepository (metadata-only, 30-cap) + local photos, FirestoreScanQuotaStore, PlanVerifier & TreatmentPlanOrchestrator, Screens 6–7 (/crop-doctor & /crop-doctor/result/:scanId)
+    voice/        Pause-tolerant VoiceRecorder (record 16 kHz WAV) & SilenceDetector, GeminiTranscriber, VoiceConfirmationGate (create_price_alert & schedule_spray approval), SystemTtsOutput (flutter_tts + Urdu check), VoiceController & Screen 9 (/voice)
     admin/        Owner-gated AdminRepository / FirestoreAdminService, isAdminProvider, /admin console (mandi entry, backfill, catalog seed, treatment verification)
     home/         Home Dashboard (Screen 5) with weather hero, 5-day strip, scan-derived crop status cards, rain + price + reschedule alerts, quick actions, Admin tile (admins only), and debug /debug/data (with Cloud Sync & Admin status) & /debug/agent
 ```
@@ -113,6 +115,12 @@ lib/
   3. Restart or open the app as admin → tap **Admin tools** on Home → run **Seed Catalogue** (and optionally **Backfill Demo History** to populate missing chart days as `demo_generator` without touching real entries).
   4. **Daily 5-minute routine:** Open **Admin tools**, pick your city and today's Asia/Karachi date, enter real crop prices (PKR/maund), and tap **Save Today's Prices** (jumps >30% require confirmation; records save with `source: "admin_manual"`, `isDemo: false`).
 
+### Voice Assistant Audio, Safety & Urdu TTS (M9)
+
+- **Audio Capture & Pause Tolerance (`VoiceRecorder` + `SilenceDetector`):** Uses `record` (`16 kHz` mono PCM16 WAV) and an adaptive hysteresis noise-floor `SilenceDetector` with configurable post-speech pause timeout (`1.5 s` / `2.0 s` default / `3.0 s` / `Manual only`). Temporary cache audio is always deleted right after transcription, cancel, error, backgrounding, or disposal.
+- **Structured Transcription & Grounded Speech:** Audio goes to Gemini (`gemini-3.5-flash-lite` via Firebase AI Logic) strictly for transcription (`transcript`, `isSpeech`, `language`, `unclear`), then runs through `AgentRunner` in `AgentInputMode.voice` (`VoiceConfirmationGate` pauses `create_price_alert` and `schedule_spray` until explicit on-screen Confirm/Cancel). Replies with `unverifiedFigures` never auto-speak. In Roman Urdu UI (`ur_Latn`), voice replies are generated in Urdu script (`ur`) so display text and TTS pronunciation match.
+- **Android Manifest & Device TTS:** Main [`AndroidManifest.xml`](android/app/src/main/AndroidManifest.xml) includes `android.permission.RECORD_AUDIO` and `<intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>` inside `<queries>`. On devices missing Urdu voice data, Screen 9 displays step-by-step system TTS setup instructions (`MainActivity` `MethodChannel('com.fasalguard.app/system')` `openTtsSettings` / `openAppSettings`) and keeps voice input and reading answers working without falling back to a wrong-language voice.
+
 ## Module Roadmap
 
 - [x] **M0 — Foundation:** Git & gitignore, Android setup (`com.fasalguard.app`), Firebase anonymous auth, Riverpod & GoRouter, Material 3 theme + offline fonts, 3-language l10n (`en` / `ur` / `ur_Latn`), shared UI widgets, foundation check screen.
@@ -127,7 +135,7 @@ lib/
 - [x] **M8 — Crop Doctor:** Closed-set Gemini leaf diagnosis (`DiagnosisModel` + `DiagnosisService`), local photo/scan repository (30-cap) & Asia/Karachi monthly `ScanQuota`, idempotent `add_to_cart`, `PlanVerifier` & `TreatmentPlanOrchestrator` (corrective round + manual fallback actions), Screens 6–7 (`/crop-doctor` & `/crop-doctor/result/:scanId`), Home crop health status integration, and 16 new unit/widget tests.
 - [x] **L1a — Live User Data on Cloud Firestore:** Owner-scoped `users/{uid}` schema & defensive mappers, offline-first non-blocking `Firestore*Repository` suite + server-enforced `FirestoreScanQuotaStore` (`5/month` Asia/Karachi free cap, immutable `plan`), idempotent `LocalToCloudMigrator`, Splash offline sign-in gate, `firestore.rules` + `firestore.indexes.json` + `firebase.json`, and 20 new unit/widget tests.
 - [x] **L1b — Live Catalogue, Mandi Prices & Admin Tools:** Firestore `catalog_*` (`DataOriginBadge`, treatment `verifiedBy`/`verifiedAt`), `mandi_prices` (`FieldPath.documentId` prefix queries, `source` & `includesDemo`, 3-day PKT staleness, `No price recorded` honesty), gap-tolerant `PriceTrend` & `5-in-14d` `SellAdvisor`, owner-only `admins/{uid}` + `/admin` tools console (daily prices w/ >30% confirm, demo backfill, idempotent seed, verify/unverify), hardened `firestore.rules`, and comprehensive unit/widget test suites.
-- **M9 — Voice Assistant:** Urdu voice-first conversational hub (screen 9).
+- [x] **M9 — Voice Assistant:** Pause-tolerant 16 kHz mono WAV recorder + adaptive `SilenceDetector`, `GeminiTranscriber`, `VoiceConfirmationGate` for plan-changing actions, `AgentInputMode.voice` + spoken `NumberGuard`, `SystemTtsOutput` (`flutter_tts`) with Urdu availability check & verified-only speech, privacy sheet, transcript edit-and-resend, Screen 9 (`/voice`), mic FAB & Home wiring, and 23 new unit/controller/widget tests.
 - **M10 — Proactive Alerts & Demo Triggers:** Rain and price-hit simulation controls.
 - **M11 — Profile & Premium:** Farm profile and Free vs. Pro subscription plan UI (screen 14).
 - **M12 — Polish & Release:** End-to-end verification on physical Android device and release readiness.
