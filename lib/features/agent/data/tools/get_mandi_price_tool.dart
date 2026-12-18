@@ -24,7 +24,7 @@ class GetMandiPriceTool extends AgentTool {
 
   @override
   String get description =>
-      'Gets the current demo mandi rate per 40 kg maund, 7-day trend, and nearest markets for a crop and city.';
+      'Gets the current recorded mandi rate per 40 kg maund, trend, staleness/source metadata, and nearest markets for a crop and city.';
 
   @override
   Map<String, AgentParamSchema> get parameters => const <String, AgentParamSchema>{
@@ -115,6 +115,10 @@ class GetMandiPriceTool extends AgentTool {
               'distanceKm': double.parse(m.distanceKm.toStringAsFixed(1)),
               'pricePerMaund': m.pricePerMaund,
               'changePct': double.parse(m.changePct.toStringAsFixed(1)),
+              'source': m.rate.source.id,
+              'isDemo': m.rate.isDemo,
+              'isStale': m.rate.isStale,
+              'asOf': AgentToolArgs.formatKarachiDate(m.rate.asOf),
             },
           )
           .toList(growable: false);
@@ -133,7 +137,11 @@ class GetMandiPriceTool extends AgentTool {
               double.parse(trend.slopePctPerDay.toStringAsFixed(2)),
           'nearestMarkets': marketList,
           'isSimulatedSpike': rate.isSimulatedSpike,
-          'isDemo': true,
+          'source': rate.source.id,
+          'sourceNote': ?rate.sourceNote,
+          'isDemo': rate.isDemo,
+          'includesDemoHistory': history.includesDemo,
+          'isStale': rate.isStale,
           'asOf': AgentToolArgs.formatKarachiDate(rate.asOf),
         },
         stepSummary: AgentStepSummary(
@@ -143,9 +151,12 @@ class GetMandiPriceTool extends AgentTool {
       );
     } on DataUnavailable catch (e) {
       return ToolResult.failure(
-        errorCode: 'unknownCropOrDataUnavailable',
-        errorMessageForModel:
-            'Mandi data unavailable (${e.reason}). Do not invent a price.',
+        errorCode: e.isNoPriceRecorded
+            ? DataUnavailable.noPriceRecordedReason
+            : 'unknownCropOrDataUnavailable',
+        errorMessageForModel: e.isNoPriceRecorded
+            ? 'No mandi price is currently recorded for $cropId in ${city.id}. Tell the farmer honestly that no price is recorded; never invent a price.'
+            : 'Mandi data unavailable (${e.reason}). Do not invent a price.',
         stepSummary: AgentStepSummary(
           toolName: name,
           params: <String, String>{'cropId': cropId, 'cityId': city.id},

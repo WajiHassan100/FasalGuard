@@ -97,6 +97,9 @@ class GetTreatmentTool extends AgentTool {
           'safetyNotes': context.resolveLocalized(treatment.safetyNotes),
           'culturalAdvice': context.resolveLocalized(treatment.culturalAdvice),
           'verified': treatment.verified,
+          'verifiedBy': ?treatment.verifiedBy,
+          if (treatment.verified && treatment.verifiedAt != null)
+            'verifiedAt': AgentToolArgs.formatKarachiDate(treatment.verifiedAt!),
           'isDemo': treatment.isDemo,
           'sourceNote': treatment.sourceNote,
         },

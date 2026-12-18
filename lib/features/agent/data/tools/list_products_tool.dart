@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../../../../core/data/data_origin.dart';
 import '../../../../core/data/data_unavailable.dart';
 import '../../../crops/domain/crop_repository.dart';
 import '../../../diseases/domain/disease_repository.dart';
@@ -14,6 +15,7 @@ class ListProductsTool extends AgentTool {
     required this.productRepository,
     required this.cropRepository,
     required this.diseaseRepository,
+    this.readCatalogOrigin,
   });
 
   static const int maxReturnedProducts = 8;
@@ -21,6 +23,7 @@ class ListProductsTool extends AgentTool {
   final ProductRepository productRepository;
   final CropRepository cropRepository;
   final DiseaseRepository diseaseRepository;
+  final DataOrigin Function()? readCatalogOrigin;
 
   @override
   String get name => 'list_products';
@@ -147,17 +150,23 @@ class ListProductsTool extends AgentTool {
           'pricePkr': p.pricePkr,
           'inStock': p.inStock,
           'sponsored': p.sponsored,
+          'isDemo': p.isDemo,
           if (p.sponsored && p.partnerLabel != null)
             'partnerLabel': context.resolveLocalized(p.partnerLabel!),
         });
       }
+
+      final origin = readCatalogOrigin?.call() ?? const DataOrigin.bundled();
 
       return ToolResult.success(
         data: <String, Object?>{
           'totalMatches': products.length,
           'returnedCount': compactItems.length,
           'products': compactItems,
-          'isDemo': true,
+          'isDemo': products.any((p) => p.isDemo),
+          'catalogOrigin': origin.type.name,
+          if (origin.updatedAt != null)
+            'catalogUpdatedAt': origin.updatedAt!.toUtc().toIso8601String(),
         },
         stepSummary: AgentStepSummary(
           toolName: name,

@@ -28,7 +28,7 @@ class GetSellAdviceTool extends AgentTool {
 
   @override
   String get description =>
-      'Runs the rule-based Sell-Time Advisor (Sell Now / Hold / No conclusion) comparing the demo mandi rate against a target price in PKR per maund.';
+      'Runs the rule-based Sell-Time Advisor (Sell Now / Hold / No conclusion) comparing the latest recorded mandi rate against a target price in PKR per maund.';
 
   @override
   Map<String, AgentParamSchema> get parameters => const <String, AgentParamSchema>{
@@ -155,12 +155,15 @@ class GetSellAdviceTool extends AgentTool {
         asOf: nowTime,
       );
 
+      final effectiveIsStale = rate.isStale || history.isStale;
       final decision = SellAdvisor.evaluate(
         currentPrice: rate.pricePerMaund,
         targetPrice: targetPrice,
         history: history.points,
         nearestRates: nearestRates,
         localCityId: city.id,
+        asOf: nowTime,
+        isStale: effectiveIsStale,
       );
 
       final better = decision.betterPriceNearby;
@@ -191,7 +194,11 @@ class GetSellAdviceTool extends AgentTool {
                   'priceDeltaPkr': better.priceDeltaPkr,
                 },
           'isSimulatedSpike': rate.isSimulatedSpike,
-          'isDemo': true,
+          'source': rate.source.id,
+          'sourceNote': ?rate.sourceNote,
+          'isDemo': rate.isDemo,
+          'includesDemoHistory': history.includesDemo,
+          'isStale': effectiveIsStale,
           'asOf': AgentToolArgs.formatKarachiDate(rate.asOf),
         },
         stepSummary: AgentStepSummary(
@@ -205,9 +212,12 @@ class GetSellAdviceTool extends AgentTool {
       );
     } on DataUnavailable catch (e) {
       return ToolResult.failure(
-        errorCode: 'dataUnavailable',
-        errorMessageForModel:
-            'Could not evaluate sell advice (${e.reason}). Do not invent figures.',
+        errorCode: e.isNoPriceRecorded
+            ? DataUnavailable.noPriceRecordedReason
+            : 'dataUnavailable',
+        errorMessageForModel: e.isNoPriceRecorded
+            ? 'No mandi price is currently recorded for $cropId in ${city.id}. Explain honestly that no price is recorded; never invent figures.'
+            : 'Could not evaluate sell advice (${e.reason}). Do not invent figures.',
         stepSummary: AgentStepSummary(
           toolName: name,
           params: <String, String>{'cropId': cropId, 'cityId': city.id},
