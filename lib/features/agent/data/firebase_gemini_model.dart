@@ -73,9 +73,6 @@ class FirebaseGeminiModel implements AgentModel {
       model: modelName,
       generationConfig: GenerationConfig(
         maxOutputTokens: AgentConfig.maxOutputTokens,
-        thinkingConfig: modelName.startsWith('gemini-3')
-            ? ThinkingConfig.withThinkingLevel(ThinkingLevel.low)
-            : null,
       ),
       safetySettings: _safetySettings,
       tools: tools.isEmpty

@@ -1,8 +1,9 @@
 /// Central configuration for the FasalGuard Gemini tool-calling agent.
 abstract final class AgentConfig {
-  /// Gemini Flash-class model supported by Firebase AI Logic with native image
-  /// input and low-latency function calling.
-  static const String modelName = 'gemini-3.8-flash';
+  /// Fast Gemini Flash-class model supported by Firebase AI Logic with native
+  /// image input and low-latency function calling (matches firebase_ai SDK's
+  /// ExampleModels.flashLite so multi-step tool rounds fit comfortably inside 45s).
+  static const String modelName = 'gemini-3.5-flash-lite';
 
   /// Reference low sampling temperature for non-Gemini-3 models and tests.
   /// Gemini 3.x manages sampling automatically and uses thinkingLevel instead.
