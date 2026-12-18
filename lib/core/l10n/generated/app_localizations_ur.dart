@@ -1410,6 +1410,178 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get cropDoctorOutcomeDiseased => 'بیماری کی علامت';
+
+  @override
+  String get cropDoctorResultTitle => 'تشخیص اور علاج';
+
+  @override
+  String get cropDoctorScanNotFound => 'محفوظ شدہ اسکین نہیں مل سکا۔';
+
+  @override
+  String get cropDoctorBackToCapture => 'کراپ ڈاکٹر پر واپس جائیں';
+
+  @override
+  String get cropDoctorAnalyzingTitle => 'آپ کے پتے کی جانچ جاری ہے...';
+
+  @override
+  String get cropDoctorPlanningTitle =>
+      'علاج اور سپرے کا پلان تیار ہو رہا ہے...';
+
+  @override
+  String get cropDoctorConfidenceLabel => 'اے آئی کا اندازہ (تقریبی)';
+
+  @override
+  String cropDoctorSeverityLabel(String severity) {
+    return 'شدت: $severity';
+  }
+
+  @override
+  String get cropDoctorSeverityLow => 'کم';
+
+  @override
+  String get cropDoctorSeverityMedium => 'درمیانی';
+
+  @override
+  String get cropDoctorSeverityHigh => 'زیادہ';
+
+  @override
+  String get cropDoctorDemoDosageBanner =>
+      'ڈیمو خوراک: اصل استعمال سے پہلے زرعی ماہر سے تصدیق کریں';
+
+  @override
+  String get cropDoctorTreatmentTitle => 'علاج کا پلان';
+
+  @override
+  String get cropDoctorRecommendedMedicine => 'تجویز کردہ دوا';
+
+  @override
+  String cropDoctorActiveIngredient(String name) {
+    return 'فعال جزو: $name';
+  }
+
+  @override
+  String get cropDoctorPerAcreLabel => 'فی ایکڑ';
+
+  @override
+  String cropDoctorFarmTotalLabel(String acres) {
+    return 'کل $acres ایکڑ کے لیے';
+  }
+
+  @override
+  String cropDoctorDosageValue(String amount, String unit) {
+    return '$amount $unit';
+  }
+
+  @override
+  String cropDoctorWaterVolume(String litres) {
+    return 'پانی: $litres لیٹر';
+  }
+
+  @override
+  String cropDoctorSprayInterval(int days, int maxApps) {
+    return 'وقفہ: ہر $days دن بعد (زیادہ سے زیادہ $maxApps سپرے)';
+  }
+
+  @override
+  String cropDoctorPreHarvestDays(int days) {
+    return 'کٹائی سے کم از کم $days دن پہلے سپرے روک دیں';
+  }
+
+  @override
+  String get cropDoctorBestSprayTimeTitle => 'سپرے کے بہترین حالات';
+
+  @override
+  String get cropDoctorSafetyNotesTitle => 'حفاظتی ہدایات';
+
+  @override
+  String get cropDoctorNoChemicalTitle =>
+      'اس بیماری کے لیے کیمیائی سپرے کی دوا تجویز نہیں کی جاتی۔';
+
+  @override
+  String get cropDoctorCulturalAdviceTitle => 'کھیت کی دیکھ بھال اور احتیاط';
+
+  @override
+  String get cropDoctorSymptomsTitle => 'ظاہری علامات';
+
+  @override
+  String get cropDoctorAgentSaysTitle => 'فصل گارڈ کا مشورہ';
+
+  @override
+  String get cropDoctorAiDisclaimer =>
+      'اے آئی کا مشورہ: سپرے کرنے یا دوا خریدنے سے پہلے زرعی ماہر سے تصدیق ضرور کریں۔';
+
+  @override
+  String get cropDoctorPartialPlanNotice =>
+      'کچھ مراحل خودکار طور پر مکمل نہ ہو سکے۔ نیچے سے مکمل کریں یا دوبارہ کوشش کریں۔';
+
+  @override
+  String get cropDoctorWeatherUnavailableNotice =>
+      'علاج کا پلان نیچے موجود ہے، لیکن خودکار شیڈولنگ کے لیے موسم دستیاب نہیں۔';
+
+  @override
+  String get cropDoctorRetryPlan => 'پلان دوبارہ چلائیں';
+
+  @override
+  String get cropDoctorRetryScheduling => 'شیڈول دوبارہ چلائیں';
+
+  @override
+  String get cropDoctorScheduleSprayNow => 'ابھی سپرے شیڈیول کریں';
+
+  @override
+  String get cropDoctorAddToCartNow => 'ابھی کارٹ میں شامل کریں';
+
+  @override
+  String get cropDoctorApproveAndOrder =>
+      'منظور کریں اور آرڈر دیں (کیش آن ڈیلیوری)';
+
+  @override
+  String get cropDoctorAddMedicineFirstHint =>
+      'آرڈر جاری رکھنے کے لیے پہلے تجویز کردہ دوا کارٹ میں شامل کریں۔';
+
+  @override
+  String get cropDoctorViewSchedule => 'شیڈول دیکھیں';
+
+  @override
+  String get cropDoctorNewScan => 'نیا اسکین';
+
+  @override
+  String get cropDoctorTryAgain => 'دوبارہ کوشش کریں';
+
+  @override
+  String get cropDoctorChooseAnotherPhoto => 'دوسری تصویر منتخب کریں';
+
+  @override
+  String get cropDoctorHealthyTitle => 'پتہ صحت مند نظر آتا ہے';
+
+  @override
+  String get cropDoctorHealthyBody =>
+      'اس پتے پر کوئی درج شدہ بیماری یا کیڑا ظاہر نہیں ہوا۔ باقاعدہ معائنہ جاری رکھیں۔';
+
+  @override
+  String get cropDoctorNotSureTitle => 'یقینی نہیں — بیماری کی تصدیق نہ ہو سکی';
+
+  @override
+  String get cropDoctorReasonNotLeaf =>
+      'تصویر میں فصل کا پتہ واضح نظر نہیں آ رہا۔';
+
+  @override
+  String get cropDoctorReasonPoorQuality =>
+      'تصویر دھندلی، تاریک یا غیر واضح ہے، اس لیے جانچ ممکن نہیں۔';
+
+  @override
+  String get cropDoctorReasonLowConfidence =>
+      'علامات واضح نہیں ہیں اور یقین کی سطح کم ہے۔';
+
+  @override
+  String get cropDoctorReasonUnknownLabel =>
+      'علامات ہماری فہرست کی بیماریوں سے واضح طور پر میل نہیں کھاتیں۔';
+
+  @override
+  String get cropDoctorRetakeTipsTitle => 'صاف تصویر لینے کے طریقے';
+
+  @override
+  String get cropDoctorRetakeTipsBody =>
+      'دن کی روشنی میں ایک پتے کے قریب کیمرہ رکھ کر بغیر ہلائے صاف تصویر لیں۔ مسئلہ برقرار رہے تو مقامی زرعی افسر سے مشورہ کریں۔';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -2829,4 +3001,178 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get cropDoctorOutcomeDiseased => 'Bimari ki alamat';
+
+  @override
+  String get cropDoctorResultTitle => 'Tashkhees aur Ilaj';
+
+  @override
+  String get cropDoctorScanNotFound => 'Mehfooz shuda scan nahi mil saka.';
+
+  @override
+  String get cropDoctorBackToCapture => 'Crop Doctor par wapas jayein';
+
+  @override
+  String get cropDoctorAnalyzingTitle => 'Aap ke patte ki jaanch jari hai...';
+
+  @override
+  String get cropDoctorPlanningTitle =>
+      'Ilaj aur spray ka plan tayyar ho raha hai...';
+
+  @override
+  String get cropDoctorConfidenceLabel => 'AI ka andaza (taqreebi)';
+
+  @override
+  String cropDoctorSeverityLabel(String severity) {
+    return 'Shiddat: $severity';
+  }
+
+  @override
+  String get cropDoctorSeverityLow => 'Kam';
+
+  @override
+  String get cropDoctorSeverityMedium => 'Darmiyani';
+
+  @override
+  String get cropDoctorSeverityHigh => 'Zyada';
+
+  @override
+  String get cropDoctorDemoDosageBanner =>
+      'Demo dosage: asal istemal se pehle zarai mahir se tasdeeq karein';
+
+  @override
+  String get cropDoctorTreatmentTitle => 'Ilaj ka Plan';
+
+  @override
+  String get cropDoctorRecommendedMedicine => 'Tajweez karda dawa';
+
+  @override
+  String cropDoctorActiveIngredient(String name) {
+    return 'Asal dawa (formula): $name';
+  }
+
+  @override
+  String get cropDoctorPerAcreLabel => 'Fi acre';
+
+  @override
+  String cropDoctorFarmTotalLabel(String acres) {
+    return 'Kul $acres acre ke liye';
+  }
+
+  @override
+  String cropDoctorDosageValue(String amount, String unit) {
+    return '$amount $unit';
+  }
+
+  @override
+  String cropDoctorWaterVolume(String litres) {
+    return 'Pani: $litres L';
+  }
+
+  @override
+  String cropDoctorSprayInterval(int days, int maxApps) {
+    return 'Waqfa: har $days din baad (zyada se zyada $maxApps spray)';
+  }
+
+  @override
+  String cropDoctorPreHarvestDays(int days) {
+    return 'Katai se kam az kam $days din pehle spray rok dein';
+  }
+
+  @override
+  String get cropDoctorBestSprayTimeTitle => 'Spray ke behtareen halaat';
+
+  @override
+  String get cropDoctorSafetyNotesTitle => 'Hifazati hidayat';
+
+  @override
+  String get cropDoctorNoChemicalTitle =>
+      'Is bimari ke liye keemiyai spray ki dawa kaam nahi karti.';
+
+  @override
+  String get cropDoctorCulturalAdviceTitle => 'Khet ki dekhbhal aur ehtiyat';
+
+  @override
+  String get cropDoctorSymptomsTitle => 'Zahiri alamat';
+
+  @override
+  String get cropDoctorAgentSaysTitle => 'FasalGuard ka mashwara';
+
+  @override
+  String get cropDoctorAiDisclaimer =>
+      'AI mashwara: spray karne ya dawa kharidne se pehle zarai mahir se tasdeeq zaroor karein.';
+
+  @override
+  String get cropDoctorPartialPlanNotice =>
+      'Kuch marahil khudkar mukammal na ho sake. Neeche se mukammal karein ya dobara koshish karein.';
+
+  @override
+  String get cropDoctorWeatherUnavailableNotice =>
+      'Ilaj neeche maujood hai, lekin spray schedule ke liye mausam ka data dastiyab nahi.';
+
+  @override
+  String get cropDoctorRetryPlan => 'Plan dobara chalayein';
+
+  @override
+  String get cropDoctorRetryScheduling => 'Schedule dobara chalayein';
+
+  @override
+  String get cropDoctorScheduleSprayNow => 'Abhi spray schedule karein';
+
+  @override
+  String get cropDoctorAddToCartNow => 'Abhi cart mein shamil karein';
+
+  @override
+  String get cropDoctorApproveAndOrder =>
+      'Manzoor karein aur Order dein (Cash on Delivery)';
+
+  @override
+  String get cropDoctorAddMedicineFirstHint =>
+      'Cash on Delivery order dene ke liye pehle tajweez karda dawa cart mein shamil karein.';
+
+  @override
+  String get cropDoctorViewSchedule => 'Schedule dekhein';
+
+  @override
+  String get cropDoctorNewScan => 'Naya scan';
+
+  @override
+  String get cropDoctorTryAgain => 'Dobara koshish karein';
+
+  @override
+  String get cropDoctorChooseAnotherPhoto => 'Doosri tasveer chunein';
+
+  @override
+  String get cropDoctorHealthyTitle =>
+      'Aap ki fasal ka patta sehatmand lagta hai';
+
+  @override
+  String get cropDoctorHealthyBody =>
+      'Is patte par koi darj shuda bimari ya keera nazar nahi aaya. Baqaidagi se nigrani jari rakhein.';
+
+  @override
+  String get cropDoctorNotSureTitle =>
+      'Yaqeeni nahi — bimari ki tasdeeq na ho saki';
+
+  @override
+  String get cropDoctorReasonNotLeaf =>
+      'Tasveer mein fasal ka patta saaf nazar nahi aa raha.';
+
+  @override
+  String get cropDoctorReasonPoorQuality =>
+      'Tasveer dhundli ya andhere mein hai, is liye jaanch mushkil hai.';
+
+  @override
+  String get cropDoctorReasonLowConfidence =>
+      'Alamat saaf nahi hain aur bharosa muqarrar had se kam hai.';
+
+  @override
+  String get cropDoctorReasonUnknownLabel =>
+      'Alamat hamari fehrist ki bimariyon se mehfooz tareeqe se match nahi kartin.';
+
+  @override
+  String get cropDoctorRetakeTipsTitle => 'Saaf tasveer lene ka tareeqa';
+
+  @override
+  String get cropDoctorRetakeTipsBody =>
+      'Din ki roshni mein ek patte ke qareeb camera rakh kar bina hilaye saaf tasveer lein. Masla barqarar rahe to ilaqai zarai mahir se rabta karein.';
 }

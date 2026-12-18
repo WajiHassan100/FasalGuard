@@ -46,5 +46,6 @@ bool _isCompletedUserAllowedRoute(String location) {
     return true;
   }
   return location.startsWith('${AppRoutes.store}/product/') ||
-      location.startsWith('${AppRoutes.orders}/');
+      location.startsWith('${AppRoutes.orders}/') ||
+      location.startsWith('${AppRoutes.cropDoctor}/result/');
 }

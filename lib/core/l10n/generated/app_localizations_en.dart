@@ -1409,4 +1409,176 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cropDoctorOutcomeDiseased => 'Disease detected';
+
+  @override
+  String get cropDoctorResultTitle => 'Diagnosis & Treatment';
+
+  @override
+  String get cropDoctorScanNotFound => 'Saved scan could not be found.';
+
+  @override
+  String get cropDoctorBackToCapture => 'Back to Crop Doctor';
+
+  @override
+  String get cropDoctorAnalyzingTitle => 'Analyzing your leaf...';
+
+  @override
+  String get cropDoctorPlanningTitle =>
+      'Creating your treatment & spray plan...';
+
+  @override
+  String get cropDoctorConfidenceLabel => 'AI confidence (approximate)';
+
+  @override
+  String cropDoctorSeverityLabel(String severity) {
+    return 'Severity: $severity';
+  }
+
+  @override
+  String get cropDoctorSeverityLow => 'Low';
+
+  @override
+  String get cropDoctorSeverityMedium => 'Medium';
+
+  @override
+  String get cropDoctorSeverityHigh => 'High';
+
+  @override
+  String get cropDoctorDemoDosageBanner =>
+      'Demo dosage: confirm with an agri expert';
+
+  @override
+  String get cropDoctorTreatmentTitle => 'Treatment Plan';
+
+  @override
+  String get cropDoctorRecommendedMedicine => 'Recommended medicine';
+
+  @override
+  String cropDoctorActiveIngredient(String name) {
+    return 'Active ingredient: $name';
+  }
+
+  @override
+  String get cropDoctorPerAcreLabel => 'Per acre';
+
+  @override
+  String cropDoctorFarmTotalLabel(String acres) {
+    return 'Total for $acres acres';
+  }
+
+  @override
+  String cropDoctorDosageValue(String amount, String unit) {
+    return '$amount $unit';
+  }
+
+  @override
+  String cropDoctorWaterVolume(String litres) {
+    return 'Water: $litres L';
+  }
+
+  @override
+  String cropDoctorSprayInterval(int days, int maxApps) {
+    return 'Interval: every $days days (max $maxApps sprays)';
+  }
+
+  @override
+  String cropDoctorPreHarvestDays(int days) {
+    return 'Stop at least $days days before harvest';
+  }
+
+  @override
+  String get cropDoctorBestSprayTimeTitle => 'Best spray conditions';
+
+  @override
+  String get cropDoctorSafetyNotesTitle => 'Safety notes';
+
+  @override
+  String get cropDoctorNoChemicalTitle =>
+      'No chemical spray medicine applies to this condition.';
+
+  @override
+  String get cropDoctorCulturalAdviceTitle => 'Recommended field management';
+
+  @override
+  String get cropDoctorSymptomsTitle => 'Observed symptoms';
+
+  @override
+  String get cropDoctorAgentSaysTitle => 'FasalGuard says';
+
+  @override
+  String get cropDoctorAiDisclaimer =>
+      'AI suggestion: confirm with an agri expert before spraying or purchasing inputs.';
+
+  @override
+  String get cropDoctorPartialPlanNotice =>
+      'Some steps could not be completed automatically. Complete them below or retry.';
+
+  @override
+  String get cropDoctorWeatherUnavailableNotice =>
+      'Treatment shown below, but weather data is unavailable right now for auto-scheduling.';
+
+  @override
+  String get cropDoctorRetryPlan => 'Retry planning';
+
+  @override
+  String get cropDoctorRetryScheduling => 'Retry scheduling';
+
+  @override
+  String get cropDoctorScheduleSprayNow => 'Schedule spray now';
+
+  @override
+  String get cropDoctorAddToCartNow => 'Add to cart now';
+
+  @override
+  String get cropDoctorApproveAndOrder =>
+      'Approve and Order (Cash on Delivery)';
+
+  @override
+  String get cropDoctorAddMedicineFirstHint =>
+      'Add the recommended medicine to your cart first to continue to Cash on Delivery checkout.';
+
+  @override
+  String get cropDoctorViewSchedule => 'View schedule';
+
+  @override
+  String get cropDoctorNewScan => 'New scan';
+
+  @override
+  String get cropDoctorTryAgain => 'Try again';
+
+  @override
+  String get cropDoctorChooseAnotherPhoto => 'Choose another photo';
+
+  @override
+  String get cropDoctorHealthyTitle => 'Your crop leaf looks healthy';
+
+  @override
+  String get cropDoctorHealthyBody =>
+      'No listed disease or pest was detected on this leaf. Keep monitoring regularly and maintain field hygiene.';
+
+  @override
+  String get cropDoctorNotSureTitle => 'Not sure — could not confirm a disease';
+
+  @override
+  String get cropDoctorReasonNotLeaf =>
+      'The photo does not clearly show a plant leaf or crop foliage.';
+
+  @override
+  String get cropDoctorReasonPoorQuality =>
+      'The image is blurry, dark, or overexposed to inspect clearly.';
+
+  @override
+  String get cropDoctorReasonLowConfidence =>
+      'Matching symptoms are unclear below safe confidence threshold.';
+
+  @override
+  String get cropDoctorReasonUnknownLabel =>
+      'Symptoms do not match any curated condition safely.';
+
+  @override
+  String get cropDoctorRetakeTipsTitle => 'How to get a clear scan';
+
+  @override
+  String get cropDoctorRetakeTipsBody =>
+      'Hold your camera steady 15–20 cm from one leaf in bright daylight, fill the frame cleanly, and avoid shadows. If symptoms spread, consult your local agriculture extension officer.';
 }

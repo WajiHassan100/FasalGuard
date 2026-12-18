@@ -841,5 +841,108 @@
   "cropDoctorDeleteConfirmBody": "This removes the saved scan and leaf photo from your phone.",
   "cropDoctorOutcomeHealthy": "Looks healthy",
   "cropDoctorOutcomeNotSure": "Not sure",
-  "cropDoctorOutcomeDiseased": "Disease detected"
+  "cropDoctorOutcomeDiseased": "Disease detected",
+  "cropDoctorResultTitle": "Diagnosis & Treatment",
+  "cropDoctorScanNotFound": "Saved scan could not be found.",
+  "cropDoctorBackToCapture": "Back to Crop Doctor",
+  "cropDoctorAnalyzingTitle": "Analyzing your leaf...",
+  "cropDoctorPlanningTitle": "Creating your treatment & spray plan...",
+  "cropDoctorConfidenceLabel": "AI confidence (approximate)",
+  "cropDoctorSeverityLabel": "Severity: {severity}",
+  "@cropDoctorSeverityLabel": {
+    "placeholders": {
+      "severity": {
+        "type": "String"
+      }
+    }
+  },
+  "cropDoctorSeverityLow": "Low",
+  "cropDoctorSeverityMedium": "Medium",
+  "cropDoctorSeverityHigh": "High",
+  "cropDoctorDemoDosageBanner": "Demo dosage: confirm with an agri expert",
+  "cropDoctorTreatmentTitle": "Treatment Plan",
+  "cropDoctorRecommendedMedicine": "Recommended medicine",
+  "cropDoctorActiveIngredient": "Active ingredient: {name}",
+  "@cropDoctorActiveIngredient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cropDoctorPerAcreLabel": "Per acre",
+  "cropDoctorFarmTotalLabel": "Total for {acres} acres",
+  "@cropDoctorFarmTotalLabel": {
+    "placeholders": {
+      "acres": {
+        "type": "String"
+      }
+    }
+  },
+  "cropDoctorDosageValue": "{amount} {unit}",
+  "@cropDoctorDosageValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "cropDoctorWaterVolume": "Water: {litres} L",
+  "@cropDoctorWaterVolume": {
+    "placeholders": {
+      "litres": {
+        "type": "String"
+      }
+    }
+  },
+  "cropDoctorSprayInterval": "Interval: every {days} days (max {maxApps} sprays)",
+  "@cropDoctorSprayInterval": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "maxApps": {
+        "type": "int"
+      }
+    }
+  },
+  "cropDoctorPreHarvestDays": "Stop at least {days} days before harvest",
+  "@cropDoctorPreHarvestDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "cropDoctorBestSprayTimeTitle": "Best spray conditions",
+  "cropDoctorSafetyNotesTitle": "Safety notes",
+  "cropDoctorNoChemicalTitle": "No chemical spray medicine applies to this condition.",
+  "cropDoctorCulturalAdviceTitle": "Recommended field management",
+  "cropDoctorSymptomsTitle": "Observed symptoms",
+  "cropDoctorAgentSaysTitle": "FasalGuard says",
+  "cropDoctorAiDisclaimer": "AI suggestion: confirm with an agri expert before spraying or purchasing inputs.",
+  "cropDoctorPartialPlanNotice": "Some steps could not be completed automatically. Complete them below or retry.",
+  "cropDoctorWeatherUnavailableNotice": "Treatment shown below, but weather data is unavailable right now for auto-scheduling.",
+  "cropDoctorRetryPlan": "Retry planning",
+  "cropDoctorRetryScheduling": "Retry scheduling",
+  "cropDoctorScheduleSprayNow": "Schedule spray now",
+  "cropDoctorAddToCartNow": "Add to cart now",
+  "cropDoctorApproveAndOrder": "Approve and Order (Cash on Delivery)",
+  "cropDoctorAddMedicineFirstHint": "Add the recommended medicine to your cart first to continue to Cash on Delivery checkout.",
+  "cropDoctorViewSchedule": "View schedule",
+  "cropDoctorNewScan": "New scan",
+  "cropDoctorTryAgain": "Try again",
+  "cropDoctorChooseAnotherPhoto": "Choose another photo",
+  "cropDoctorHealthyTitle": "Your crop leaf looks healthy",
+  "cropDoctorHealthyBody": "No listed disease or pest was detected on this leaf. Keep monitoring regularly and maintain field hygiene.",
+  "cropDoctorNotSureTitle": "Not sure — could not confirm a disease",
+  "cropDoctorReasonNotLeaf": "The photo does not clearly show a plant leaf or crop foliage.",
+  "cropDoctorReasonPoorQuality": "The image is blurry, dark, or overexposed to inspect clearly.",
+  "cropDoctorReasonLowConfidence": "Matching symptoms are unclear below safe confidence threshold.",
+  "cropDoctorReasonUnknownLabel": "Symptoms do not match any curated condition safely.",
+  "cropDoctorRetakeTipsTitle": "How to get a clear scan",
+  "cropDoctorRetakeTipsBody": "Hold your camera steady 15–20 cm from one leaf in bright daylight, fill the frame cleanly, and avoid shadows. If symptoms spread, consult your local agriculture extension officer."
 }

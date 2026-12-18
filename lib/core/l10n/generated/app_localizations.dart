@@ -2582,6 +2582,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Disease detected'**
   String get cropDoctorOutcomeDiseased;
+
+  /// No description provided for @cropDoctorResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis & Treatment'**
+  String get cropDoctorResultTitle;
+
+  /// No description provided for @cropDoctorScanNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved scan could not be found.'**
+  String get cropDoctorScanNotFound;
+
+  /// No description provided for @cropDoctorBackToCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Crop Doctor'**
+  String get cropDoctorBackToCapture;
+
+  /// No description provided for @cropDoctorAnalyzingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing your leaf...'**
+  String get cropDoctorAnalyzingTitle;
+
+  /// No description provided for @cropDoctorPlanningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating your treatment & spray plan...'**
+  String get cropDoctorPlanningTitle;
+
+  /// No description provided for @cropDoctorConfidenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI confidence (approximate)'**
+  String get cropDoctorConfidenceLabel;
+
+  /// No description provided for @cropDoctorSeverityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity: {severity}'**
+  String cropDoctorSeverityLabel(String severity);
+
+  /// No description provided for @cropDoctorSeverityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get cropDoctorSeverityLow;
+
+  /// No description provided for @cropDoctorSeverityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get cropDoctorSeverityMedium;
+
+  /// No description provided for @cropDoctorSeverityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get cropDoctorSeverityHigh;
+
+  /// No description provided for @cropDoctorDemoDosageBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo dosage: confirm with an agri expert'**
+  String get cropDoctorDemoDosageBanner;
+
+  /// No description provided for @cropDoctorTreatmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment Plan'**
+  String get cropDoctorTreatmentTitle;
+
+  /// No description provided for @cropDoctorRecommendedMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended medicine'**
+  String get cropDoctorRecommendedMedicine;
+
+  /// No description provided for @cropDoctorActiveIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Active ingredient: {name}'**
+  String cropDoctorActiveIngredient(String name);
+
+  /// No description provided for @cropDoctorPerAcreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Per acre'**
+  String get cropDoctorPerAcreLabel;
+
+  /// No description provided for @cropDoctorFarmTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total for {acres} acres'**
+  String cropDoctorFarmTotalLabel(String acres);
+
+  /// No description provided for @cropDoctorDosageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} {unit}'**
+  String cropDoctorDosageValue(String amount, String unit);
+
+  /// No description provided for @cropDoctorWaterVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Water: {litres} L'**
+  String cropDoctorWaterVolume(String litres);
+
+  /// No description provided for @cropDoctorSprayInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval: every {days} days (max {maxApps} sprays)'**
+  String cropDoctorSprayInterval(int days, int maxApps);
+
+  /// No description provided for @cropDoctorPreHarvestDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop at least {days} days before harvest'**
+  String cropDoctorPreHarvestDays(int days);
+
+  /// No description provided for @cropDoctorBestSprayTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best spray conditions'**
+  String get cropDoctorBestSprayTimeTitle;
+
+  /// No description provided for @cropDoctorSafetyNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety notes'**
+  String get cropDoctorSafetyNotesTitle;
+
+  /// No description provided for @cropDoctorNoChemicalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No chemical spray medicine applies to this condition.'**
+  String get cropDoctorNoChemicalTitle;
+
+  /// No description provided for @cropDoctorCulturalAdviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended field management'**
+  String get cropDoctorCulturalAdviceTitle;
+
+  /// No description provided for @cropDoctorSymptomsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed symptoms'**
+  String get cropDoctorSymptomsTitle;
+
+  /// No description provided for @cropDoctorAgentSaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'FasalGuard says'**
+  String get cropDoctorAgentSaysTitle;
+
+  /// No description provided for @cropDoctorAiDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'AI suggestion: confirm with an agri expert before spraying or purchasing inputs.'**
+  String get cropDoctorAiDisclaimer;
+
+  /// No description provided for @cropDoctorPartialPlanNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Some steps could not be completed automatically. Complete them below or retry.'**
+  String get cropDoctorPartialPlanNotice;
+
+  /// No description provided for @cropDoctorWeatherUnavailableNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment shown below, but weather data is unavailable right now for auto-scheduling.'**
+  String get cropDoctorWeatherUnavailableNotice;
+
+  /// No description provided for @cropDoctorRetryPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry planning'**
+  String get cropDoctorRetryPlan;
+
+  /// No description provided for @cropDoctorRetryScheduling.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry scheduling'**
+  String get cropDoctorRetryScheduling;
+
+  /// No description provided for @cropDoctorScheduleSprayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule spray now'**
+  String get cropDoctorScheduleSprayNow;
+
+  /// No description provided for @cropDoctorAddToCartNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart now'**
+  String get cropDoctorAddToCartNow;
+
+  /// No description provided for @cropDoctorApproveAndOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve and Order (Cash on Delivery)'**
+  String get cropDoctorApproveAndOrder;
+
+  /// No description provided for @cropDoctorAddMedicineFirstHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the recommended medicine to your cart first to continue to Cash on Delivery checkout.'**
+  String get cropDoctorAddMedicineFirstHint;
+
+  /// No description provided for @cropDoctorViewSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'View schedule'**
+  String get cropDoctorViewSchedule;
+
+  /// No description provided for @cropDoctorNewScan.
+  ///
+  /// In en, this message translates to:
+  /// **'New scan'**
+  String get cropDoctorNewScan;
+
+  /// No description provided for @cropDoctorTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get cropDoctorTryAgain;
+
+  /// No description provided for @cropDoctorChooseAnotherPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another photo'**
+  String get cropDoctorChooseAnotherPhoto;
+
+  /// No description provided for @cropDoctorHealthyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crop leaf looks healthy'**
+  String get cropDoctorHealthyTitle;
+
+  /// No description provided for @cropDoctorHealthyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No listed disease or pest was detected on this leaf. Keep monitoring regularly and maintain field hygiene.'**
+  String get cropDoctorHealthyBody;
+
+  /// No description provided for @cropDoctorNotSureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure — could not confirm a disease'**
+  String get cropDoctorNotSureTitle;
+
+  /// No description provided for @cropDoctorReasonNotLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo does not clearly show a plant leaf or crop foliage.'**
+  String get cropDoctorReasonNotLeaf;
+
+  /// No description provided for @cropDoctorReasonPoorQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'The image is blurry, dark, or overexposed to inspect clearly.'**
+  String get cropDoctorReasonPoorQuality;
+
+  /// No description provided for @cropDoctorReasonLowConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching symptoms are unclear below safe confidence threshold.'**
+  String get cropDoctorReasonLowConfidence;
+
+  /// No description provided for @cropDoctorReasonUnknownLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms do not match any curated condition safely.'**
+  String get cropDoctorReasonUnknownLabel;
+
+  /// No description provided for @cropDoctorRetakeTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to get a clear scan'**
+  String get cropDoctorRetakeTipsTitle;
+
+  /// No description provided for @cropDoctorRetakeTipsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold your camera steady 15–20 cm from one leaf in bright daylight, fill the frame cleanly, and avoid shadows. If symptoms spread, consult your local agriculture extension officer.'**
+  String get cropDoctorRetakeTipsBody;
 }
 
 class _AppLocalizationsDelegate
