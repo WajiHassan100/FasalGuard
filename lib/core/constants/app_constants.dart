@@ -6,6 +6,7 @@ abstract final class AppRoutes {
   static const String farmSetup = '/farm-setup';
   static const String home = '/';
   static const String cropDoctor = '/crop-doctor';
+  static const String cropDoctorResult = '/crop-doctor/result/:scanId';
   static const String mandi = '/mandi';
   static const String mandiAdvisor = '/mandi/advisor';
   static const String scheduler = '/scheduler';
@@ -21,6 +22,7 @@ abstract final class AppRoutes {
 
   static String storeProductPath(String id) => '/store/product/$id';
   static String orderDetailPath(String id) => '/orders/$id';
+  static String cropDoctorResultPath(String scanId) => '/crop-doctor/result/$scanId';
   static String mandiAdvisorPath({String? cropId, String? cityId}) {
     final params = <String, String>{};
     if (cropId != null && cropId.isNotEmpty) params['cropId'] = cropId;

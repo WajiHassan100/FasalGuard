@@ -9,14 +9,18 @@ import '../../../core/l10n/locale_provider.dart';
 import '../../agent/presentation/agent_providers.dart';
 import '../../cart/domain/cart_item.dart';
 import '../../cart/presentation/cart_providers.dart';
+import '../../diseases/domain/disease.dart';
+import '../../diseases/domain/treatment.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
 import '../../scheduler/domain/spray_scheduler_service.dart';
 import '../../scheduler/presentation/scheduler_providers.dart';
+import '../../store/domain/product.dart';
 import '../data/firebase_diagnosis_model.dart';
 import '../data/local_scan_repository.dart';
 import '../domain/crop_status.dart';
 import '../domain/diagnosis_model.dart';
 import '../domain/diagnosis_service.dart';
+import '../domain/image_picker_service.dart';
 import '../domain/plan_verifier.dart';
 import '../domain/scan_quota.dart';
 import '../domain/scan_record.dart';
@@ -140,6 +144,37 @@ class AiPhotoConsentNotifier extends Notifier<bool> {
 final aiPhotoConsentProvider = NotifierProvider<AiPhotoConsentNotifier, bool>(
   AiPhotoConsentNotifier.new,
 );
+
+/// Injectable media acquisition service (overridable in widget tests).
+final imagePickerServiceProvider = Provider<ImagePickerService>(
+  (ref) => DeviceImagePickerService(),
+);
+
+/// Fast synchronous lookup maps backed by validated [seedBundleProvider].
+final cropDoctorDiseaseMapProvider = Provider<Map<String, Disease>>((ref) {
+  final bundle = ref.watch(seedBundleProvider).asData?.value;
+  if (bundle == null) return const <String, Disease>{};
+  return Map<String, Disease>.unmodifiable(<String, Disease>{
+    for (final disease in bundle.diseases) disease.id: disease,
+  });
+});
+
+final cropDoctorTreatmentByDiseaseMapProvider =
+    Provider<Map<String, Treatment>>((ref) {
+  final bundle = ref.watch(seedBundleProvider).asData?.value;
+  if (bundle == null) return const <String, Treatment>{};
+  return Map<String, Treatment>.unmodifiable(<String, Treatment>{
+    for (final treatment in bundle.treatments) treatment.diseaseId: treatment,
+  });
+});
+
+final cropDoctorProductMapProvider = Provider<Map<String, Product>>((ref) {
+  final bundle = ref.watch(seedBundleProvider).asData?.value;
+  if (bundle == null) return const <String, Product>{};
+  return Map<String, Product>.unmodifiable(<String, Product>{
+    for (final product in bundle.products) product.id: product,
+  });
+});
 
 /// Per-crop health status map derived from the farmer's latest scan per crop.
 final cropStatusMapProvider = Provider<Map<String, CropStatus>>((ref) {

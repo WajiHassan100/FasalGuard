@@ -1319,4 +1319,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agentStepDiagnoseLeafFailed => 'Leaf photo analysis failed';
+
+  @override
+  String cropDoctorFreeScansLeft(int remaining, int total) {
+    return '$remaining of $total free scans left this month';
+  }
+
+  @override
+  String get cropDoctorGoPro => 'Go Pro';
+
+  @override
+  String get cropDoctorProUnlimited => 'Pro Plan: Unlimited leaf scans';
+
+  @override
+  String get cropDoctorQuotaExhaustedTitle => 'Free monthly scan limit reached';
+
+  @override
+  String cropDoctorQuotaExhaustedBody(int total) {
+    return 'You have used all $total free scans this month. Upgrade to Pro for unlimited scans.';
+  }
+
+  @override
+  String get cropDoctorSelectCropLabel => 'Which crop is this leaf from?';
+
+  @override
+  String get cropDoctorViewfinderHint =>
+      'Place one affected leaf inside the frame';
+
+  @override
+  String get cropDoctorPhotoTips =>
+      'Use bright daylight, hold steady, and avoid dark shadows or blurry focus.';
+
+  @override
+  String get cropDoctorCameraFlashNote =>
+      'Flash & focus are controlled in camera';
+
+  @override
+  String get cropDoctorTakePhoto => 'Take photo';
+
+  @override
+  String get cropDoctorChooseGallery => 'Choose from gallery';
+
+  @override
+  String get cropDoctorPermissionDeniedTitle => 'Camera permission needed';
+
+  @override
+  String get cropDoctorPermissionDeniedBody =>
+      'Camera access is blocked. You can still pick a leaf photo from your gallery.';
+
+  @override
+  String get cropDoctorPickError =>
+      'Could not open the selected image. Please try again.';
+
+  @override
+  String get cropDoctorConsentTitle => 'Leaf Photo Privacy';
+
+  @override
+  String get cropDoctorConsentBody =>
+      'Your leaf photo is sent to Google\'s AI for analysis. It is not shared with anyone else by FasalGuard.';
+
+  @override
+  String get cropDoctorConsentAccept => 'Accept & Continue';
+
+  @override
+  String get cropDoctorConsentCancel => 'Cancel';
+
+  @override
+  String get cropDoctorRecentScansTitle => 'Recent scans';
+
+  @override
+  String get cropDoctorRecentEmpty =>
+      'No leaf scans yet. Take a clear photo above to check crop health.';
+
+  @override
+  String get cropDoctorDeleteScan => 'Delete scan';
+
+  @override
+  String get cropDoctorDeleteConfirmTitle => 'Delete this scan?';
+
+  @override
+  String get cropDoctorDeleteConfirmBody =>
+      'This removes the saved scan and leaf photo from your phone.';
+
+  @override
+  String get cropDoctorOutcomeHealthy => 'Looks healthy';
+
+  @override
+  String get cropDoctorOutcomeNotSure => 'Not sure';
+
+  @override
+  String get cropDoctorOutcomeDiseased => 'Disease detected';
 }

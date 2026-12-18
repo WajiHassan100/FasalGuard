@@ -2426,6 +2426,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leaf photo analysis failed'**
   String get agentStepDiagnoseLeafFailed;
+
+  /// No description provided for @cropDoctorFreeScansLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} of {total} free scans left this month'**
+  String cropDoctorFreeScansLeft(int remaining, int total);
+
+  /// No description provided for @cropDoctorGoPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Pro'**
+  String get cropDoctorGoPro;
+
+  /// No description provided for @cropDoctorProUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro Plan: Unlimited leaf scans'**
+  String get cropDoctorProUnlimited;
+
+  /// No description provided for @cropDoctorQuotaExhaustedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free monthly scan limit reached'**
+  String get cropDoctorQuotaExhaustedTitle;
+
+  /// No description provided for @cropDoctorQuotaExhaustedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used all {total} free scans this month. Upgrade to Pro for unlimited scans.'**
+  String cropDoctorQuotaExhaustedBody(int total);
+
+  /// No description provided for @cropDoctorSelectCropLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Which crop is this leaf from?'**
+  String get cropDoctorSelectCropLabel;
+
+  /// No description provided for @cropDoctorViewfinderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Place one affected leaf inside the frame'**
+  String get cropDoctorViewfinderHint;
+
+  /// No description provided for @cropDoctorPhotoTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Use bright daylight, hold steady, and avoid dark shadows or blurry focus.'**
+  String get cropDoctorPhotoTips;
+
+  /// No description provided for @cropDoctorCameraFlashNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash & focus are controlled in camera'**
+  String get cropDoctorCameraFlashNote;
+
+  /// No description provided for @cropDoctorTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get cropDoctorTakePhoto;
+
+  /// No description provided for @cropDoctorChooseGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get cropDoctorChooseGallery;
+
+  /// No description provided for @cropDoctorPermissionDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission needed'**
+  String get cropDoctorPermissionDeniedTitle;
+
+  /// No description provided for @cropDoctorPermissionDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is blocked. You can still pick a leaf photo from your gallery.'**
+  String get cropDoctorPermissionDeniedBody;
+
+  /// No description provided for @cropDoctorPickError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the selected image. Please try again.'**
+  String get cropDoctorPickError;
+
+  /// No description provided for @cropDoctorConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf Photo Privacy'**
+  String get cropDoctorConsentTitle;
+
+  /// No description provided for @cropDoctorConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leaf photo is sent to Google\'s AI for analysis. It is not shared with anyone else by FasalGuard.'**
+  String get cropDoctorConsentBody;
+
+  /// No description provided for @cropDoctorConsentAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept & Continue'**
+  String get cropDoctorConsentAccept;
+
+  /// No description provided for @cropDoctorConsentCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cropDoctorConsentCancel;
+
+  /// No description provided for @cropDoctorRecentScansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent scans'**
+  String get cropDoctorRecentScansTitle;
+
+  /// No description provided for @cropDoctorRecentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No leaf scans yet. Take a clear photo above to check crop health.'**
+  String get cropDoctorRecentEmpty;
+
+  /// No description provided for @cropDoctorDeleteScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete scan'**
+  String get cropDoctorDeleteScan;
+
+  /// No description provided for @cropDoctorDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this scan?'**
+  String get cropDoctorDeleteConfirmTitle;
+
+  /// No description provided for @cropDoctorDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the saved scan and leaf photo from your phone.'**
+  String get cropDoctorDeleteConfirmBody;
+
+  /// No description provided for @cropDoctorOutcomeHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks healthy'**
+  String get cropDoctorOutcomeHealthy;
+
+  /// No description provided for @cropDoctorOutcomeNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get cropDoctorOutcomeNotSure;
+
+  /// No description provided for @cropDoctorOutcomeDiseased.
+  ///
+  /// In en, this message translates to:
+  /// **'Disease detected'**
+  String get cropDoctorOutcomeDiseased;
 }
 
 class _AppLocalizationsDelegate

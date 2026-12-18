@@ -798,5 +798,48 @@
   "agentDoneByYouBadge": "Done by you",
   "agentStepDiagnoseLeafRunning": "Analyzing leaf photo...",
   "agentStepDiagnoseLeafDone": "Analyzed leaf photo",
-  "agentStepDiagnoseLeafFailed": "Leaf photo analysis failed"
+  "agentStepDiagnoseLeafFailed": "Leaf photo analysis failed",
+  "cropDoctorFreeScansLeft": "{remaining} of {total} free scans left this month",
+  "@cropDoctorFreeScansLeft": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cropDoctorGoPro": "Go Pro",
+  "cropDoctorProUnlimited": "Pro Plan: Unlimited leaf scans",
+  "cropDoctorQuotaExhaustedTitle": "Free monthly scan limit reached",
+  "cropDoctorQuotaExhaustedBody": "You have used all {total} free scans this month. Upgrade to Pro for unlimited scans.",
+  "@cropDoctorQuotaExhaustedBody": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cropDoctorSelectCropLabel": "Which crop is this leaf from?",
+  "cropDoctorViewfinderHint": "Place one affected leaf inside the frame",
+  "cropDoctorPhotoTips": "Use bright daylight, hold steady, and avoid dark shadows or blurry focus.",
+  "cropDoctorCameraFlashNote": "Flash & focus are controlled in camera",
+  "cropDoctorTakePhoto": "Take photo",
+  "cropDoctorChooseGallery": "Choose from gallery",
+  "cropDoctorPermissionDeniedTitle": "Camera permission needed",
+  "cropDoctorPermissionDeniedBody": "Camera access is blocked. You can still pick a leaf photo from your gallery.",
+  "cropDoctorPickError": "Could not open the selected image. Please try again.",
+  "cropDoctorConsentTitle": "Leaf Photo Privacy",
+  "cropDoctorConsentBody": "Your leaf photo is sent to Google's AI for analysis. It is not shared with anyone else by FasalGuard.",
+  "cropDoctorConsentAccept": "Accept & Continue",
+  "cropDoctorConsentCancel": "Cancel",
+  "cropDoctorRecentScansTitle": "Recent scans",
+  "cropDoctorRecentEmpty": "No leaf scans yet. Take a clear photo above to check crop health.",
+  "cropDoctorDeleteScan": "Delete scan",
+  "cropDoctorDeleteConfirmTitle": "Delete this scan?",
+  "cropDoctorDeleteConfirmBody": "This removes the saved scan and leaf photo from your phone.",
+  "cropDoctorOutcomeHealthy": "Looks healthy",
+  "cropDoctorOutcomeNotSure": "Not sure",
+  "cropDoctorOutcomeDiseased": "Disease detected"
 }

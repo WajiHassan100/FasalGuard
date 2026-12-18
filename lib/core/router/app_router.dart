@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/agent/presentation/debug_agent_console_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/cart/presentation/cart_screen.dart';
+import '../../features/crop_doctor/presentation/crop_doctor_screen.dart';
 import '../../features/home/presentation/debug_data_screen.dart';
 import '../../features/home/presentation/home_dashboard_screen.dart';
 import '../../features/mandi/presentation/mandi_rates_screen.dart';
@@ -90,11 +91,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.cropDoctor,
-                builder: (context, state) => ComingSoonTabScreen(
-                  title: context.l10n.cropDoctorFullTitle,
-                  moduleNumber: 8,
-                  icon: Icons.biotech_rounded,
-                ),
+                builder: (context, state) => const CropDoctorScreen(),
               ),
             ],
           ),

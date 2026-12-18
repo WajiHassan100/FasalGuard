@@ -1321,6 +1321,95 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get agentStepDiagnoseLeafFailed => 'پتے کی تصویر کا معائنہ ناکام';
+
+  @override
+  String cropDoctorFreeScansLeft(int remaining, int total) {
+    return 'اس ماہ $total میں سے $remaining مفت اسکین باقی';
+  }
+
+  @override
+  String get cropDoctorGoPro => 'پرو بنیں';
+
+  @override
+  String get cropDoctorProUnlimited => 'پرو پلان: لامحدود پتے اسکین';
+
+  @override
+  String get cropDoctorQuotaExhaustedTitle =>
+      'ماہانہ مفت اسکین کی حد پوری ہو گئی';
+
+  @override
+  String cropDoctorQuotaExhaustedBody(int total) {
+    return 'آپ اس ماہ کے تمام $total مفت اسکین استعمال کر چکے ہیں۔ لامحدود اسکین کے لیے پرو پلان لیں۔';
+  }
+
+  @override
+  String get cropDoctorSelectCropLabel => 'یہ پتہ کس فصل کا ہے؟';
+
+  @override
+  String get cropDoctorViewfinderHint => 'متاثرہ پتہ فریم کے اندر واضح رکھیں';
+
+  @override
+  String get cropDoctorPhotoTips =>
+      'روشن دن کی روشنی میں کیمرہ ہلائے بغیر صاف تصویر لیں۔';
+
+  @override
+  String get cropDoctorCameraFlashNote => 'فلیش اور فوکس کیمرے میں دستیاب ہیں';
+
+  @override
+  String get cropDoctorTakePhoto => 'تصویر کھینچیں';
+
+  @override
+  String get cropDoctorChooseGallery => 'گیلری سے چنیں';
+
+  @override
+  String get cropDoctorPermissionDeniedTitle => 'کیمرے کی اجازت درکار ہے';
+
+  @override
+  String get cropDoctorPermissionDeniedBody =>
+      'کیمرے کی اجازت بند ہے۔ آپ گیلری سے پتے کی تصویر منتخب کر سکتے ہیں۔';
+
+  @override
+  String get cropDoctorPickError =>
+      'منتخب تصویر کھولی نہ جا سکی۔ براہِ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get cropDoctorConsentTitle => 'پتے کی تصویر کی رازداری';
+
+  @override
+  String get cropDoctorConsentBody =>
+      'آپ کے پتے کی تصویر تجزیے کے لیے گوگل کے اے آئی کو بھیجی جاتی ہے۔ فصل گارڈ اسے کسی اور کے ساتھ شیئر نہیں کرتا۔';
+
+  @override
+  String get cropDoctorConsentAccept => 'قبول کریں اور جاری رکھیں';
+
+  @override
+  String get cropDoctorConsentCancel => 'منسوخ کریں';
+
+  @override
+  String get cropDoctorRecentScansTitle => 'حالیہ اسکین';
+
+  @override
+  String get cropDoctorRecentEmpty =>
+      'ابھی تک کوئی اسکین نہیں۔ فصل کی صحت جانچنے کے لیے تصویر لیں۔';
+
+  @override
+  String get cropDoctorDeleteScan => 'اسکین حذف کریں';
+
+  @override
+  String get cropDoctorDeleteConfirmTitle => 'کیا یہ اسکین حذف کریں؟';
+
+  @override
+  String get cropDoctorDeleteConfirmBody =>
+      'اس سے محفوظ اسکین اور پتے کی تصویر فون سے ختم ہو جائے گی۔';
+
+  @override
+  String get cropDoctorOutcomeHealthy => 'فصل صحت مند ہے';
+
+  @override
+  String get cropDoctorOutcomeNotSure => 'یقینی نہیں';
+
+  @override
+  String get cropDoctorOutcomeDiseased => 'بیماری کی علامت';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -2649,4 +2738,95 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get agentStepDiagnoseLeafFailed =>
       'Pattay ki tasveer check na ho saki';
+
+  @override
+  String cropDoctorFreeScansLeft(int remaining, int total) {
+    return 'Is mahine $total mein se $remaining muft scan baqi hain';
+  }
+
+  @override
+  String get cropDoctorGoPro => 'Pro Banein';
+
+  @override
+  String get cropDoctorProUnlimited => 'Pro Plan: Unlimited patte scan';
+
+  @override
+  String get cropDoctorQuotaExhaustedTitle =>
+      'Mahana muft scan limit poori ho gayi';
+
+  @override
+  String cropDoctorQuotaExhaustedBody(int total) {
+    return 'Aap is mahine ke tamam $total muft scan istemal kar chuke hain. Unlimited scans ke liye Pro plan lein.';
+  }
+
+  @override
+  String get cropDoctorSelectCropLabel => 'Yeh patta kis fasal ka hai?';
+
+  @override
+  String get cropDoctorViewfinderHint =>
+      'Mutassira patta frame ke andar saaf rakhein';
+
+  @override
+  String get cropDoctorPhotoTips =>
+      'Din ki roshni mein bina hilaye saaf tasveer lein.';
+
+  @override
+  String get cropDoctorCameraFlashNote =>
+      'Flash aur focus camera mein dastiyab hain';
+
+  @override
+  String get cropDoctorTakePhoto => 'Tasveer Kheinchein';
+
+  @override
+  String get cropDoctorChooseGallery => 'Gallery se Chunein';
+
+  @override
+  String get cropDoctorPermissionDeniedTitle => 'Camera ki ijazat zaroori hai';
+
+  @override
+  String get cropDoctorPermissionDeniedBody =>
+      'Camera access band hai. Aap gallery se patte ki tasveer chun sakte hain.';
+
+  @override
+  String get cropDoctorPickError =>
+      'Chuni hui tasveer khul na saki. Dobara koshish karein.';
+
+  @override
+  String get cropDoctorConsentTitle => 'Tasveer ki Raazdari';
+
+  @override
+  String get cropDoctorConsentBody =>
+      'Aap ke patte ki tasveer analysis ke liye Google ke AI ko bheji jati hai. FasalGuard ise kisi aur ke sath share nahi karta.';
+
+  @override
+  String get cropDoctorConsentAccept => 'Qabool Karein aur Jari Rakhein';
+
+  @override
+  String get cropDoctorConsentCancel => 'Cancel';
+
+  @override
+  String get cropDoctorRecentScansTitle => 'Haaliya Scans';
+
+  @override
+  String get cropDoctorRecentEmpty =>
+      'Abhi tak koi scan nahi hua. Fasal ki sehat check karne ke liye tasveer lein.';
+
+  @override
+  String get cropDoctorDeleteScan => 'Scan delete karein';
+
+  @override
+  String get cropDoctorDeleteConfirmTitle => 'Kya yeh scan delete karein?';
+
+  @override
+  String get cropDoctorDeleteConfirmBody =>
+      'Is se mehfooz scan aur patte ki tasveer phone se hat jayegi.';
+
+  @override
+  String get cropDoctorOutcomeHealthy => 'Fasal sehatmand hai';
+
+  @override
+  String get cropDoctorOutcomeNotSure => 'Yaqeeni nahi';
+
+  @override
+  String get cropDoctorOutcomeDiseased => 'Bimari ki alamat';
 }
