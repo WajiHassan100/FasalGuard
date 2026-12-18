@@ -135,12 +135,16 @@ class _DebugTtsSpikeScreenState extends ConsumerState<DebugTtsSpikeScreen> {
                 const SizedBox(height: AppTokens.spaceSm),
                 DropdownButtonFormField<String>(
                   initialValue: _selectedModelId,
+                  isExpanded: true,
                   decoration: const InputDecoration(
                     labelText: 'Gemini TTS Model',
                   ),
                   items: [
                     for (final m in GeminiTtsSpikeService.modelCandidates)
-                      DropdownMenuItem(value: m.id, child: Text(m.label)),
+                      DropdownMenuItem(
+                        value: m.id,
+                        child: Text(m.label, overflow: TextOverflow.ellipsis),
+                      ),
                   ],
                   onChanged: _isGenerating
                       ? null
@@ -154,10 +158,14 @@ class _DebugTtsSpikeScreenState extends ConsumerState<DebugTtsSpikeScreen> {
                     Expanded(
                       child: DropdownButtonFormField<String>(
                         initialValue: _selectedVoice,
+                        isExpanded: true,
                         decoration: const InputDecoration(labelText: 'Voice'),
                         items: [
                           for (final v in GeminiTtsSpikeService.prebuiltVoices)
-                            DropdownMenuItem(value: v, child: Text(v)),
+                            DropdownMenuItem(
+                              value: v,
+                              child: Text(v, overflow: TextOverflow.ellipsis),
+                            ),
                         ],
                         onChanged: _isGenerating
                             ? null
@@ -172,6 +180,7 @@ class _DebugTtsSpikeScreenState extends ConsumerState<DebugTtsSpikeScreen> {
                     Expanded(
                       child: DropdownButtonFormField<String?>(
                         initialValue: _selectedLanguageCode,
+                        isExpanded: true,
                         decoration: const InputDecoration(
                           labelText: 'Language Code',
                         ),
@@ -180,7 +189,10 @@ class _DebugTtsSpikeScreenState extends ConsumerState<DebugTtsSpikeScreen> {
                               in GeminiTtsSpikeService.languageCodeOptions)
                             DropdownMenuItem<String?>(
                               value: lang,
-                              child: Text(lang ?? 'Auto (unset)'),
+                              child: Text(
+                                lang ?? 'Auto (unset)',
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                         ],
                         onChanged: _isGenerating
