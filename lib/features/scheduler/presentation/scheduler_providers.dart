@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/data/firestore_providers.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../weather/domain/karachi_time.dart';
+import '../data/firestore_spray_schedule_repository.dart';
 import '../data/spray_schedule_repository.dart';
 import '../domain/reschedule_event.dart';
 import '../domain/spray_task.dart';
@@ -14,6 +16,13 @@ final schedulerNowProvider = Provider<DateTime Function()>(
 );
 
 final sprayScheduleRepositoryProvider = Provider<SprayScheduleRepository>((ref) {
+  final firestore = ref.watch(firebaseFirestoreProvider);
+  if (firestore != null) {
+    return FirestoreSprayScheduleRepository(
+      firestore: firestore,
+      readUid: () => ref.read(currentUidProvider),
+    );
+  }
   final prefs = ref.watch(sharedPreferencesProvider);
   return SharedPreferencesSprayScheduleRepository(prefs);
 });
@@ -23,10 +32,13 @@ class SpraySchedulerNotifier extends Notifier<List<SprayTask>> {
   @override
   List<SprayTask> build() {
     final repo = ref.watch(sprayScheduleRepositoryProvider);
+    final uid = ref.watch(currentUidProvider);
     if (repo is SharedPreferencesSprayScheduleRepository) {
       return repo.readTasksSync();
     }
-    Future.microtask(reload);
+    if (uid != null && uid.isNotEmpty) {
+      Future.microtask(reload);
+    }
     return const [];
   }
 
@@ -173,10 +185,13 @@ class RescheduleEventsNotifier extends Notifier<List<RescheduleEvent>> {
   @override
   List<RescheduleEvent> build() {
     final repo = ref.watch(sprayScheduleRepositoryProvider);
+    final uid = ref.watch(currentUidProvider);
     if (repo is SharedPreferencesSprayScheduleRepository) {
       return repo.readEventsSync();
     }
-    Future.microtask(reload);
+    if (uid != null && uid.isNotEmpty) {
+      Future.microtask(reload);
+    }
     return const [];
   }
 
