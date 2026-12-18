@@ -12,9 +12,12 @@ import '../../../features/admin/presentation/admin_providers.dart';
 import '../../../features/mandi/domain/mandi_rate.dart';
 import '../../../shared/widgets/demo_data_label.dart';
 
-final _debugMandiSampleProvider = FutureProvider<MandiRate>((ref) async {
-  return ref.read(mandiRepositoryProvider).getCurrentPrice('wheat', 'multan');
-});
+final _debugMandiSampleProvider = FutureProvider<MandiRate>(
+  (ref) async {
+    return ref.read(mandiRepositoryProvider).getCurrentPrice('wheat', 'multan');
+  },
+  retry: (_, _) => null,
+);
 
 /// Plain debug-only screen for verifying bundled seed data and deterministic mandi rates.
 class DebugDataScreen extends ConsumerWidget {
