@@ -94,6 +94,7 @@ final agentToolRegistryProvider = Provider<AgentToolRegistry>((ref) {
       ),
       AddToCartTool(
         cartService: ref.watch(cartServiceProvider),
+        readCartItems: () => ref.read(cartProvider),
         productRepository: productRepo,
         diseaseRepository: diseaseRepo,
       ),

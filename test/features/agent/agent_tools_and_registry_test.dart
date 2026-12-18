@@ -455,15 +455,37 @@ void main() {
 
       final added = await registry.execute(
         'add_to_cart',
-        {'productId': inStock.id, 'quantity': 2, 'reason': 'Leaf rust treatment'},
+        {
+          'productId': inStock.id,
+          'quantity': 2,
+          'reason': 'Leaf rust treatment',
+          'diseaseId': 'wheat_leaf_rust',
+        },
         ctx,
       );
       expect(added.ok, isTrue);
       expect(added.data['quantityInCart'], 2);
 
+      // Repeating for the same (productId, diseaseId) is idempotent and does not increment.
+      final repeated = await registry.execute(
+        'add_to_cart',
+        {
+          'productId': inStock.id,
+          'quantity': 2,
+          'reason': 'Leaf rust treatment',
+          'diseaseId': 'wheat_leaf_rust',
+        },
+        ctx,
+      );
+      expect(repeated.ok, isTrue);
+      expect(repeated.data['status'], 'alreadyInCart');
+      expect(repeated.data['quantityInCart'], 2);
+
       final cartItems = container.read(cartProvider);
       expect(cartItems.length, 1);
+      expect(cartItems.first.quantity, 2);
       expect(cartItems.first.source, CartItemSource.agent);
+      expect(cartItems.first.diseaseId, 'wheat_leaf_rust');
       expect(cartItems.first.agentReason, 'Leaf rust treatment');
 
       if (outOfStockList.isNotEmpty) {

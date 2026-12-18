@@ -1,5 +1,6 @@
 import '../../../../core/data/data_unavailable.dart';
 import '../../../cart/domain/cart_action_result.dart';
+import '../../../cart/domain/cart_item.dart';
 import '../../../cart/domain/cart_service.dart';
 import '../../../diseases/domain/disease_repository.dart';
 import '../../../store/domain/product.dart';
@@ -12,11 +13,13 @@ import '../../domain/agent_tool.dart';
 class AddToCartTool extends AgentTool {
   AddToCartTool({
     required this.cartService,
+    required this.readCartItems,
     required this.productRepository,
     required this.diseaseRepository,
   });
 
   final CartService cartService;
+  final List<CartItem> Function() readCartItems;
   final ProductRepository productRepository;
   final DiseaseRepository diseaseRepository;
 
@@ -114,6 +117,35 @@ class AddToCartTool extends AgentTool {
             toolName: name,
             sideEffect: true,
             params: <String, String>{'productId': productId},
+          ),
+        );
+      }
+    }
+
+    final requestedDiseaseKey = diseaseId?.trim() ?? '';
+    for (final existing in readCartItems()) {
+      if (existing.productId == product.id &&
+          existing.source == CartItemSource.agent &&
+          (existing.diseaseId ?? '') == requestedDiseaseKey) {
+        final productName = context.resolveLocalized(product.names);
+        return ToolResult.success(
+          data: <String, Object?>{
+            'status': 'alreadyInCart',
+            'productId': product.id,
+            'productName': productName,
+            'quantityInCart': existing.quantity,
+            'pricePkr': product.pricePkr,
+            'isDemo': true,
+            'note':
+                'Recommended item is already queued in the farmer\'s cart for review.',
+          },
+          stepSummary: AgentStepSummary(
+            toolName: name,
+            sideEffect: true,
+            params: <String, String>{
+              'productId': product.id,
+              'quantity': '${existing.quantity}',
+            },
           ),
         );
       }
