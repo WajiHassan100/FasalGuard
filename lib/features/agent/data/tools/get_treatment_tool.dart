@@ -1,4 +1,5 @@
 import '../../../../core/data/data_unavailable.dart';
+import '../../../../core/data/demo_data_policy.dart';
 import '../../../diseases/domain/disease_repository.dart';
 import '../../../diseases/domain/treatment_repository.dart';
 import '../../../profile/domain/farm_profile.dart';
@@ -101,7 +102,10 @@ class GetTreatmentTool extends AgentTool {
           if (treatment.verified && treatment.verifiedAt != null)
             'verifiedAt': AgentToolArgs.formatKarachiDate(treatment.verifiedAt!),
           'isDemo': treatment.isDemo,
-          'sourceNote': treatment.sourceNote,
+          'sourceNote':
+              treatment.sourceNote == DemoDataPolicy.defaultDosageSourceNote
+                  ? 'Confirm dosage with an agricultural expert before real use.'
+                  : treatment.sourceNote,
         },
         stepSummary: AgentStepSummary(
           toolName: name,

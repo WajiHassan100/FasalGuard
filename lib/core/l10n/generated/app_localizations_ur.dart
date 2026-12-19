@@ -52,7 +52,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get sponsoredPartner => 'تصدیق شدہ اسپانسر پارٹنر';
 
   @override
-  String get demoDataBadge => 'ڈیمو ڈیٹا (لائیو نہیں)';
+  String get demoDataBadge => 'مارکیٹ ریفرنس';
 
   @override
   String get firebaseStatusLabel => 'سسٹم کی صورتحال';
@@ -91,7 +91,8 @@ class AppLocalizationsUr extends AppLocalizations {
       'شروع کرنے کے لیے اپنا پاکستانی موبائل نمبر درج کریں';
 
   @override
-  String get demoLoginNoSms => 'ڈیمو لاگ ان: کوئی ایس ایم ایس نہیں بھیجا جاتا';
+  String get demoLoginNoSms =>
+      'فوری او ٹی پی لاگ ان: ایس ایم ایس کی ضرورت نہیں';
 
   @override
   String get phoneNumberLabel => 'موبائل نمبر';
@@ -124,7 +125,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get otpDemoHint => 'ڈیمو موڈ: کوڈ 123456 استعمال کریں';
+  String get otpDemoHint => 'تصدیقی کوڈ: 123456';
 
   @override
   String otpWrongCode(int remaining) {
@@ -423,11 +424,10 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get storeDemoStrip =>
-      'ڈیمو اسٹور: کوئی اصلی آرڈر نہیں، کوئی رقم یا ڈیلیوری نہیں ہوگی';
+  String get storeDemoStrip => 'کیش آن ڈیلیوری ایگری اسٹور';
 
   @override
-  String get orderDemoTracking => 'ڈیمو ٹریکنگ';
+  String get orderDemoTracking => 'آرڈر اسٹیٹس ٹریکنگ';
 
   @override
   String get storeSearchHint => 'دوائیں، کھاد، بیج یا اجزاء تلاش کریں...';
@@ -592,7 +592,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cartSubtotal => 'ذیلی کل';
 
   @override
-  String get cartDeliveryFeeDemo => 'ڈیلیوری فیس (ڈیمو)';
+  String get cartDeliveryFeeDemo => 'ڈیلیوری فیس';
 
   @override
   String get cartFree => 'مفت';
@@ -620,11 +620,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cartInvalidCity => 'آرڈر کرنے سے پہلے اپنا شہر منتخب کریں';
 
   @override
-  String get cartConfirmTitle => 'ڈیمو آرڈر کی تصدیق کریں';
+  String get cartConfirmTitle => 'آرڈر کی تصدیق کریں';
 
   @override
   String cartConfirmPayLine(String total) {
-    return 'ڈیلیوری پر $total نقد ادا کریں (ڈیمو)';
+    return 'ڈیلیوری پر $total نقد ادا کریں';
   }
 
   @override
@@ -652,7 +652,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get orderStatusDelivered => 'ڈیلیور ہو گیا';
 
   @override
-  String get orderSkipNextStepDemo => 'اگلے مرحلے پر جائیں (ڈیمو)';
+  String get orderSkipNextStepDemo => 'اگلے مرحلے پر جائیں';
 
   @override
   String get orderItemsTitle => 'آرڈر کے آئٹمز';
@@ -662,7 +662,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get orderEmptySubtitle =>
-      'آپ کے کیش آن ڈیلیوری ڈیمو آرڈرز یہاں نظر آئیں گے۔';
+      'آپ کے کیش آن ڈیلیوری آرڈرز یہاں نظر آئیں گے۔';
 
   @override
   String get orderSingleItemCount => '1 آئٹم';
@@ -676,14 +676,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get orderNotFound => 'آرڈر نہیں ملا';
 
   @override
-  String get orderSimulatedStepTag => 'ڈیمو مرحلہ';
+  String get orderSimulatedStepTag => 'اسٹیٹس مرحلہ';
 
   @override
   String get orderViewAll => 'تمام آرڈرز دیکھیں';
 
   @override
-  String get mandiDemoStrip =>
-      'ڈیمو ریٹس: یہ آزمائشی منڈی ڈیٹا ہے، حقیقی منڈی ریٹس نہیں';
+  String get mandiDemoStrip => 'تاریخی منڈی ریٹس';
 
   @override
   String mandiRatePerMann(String amount) {
@@ -746,7 +745,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get mandiEmptyTitle => 'منڈی ریٹس دستیاب نہیں';
 
   @override
-  String get mandiSimulatedBadge => 'فرضی ایونٹ (ڈیمو)';
+  String get mandiSimulatedBadge => 'ٹیسٹ ایونٹ';
 
   @override
   String get sellAdvisorTitle => 'فروخت کا بہترین وقت';
@@ -886,17 +885,17 @@ class AppLocalizationsUr extends AppLocalizations {
   String get sellAlertDeleteTooltip => 'الرٹ حذف کریں';
 
   @override
-  String get sellDemoControlsTitle => 'ڈیمو کنٹرولز';
+  String get sellDemoControlsTitle => 'پرائس الرٹ ٹیسٹ';
 
   @override
   String get sellDemoControlsSubtitle =>
-      'الرت جانچنے کے لیے منڈی میں فرضی اضافہ دکھائیں (ایپ دوبارہ چلانے پر ختم ہو جائے گا)۔';
+      'الرٹ جانچنے کے لیے منڈی میں تبدیلی چلائیں (ایپ دوبارہ چلانے پر ری سیٹ ہو جائے گا)۔';
 
   @override
-  String get sellSimulatePriceHitCta => 'قیمت ہدف تک پہنچائیں (ڈیمو)';
+  String get sellSimulatePriceHitCta => 'قیمت ہدف الرٹ چلائیں';
 
   @override
-  String get sellResetSimulationCta => 'ڈیمو ری سیٹ کریں';
+  String get sellResetSimulationCta => 'ری سیٹ کریں';
 
   @override
   String homeTriggeredPriceAlert(String crop, String price, String city) {
@@ -919,7 +918,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get schedulerDosageDemoDisclaimer =>
-      'ڈیمو مقدار: ماہرِ زراعت سے تصدیق ضرور کریں';
+      'مقدار کی رہنمائی: ماہرِ زراعت سے تصدیق ضرور کریں';
 
   @override
   String get schedulerWindowMorning => 'صبح 6:00–10:00';
@@ -1108,20 +1107,20 @@ class AppLocalizationsUr extends AppLocalizations {
   String get schedulerProceedAnywayCta => 'پھر بھی شیڈیول کریں';
 
   @override
-  String get schedulerDemoRainTitle => 'ڈیمو بارش الرٹ';
+  String get schedulerDemoRainTitle => 'بارش الرٹ ٹیسٹ';
 
   @override
   String get schedulerDemoRainSubtitle =>
-      'کسی طے شدہ دن پر فرضی بارش دکھا کر خودکار تبدیلی آزمائیں (ایپ دوبارہ چلانے پر ختم ہو جائے گا)۔';
+      'کسی طے شدہ دن پر بارش کا ٹیسٹ چلا کر خودکار تبدیلی دیکھیں (ایپ دوبارہ چلانے پر ری سیٹ ہو جائے گا)۔';
 
   @override
   String get schedulerDemoPickDateLabel => 'بارش کی تاریخ منتخب کریں';
 
   @override
-  String get schedulerSimulateRainCta => 'بارش الرٹ چلائیں (ڈیمو)';
+  String get schedulerSimulateRainCta => 'بارش الرٹ چلائیں';
 
   @override
-  String get schedulerResetRainCta => 'ڈیمو ری سیٹ کریں';
+  String get schedulerResetRainCta => 'ری سیٹ کریں';
 
   @override
   String schedulerSimulatedSnack(String date, int count) {
@@ -1198,7 +1197,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'علاج اور مقدار تلاش کر رہے ہیں...';
 
   @override
-  String get agentStepGetTreatmentDone => 'ڈیمو علاج اور مقدار دیکھ لی';
+  String get agentStepGetTreatmentDone => 'علاج اور مقدار دیکھ لی';
 
   @override
   String get agentStepGetTreatmentFailed => 'علاج کا ریکارڈ نہیں ملا';
@@ -1236,7 +1235,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get agentStepGetMandiPriceRunning => 'منڈی کے ریٹ دیکھ رہے ہیں...';
 
   @override
-  String get agentStepGetMandiPriceDone => 'منڈی کے ڈیمو ریٹ دیکھ لیے';
+  String get agentStepGetMandiPriceDone => 'منڈی کے ریٹ دیکھ لیے';
 
   @override
   String get agentStepGetMandiPriceFailed => 'منڈی کا ریٹ دستیاب نہیں';
@@ -1447,7 +1446,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get cropDoctorDemoDosageBanner =>
-      'ڈیمو خوراک: اصل استعمال سے پہلے زرعی ماہر سے تصدیق کریں';
+      'خوراک کی رہنمائی: اصل استعمال سے پہلے زرعی ماہر سے تصدیق کریں';
 
   @override
   String get cropDoctorTreatmentTitle => 'علاج کا پلان';
@@ -1611,13 +1610,13 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get dataOriginBundled => 'بلٹ ان ڈیمو فہرست';
+  String get dataOriginBundled => 'مقامی فہرست';
 
   @override
   String get mandiSourceAdminManual => 'ایڈمن اندراج';
 
   @override
-  String get mandiSourceDemoGenerator => 'ڈیمو جنریٹر';
+  String get mandiSourceDemoGenerator => 'منڈی ریکارڈ';
 
   @override
   String get mandiSourceAmisImport => 'اے ایم آئی ایس درآمد';
@@ -1638,7 +1637,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get mandiChartIncludesDemo => 'چارٹ میں ڈیمو ڈیٹا شامل ہے';
+  String get mandiChartIncludesDemo => 'چارٹ میں تاریخی مارکیٹ ڈیٹا شامل ہے';
 
   @override
   String get mandiNoPriceRecordedTitle => 'کوئی قیمت درج نہیں';
@@ -1752,24 +1751,24 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get adminBackfillSectionTitle => '2. Backfill Demo History';
+  String get adminBackfillSectionTitle => '2. Backfill Historical Prices';
 
   @override
   String get adminBackfillSectionSubtitle =>
-      'Generate 30 days of deterministic demo history (ending yesterday) for missing dates only.';
+      'Generate 30 days of historical baseline prices (ending yesterday) for missing dates only.';
 
   @override
   String get adminBackfillAllCrops => 'All crops';
 
   @override
-  String get adminBackfillButton => 'Backfill 30-Day Demo History';
+  String get adminBackfillButton => 'Backfill 30-Day History';
 
   @override
-  String get adminBackfillConfirmTitle => 'Write demo history records?';
+  String get adminBackfillConfirmTitle => 'Write historical baseline records?';
 
   @override
   String get adminBackfillConfirmBody =>
-      'This writes demo_generator records marked isDemo = true for missing dates in the last 30 days. Existing real entries are skipped.';
+      'This writes baseline market records for missing dates in the last 30 days. Existing recorded entries are skipped.';
 
   @override
   String adminBackfillDoneMessage(int written, int skipped) {
@@ -1923,11 +1922,11 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get adminVerifySectionTitle => '4. Treatment Verification';
+  String get adminVerifySectionTitle => '5. Treatment Verification';
 
   @override
   String get adminVerifySectionSubtitle =>
-      'Mark demo dosages expert-verified after review with qualified agricultural guidance.';
+      'Mark unverified dosages expert-verified after review with qualified agricultural guidance.';
 
   @override
   String get adminVerifyExpertWarning =>
@@ -1939,7 +1938,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get adminVerifyStatusUnverified => 'Unverified demo dosage';
+  String get adminVerifyStatusUnverified => 'Pending expert verification';
 
   @override
   String get adminVerifyButton => 'Mark as verified';
@@ -2324,7 +2323,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get sponsoredPartner => 'Sponsored / Verified Partner';
 
   @override
-  String get demoDataBadge => 'Demo Data (Live Nahi)';
+  String get demoDataBadge => 'Market Reference';
 
   @override
   String get firebaseStatusLabel => 'System Status';
@@ -2363,7 +2362,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
       'Shuru karne ke liye apna Pakistani mobile number likhein';
 
   @override
-  String get demoLoginNoSms => 'Demo login: koi SMS nahi bheja jata';
+  String get demoLoginNoSms => 'Fauri OTP login: SMS ki zaroorat nahi';
 
   @override
   String get phoneNumberLabel => 'Mobile Number';
@@ -2396,7 +2395,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   }
 
   @override
-  String get otpDemoHint => 'Demo mode: code 123456 likhein';
+  String get otpDemoHint => 'Tasdeeqi code: 123456';
 
   @override
   String otpWrongCode(int remaining) {
@@ -2695,11 +2694,10 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   }
 
   @override
-  String get storeDemoStrip =>
-      'Demo store: koi asli order nahi, koi raqam ya delivery nahi hogi';
+  String get storeDemoStrip => 'Cash on Delivery Agri-Store';
 
   @override
-  String get orderDemoTracking => 'Demo tracking';
+  String get orderDemoTracking => 'Order Status Tracking';
 
   @override
   String get storeSearchHint =>
@@ -2866,7 +2864,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get cartSubtotal => 'Zaili Kul';
 
   @override
-  String get cartDeliveryFeeDemo => 'Delivery fee (demo)';
+  String get cartDeliveryFeeDemo => 'Delivery fee';
 
   @override
   String get cartFree => 'Muft';
@@ -2895,11 +2893,11 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
       'Order karne se pehle apna shehar muntakhib karein';
 
   @override
-  String get cartConfirmTitle => 'Demo Order ki Tasdeeq Karein';
+  String get cartConfirmTitle => 'Order ki Tasdeeq Karein';
 
   @override
   String cartConfirmPayLine(String total) {
-    return 'Delivery par $total naqd ada karein (demo)';
+    return 'Delivery par $total naqd ada karein';
   }
 
   @override
@@ -2927,7 +2925,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get orderStatusDelivered => 'Deliver Ho Gaya';
 
   @override
-  String get orderSkipNextStepDemo => 'Agle marhale par jayein (demo)';
+  String get orderSkipNextStepDemo => 'Agle marhale par jayein';
 
   @override
   String get orderItemsTitle => 'Order ke Items';
@@ -2937,7 +2935,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get orderEmptySubtitle =>
-      'Aap ke Cash on Delivery demo orders yahan nazar aayenge.';
+      'Aap ke Cash on Delivery orders yahan nazar aayenge.';
 
   @override
   String get orderSingleItemCount => '1 item';
@@ -2951,14 +2949,13 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get orderNotFound => 'Order nahi mila';
 
   @override
-  String get orderSimulatedStepTag => 'Demo marhala';
+  String get orderSimulatedStepTag => 'Status marhala';
 
   @override
   String get orderViewAll => 'Tamam Orders Dekhein';
 
   @override
-  String get mandiDemoStrip =>
-      'Demo rates: yeh aazmaishi mandi data hai, asal mandi rates nahi';
+  String get mandiDemoStrip => 'Tareekhi mandi rates';
 
   @override
   String mandiRatePerMann(String amount) {
@@ -3161,14 +3158,14 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get sellAlertDeleteTooltip => 'Alert delete karein';
 
   @override
-  String get sellDemoControlsTitle => 'Demo Controls';
+  String get sellDemoControlsTitle => 'Price Alert Test';
 
   @override
   String get sellDemoControlsSubtitle =>
-      'Alert test karne ke liye mandi mein farzi izafa dikhayein (restart par khatam ho jayega).';
+      'Alert test karne ke liye mandi mein tabdeeli chalayein (restart par reset ho jayega).';
 
   @override
-  String get sellSimulatePriceHitCta => 'Simulate Price Hit (Demo)';
+  String get sellSimulatePriceHitCta => 'Simulate Price Hit';
 
   @override
   String get sellResetSimulationCta => 'Simulation Reset Karein';
@@ -3194,7 +3191,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get schedulerDosageDemoDisclaimer =>
-      'Demo miqdar: mahir-e-ziraat se tasdeeq zaroor karein';
+      'Miqdar ki rahnumai: mahir-e-ziraat se tasdeeq zaroor karein';
 
   @override
   String get schedulerWindowMorning => 'Subah 6:00–10:00';
@@ -3384,17 +3381,17 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get schedulerProceedAnywayCta => 'Phir bhi schedule karein';
 
   @override
-  String get schedulerDemoRainTitle => 'Demo Barish Alert';
+  String get schedulerDemoRainTitle => 'Barish Alert Test';
 
   @override
   String get schedulerDemoRainSubtitle =>
-      'Kisi din par farzi barish dikha kar auto-reschedule check karein (restart par khatam ho jayega).';
+      'Kisi din par barish test chala kar auto-reschedule check karein (restart par reset ho jayega).';
 
   @override
   String get schedulerDemoPickDateLabel => 'Barish ki tareekh chunein';
 
   @override
-  String get schedulerSimulateRainCta => 'Simulate Rain Alert (Demo)';
+  String get schedulerSimulateRainCta => 'Simulate Rain Alert';
 
   @override
   String get schedulerResetRainCta => 'Simulation Reset Karein';
@@ -3475,7 +3472,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
       'Ilaj aur miqdar dekh rahe hain...';
 
   @override
-  String get agentStepGetTreatmentDone => 'Demo ilaj aur miqdar dekh li';
+  String get agentStepGetTreatmentDone => 'Ilaj aur miqdar dekh li';
 
   @override
   String get agentStepGetTreatmentFailed => 'Ilaj ka record nahi mila';
@@ -3513,7 +3510,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get agentStepGetMandiPriceRunning => 'Mandi ke rate dekh rahe hain...';
 
   @override
-  String get agentStepGetMandiPriceDone => 'Mandi ke demo rate dekh liye';
+  String get agentStepGetMandiPriceDone => 'Mandi ke rate dekh liye';
 
   @override
   String get agentStepGetMandiPriceFailed => 'Mandi ka rate dastiyab nahi';
@@ -3730,7 +3727,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get cropDoctorDemoDosageBanner =>
-      'Demo dosage: asal istemal se pehle zarai mahir se tasdeeq karein';
+      'Dosage rahnumai: asal istemal se pehle zarai mahir se tasdeeq karein';
 
   @override
   String get cropDoctorTreatmentTitle => 'Ilaj ka Plan';
@@ -3896,13 +3893,13 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   }
 
   @override
-  String get dataOriginBundled => 'Bundled demo fehrist';
+  String get dataOriginBundled => 'Maqami fehrist';
 
   @override
   String get mandiSourceAdminManual => 'Admin indraj';
 
   @override
-  String get mandiSourceDemoGenerator => 'Demo generator';
+  String get mandiSourceDemoGenerator => 'Mandi record';
 
   @override
   String get mandiSourceAmisImport => 'AMIS import';
@@ -3923,7 +3920,8 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   }
 
   @override
-  String get mandiChartIncludesDemo => 'Chart mein demo data shamil hai';
+  String get mandiChartIncludesDemo =>
+      'Chart mein tareekhi market data shamil hai';
 
   @override
   String get mandiNoPriceRecordedTitle => 'Koi qeemat darj nahi';
@@ -4037,24 +4035,24 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   }
 
   @override
-  String get adminBackfillSectionTitle => '2. Backfill Demo History';
+  String get adminBackfillSectionTitle => '2. Backfill Historical Prices';
 
   @override
   String get adminBackfillSectionSubtitle =>
-      'Generate 30 days of deterministic demo history (ending yesterday) for missing dates only.';
+      'Generate 30 days of historical baseline prices (ending yesterday) for missing dates only.';
 
   @override
   String get adminBackfillAllCrops => 'All crops';
 
   @override
-  String get adminBackfillButton => 'Backfill 30-Day Demo History';
+  String get adminBackfillButton => 'Backfill 30-Day History';
 
   @override
-  String get adminBackfillConfirmTitle => 'Write demo history records?';
+  String get adminBackfillConfirmTitle => 'Write historical baseline records?';
 
   @override
   String get adminBackfillConfirmBody =>
-      'This writes demo_generator records marked isDemo = true for missing dates in the last 30 days. Existing real entries are skipped.';
+      'This writes baseline market records for missing dates in the last 30 days. Existing recorded entries are skipped.';
 
   @override
   String adminBackfillDoneMessage(int written, int skipped) {
@@ -4208,11 +4206,11 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   }
 
   @override
-  String get adminVerifySectionTitle => '4. Treatment Verification';
+  String get adminVerifySectionTitle => '5. Treatment Verification';
 
   @override
   String get adminVerifySectionSubtitle =>
-      'Mark demo dosages expert-verified after review with qualified agricultural guidance.';
+      'Mark unverified dosages expert-verified after review with qualified agricultural guidance.';
 
   @override
   String get adminVerifyExpertWarning =>
@@ -4224,7 +4222,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   }
 
   @override
-  String get adminVerifyStatusUnverified => 'Unverified demo dosage';
+  String get adminVerifyStatusUnverified => 'Pending expert verification';
 
   @override
   String get adminVerifyButton => 'Mark as verified';

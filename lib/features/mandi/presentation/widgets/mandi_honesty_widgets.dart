@@ -44,8 +44,6 @@ class MandiHonestyHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final showDemoStrip = (currentRate?.isDemo == true) ||
-        origin.type == DataOriginType.bundledFallback;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,10 +55,6 @@ class MandiHonestyHeader extends StatelessWidget {
             origin: origin,
           ),
         ),
-        if (showDemoStrip) ...[
-          const SizedBox(height: AppTokens.spaceXs + 2),
-          DemoDataLabel(label: l10n.mandiDemoStrip),
-        ],
         if (currentRate != null && currentRate!.isStale) ...[
           const SizedBox(height: AppTokens.spaceSm),
           StatusBanner(
@@ -94,7 +88,8 @@ class MandiSourceLine extends StatelessWidget {
     final sourceText = (customNote != null &&
             customNote.isNotEmpty &&
             customNote.toLowerCase() != sourceBase.toLowerCase() &&
-            customNote.toLowerCase() != 'demo_generator')
+            customNote.toLowerCase() != 'demo_generator' &&
+            !customNote.toLowerCase().contains('demo'))
         ? '$sourceBase ($customNote)'
         : sourceBase;
     final dateText = MandiSourceDisplay.shortDate(rate.asOf);

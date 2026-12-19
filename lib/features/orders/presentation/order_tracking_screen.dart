@@ -179,16 +179,18 @@ class _OrderTrackingBody extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
+              Wrap(
+                spacing: AppTokens.spaceSm,
+                runSpacing: AppTokens.spaceXs,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
-                    child: Text(
-                      _stepLabel(context, currentStatus),
-                      key: const ValueKey('order_current_status_label'),
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: AppColors.primaryDark,
-                        fontWeight: FontWeight.w800,
-                      ),
+                  Text(
+                    _stepLabel(context, currentStatus),
+                    key: const ValueKey('order_current_status_label'),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: AppColors.primaryDark,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                   DemoDataLabel(label: l10n.orderDemoTracking),

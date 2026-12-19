@@ -288,7 +288,7 @@ void main() {
 
       expect(find.textContaining('Live'), findsOneWidget);
       expect(find.textContaining('Offline copy'), findsOneWidget);
-      expect(find.text('Bundled demo catalogue'), findsOneWidget);
+      expect(find.text('Local catalogue'), findsOneWidget);
     });
 
     testWidgets('MandiRatesScreen displays live source, demo history note, missing nearby rate, stale warning, and No price recorded cleanly', (tester) async {
@@ -334,7 +334,9 @@ void main() {
       expect(find.byKey(const ValueKey('mandi_source_line')), findsOneWidget);
       expect(find.textContaining('Admin entry'), findsOneWidget);
       expect(find.byKey(const ValueKey('mandi_chart_includes_demo')), findsOneWidget);
-      expect(find.text('Demo rates: placeholder mandi data for evaluation'), findsNothing);
+      expect(find.byType(DemoDataLabel), findsNothing);
+      expect(find.textContaining('Demo'), findsNothing);
+      expect(find.textContaining('demo'), findsNothing);
       await _scrollTo(
         tester,
         find.byKey(const ValueKey('nearest_mandi_no_price_sahiwal')),
@@ -548,7 +550,7 @@ void main() {
       expect(find.byKey(const ValueKey('diagnosis_data_origin_badge')), findsOneWidget);
       expect(find.byKey(const ValueKey('treatment_verified_banner')), findsOneWidget);
       expect(find.textContaining('Verified by Dr. Ahmad'), findsOneWidget);
-      expect(find.text('Demo dosage: confirm with an agri expert'), findsNothing);
+      expect(find.text('Dosage guidance: confirm with an agri expert'), findsNothing);
 
       // Product detail with live non-demo product shows Live badge and no Demo strip
       await tester.pumpWidget(
@@ -557,7 +559,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const ValueKey('product_detail_origin_badge')), findsOneWidget);
-      expect(find.text('Demo store: no real orders, nothing is charged or delivered'), findsNothing);
+      expect(find.textContaining('demo'), findsNothing);
+      expect(find.textContaining('Demo'), findsNothing);
     });
   });
 

@@ -244,7 +244,7 @@ void main() {
       expect(picker.pickCalls, 1);
       expect(find.text('Wheat Leaf Rust'), findsOneWidget);
       expect(find.text('AI confidence (approximate)'), findsOneWidget);
-      expect(find.text('Demo dosage: confirm with an agri expert'), findsOneWidget);
+      expect(find.text('Dosage guidance: confirm with an agri expert'), findsOneWidget);
       expect(find.text('Approve and Order (Cash on Delivery)'), findsOneWidget);
       expect(find.text('View schedule'), findsOneWidget);
       expect(container.read(scanQuotaProvider).remaining, 4);

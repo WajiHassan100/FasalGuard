@@ -198,7 +198,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Confirmation bottom sheet appears
-    expect(find.textContaining('cash on delivery (demo)'), findsOneWidget);
+    expect(find.textContaining('in cash on delivery'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('cart_confirm_order_button')));
     await tester.pumpAndSettle();
 

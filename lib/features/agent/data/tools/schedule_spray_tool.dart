@@ -1,5 +1,4 @@
 import '../../../../core/data/data_unavailable.dart';
-import '../../../../core/data/demo_data_policy.dart';
 import '../../../crops/domain/crop_repository.dart';
 import '../../../diseases/domain/disease_repository.dart';
 import '../../../scheduler/domain/spray_scheduler_service.dart';
@@ -253,7 +252,8 @@ class ScheduleSprayTool extends AgentTool {
           'acres': result.task.acres,
           'hasDosage': result.task.dosage != null,
           if (result.task.dosage != null)
-            'dosageDemoNote': DemoDataPolicy.defaultDosageSourceNote,
+            'dosageNote':
+                'Confirm dosage with an agricultural expert before real use.',
         },
         stepSummary: AgentStepSummary(
           toolName: name,

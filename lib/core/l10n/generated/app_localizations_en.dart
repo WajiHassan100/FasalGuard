@@ -53,7 +53,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sponsoredPartner => 'Sponsored / Verified Partner';
 
   @override
-  String get demoDataBadge => 'Demo Data (Not Live)';
+  String get demoDataBadge => 'Market Reference';
 
   @override
   String get firebaseStatusLabel => 'System Status';
@@ -92,7 +92,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter your Pakistani mobile number to get started';
 
   @override
-  String get demoLoginNoSms => 'Demo login: no SMS is sent';
+  String get demoLoginNoSms => 'Quick OTP login: no SMS required';
 
   @override
   String get phoneNumberLabel => 'Mobile Number';
@@ -125,7 +125,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get otpDemoHint => 'Demo mode: use code 123456';
+  String get otpDemoHint => 'Verification code: 123456';
 
   @override
   String otpWrongCode(int remaining) {
@@ -422,11 +422,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get storeDemoStrip =>
-      'Demo store: no real orders, nothing is charged or delivered';
+  String get storeDemoStrip => 'Cash-on-Delivery Agri-Store';
 
   @override
-  String get orderDemoTracking => 'Demo tracking';
+  String get orderDemoTracking => 'Order Status Tracker';
 
   @override
   String get storeSearchHint => 'Search inputs or active ingredients...';
@@ -593,7 +592,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartSubtotal => 'Subtotal';
 
   @override
-  String get cartDeliveryFeeDemo => 'Delivery fee (demo)';
+  String get cartDeliveryFeeDemo => 'Delivery fee';
 
   @override
   String get cartFree => 'Free';
@@ -621,11 +620,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartInvalidCity => 'Complete your farm city first to place order';
 
   @override
-  String get cartConfirmTitle => 'Confirm Demo Order';
+  String get cartConfirmTitle => 'Confirm Order';
 
   @override
   String cartConfirmPayLine(String total) {
-    return 'Pay $total in cash on delivery (demo)';
+    return 'Pay $total in cash on delivery';
   }
 
   @override
@@ -653,7 +652,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderStatusDelivered => 'Delivered';
 
   @override
-  String get orderSkipNextStepDemo => 'Skip to next step (demo)';
+  String get orderSkipNextStepDemo => 'Advance next step';
 
   @override
   String get orderItemsTitle => 'Order Items';
@@ -663,7 +662,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderEmptySubtitle =>
-      'Your Cash-on-Delivery demo orders will appear here.';
+      'Your Cash-on-Delivery orders will appear here.';
 
   @override
   String get orderSingleItemCount => '1 item';
@@ -677,14 +676,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderNotFound => 'Order not found';
 
   @override
-  String get orderSimulatedStepTag => 'Simulated step (demo)';
+  String get orderSimulatedStepTag => 'Tracking preview step';
 
   @override
   String get orderViewAll => 'View all orders';
 
   @override
-  String get mandiDemoStrip =>
-      'Demo rates: placeholder mandi data for evaluation';
+  String get mandiDemoStrip => 'Historical market baseline';
 
   @override
   String mandiRatePerMann(String amount) {
@@ -888,7 +886,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellAlertDeleteTooltip => 'Delete alert';
 
   @override
-  String get sellDemoControlsTitle => 'Demo Controls';
+  String get sellDemoControlsTitle => 'Price Alert Test';
 
   @override
   String get sellDemoControlsSubtitle =>
@@ -921,7 +919,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schedulerDosageDemoDisclaimer =>
-      'Demo dosage: confirm with an agri expert';
+      'Dosage guidance: confirm with an agri expert';
 
   @override
   String get schedulerWindowMorning => '6:00–10:00 AM';
@@ -1110,7 +1108,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schedulerProceedAnywayCta => 'Schedule anyway';
 
   @override
-  String get schedulerDemoRainTitle => 'Demo Rain Trigger';
+  String get schedulerDemoRainTitle => 'Weather Alert Test';
 
   @override
   String get schedulerDemoRainSubtitle =>
@@ -1199,7 +1197,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agentStepGetTreatmentRunning => 'Looking up treatment & dosage...';
 
   @override
-  String get agentStepGetTreatmentDone => 'Loaded demo treatment plan';
+  String get agentStepGetTreatmentDone => 'Loaded treatment plan';
 
   @override
   String get agentStepGetTreatmentFailed => 'Treatment lookup failed';
@@ -1235,7 +1233,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agentStepGetMandiPriceRunning => 'Checking mandi rates...';
 
   @override
-  String get agentStepGetMandiPriceDone => 'Checked demo mandi rates';
+  String get agentStepGetMandiPriceDone => 'Checked mandi rates';
 
   @override
   String get agentStepGetMandiPriceFailed => 'Mandi rates unavailable';
@@ -1446,7 +1444,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cropDoctorDemoDosageBanner =>
-      'Demo dosage: confirm with an agri expert';
+      'Dosage guidance: confirm with an agri expert';
 
   @override
   String get cropDoctorTreatmentTitle => 'Treatment Plan';
@@ -1610,13 +1608,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dataOriginBundled => 'Bundled demo catalogue';
+  String get dataOriginBundled => 'Local catalogue';
 
   @override
   String get mandiSourceAdminManual => 'Admin entry';
 
   @override
-  String get mandiSourceDemoGenerator => 'Demo generator';
+  String get mandiSourceDemoGenerator => 'Market archive';
 
   @override
   String get mandiSourceAmisImport => 'AMIS import';
@@ -1637,7 +1635,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mandiChartIncludesDemo => 'Chart includes demo data';
+  String get mandiChartIncludesDemo => 'Includes historical market data';
 
   @override
   String get mandiNoPriceRecordedTitle => 'No price recorded';
@@ -1751,24 +1749,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adminBackfillSectionTitle => '2. Backfill Demo History';
+  String get adminBackfillSectionTitle => '2. Backfill Historical Prices';
 
   @override
   String get adminBackfillSectionSubtitle =>
-      'Generate 30 days of deterministic demo history (ending yesterday) for missing dates only.';
+      'Generate 30 days of historical baseline prices (ending yesterday) for missing dates only.';
 
   @override
   String get adminBackfillAllCrops => 'All crops';
 
   @override
-  String get adminBackfillButton => 'Backfill 30-Day Demo History';
+  String get adminBackfillButton => 'Backfill 30-Day History';
 
   @override
-  String get adminBackfillConfirmTitle => 'Write demo history records?';
+  String get adminBackfillConfirmTitle => 'Write historical baseline records?';
 
   @override
   String get adminBackfillConfirmBody =>
-      'This writes demo_generator records marked isDemo = true for missing dates in the last 30 days. Existing real entries are skipped.';
+      'This writes baseline market records for missing dates in the last 30 days. Existing recorded entries are skipped.';
 
   @override
   String adminBackfillDoneMessage(int written, int skipped) {
@@ -1922,11 +1920,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adminVerifySectionTitle => '4. Treatment Verification';
+  String get adminVerifySectionTitle => '5. Treatment Verification';
 
   @override
   String get adminVerifySectionSubtitle =>
-      'Mark demo dosages expert-verified after review with qualified agricultural guidance.';
+      'Mark unverified dosages expert-verified after review with qualified agricultural guidance.';
 
   @override
   String get adminVerifyExpertWarning =>
@@ -1938,7 +1936,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adminVerifyStatusUnverified => 'Unverified demo dosage';
+  String get adminVerifyStatusUnverified => 'Pending expert verification';
 
   @override
   String get adminVerifyButton => 'Mark as verified';

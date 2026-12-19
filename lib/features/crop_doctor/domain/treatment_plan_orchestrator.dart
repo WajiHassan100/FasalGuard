@@ -695,7 +695,7 @@ class TreatmentPlanOrchestrator {
         '1. Call get_treatment(diseaseId="${disease.id}").\n'
         '2. $scheduleNote\n'
         '3. Call list_products(diseaseId="${disease.id}") and add_to_cart(productId=<first suitable in-stock catalog product from treatment>, quantity=1, diseaseId="${disease.id}", reason="Recommended treatment for ${disease.id}") without preferring sponsored items.\n'
-        '4. Give a brief, clear summary mentioning demo dosage needs confirmation with an agri expert.';
+        '4. Give a brief, clear summary mentioning dosage needs confirmation with an agri expert.';
   }
 
   String _buildCorrectivePrompt({

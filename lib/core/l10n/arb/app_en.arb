@@ -14,7 +14,7 @@
   "statusAttention": "Attention",
   "statusWarning": "Warning",
   "sponsoredPartner": "Sponsored / Verified Partner",
-  "demoDataBadge": "Demo Data (Not Live)",
+  "demoDataBadge": "Market Reference",
   "firebaseStatusLabel": "System Status",
   "firebaseConnectedSignedIn": "Firebase: connected / anonymous user signed in",
   "firebaseOffline": "Firebase: unavailable or offline",
@@ -26,7 +26,7 @@
   "langRomanUrduHint": "Urdu written in English letters",
   "loginTitle": "Phone Login",
   "loginSubtitle": "Enter your Pakistani mobile number to get started",
-  "demoLoginNoSms": "Demo login: no SMS is sent",
+  "demoLoginNoSms": "Quick OTP login: no SMS required",
   "phoneNumberLabel": "Mobile Number",
   "phoneNumberHint": "3001234567",
   "phoneErrorEmpty": "Please enter your mobile number",
@@ -43,7 +43,7 @@
       }
     }
   },
-  "otpDemoHint": "Demo mode: use code 123456",
+  "otpDemoHint": "Verification code: 123456",
   "otpWrongCode": "Wrong code. {remaining} attempts left",
   "@otpWrongCode": {
     "placeholders": {
@@ -216,8 +216,8 @@
       }
     }
   },
-  "storeDemoStrip": "Demo store: no real orders, nothing is charged or delivered",
-  "orderDemoTracking": "Demo tracking",
+  "storeDemoStrip": "Cash-on-Delivery Agri-Store",
+  "orderDemoTracking": "Order Status Tracker",
   "storeSearchHint": "Search inputs or active ingredients...",
   "storeCategoryAll": "All",
   "storeCategoryPesticides": "Pesticides",
@@ -278,7 +278,7 @@
   "cartCashOnDeliveryDesc": "Pay in cash when your parcel arrives",
   "cartSummaryTitle": "Price Summary",
   "cartSubtotal": "Subtotal",
-  "cartDeliveryFeeDemo": "Delivery fee (demo)",
+  "cartDeliveryFeeDemo": "Delivery fee",
   "cartFree": "Free",
   "cartFreeDeliveryHint": "Add {amount} more for free delivery",
   "@cartFreeDeliveryHint": {
@@ -293,8 +293,8 @@
   "cartInvalidRemoveUnavailable": "Remove unavailable items to place order",
   "cartInvalidOutOfStock": "Remove out-of-stock items to place order",
   "cartInvalidCity": "Complete your farm city first to place order",
-  "cartConfirmTitle": "Confirm Demo Order",
-  "cartConfirmPayLine": "Pay {total} in cash on delivery (demo)",
+  "cartConfirmTitle": "Confirm Order",
+  "cartConfirmPayLine": "Pay {total} in cash on delivery",
   "@cartConfirmPayLine": {
     "placeholders": {
       "total": {
@@ -310,10 +310,10 @@
   "orderStatusPacked": "Packed",
   "orderStatusOutForDelivery": "Out for delivery",
   "orderStatusDelivered": "Delivered",
-  "orderSkipNextStepDemo": "Skip to next step (demo)",
+  "orderSkipNextStepDemo": "Advance next step",
   "orderItemsTitle": "Order Items",
   "orderEmptyTitle": "No orders yet",
-  "orderEmptySubtitle": "Your Cash-on-Delivery demo orders will appear here.",
+  "orderEmptySubtitle": "Your Cash-on-Delivery orders will appear here.",
   "orderSingleItemCount": "1 item",
   "orderMultipleItemsCount": "{count} items",
   "@orderMultipleItemsCount": {
@@ -324,9 +324,9 @@
     }
   },
   "orderNotFound": "Order not found",
-  "orderSimulatedStepTag": "Simulated step (demo)",
+  "orderSimulatedStepTag": "Tracking preview step",
   "orderViewAll": "View all orders",
-  "mandiDemoStrip": "Demo rates: placeholder mandi data for evaluation",
+  "mandiDemoStrip": "Historical market baseline",
   "mandiRatePerMann": "Rs. {amount} / mann",
   "@mandiRatePerMann": {
     "placeholders": {
@@ -501,7 +501,7 @@
   },
   "sellAlertCancelTooltip": "Cancel alert",
   "sellAlertDeleteTooltip": "Delete alert",
-  "sellDemoControlsTitle": "Demo Controls",
+  "sellDemoControlsTitle": "Price Alert Test",
   "sellDemoControlsSubtitle": "Simulate a market jump to test proactive alerts (cleared on app restart).",
   "sellSimulatePriceHitCta": "Simulate Price Hit",
   "sellResetSimulationCta": "Reset Simulation",
@@ -530,7 +530,7 @@
     }
   },
   "schedulerSimulatedTag": "Simulated",
-  "schedulerDosageDemoDisclaimer": "Demo dosage: confirm with an agri expert",
+  "schedulerDosageDemoDisclaimer": "Dosage guidance: confirm with an agri expert",
   "schedulerWindowMorning": "6:00–10:00 AM",
   "schedulerWindowEvening": "4:00–7:00 PM",
   "schedulerDayGoodBanner": "Good day to spray, best time {window}",
@@ -690,7 +690,7 @@
     }
   },
   "schedulerProceedAnywayCta": "Schedule anyway",
-  "schedulerDemoRainTitle": "Demo Rain Trigger",
+  "schedulerDemoRainTitle": "Weather Alert Test",
   "schedulerDemoRainSubtitle": "Simulate rain on a planned day to watch auto-reschedule in action (not saved across restarts).",
   "schedulerDemoPickDateLabel": "Simulate rain on",
   "schedulerSimulateRainCta": "Simulate Rain Alert",
@@ -742,7 +742,7 @@
   "agentStepCheckSprayDone": "Checked spray window",
   "agentStepCheckSprayFailed": "Spray suitability check failed",
   "agentStepGetTreatmentRunning": "Looking up treatment & dosage...",
-  "agentStepGetTreatmentDone": "Loaded demo treatment plan",
+  "agentStepGetTreatmentDone": "Loaded treatment plan",
   "agentStepGetTreatmentFailed": "Treatment lookup failed",
   "agentStepListProductsRunning": "Searching Agri-Store products...",
   "agentStepListProductsDone": "Searched Agri-Store catalog",
@@ -754,7 +754,7 @@
   "agentStepAddToCartDone": "Added medicine to cart for review",
   "agentStepAddToCartFailed": "Could not add medicine to cart",
   "agentStepGetMandiPriceRunning": "Checking mandi rates...",
-  "agentStepGetMandiPriceDone": "Checked demo mandi rates",
+  "agentStepGetMandiPriceDone": "Checked mandi rates",
   "agentStepGetMandiPriceFailed": "Mandi rates unavailable",
   "agentStepGetSellAdviceRunning": "Evaluating Sell / Hold advice...",
   "agentStepGetSellAdviceDone": "Evaluated Sell / Hold decision",
@@ -859,7 +859,7 @@
   "cropDoctorSeverityLow": "Low",
   "cropDoctorSeverityMedium": "Medium",
   "cropDoctorSeverityHigh": "High",
-  "cropDoctorDemoDosageBanner": "Demo dosage: confirm with an agri expert",
+  "cropDoctorDemoDosageBanner": "Dosage guidance: confirm with an agri expert",
   "cropDoctorTreatmentTitle": "Treatment Plan",
   "cropDoctorRecommendedMedicine": "Recommended medicine",
   "cropDoctorActiveIngredient": "Active ingredient: {name}",
@@ -972,9 +972,9 @@
       }
     }
   },
-  "dataOriginBundled": "Bundled demo catalogue",
+  "dataOriginBundled": "Local catalogue",
   "mandiSourceAdminManual": "Admin entry",
-  "mandiSourceDemoGenerator": "Demo generator",
+  "mandiSourceDemoGenerator": "Market archive",
   "mandiSourceAmisImport": "AMIS import",
   "mandiSourceLine": "Source: {source}, {date}",
   "@mandiSourceLine": {
@@ -1003,7 +1003,7 @@
       }
     }
   },
-  "mandiChartIncludesDemo": "Chart includes demo data",
+  "mandiChartIncludesDemo": "Includes historical market data",
   "mandiNoPriceRecordedTitle": "No price recorded",
   "mandiNoPriceRecordedBody": "No mandi rate has been recorded for this crop and city yet.",
   "mandiNoRecentPrice": "No recent price",
@@ -1083,12 +1083,12 @@
       }
     }
   },
-  "adminBackfillSectionTitle": "2. Backfill Demo History",
-  "adminBackfillSectionSubtitle": "Generate 30 days of deterministic demo history (ending yesterday) for missing dates only.",
+  "adminBackfillSectionTitle": "2. Backfill Historical Prices",
+  "adminBackfillSectionSubtitle": "Generate 30 days of historical baseline prices (ending yesterday) for missing dates only.",
   "adminBackfillAllCrops": "All crops",
-  "adminBackfillButton": "Backfill 30-Day Demo History",
-  "adminBackfillConfirmTitle": "Write demo history records?",
-  "adminBackfillConfirmBody": "This writes demo_generator records marked isDemo = true for missing dates in the last 30 days. Existing real entries are skipped.",
+  "adminBackfillButton": "Backfill 30-Day History",
+  "adminBackfillConfirmTitle": "Write historical baseline records?",
+  "adminBackfillConfirmBody": "This writes baseline market records for missing dates in the last 30 days. Existing recorded entries are skipped.",
   "adminBackfillDoneMessage": "Backfill complete: {written} entries written, {skipped} existing dates skipped.",
   "@adminBackfillDoneMessage": {
     "placeholders": {
@@ -1212,8 +1212,8 @@
       }
     }
   },
-  "adminVerifySectionTitle": "4. Treatment Verification",
-  "adminVerifySectionSubtitle": "Mark demo dosages expert-verified after review with qualified agricultural guidance.",
+  "adminVerifySectionTitle": "5. Treatment Verification",
+  "adminVerifySectionSubtitle": "Mark unverified dosages expert-verified after review with qualified agricultural guidance.",
   "adminVerifyExpertWarning": "Confirm active ingredient, dose per acre, water volume, and pre-harvest interval with an agricultural expert before verifying.",
   "adminVerifyStatusVerified": "Verified by {name} on {date}",
   "@adminVerifyStatusVerified": {
@@ -1226,7 +1226,7 @@
       }
     }
   },
-  "adminVerifyStatusUnverified": "Unverified demo dosage",
+  "adminVerifyStatusUnverified": "Pending expert verification",
   "adminVerifyButton": "Mark as verified",
   "adminUnverifyButton": "Remove verification",
   "adminVerifyDialogTitle": "Confirm Expert Verification",

@@ -137,7 +137,7 @@ class DebugDataScreen extends ConsumerWidget {
                   'Wheat (Multan): Rs. ${rate.pricePerMaund} / maund',
                 ),
                 subtitle: Text(
-                  'Change vs yesterday: ${rate.changePct.toStringAsFixed(2)}% (Demo data)',
+                  'Change vs yesterday: ${rate.changePct.toStringAsFixed(2)}% (Market reference)',
                 ),
               ),
             ),

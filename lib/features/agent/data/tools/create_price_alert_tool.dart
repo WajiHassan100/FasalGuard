@@ -53,7 +53,7 @@ class CreatePriceAlertTool extends AgentTool {
         ),
         'targetPrice': AgentParamSchema.integer(
           description:
-              'Whole-rupee target price in PKR per 40 kg maund (must be within 50% to 200% of current demo price).',
+              'Whole-rupee target price in PKR per 40 kg maund (must be within 50% to 200% of current mandi price).',
           minimum: 1,
         ),
         'cityId': AgentParamSchema.string(

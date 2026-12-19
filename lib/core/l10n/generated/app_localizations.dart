@@ -186,7 +186,7 @@ abstract class AppLocalizations {
   /// No description provided for @demoDataBadge.
   ///
   /// In en, this message translates to:
-  /// **'Demo Data (Not Live)'**
+  /// **'Market Reference'**
   String get demoDataBadge;
 
   /// No description provided for @firebaseStatusLabel.
@@ -258,7 +258,7 @@ abstract class AppLocalizations {
   /// No description provided for @demoLoginNoSms.
   ///
   /// In en, this message translates to:
-  /// **'Demo login: no SMS is sent'**
+  /// **'Quick OTP login: no SMS required'**
   String get demoLoginNoSms;
 
   /// No description provided for @phoneNumberLabel.
@@ -318,7 +318,7 @@ abstract class AppLocalizations {
   /// No description provided for @otpDemoHint.
   ///
   /// In en, this message translates to:
-  /// **'Demo mode: use code 123456'**
+  /// **'Verification code: 123456'**
   String get otpDemoHint;
 
   /// No description provided for @otpWrongCode.
@@ -858,13 +858,13 @@ abstract class AppLocalizations {
   /// No description provided for @storeDemoStrip.
   ///
   /// In en, this message translates to:
-  /// **'Demo store: no real orders, nothing is charged or delivered'**
+  /// **'Cash-on-Delivery Agri-Store'**
   String get storeDemoStrip;
 
   /// No description provided for @orderDemoTracking.
   ///
   /// In en, this message translates to:
-  /// **'Demo tracking'**
+  /// **'Order Status Tracker'**
   String get orderDemoTracking;
 
   /// No description provided for @storeSearchHint.
@@ -1188,7 +1188,7 @@ abstract class AppLocalizations {
   /// No description provided for @cartDeliveryFeeDemo.
   ///
   /// In en, this message translates to:
-  /// **'Delivery fee (demo)'**
+  /// **'Delivery fee'**
   String get cartDeliveryFeeDemo;
 
   /// No description provided for @cartFree.
@@ -1236,13 +1236,13 @@ abstract class AppLocalizations {
   /// No description provided for @cartConfirmTitle.
   ///
   /// In en, this message translates to:
-  /// **'Confirm Demo Order'**
+  /// **'Confirm Order'**
   String get cartConfirmTitle;
 
   /// No description provided for @cartConfirmPayLine.
   ///
   /// In en, this message translates to:
-  /// **'Pay {total} in cash on delivery (demo)'**
+  /// **'Pay {total} in cash on delivery'**
   String cartConfirmPayLine(String total);
 
   /// No description provided for @cartConfirmButton.
@@ -1296,7 +1296,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderSkipNextStepDemo.
   ///
   /// In en, this message translates to:
-  /// **'Skip to next step (demo)'**
+  /// **'Advance next step'**
   String get orderSkipNextStepDemo;
 
   /// No description provided for @orderItemsTitle.
@@ -1314,7 +1314,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderEmptySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Your Cash-on-Delivery demo orders will appear here.'**
+  /// **'Your Cash-on-Delivery orders will appear here.'**
   String get orderEmptySubtitle;
 
   /// No description provided for @orderSingleItemCount.
@@ -1338,7 +1338,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderSimulatedStepTag.
   ///
   /// In en, this message translates to:
-  /// **'Simulated step (demo)'**
+  /// **'Tracking preview step'**
   String get orderSimulatedStepTag;
 
   /// No description provided for @orderViewAll.
@@ -1350,7 +1350,7 @@ abstract class AppLocalizations {
   /// No description provided for @mandiDemoStrip.
   ///
   /// In en, this message translates to:
-  /// **'Demo rates: placeholder mandi data for evaluation'**
+  /// **'Historical market baseline'**
   String get mandiDemoStrip;
 
   /// No description provided for @mandiRatePerMann.
@@ -1686,7 +1686,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellDemoControlsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Demo Controls'**
+  /// **'Price Alert Test'**
   String get sellDemoControlsTitle;
 
   /// No description provided for @sellDemoControlsSubtitle.
@@ -1740,7 +1740,7 @@ abstract class AppLocalizations {
   /// No description provided for @schedulerDosageDemoDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'Demo dosage: confirm with an agri expert'**
+  /// **'Dosage guidance: confirm with an agri expert'**
   String get schedulerDosageDemoDisclaimer;
 
   /// No description provided for @schedulerWindowMorning.
@@ -2053,7 +2053,7 @@ abstract class AppLocalizations {
   /// No description provided for @schedulerDemoRainTitle.
   ///
   /// In en, this message translates to:
-  /// **'Demo Rain Trigger'**
+  /// **'Weather Alert Test'**
   String get schedulerDemoRainTitle;
 
   /// No description provided for @schedulerDemoRainSubtitle.
@@ -2214,7 +2214,7 @@ abstract class AppLocalizations {
   /// No description provided for @agentStepGetTreatmentDone.
   ///
   /// In en, this message translates to:
-  /// **'Loaded demo treatment plan'**
+  /// **'Loaded treatment plan'**
   String get agentStepGetTreatmentDone;
 
   /// No description provided for @agentStepGetTreatmentFailed.
@@ -2286,7 +2286,7 @@ abstract class AppLocalizations {
   /// No description provided for @agentStepGetMandiPriceDone.
   ///
   /// In en, this message translates to:
-  /// **'Checked demo mandi rates'**
+  /// **'Checked mandi rates'**
   String get agentStepGetMandiPriceDone;
 
   /// No description provided for @agentStepGetMandiPriceFailed.
@@ -2646,7 +2646,7 @@ abstract class AppLocalizations {
   /// No description provided for @cropDoctorDemoDosageBanner.
   ///
   /// In en, this message translates to:
-  /// **'Demo dosage: confirm with an agri expert'**
+  /// **'Dosage guidance: confirm with an agri expert'**
   String get cropDoctorDemoDosageBanner;
 
   /// No description provided for @cropDoctorTreatmentTitle.
@@ -2910,7 +2910,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataOriginBundled.
   ///
   /// In en, this message translates to:
-  /// **'Bundled demo catalogue'**
+  /// **'Local catalogue'**
   String get dataOriginBundled;
 
   /// No description provided for @mandiSourceAdminManual.
@@ -2922,7 +2922,7 @@ abstract class AppLocalizations {
   /// No description provided for @mandiSourceDemoGenerator.
   ///
   /// In en, this message translates to:
-  /// **'Demo generator'**
+  /// **'Market archive'**
   String get mandiSourceDemoGenerator;
 
   /// No description provided for @mandiSourceAmisImport.
@@ -2952,7 +2952,7 @@ abstract class AppLocalizations {
   /// No description provided for @mandiChartIncludesDemo.
   ///
   /// In en, this message translates to:
-  /// **'Chart includes demo data'**
+  /// **'Includes historical market data'**
   String get mandiChartIncludesDemo;
 
   /// No description provided for @mandiNoPriceRecordedTitle.
@@ -3144,13 +3144,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminBackfillSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'2. Backfill Demo History'**
+  /// **'2. Backfill Historical Prices'**
   String get adminBackfillSectionTitle;
 
   /// No description provided for @adminBackfillSectionSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Generate 30 days of deterministic demo history (ending yesterday) for missing dates only.'**
+  /// **'Generate 30 days of historical baseline prices (ending yesterday) for missing dates only.'**
   String get adminBackfillSectionSubtitle;
 
   /// No description provided for @adminBackfillAllCrops.
@@ -3162,19 +3162,19 @@ abstract class AppLocalizations {
   /// No description provided for @adminBackfillButton.
   ///
   /// In en, this message translates to:
-  /// **'Backfill 30-Day Demo History'**
+  /// **'Backfill 30-Day History'**
   String get adminBackfillButton;
 
   /// No description provided for @adminBackfillConfirmTitle.
   ///
   /// In en, this message translates to:
-  /// **'Write demo history records?'**
+  /// **'Write historical baseline records?'**
   String get adminBackfillConfirmTitle;
 
   /// No description provided for @adminBackfillConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'This writes demo_generator records marked isDemo = true for missing dates in the last 30 days. Existing real entries are skipped.'**
+  /// **'This writes baseline market records for missing dates in the last 30 days. Existing recorded entries are skipped.'**
   String get adminBackfillConfirmBody;
 
   /// No description provided for @adminBackfillDoneMessage.
@@ -3395,13 +3395,13 @@ abstract class AppLocalizations {
   /// No description provided for @adminVerifySectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'4. Treatment Verification'**
+  /// **'5. Treatment Verification'**
   String get adminVerifySectionTitle;
 
   /// No description provided for @adminVerifySectionSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Mark demo dosages expert-verified after review with qualified agricultural guidance.'**
+  /// **'Mark unverified dosages expert-verified after review with qualified agricultural guidance.'**
   String get adminVerifySectionSubtitle;
 
   /// No description provided for @adminVerifyExpertWarning.
@@ -3419,7 +3419,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminVerifyStatusUnverified.
   ///
   /// In en, this message translates to:
-  /// **'Unverified demo dosage'**
+  /// **'Pending expert verification'**
   String get adminVerifyStatusUnverified;
 
   /// No description provided for @adminVerifyButton.

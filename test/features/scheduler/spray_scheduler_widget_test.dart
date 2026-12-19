@@ -239,7 +239,7 @@ void main() {
     );
     expect(find.textContaining('for 4.5 acres'), findsOneWidget);
     expect(
-      find.textContaining('Demo dosage: confirm with an agri expert'),
+      find.textContaining('Dosage guidance: confirm with an agri expert'),
       findsWidgets,
     );
 
