@@ -33,6 +33,7 @@ import 'package:fasalguard/features/diseases/domain/disease.dart';
 import 'package:fasalguard/features/diseases/domain/treatment.dart';
 import 'package:fasalguard/features/mandi/data/firestore_mandi_repository.dart';
 import 'package:fasalguard/features/mandi/data/mandi_price_firestore_mapper.dart';
+import 'package:fasalguard/features/mandi/data/mandi_price_query.dart';
 import 'package:fasalguard/features/mandi/domain/demo_event_controller.dart';
 import 'package:fasalguard/features/mandi/domain/mandi_rate.dart';
 import 'package:fasalguard/features/mandi/domain/price_alert.dart';
@@ -119,6 +120,164 @@ class _OfflineCatalogFirestore extends Fake implements FirebaseFirestore {
   @override
   CollectionReference<Map<String, dynamic>> collection(String collectionPath) {
     return _OfflineServerCollectionRef(_delegate.collection(collectionPath));
+  }
+}
+
+// ignore: subtype_of_sealed_class
+/// Captures executed Firestore queries and fails fast if any code path adds a
+/// descending `FieldPath.documentId` orderBy or `limit()` on ascending bounds.
+class _NoIndexGuardQuery extends Fake implements Query<Map<String, dynamic>> {
+  _NoIndexGuardQuery(this._delegate, this._onExecuted);
+
+  final Query<Map<String, dynamic>> _delegate;
+  final void Function(Query<Map<String, dynamic>> query) _onExecuted;
+
+  @override
+  Map<String, dynamic> get parameters => _delegate.parameters;
+
+  @override
+  Query<Map<String, dynamic>> where(
+    Object field, {
+    Object? isEqualTo,
+    Object? isNotEqualTo,
+    Object? isLessThan,
+    Object? isLessThanOrEqualTo,
+    Object? isGreaterThan,
+    Object? isGreaterThanOrEqualTo,
+    Object? arrayContains,
+    Iterable<Object?>? arrayContainsAny,
+    Iterable<Object?>? whereIn,
+    Iterable<Object?>? whereNotIn,
+    bool? isNull,
+  }) {
+    return _NoIndexGuardQuery(
+      _delegate.where(
+        field,
+        isEqualTo: isEqualTo,
+        isNotEqualTo: isNotEqualTo,
+        isLessThan: isLessThan,
+        isLessThanOrEqualTo: isLessThanOrEqualTo,
+        isGreaterThan: isGreaterThan,
+        isGreaterThanOrEqualTo: isGreaterThanOrEqualTo,
+        arrayContains: arrayContains,
+        arrayContainsAny: arrayContainsAny,
+        whereIn: whereIn,
+        whereNotIn: whereNotIn,
+        isNull: isNull,
+      ),
+      _onExecuted,
+    );
+  }
+
+  @override
+  Query<Map<String, dynamic>> orderBy(Object field, {bool descending = false}) {
+    if (descending) {
+      fail('Descending orderBy($field) requires a Firestore index.');
+    }
+    return _NoIndexGuardQuery(
+      _delegate.orderBy(field, descending: descending),
+      _onExecuted,
+    );
+  }
+
+  @override
+  Query<Map<String, dynamic>> limit(int limit) {
+    fail('limit($limit) on ascending range query could drop newest entries.');
+  }
+
+  @override
+  Future<QuerySnapshot<Map<String, dynamic>>> get([GetOptions? options]) {
+    _onExecuted(_delegate);
+    return _delegate.get(options);
+  }
+}
+
+// ignore: subtype_of_sealed_class
+class _NoIndexGuardCollectionRef extends Fake
+    implements CollectionReference<Map<String, dynamic>> {
+  _NoIndexGuardCollectionRef(this._delegate, this._onExecuted);
+
+  final CollectionReference<Map<String, dynamic>> _delegate;
+  final void Function(Query<Map<String, dynamic>> query) _onExecuted;
+
+  @override
+  Query<Map<String, dynamic>> where(
+    Object field, {
+    Object? isEqualTo,
+    Object? isNotEqualTo,
+    Object? isLessThan,
+    Object? isLessThanOrEqualTo,
+    Object? isGreaterThan,
+    Object? isGreaterThanOrEqualTo,
+    Object? arrayContains,
+    Iterable<Object?>? arrayContainsAny,
+    Iterable<Object?>? whereIn,
+    Iterable<Object?>? whereNotIn,
+    bool? isNull,
+  }) {
+    return _NoIndexGuardQuery(_delegate, _onExecuted).where(
+      field,
+      isEqualTo: isEqualTo,
+      isNotEqualTo: isNotEqualTo,
+      isLessThan: isLessThan,
+      isLessThanOrEqualTo: isLessThanOrEqualTo,
+      isGreaterThan: isGreaterThan,
+      isGreaterThanOrEqualTo: isGreaterThanOrEqualTo,
+      arrayContains: arrayContains,
+      arrayContainsAny: arrayContainsAny,
+      whereIn: whereIn,
+      whereNotIn: whereNotIn,
+      isNull: isNull,
+    );
+  }
+
+  @override
+  Future<QuerySnapshot<Map<String, dynamic>>> get([GetOptions? options]) {
+    _onExecuted(_delegate);
+    return _delegate.get(options);
+  }
+}
+
+// ignore: subtype_of_sealed_class
+class _NoIndexGuardFirestore extends Fake implements FirebaseFirestore {
+  _NoIndexGuardFirestore(this._delegate);
+
+  final FakeFirebaseFirestore _delegate;
+  final List<Query<Map<String, dynamic>>> executedQueries =
+      <Query<Map<String, dynamic>>>[];
+
+  @override
+  CollectionReference<Map<String, dynamic>> collection(String collectionPath) {
+    return _NoIndexGuardCollectionRef(
+      _delegate.collection(collectionPath),
+      executedQueries.add,
+    );
+  }
+
+  @override
+  DocumentReference<Map<String, dynamic>> doc(String documentPath) =>
+      _delegate.doc(documentPath);
+
+  @override
+  WriteBatch batch() => _delegate.batch();
+}
+
+void assertNoDescendingDocumentIdOrderBy(
+  Iterable<Query<Map<String, dynamic>>> queries,
+) {
+  expect(queries, isNotEmpty);
+  for (final query in queries) {
+    final params = query.parameters;
+    final orderedBy = (params['orderedBy'] as List?) ?? const [];
+    final directions = (params['orderedByDirection'] as List?) ?? const [];
+    for (var i = 0; i < orderedBy.length; i++) {
+      final isDesc = i < directions.length && directions[i] == true;
+      expect(
+        isDesc,
+        isFalse,
+        reason: 'Descending orderBy on ${orderedBy[i]} requires an index.',
+      );
+    }
   }
 }
 
@@ -581,6 +740,141 @@ void main() {
       );
       final lahore4d = await repo.getCurrentPrice('wheat', 'lahore');
       expect(lahore4d.isStale, isTrue);
+    });
+
+    test('builds ascending no-index query, reverses newest-first, enforces 35-day window boundary, handles gaps, staleness, and demo_generator rows', () async {
+      final backingFirestore = FakeFirebaseFirestore();
+      final guardedFirestore = _NoIndexGuardFirestore(backingFirestore);
+      final anchorDec19Pkt = DateTime.utc(2026, 12, 19, 8);
+
+      // Build query helper sanity check directly.
+      final builtQuery = buildMandiPriceRangeQuery(
+        guardedFirestore,
+        cropId: 'wheat',
+        cityId: 'multan',
+        lowerBoundDate: '2026-11-14',
+        upperBoundDate: '2026-12-19',
+      );
+      assertNoDescendingDocumentIdOrderBy(<Query<Map<String, dynamic>>>[
+        builtQuery,
+      ]);
+
+      // 36 days before Dec 19 -> outside [Dec 19 - 35d, Dec 19] lower bound.
+      await _putMandiPrice(
+        backingFirestore,
+        cropId: 'wheat',
+        cityId: 'multan',
+        date: '2026-11-13',
+        pricePkr: 3100,
+      );
+      // Exactly 35 days before Dec 19 -> included on boundary.
+      await _putMandiPrice(
+        backingFirestore,
+        cropId: 'wheat',
+        cityId: 'multan',
+        date: '2026-11-14',
+        pricePkr: 3200,
+      );
+      // Middle gap (Dec 15-16 omitted) between Dec 14 and Dec 19, seeded out of order.
+      await _putMandiPrice(
+        backingFirestore,
+        cropId: 'wheat',
+        cityId: 'multan',
+        date: '2026-12-19',
+        pricePkr: 3960,
+        source: MandiPriceSource.adminManual,
+        sourceNote: 'Admin entry',
+      );
+      await _putMandiPrice(
+        backingFirestore,
+        cropId: 'wheat',
+        cityId: 'multan',
+        date: '2026-12-14',
+        pricePkr: 3600,
+        source: MandiPriceSource.adminManual,
+        sourceNote: 'Admin entry',
+      );
+      // Future row past upperBoundDate -> must be excluded.
+      await _putMandiPrice(
+        backingFirestore,
+        cropId: 'wheat',
+        cityId: 'multan',
+        date: '2026-12-20',
+        pricePkr: 4500,
+      );
+
+      // Rice in Karachi with only demo_generator entries (isDemo remains true).
+      await _putMandiPrice(
+        backingFirestore,
+        cropId: 'rice',
+        cityId: 'karachi',
+        date: '2026-12-17',
+        pricePkr: 5200,
+        source: MandiPriceSource.demoGenerator,
+      );
+
+      // Cotton in Lahore 10 days old (inside 35d window, > 3d staleness -> stale).
+      await _putMandiPrice(
+        backingFirestore,
+        cropId: 'cotton',
+        cityId: 'lahore',
+        date: '2026-12-09',
+        pricePkr: 7100,
+      );
+
+      final repo = FirestoreMandiRepository(
+        firestore: guardedFirestore,
+        loader: _DiskAssetJsonLoader(seedAssets),
+        now: () => anchorDec19Pkt,
+      );
+
+      final newestFirst = await repo.queryEntriesNewestFirst(
+        'wheat',
+        'multan',
+        upperBoundDate: '2026-12-19',
+      );
+      expect(
+        newestFirst.map((e) => e.date).toList(),
+        <String>['2026-12-19', '2026-12-14', '2026-11-14'],
+      );
+      assertNoDescendingDocumentIdOrderBy(guardedFirestore.executedQueries);
+
+      final currentWheat = await repo.getCurrentPrice('wheat', 'multan');
+      expect(currentWheat.pricePerMaund, 3960);
+      expect(currentWheat.changePct, closeTo(10.0, 0.01)); // gap Dec 14->19
+      expect(currentWheat.isStale, isFalse);
+      expect(currentWheat.isDemo, isFalse);
+      expect(currentWheat.source, MandiPriceSource.adminManual);
+
+      final demoOnlyRate = await repo.getCurrentPrice('rice', 'karachi');
+      expect(demoOnlyRate.isDemo, isTrue);
+      expect(demoOnlyRate.source, MandiPriceSource.demoGenerator);
+      expect(demoOnlyRate.isStale, isFalse);
+
+      final demoHistory = await repo.getHistory('rice', 'karachi', days: 7);
+      expect(demoHistory.isDemo, isTrue);
+      expect(demoHistory.includesDemo, isTrue);
+
+      final staleCotton = await repo.getCurrentPrice('cotton', 'lahore');
+      expect(staleCotton.isStale, isTrue);
+      expect(staleCotton.pricePerMaund, 7100);
+
+      // Admin service queries must also avoid descending documentId orderBy.
+      final adminService = FirestoreAdminService(
+        firestore: guardedFirestore,
+        assetLoader: _DiskAssetJsonLoader(seedAssets),
+        now: () => anchorDec19Pkt,
+      );
+      final latestMultan = await adminService.fetchLatestPricesForCity('multan');
+      expect(latestMultan['wheat']?.pricePerMaund, 3960);
+      expect(latestMultan['wheat']?.changePct, closeTo(10.0, 0.01));
+
+      await adminService.backfillDemoHistory(
+        cityId: 'multan',
+        cropId: 'wheat',
+        days: 7,
+      );
+      assertNoDescendingDocumentIdOrderBy(guardedFirestore.executedQueries);
     });
   });
 

@@ -9,7 +9,6 @@ import '../../../core/data/asset_json_loader.dart';
 import '../../../core/data/data_origin.dart';
 import '../../../core/data/data_unavailable.dart';
 import '../../../core/data/demo_data_policy.dart';
-import '../../../core/data/firestore_paths.dart';
 import '../../profile/domain/crop_type.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../weather/domain/karachi_time.dart';
@@ -20,6 +19,7 @@ import '../domain/mandi_repository.dart';
 import '../domain/sell_rules.dart';
 import 'local_mandi_repository.dart';
 import 'mandi_price_firestore_mapper.dart';
+import 'mandi_price_query.dart';
 
 /// Cloud Firestore implementation of [MandiRepository].
 ///
@@ -45,6 +45,9 @@ class FirestoreMandiRepository implements MandiRepository {
   final void Function(DataOrigin origin)? onOriginResolved;
   final DateTime Function() _now;
   final Duration serverTimeout;
+
+  /// Calendar-day lookback window queried in ascending order (at most 36 docs).
+  static const int lookbackDays = 35;
 
   List<MandiMarket>? _marketsCache;
 
@@ -106,24 +109,33 @@ class FirestoreMandiRepository implements MandiRepository {
     return _marketsCache!;
   }
 
+  /// Queries `mandi_prices` ascending within `[upperBoundDate - 35d, upperBoundDate]`
+  /// and returns valid entries sorted newest-first in Dart (no index required).
+  @visibleForTesting
+  Future<List<MandiPriceEntry>> queryEntriesNewestFirst(
+    String cropId,
+    String cityId, {
+    required String upperBoundDate,
+  }) =>
+      _queryEntries(cropId, cityId, upperBoundDate: upperBoundDate);
+
   Future<List<MandiPriceEntry>> _queryEntries(
     String cropId,
     String cityId, {
     required String upperBoundDate,
   }) async {
-    final prefix = FirestorePaths.mandiPricePrefix(cropId, cityId);
-    final upperDocId = FirestorePaths.mandiPriceDocId(
-      cropId,
-      cityId,
-      upperBoundDate,
+    final upperDay = _parseDay(upperBoundDate);
+    final lowerBoundDate = _formatDay(
+      upperDay.subtract(const Duration(days: lookbackDays)),
     );
 
-    final query = firestore
-        .collection(FirestorePaths.mandiPricesCollection)
-        .where(FieldPath.documentId, isGreaterThanOrEqualTo: prefix)
-        .where(FieldPath.documentId, isLessThanOrEqualTo: upperDocId)
-        .orderBy(FieldPath.documentId, descending: true)
-        .limit(35);
+    final query = buildMandiPriceRangeQuery(
+      firestore,
+      cropId: cropId,
+      cityId: cityId,
+      lowerBoundDate: lowerBoundDate,
+      upperBoundDate: upperBoundDate,
+    );
 
     QuerySnapshot<Map<String, dynamic>>? snapshot;
     try {
@@ -171,11 +183,12 @@ class FirestoreMandiRepository implements MandiRepository {
       if (parsed != null &&
           parsed.cropId == cropId &&
           parsed.cityId == cityId &&
+          parsed.date.compareTo(lowerBoundDate) >= 0 &&
           parsed.date.compareTo(upperBoundDate) <= 0) {
         entries.add(parsed);
       }
     }
-    entries.sort((a, b) => a.date.compareTo(b.date));
+    entries.sort((a, b) => b.date.compareTo(a.date));
     return entries;
   }
 
@@ -217,12 +230,12 @@ class FirestoreMandiRepository implements MandiRepository {
     required List<MandiPriceEntry> entries,
     required DateTime targetKarachiDay,
   }) {
-    final latest = entries.last;
+    final latest = entries.first;
     final latestDay = _parseDay(latest.date);
     final ageDays = targetKarachiDay.difference(latestDay).inDays;
     final isStale = ageDays > SellRules.staleAfterDays;
 
-    final previous = entries.length >= 2 ? entries[entries.length - 2] : null;
+    final previous = entries.length >= 2 ? entries[1] : null;
     final spike = _readDemoEvents().spikeFor(cropId, cityId);
     final effectivePrice = spike?.pricePerMaund ?? latest.pricePerMaund;
     final changePct = (previous != null && previous.pricePerMaund > 0)
@@ -357,14 +370,14 @@ class FirestoreMandiRepository implements MandiRepository {
       );
     }
 
-    final latest = entries.last;
+    final latest = entries.first;
     final latestDay = _parseDay(latest.date);
     final isStale =
         targetDay.difference(latestDay).inDays > SellRules.staleAfterDays;
     final spike = _readDemoEvents().spikeFor(cropId, cityId);
 
     final points = <MandiHistoryPoint>[];
-    for (final entry in entries) {
+    for (final entry in entries.reversed) {
       final entryDay = _parseDay(entry.date);
       if (entryDay.isBefore(windowStart) || entryDay.isAfter(targetDay)) {
         continue;

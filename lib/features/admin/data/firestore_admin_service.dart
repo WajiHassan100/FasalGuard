@@ -9,7 +9,9 @@ import '../../../core/data/seed_validator.dart';
 import '../../diseases/data/disease_firestore_mapper.dart';
 import '../../diseases/data/treatment_firestore_mapper.dart';
 import '../../diseases/domain/treatment.dart';
+import '../../mandi/data/firestore_mandi_repository.dart';
 import '../../mandi/data/mandi_price_firestore_mapper.dart';
+import '../../mandi/data/mandi_price_query.dart';
 import '../../mandi/domain/mandi_price_generator.dart';
 import '../../mandi/domain/mandi_rate.dart';
 import '../../mandi/domain/sell_rules.dart';
@@ -72,21 +74,21 @@ class FirestoreAdminService implements AdminRepository {
     }
 
     final today = KarachiTime.karachiDay(_now());
+    final startIso = formatKarachiIsoDate(
+      today.subtract(const Duration(days: FirestoreMandiRepository.lookbackDays)),
+    );
     final endIso = formatKarachiIsoDate(today);
     final result = <String, MandiRate?>{};
 
     for (final crop in CropType.values) {
-      final prefix = FirestorePaths.mandiPricePrefix(crop.id, cityId);
       final snap = await _serverOrDefaultQuery(
-        firestore
-            .collection(FirestorePaths.mandiPricesCollection)
-            .where(FieldPath.documentId, isGreaterThanOrEqualTo: prefix)
-            .where(
-              FieldPath.documentId,
-              isLessThanOrEqualTo: '$prefix$endIso',
-            )
-            .orderBy(FieldPath.documentId, descending: true)
-            .limit(2),
+        buildMandiPriceRangeQuery(
+          firestore,
+          cropId: crop.id,
+          cityId: cityId,
+          lowerBoundDate: startIso,
+          upperBoundDate: endIso,
+        ),
       );
 
       final parsed = <MandiPriceEntry>[];
@@ -95,8 +97,15 @@ class FirestoreAdminService implements AdminRepository {
           doc.data(),
           documentId: doc.id,
         );
-        if (entry != null) parsed.add(entry);
+        if (entry != null &&
+            entry.cropId == crop.id &&
+            entry.cityId == cityId &&
+            entry.date.compareTo(startIso) >= 0 &&
+            entry.date.compareTo(endIso) <= 0) {
+          parsed.add(entry);
+        }
       }
+      parsed.sort((a, b) => b.date.compareTo(a.date));
       if (parsed.isEmpty) {
         result[crop.id] = null;
         continue;
@@ -220,19 +229,14 @@ class FirestoreAdminService implements AdminRepository {
     var skipped = 0;
 
     for (final seed in seeds) {
-      final prefix = FirestorePaths.mandiPricePrefix(seed.cropId, cityId);
       final existingSnap = await _serverOrDefaultQuery(
-        firestore
-            .collection(FirestorePaths.mandiPricesCollection)
-            .where(
-              FieldPath.documentId,
-              isGreaterThanOrEqualTo: '$prefix$startIso',
-            )
-            .where(
-              FieldPath.documentId,
-              isLessThanOrEqualTo: '$prefix$endIso',
-            )
-            .orderBy(FieldPath.documentId, descending: true),
+        buildMandiPriceRangeQuery(
+          firestore,
+          cropId: seed.cropId,
+          cityId: cityId,
+          lowerBoundDate: startIso,
+          upperBoundDate: endIso,
+        ),
       );
       final existingIds = {for (final doc in existingSnap.docs) doc.id};
 
