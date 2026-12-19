@@ -11,7 +11,9 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../admin/presentation/admin_providers.dart';
 import '../../cart/domain/cart_item.dart';
+import '../../cart/presentation/cart_providers.dart';
 import '../../profile/domain/pakistan_cities.dart';
+import '../../store/domain/product.dart';
 import '../../store/domain/store_rules.dart';
 import '../../store/presentation/widgets/product_visual_tile.dart';
 import '../domain/order.dart';
@@ -33,6 +35,11 @@ class OrderTrackingScreen extends ConsumerWidget {
     final order = ref.watch(orderByIdProvider(orderId));
     final now = ref.watch(orderTickerProvider);
     final isAdmin = ref.watch(isAdminProvider).asData?.value ?? false;
+    final catalogProducts =
+        ref.watch(catalogProductsProvider).asData?.value ?? const <Product>[];
+    final productsById = <String, Product>{
+      for (final product in catalogProducts) product.id: product,
+    };
 
     return Scaffold(
       appBar: FasalAppBar.light(
@@ -72,6 +79,7 @@ class OrderTrackingScreen extends ConsumerWidget {
               timeFormatter: _timeFmt,
               dateTimeFormatter: _dateTimeFmt,
               isAdmin: isAdmin,
+              productsById: productsById,
             ),
     );
   }
@@ -85,6 +93,7 @@ class _OrderTrackingBody extends ConsumerWidget {
     required this.timeFormatter,
     required this.dateTimeFormatter,
     required this.isAdmin,
+    required this.productsById,
   });
 
   final Order order;
@@ -93,6 +102,7 @@ class _OrderTrackingBody extends ConsumerWidget {
   final DateFormat timeFormatter;
   final DateFormat dateTimeFormatter;
   final bool isAdmin;
+  final Map<String, Product> productsById;
 
   String _stepLabel(BuildContext context, OrderStatus status) {
     final l10n = context.l10n;
@@ -247,6 +257,7 @@ class _OrderTrackingBody extends ConsumerWidget {
               for (var i = 0; i < order.items.length; i++) ...[
                 _SnapshotItemRow(
                   item: order.items[i],
+                  product: productsById[order.items[i].productId],
                   language: language,
                 ),
                 if (i < order.items.length - 1) const Divider(height: 20),
@@ -433,10 +444,15 @@ class _TrackingStepRow extends StatelessWidget {
 }
 
 class _SnapshotItemRow extends StatelessWidget {
-  const _SnapshotItemRow({required this.item, required this.language});
+  const _SnapshotItemRow({
+    required this.item,
+    required this.language,
+    this.product,
+  });
 
   final OrderLineSnapshot item;
   final AppLanguage language;
+  final Product? product;
 
   @override
   Widget build(BuildContext context) {
@@ -450,8 +466,10 @@ class _SnapshotItemRow extends StatelessWidget {
       children: [
         ProductVisualTile(
           iconKey: item.iconKey,
-          width: 48,
-          height: 48,
+          product: product,
+          language: language,
+          width: 52,
+          height: 52,
           iconSize: 24,
           borderRadius: 12,
         ),

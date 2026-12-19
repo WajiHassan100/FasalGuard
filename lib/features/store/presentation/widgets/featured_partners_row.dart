@@ -96,10 +96,11 @@ class _FeaturedPartnerCard extends StatelessWidget {
         product.partnerLabel?.resolve(language) ?? product.brandName;
     final priceText = l10n.pricePkr(StoreRules.formatNumber(product.pricePkr));
 
-    return AppCard(
+    return AppCard.tinted(
       onTap: onTap,
       padding: const EdgeInsets.all(14),
-      borderColor: AppColors.accent.withValues(alpha: 0.75),
+      backgroundColor: AppColors.accentSoft.withValues(alpha: 0.34),
+      borderColor: AppColors.accent.withValues(alpha: 0.78),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -121,8 +122,10 @@ class _FeaturedPartnerCard extends StatelessWidget {
             children: [
               ProductVisualTile(
                 iconKey: product.iconKey,
-                width: 56,
-                height: 56,
+                product: product,
+                language: language,
+                width: 64,
+                height: 64,
                 iconSize: 28,
                 borderRadius: 12,
                 dimmed: !product.inStock,

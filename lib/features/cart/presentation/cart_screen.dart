@@ -619,8 +619,10 @@ class _CartItemCard extends StatelessWidget {
             children: [
               ProductVisualTile(
                 iconKey: product.iconKey,
-                width: 60,
-                height: 60,
+                product: product,
+                language: language,
+                width: 64,
+                height: 64,
                 iconSize: 28,
                 borderRadius: 12,
                 dimmed: !product.inStock,

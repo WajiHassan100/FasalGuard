@@ -51,7 +51,9 @@ class StoreProductCard extends StatelessWidget {
           children: [
             ProductVisualTile(
               iconKey: product.iconKey,
-              height: 88,
+              product: product,
+              language: language,
+              height: 108,
               dimmed: !product.inStock,
             ),
             if (product.sponsored) ...[

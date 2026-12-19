@@ -147,10 +147,22 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                 const SizedBox(height: AppTokens.spaceMd),
                 ProductVisualTile(
                   iconKey: product.iconKey,
-                  height: 176,
+                  product: product,
+                  language: language,
+                  height: 204,
                   iconSize: 64,
                   borderRadius: AppTokens.cardRadius,
                   dimmed: !product.inStock,
+                  largeStudio: true,
+                ),
+                const SizedBox(height: AppTokens.spaceXs + 2),
+                Text(
+                  l10n.productPackIllustrationCaption,
+                  key: const ValueKey('product_detail_pack_caption'),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.textMuted,
+                  ),
                 ),
                 const SizedBox(height: AppTokens.spaceMd),
                 if (product.sponsored) ...[

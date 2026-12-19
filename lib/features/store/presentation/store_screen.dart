@@ -500,31 +500,23 @@ class _StoreLoadingSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget box(double height) => Container(
-          height: height,
-          decoration: BoxDecoration(
-            color: AppColors.surfaceTint,
-            borderRadius: BorderRadius.circular(AppTokens.cardRadius),
-          ),
-        );
-
-    return Column(
+    return const Column(
       children: [
-        box(130),
-        const SizedBox(height: AppTokens.spaceMd),
+        ShimmerSkeletonBox(width: double.infinity, height: 130),
+        SizedBox(height: AppTokens.spaceMd),
         Row(
           children: [
-            Expanded(child: box(220)),
-            const SizedBox(width: AppTokens.spaceSm + 4),
-            Expanded(child: box(220)),
+            Expanded(child: ShimmerSkeletonBox(width: double.infinity, height: 220)),
+            SizedBox(width: AppTokens.spaceSm + 4),
+            Expanded(child: ShimmerSkeletonBox(width: double.infinity, height: 220)),
           ],
         ),
-        const SizedBox(height: AppTokens.spaceSm + 4),
+        SizedBox(height: AppTokens.spaceSm + 4),
         Row(
           children: [
-            Expanded(child: box(220)),
-            const SizedBox(width: AppTokens.spaceSm + 4),
-            Expanded(child: box(220)),
+            Expanded(child: ShimmerSkeletonBox(width: double.infinity, height: 220)),
+            SizedBox(width: AppTokens.spaceSm + 4),
+            Expanded(child: ShimmerSkeletonBox(width: double.infinity, height: 220)),
           ],
         ),
       ],
