@@ -369,6 +369,10 @@ void main() {
       expect(mandi.data['cityId'], 'multan');
       expect((mandi.data['nearestMarkets'] as List).length, lessThanOrEqualTo(3));
 
+      final modelPayloadJson = jsonEncode(mandi.toModelResponseJson());
+      expect(modelPayloadJson.toLowerCase().contains('demo'), isFalse);
+      expect(modelPayloadJson.contains('Market archive'), isTrue);
+
       // Without targetPrice and no active alert -> targetPriceRequired
       final noTarget = await registry.execute(
         'get_sell_advice',

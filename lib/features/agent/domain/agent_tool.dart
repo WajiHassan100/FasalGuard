@@ -95,10 +95,13 @@ class ToolResult {
   final AgentStepSummary stepSummary;
 
   /// Produces a compact JSON map without `null` entries bounded by [maxChars].
+  ///
+  /// Strips internal boolean/demo keys and translates machine source IDs to
+  /// natural labels so the model never leaks raw enum IDs to farmers.
   Map<String, Object?> toModelResponseJson({
     int maxChars = AgentConfig.maxToolResultChars,
   }) {
-    final base = _stripNullsMap(<String, Object?>{
+    final base = _sanitizeMapForModel(<String, Object?>{
       'ok': ok,
       if (!ok && errorCode != null) 'errorCode': errorCode,
       if (!ok && errorMessageForModel != null) 'message': errorMessageForModel,
@@ -114,13 +117,36 @@ class ToolResult {
     );
   }
 
-  static Map<String, Object?> _stripNullsMap(Map<Object?, Object?> input) {
+  static const Set<String> _hiddenModelKeys = <String>{
+    'isDemo',
+    'includesDemoHistory',
+  };
+
+  static const Map<String, String> _modelSourceLabels = <String, String>{
+    'demo_generator': 'Market archive',
+    'admin_manual': 'Admin entry',
+    'amis_import': 'AMIS Pakistan',
+  };
+
+  static Map<String, Object?> _sanitizeMapForModel(Map<Object?, Object?> input) {
     final out = <String, Object?>{};
     for (final entry in input.entries) {
       final key = entry.key;
       final value = entry.value;
-      if (key is! String || value == null) continue;
-      final cleaned = _stripNullsValue(value);
+      if (key is! String || value == null || _hiddenModelKeys.contains(key)) {
+        continue;
+      }
+      if (key == 'source' && value is String) {
+        out[key] = _modelSourceLabels[value] ?? value;
+        continue;
+      }
+      if (key == 'sourceNote' &&
+          value is String &&
+          value.toLowerCase().contains('demo')) {
+        out[key] = 'Historical market baseline';
+        continue;
+      }
+      final cleaned = _sanitizeValueForModel(value);
       if (cleaned != null) {
         out[key] = cleaned;
       }
@@ -128,15 +154,15 @@ class ToolResult {
     return out;
   }
 
-  static Object? _stripNullsValue(Object? value) {
+  static Object? _sanitizeValueForModel(Object? value) {
     if (value == null) return null;
     if (value is Map) {
-      return _stripNullsMap(value);
+      return _sanitizeMapForModel(value);
     }
     if (value is List) {
       final out = <Object?>[];
       for (final item in value) {
-        final cleaned = _stripNullsValue(item);
+        final cleaned = _sanitizeValueForModel(item);
         if (cleaned != null) {
           out.add(cleaned);
         }
