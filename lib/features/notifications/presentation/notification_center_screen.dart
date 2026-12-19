@@ -252,29 +252,21 @@ class _LoadingSkeletonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const AppCard(
+    return const AppCard.outlined(
       child: Row(
         children: [
-          CircleAvatar(radius: 20, backgroundColor: AppColors.primarySoft),
+          ShimmerSkeletonBox(width: 42, height: 42, radius: AppTokens.chipRadius),
           SizedBox(width: AppTokens.spaceMd),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  height: 14,
-                  width: 140,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(color: AppColors.primarySoft),
-                  ),
-                ),
+                ShimmerSkeletonBox(width: 140, height: 14, radius: 7),
                 SizedBox(height: 8),
-                SizedBox(
-                  height: 12,
+                ShimmerSkeletonBox(
                   width: double.infinity,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(color: AppColors.background),
-                  ),
+                  height: 12,
+                  radius: 6,
                 ),
               ],
             ),
@@ -391,6 +383,8 @@ class _NotificationInboxCard extends StatelessWidget {
 
     return AppCard(
       key: ValueKey('notification_item_${item.id}'),
+      variant: item.isRead ? AppCardVariant.outlined : AppCardVariant.tinted,
+      elevation: item.isRead ? AppElevationLevel.none : AppElevationLevel.low,
       onTap: onTap,
       borderColor: item.isRead
           ? AppColors.border
@@ -401,14 +395,11 @@ class _NotificationInboxCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              color: iconBg,
-              borderRadius: BorderRadius.circular(AppTokens.chipRadius),
-            ),
-            child: Icon(icon, color: iconColor, size: 22),
+          IconBadge(
+            icon: icon,
+            color: iconColor,
+            backgroundColor: iconBg,
+            size: IconBadgeSize.md,
           ),
           const SizedBox(width: AppTokens.spaceMd),
           Expanded(

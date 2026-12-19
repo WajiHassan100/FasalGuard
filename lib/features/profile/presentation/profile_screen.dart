@@ -212,20 +212,38 @@ class ProfileScreen extends ConsumerWidget {
             // 1. Header Card (Name, City/Acres, Language Chip — never shows phone/email)
             AppCard(
               key: const ValueKey('profile_header_card'),
+              variant: AppCardVariant.gradient,
+              elevation: AppElevationLevel.low,
+              borderColor: AppColors.primary.withValues(alpha: 0.25),
+              gradient: const LinearGradient(
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
+                colors: [AppColors.card, AppColors.primaryTint],
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      CircleAvatar(
-                        radius: 26,
-                        backgroundColor: AppColors.primarySoft,
-                        child: Text(
-                          avatarInitial,
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            color: AppColors.primaryDark,
-                            fontWeight: FontWeight.w800,
+                      Container(
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: AppColors.primary.withValues(alpha: 0.3),
+                            width: 1.5,
+                          ),
+                        ),
+                        child: CircleAvatar(
+                          radius: 26,
+                          backgroundColor: AppColors.primarySoft,
+                          child: Text(
+                            avatarInitial,
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              color: AppColors.primaryDark,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
                         ),
                       ),
@@ -624,14 +642,11 @@ class _QuickLinkTile extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: iconBg,
-                  borderRadius: BorderRadius.circular(AppTokens.chipRadius),
-                ),
-                child: Icon(icon, color: iconColor, size: 22),
+              IconBadge(
+                icon: icon,
+                color: iconColor,
+                backgroundColor: iconBg,
+                size: IconBadgeSize.md,
               ),
               const SizedBox(width: AppTokens.spaceMd),
               Expanded(

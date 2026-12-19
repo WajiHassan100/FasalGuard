@@ -50,6 +50,25 @@ class PlanComparisonSection extends ConsumerWidget {
         const SizedBox(height: AppTokens.spaceSm),
         AppCard(
           key: const ValueKey('profile_plan_card'),
+          variant: effective.isUnlimited
+              ? AppCardVariant.gradient
+              : AppCardVariant.elevated,
+          elevation: AppElevationLevel.medium,
+          borderColor: effective.isUnlimited
+              ? (effective.isDemoProActive
+                    ? AppColors.accent
+                    : AppColors.primary)
+              : null,
+          borderWidth: effective.isUnlimited ? 1.5 : null,
+          gradient: effective.isUnlimited
+              ? (effective.isDemoProActive
+                    ? AppColors.goldAccentGradient
+                    : const LinearGradient(
+                        begin: AlignmentDirectional.topStart,
+                        end: AlignmentDirectional.bottomEnd,
+                        colors: [AppColors.primarySoft, AppColors.card],
+                      ))
+              : null,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

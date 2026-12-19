@@ -218,37 +218,36 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           children: [
             AppCard(
               key: const ValueKey('account_status_card'),
+              variant: AppCardVariant.gradient,
+              elevation: AppElevationLevel.medium,
               borderColor: account.isGoogleLinked
-                  ? AppColors.primary.withValues(alpha: 0.4)
-                  : AppColors.accent.withValues(alpha: 0.6),
-              backgroundColor: account.isGoogleLinked
-                  ? AppColors.card
-                  : AppColors.accentSoft.withValues(alpha: 0.35),
+                  ? AppColors.primary.withValues(alpha: 0.45)
+                  : AppColors.accent.withValues(alpha: 0.7),
+              gradient: account.isGoogleLinked
+                  ? const LinearGradient(
+                      begin: AlignmentDirectional.topStart,
+                      end: AlignmentDirectional.bottomEnd,
+                      colors: [AppColors.primaryTint, AppColors.card],
+                    )
+                  : AppColors.goldAccentGradient,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: account.isGoogleLinked
-                              ? AppColors.primarySoft
-                              : AppColors.accentSoft,
-                          borderRadius: BorderRadius.circular(
-                            AppTokens.chipRadius,
-                          ),
-                        ),
-                        child: Icon(
-                          account.isGoogleLinked
-                              ? Icons.verified_user_rounded
-                              : Icons.phonelink_lock_outlined,
-                          color: account.isGoogleLinked
-                              ? AppColors.primary
-                              : AppColors.soilBrown,
-                        ),
+                      IconBadge(
+                        icon: account.isGoogleLinked
+                            ? Icons.verified_user_rounded
+                            : Icons.phonelink_lock_outlined,
+                        color: account.isGoogleLinked
+                            ? AppColors.primary
+                            : AppColors.soilBrown,
+                        backgroundColor: AppColors.card,
+                        borderColor: account.isGoogleLinked
+                            ? AppColors.primary.withValues(alpha: 0.25)
+                            : AppColors.accent.withValues(alpha: 0.4),
+                        size: IconBadgeSize.md,
                       ),
                       const SizedBox(width: AppTokens.spaceMd),
                       Expanded(

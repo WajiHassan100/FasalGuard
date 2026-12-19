@@ -322,20 +322,18 @@ class _DataSectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return AppCard(
+    return AppCard.elevated(
+      elevation: AppElevationLevel.low,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: iconBg,
-                  borderRadius: BorderRadius.circular(AppTokens.chipRadius),
-                ),
-                child: Icon(icon, size: 20, color: iconColor),
+              IconBadge(
+                icon: icon,
+                color: iconColor,
+                backgroundColor: iconBg,
+                size: IconBadgeSize.sm,
               ),
               const SizedBox(width: AppTokens.spaceSm + 4),
               Expanded(
