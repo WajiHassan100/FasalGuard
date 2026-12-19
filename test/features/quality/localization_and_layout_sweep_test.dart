@@ -388,244 +388,15 @@ void main() {
     testWidgets('all main screens render cleanly at 360x800 and 1.3x text scale with zero overflows', (
       tester,
     ) async {
-      final errors = <(String, FlutterErrorDetails)>[];
-      var currentTag = 'setup';
-      final oldHandler = FlutterError.onError;
-      FlutterError.onError = (details) {
-        errors.add((currentTag, details));
-        oldHandler?.call(details);
-      };
-      addTearDown(() => FlutterError.onError = oldHandler);
-
-      tester.view.physicalSize = const Size(360, 800);
-      tester.view.devicePixelRatio = 1.0;
-      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-        tester.platformDispatcher.clearTextScaleFactorTestValue();
-      });
-
-      final now = DateTime.utc(2026, 12, 18, 9);
-      final forecast = _buildSweepForecast(now);
-      final profile = FarmProfile(
-        fullName: 'Tariq Mahmood',
-        cityId: 'multan',
-        landAcres: 4.5,
-        crops: const ['wheat', 'cotton'],
-        createdAt: now,
-      );
-      final sampleScan = ScanRecord(
-        id: 'scan_sweep_1',
-        cropId: 'wheat',
-        diseaseId: 'wheat_leaf_rust',
-        outcome: DiagnosisOutcome.diseased,
-        label: 'wheat_leaf_rust',
-        confidence: 0.88,
-        severity: DiagnosisSeverity.medium,
-        createdAt: now,
-        photoPath: '',
-        planStatus: PlanStatus.complete,
-        agentSummaryText:
-            'Rust spots spotted. Spray planned on safe morning window.',
-        cartProductIds: const ['prod_propiconazole_25ec'],
-      );
-      final sampleOrder = Order(
-        id: 'FG-SWEEP1',
-        placedAt: now,
-        items: const [
-          OrderLineSnapshot(
-            productId: 'prod_propiconazole_25ec',
-            names: LocalizedText(
-              en: 'Propiconazole 25% EC Fungicide',
-              ur: 'پروپیکونازول 25% پھپھوندی کش دوا',
-              urLatn: 'Propiconazole 25% Phaphoondi Dawa',
-            ),
-            unitPricePkr: 1450,
-            quantity: 1,
-            source: CartItemSource.user,
-          ),
-        ],
-        subtotal: 1450,
-        deliveryFee: 150,
-        total: 1600,
-        paymentMethod: PaymentMethod.cashOnDelivery,
-        deliveryAddress: 'Chak 45, Multan Road',
-        city: 'multan',
-        contactPhoneMasked: '+923***4567',
-        isDemo: true,
-      );
-
-      final tempDir = Directory.systemTemp.createTempSync('fg_m12_sweep_');
-      addTearDown(() => tempDir.deleteSync(recursive: true));
-
-      for (final lang in AppLanguage.values) {
-        SharedPreferences.setMockInitialValues(<String, Object>{
-          AppStorageKeys.preferredLocale: lang.storageCode,
-          AppStorageKeys.languageChosen: true,
-          VoiceSettingsStore.keyVoiceConsent: true,
-          AppStorageKeys.authSession: jsonEncode(
-            AuthSession(
-              phoneE164: '+923001234567',
-              loggedIn: true,
-              loggedInAt: now,
-            ).toJson(),
-          ),
-        });
-        final prefs = await SharedPreferences.getInstance();
-        final fakeAuth = FakeAuthRepository(
-          preferences: prefs,
-          initialAccount: const AuthAccountState.anonymous(uid: 'sweep_uid'),
-        );
-        final fakeNotifs = FakeNotificationService(
-          initialPermission: NotificationPermissionState.granted,
-        );
-        final recorder = FakeVoiceRecorder();
-        final transcriber = FakeSpeechTranscriber();
-        final speechOutput = FakeSpeechOutput(
-          initialUrduAvailability: TtsLanguageAvailability.available,
-        );
-
-        final screenEntries = <(String, Widget)>[
-          ('LanguageScreen', const LanguageScreen()),
-          ('LoginScreen', const LoginScreen()),
-          ('FarmProfileSetupScreen', const FarmProfileSetupScreen()),
-          ('SplashScreen', const SplashScreen()),
-          ('HomeDashboardScreen', const HomeDashboardScreen()),
-          ('CropDoctorScreen', const CropDoctorScreen()),
-          (
-            'DiagnosisResultScreen',
-            const DiagnosisResultScreen(scanId: 'scan_sweep_1'),
-          ),
-          ('MandiRatesScreen', const MandiRatesScreen()),
-          ('SellAdvisorScreen', const SellAdvisorScreen()),
-          ('StoreScreen', const StoreScreen()),
-          (
-            'ProductDetailScreen',
-            const ProductDetailScreen(productId: 'prod_propiconazole_25ec'),
-          ),
-          ('CartScreen', const CartScreen()),
-          ('OrdersListScreen', const OrdersListScreen()),
-          ('OrderTrackingScreen', const OrderTrackingScreen(orderId: 'FG-SWEEP1')),
-          ('SpraySchedulerScreen', const SpraySchedulerScreen()),
-          ('VoiceAssistantScreen', const VoiceAssistantScreen()),
-          ('NotificationCenterScreen', const NotificationCenterScreen()),
-          ('ProfileScreen', const ProfileScreen()),
-          ('AccountScreen', const AccountScreen()),
-          ('AboutDataScreen', const AboutDataScreen()),
-        ];
-
-        for (final (screenName, widget) in screenEntries) {
-          currentTag = '${lang.storageCode}/$screenName';
-          final router = GoRouter(
-            initialLocation: '/',
-            routes: [
-              GoRoute(
-                path: '/',
-                builder: (_, _) => widget,
-              ),
-              GoRoute(
-                path: AppRoutes.home,
-                name: 'home_alias',
-                builder: (_, _) => const SizedBox.shrink(),
-              ),
-            ],
-          );
-          final container = ProviderContainer(
-            overrides: [
-              sharedPreferencesProvider.overrideWithValue(prefs),
-              firebaseFirestoreProvider.overrideWithValue(null),
-              authRepositoryProvider.overrideWithValue(fakeAuth),
-              currentUidProvider.overrideWithValue('sweep_uid'),
-              firebaseStartupStatusProvider.overrideWithValue(
-                const FirebaseStartupStatus(
-                  isInitialized: true,
-                  isAnonymousSignedIn: true,
-                  uid: 'sweep_uid',
-                ),
-              ),
-              splashCompletedProvider.overrideWith(_DoneSplashNotifier.new),
-              farmProfileProvider.overrideWith(() => _FixedProfileNotifier(profile)),
-              assetJsonLoaderProvider.overrideWithValue(_DiskAssetJsonLoader(diskAssets)),
-              dataLatencyOverrideProvider.overrideWithValue(Duration.zero),
-              weatherRepositoryProvider.overrideWithValue(_StubWeatherRepo(forecast)),
-              cropDoctorDocumentsDirProvider.overrideWithValue(() async => tempDir),
-              cropDoctorNowProvider.overrideWithValue(() => now),
-              diagnosisModelProvider.overrideWithValue(FakeDiagnosisModel()),
-              scanRecordsProvider.overrideWith(
-                () => _FixedScanRecordsNotifier([sampleScan]),
-              ),
-              ordersProvider.overrideWith(() => _FixedOrdersNotifier([sampleOrder])),
-              orderTickerProvider.overrideWith(() => _FixedOrderTickerNotifier(now)),
-              notificationServiceProvider.overrideWithValue(fakeNotifs),
-              notificationNowProvider.overrideWithValue(() => now),
-              schedulerNowProvider.overrideWithValue(() => now),
-              agentNowProvider.overrideWithValue(() => now),
-              voiceNowProvider.overrideWithValue(() => now),
-              agentModelProvider.overrideWithValue(FakeAgentModel()),
-              voiceRecorderProvider.overrideWithValue(recorder),
-              speechTranscriberProvider.overrideWithValue(transcriber),
-              speechOutputProvider.overrideWithValue(speechOutput),
-              appVersionProvider.overrideWith(
-                (_) async => AppVersionInfo.fallback,
-              ),
-            ],
-          );
-
-          await tester.pumpWidget(
-            UncontrolledProviderScope(
-              container: container,
-              child: MaterialApp.router(
-                routerConfig: router,
-                theme: AppTheme.light(useUrduArabicFont: lang.isUrduArabic),
-                localizationsDelegates: AppLocalizations.localizationsDelegates,
-                supportedLocales: AppLocalizations.supportedLocales,
-                locale: lang.locale,
-                builder: (_, child) => Directionality(
-                  textDirection: lang.isRtl ? TextDirection.rtl : TextDirection.ltr,
-                  child: child!,
-                ),
-              ),
-            ),
-          );
-
-          if (screenName == 'SplashScreen') {
-            await tester.pump(const Duration(milliseconds: 100));
-            await tester.pump(const Duration(milliseconds: 1300));
-          } else {
-            await tester.pumpAndSettle();
-          }
-
-          expect(
-            Directionality.of(tester.element(find.byWidget(widget))),
-            lang.isRtl ? TextDirection.rtl : TextDirection.ltr,
-            reason: '$screenName wrong TextDirection for ${lang.storageCode}',
-          );
-
-          await tester.pumpWidget(const SizedBox.shrink());
-          await tester.pump();
-          router.dispose();
-          container.dispose();
-        }
-        fakeAuth.dispose();
-      }
-
-      final overflowErrors = errors
-          .where((e) => e.$2.exceptionAsString().contains('RenderFlex overflowed'))
-          .toList();
-      expect(
-        overflowErrors,
-        isEmpty,
-        reason:
-            'RenderFlex overflows detected: '
-            '${overflowErrors.map((e) => '[${e.$1}] ${e.$2.exceptionAsString()}').join('\n')}',
-      );
-      expect(
-        errors,
-        isEmpty,
-        reason: 'Errors: ${errors.map((e) => '[${e.$1}] ${e.$2.exceptionAsString()}').join('\n')}',
-      );
+      await _sweepAllScreensAtSize(tester, diskAssets, const Size(360, 800));
     });
+
+    testWidgets(
+      'UI Upgrade Phase 2 — all restyled screens render cleanly at compact 360x640 and 1.3x scale',
+      (tester) async {
+        await _sweepAllScreensAtSize(tester, diskAssets, const Size(360, 640));
+      },
+    );
   });
 
   group('M12 Quality 3.3 — Empty / Error / Offline states show calm messages without raw dumps', () {
@@ -836,4 +607,248 @@ void main() {
       );
     });
   });
+}
+
+Future<void> _sweepAllScreensAtSize(
+  WidgetTester tester,
+  Map<String, Map<String, dynamic>> diskAssets,
+  Size viewport,
+) async {
+  final errors = <(String, FlutterErrorDetails)>[];
+  var currentTag = 'setup';
+  final oldHandler = FlutterError.onError;
+  FlutterError.onError = (details) {
+    errors.add((currentTag, details));
+    oldHandler?.call(details);
+  };
+  addTearDown(() => FlutterError.onError = oldHandler);
+
+  tester.view.physicalSize = viewport;
+  tester.view.devicePixelRatio = 1.0;
+  tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+  addTearDown(() {
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
+    tester.platformDispatcher.clearTextScaleFactorTestValue();
+  });
+
+  final now = DateTime.utc(2026, 12, 18, 9);
+  final forecast = _buildSweepForecast(now);
+  final profile = FarmProfile(
+    fullName: 'Tariq Mahmood',
+    cityId: 'multan',
+    landAcres: 4.5,
+    crops: const ['wheat', 'cotton'],
+    createdAt: now,
+  );
+  final sampleScan = ScanRecord(
+    id: 'scan_sweep_1',
+    cropId: 'wheat',
+    diseaseId: 'wheat_leaf_rust',
+    outcome: DiagnosisOutcome.diseased,
+    label: 'wheat_leaf_rust',
+    confidence: 0.88,
+    severity: DiagnosisSeverity.medium,
+    createdAt: now,
+    photoPath: '',
+    planStatus: PlanStatus.complete,
+    agentSummaryText:
+        'Rust spots spotted. Spray planned on safe morning window.',
+    cartProductIds: const ['prod_propiconazole_25ec'],
+  );
+  final sampleOrder = Order(
+    id: 'FG-SWEEP1',
+    placedAt: now,
+    items: const [
+      OrderLineSnapshot(
+        productId: 'prod_propiconazole_25ec',
+        names: LocalizedText(
+          en: 'Propiconazole 25% EC Fungicide',
+          ur: 'پروپیکونازول 25% پھپھوندی کش دوا',
+          urLatn: 'Propiconazole 25% Phaphoondi Dawa',
+        ),
+        unitPricePkr: 1450,
+        quantity: 1,
+        source: CartItemSource.user,
+      ),
+    ],
+    subtotal: 1450,
+    deliveryFee: 150,
+    total: 1600,
+    paymentMethod: PaymentMethod.cashOnDelivery,
+    deliveryAddress: 'Chak 45, Multan Road',
+    city: 'multan',
+    contactPhoneMasked: '+923***4567',
+    isDemo: true,
+  );
+
+  final tempDir = Directory.systemTemp.createTempSync('fg_m12_sweep_');
+  addTearDown(() => tempDir.deleteSync(recursive: true));
+
+  for (final lang in AppLanguage.values) {
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      AppStorageKeys.preferredLocale: lang.storageCode,
+      AppStorageKeys.languageChosen: true,
+      VoiceSettingsStore.keyVoiceConsent: true,
+      AppStorageKeys.authSession: jsonEncode(
+        AuthSession(
+          phoneE164: '+923001234567',
+          loggedIn: true,
+          loggedInAt: now,
+        ).toJson(),
+      ),
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final fakeAuth = FakeAuthRepository(
+      preferences: prefs,
+      initialAccount: const AuthAccountState.anonymous(uid: 'sweep_uid'),
+    );
+    final fakeNotifs = FakeNotificationService(
+      initialPermission: NotificationPermissionState.granted,
+    );
+    final recorder = FakeVoiceRecorder();
+    final transcriber = FakeSpeechTranscriber();
+    final speechOutput = FakeSpeechOutput(
+      initialUrduAvailability: TtsLanguageAvailability.available,
+    );
+
+    final screenEntries = <(String, Widget)>[
+      ('LanguageScreen', const LanguageScreen()),
+      ('LoginScreen', const LoginScreen()),
+      ('FarmProfileSetupScreen', const FarmProfileSetupScreen()),
+      ('SplashScreen', const SplashScreen()),
+      ('HomeDashboardScreen', const HomeDashboardScreen()),
+      ('CropDoctorScreen', const CropDoctorScreen()),
+      (
+        'DiagnosisResultScreen',
+        const DiagnosisResultScreen(scanId: 'scan_sweep_1'),
+      ),
+      ('MandiRatesScreen', const MandiRatesScreen()),
+      ('SellAdvisorScreen', const SellAdvisorScreen()),
+      ('StoreScreen', const StoreScreen()),
+      (
+        'ProductDetailScreen',
+        const ProductDetailScreen(productId: 'prod_propiconazole_25ec'),
+      ),
+      ('CartScreen', const CartScreen()),
+      ('OrdersListScreen', const OrdersListScreen()),
+      ('OrderTrackingScreen', const OrderTrackingScreen(orderId: 'FG-SWEEP1')),
+      ('SpraySchedulerScreen', const SpraySchedulerScreen()),
+      ('VoiceAssistantScreen', const VoiceAssistantScreen()),
+      ('NotificationCenterScreen', const NotificationCenterScreen()),
+      ('ProfileScreen', const ProfileScreen()),
+      ('AccountScreen', const AccountScreen()),
+      ('AboutDataScreen', const AboutDataScreen()),
+    ];
+
+    for (final (screenName, widget) in screenEntries) {
+      currentTag = '${viewport.width.toInt()}x${viewport.height.toInt()}/${lang.storageCode}/$screenName';
+      final router = GoRouter(
+        initialLocation: '/',
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => widget,
+          ),
+          GoRoute(
+            path: AppRoutes.home,
+            name: 'home_alias',
+            builder: (_, _) => const SizedBox.shrink(),
+          ),
+        ],
+      );
+      final container = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          firebaseFirestoreProvider.overrideWithValue(null),
+          authRepositoryProvider.overrideWithValue(fakeAuth),
+          currentUidProvider.overrideWithValue('sweep_uid'),
+          firebaseStartupStatusProvider.overrideWithValue(
+            const FirebaseStartupStatus(
+              isInitialized: true,
+              isAnonymousSignedIn: true,
+              uid: 'sweep_uid',
+            ),
+          ),
+          splashCompletedProvider.overrideWith(_DoneSplashNotifier.new),
+          farmProfileProvider.overrideWith(() => _FixedProfileNotifier(profile)),
+          assetJsonLoaderProvider.overrideWithValue(_DiskAssetJsonLoader(diskAssets)),
+          dataLatencyOverrideProvider.overrideWithValue(Duration.zero),
+          weatherRepositoryProvider.overrideWithValue(_StubWeatherRepo(forecast)),
+          cropDoctorDocumentsDirProvider.overrideWithValue(() async => tempDir),
+          cropDoctorNowProvider.overrideWithValue(() => now),
+          diagnosisModelProvider.overrideWithValue(FakeDiagnosisModel()),
+          scanRecordsProvider.overrideWith(
+            () => _FixedScanRecordsNotifier([sampleScan]),
+          ),
+          ordersProvider.overrideWith(() => _FixedOrdersNotifier([sampleOrder])),
+          orderTickerProvider.overrideWith(() => _FixedOrderTickerNotifier(now)),
+          notificationServiceProvider.overrideWithValue(fakeNotifs),
+          notificationNowProvider.overrideWithValue(() => now),
+          schedulerNowProvider.overrideWithValue(() => now),
+          agentNowProvider.overrideWithValue(() => now),
+          voiceNowProvider.overrideWithValue(() => now),
+          agentModelProvider.overrideWithValue(FakeAgentModel()),
+          voiceRecorderProvider.overrideWithValue(recorder),
+          speechTranscriberProvider.overrideWithValue(transcriber),
+          speechOutputProvider.overrideWithValue(speechOutput),
+          appVersionProvider.overrideWith(
+            (_) async => AppVersionInfo.fallback,
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp.router(
+            routerConfig: router,
+            theme: AppTheme.light(useUrduArabicFont: lang.isUrduArabic),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: lang.locale,
+            builder: (_, child) => Directionality(
+              textDirection: lang.isRtl ? TextDirection.rtl : TextDirection.ltr,
+              child: child!,
+            ),
+          ),
+        ),
+      );
+
+      if (screenName == 'SplashScreen') {
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 1300));
+      } else {
+        await tester.pumpAndSettle();
+      }
+
+      expect(
+        Directionality.of(tester.element(find.byWidget(widget))),
+        lang.isRtl ? TextDirection.rtl : TextDirection.ltr,
+        reason: '$screenName wrong TextDirection for ${lang.storageCode}',
+      );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      router.dispose();
+      container.dispose();
+    }
+    fakeAuth.dispose();
+  }
+
+  final overflowErrors = errors
+      .where((e) => e.$2.exceptionAsString().contains('RenderFlex overflowed'))
+      .toList();
+  expect(
+    overflowErrors,
+    isEmpty,
+    reason:
+        'RenderFlex overflows detected: '
+        '${overflowErrors.map((e) => '[${e.$1}] ${e.$2.exceptionAsString()}').join('\n')}',
+  );
+  expect(
+    errors,
+    isEmpty,
+    reason: 'Errors: ${errors.map((e) => '[${e.$1}] ${e.$2.exceptionAsString()}').join('\n')}',
+  );
 }
