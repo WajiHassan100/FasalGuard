@@ -18,6 +18,7 @@ import '../../profile/domain/pakistan_cities.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
 import '../../weather/domain/karachi_time.dart';
 import '../domain/admin_repository.dart';
+import '../domain/mandi_bulk_paste_parser.dart';
 import 'admin_providers.dart';
 
 /// Owner-only management console for live mandi prices, demo history backfill,
@@ -43,8 +44,16 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
   bool _feedbackIsError = false;
 
   late final TextEditingController _sourceNoteController;
+  late final TextEditingController _pasteTextController;
+  late final TextEditingController _pasteSourceNoteController;
   late final Map<String, TextEditingController> _priceControllers;
   Map<String, MandiRate?> _lastPricesByCrop = const {};
+  String? _progressMessage;
+  MandiPriceSource _pasteSource = MandiPriceSource.amisImport;
+  bool _pasteOverwriteExisting = false;
+  MandiBulkPasteParseResult? _pasteParseResult;
+  MandiExistingSnapshot? _pasteSnapshot;
+  MandiBulkPastePreview? _pastePreview;
 
   @override
   void initState() {
@@ -55,6 +64,8 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
     _backfillCityId = defaultCity;
     _selectedDate = KarachiTime.karachiDay(DateTime.now());
     _sourceNoteController = TextEditingController(text: 'Admin entry');
+    _pasteTextController = TextEditingController();
+    _pasteSourceNoteController = TextEditingController();
     _priceControllers = <String, TextEditingController>{
       for (final crop in CropType.values) crop.id: TextEditingController(),
     };
@@ -64,6 +75,8 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
   @override
   void dispose() {
     _sourceNoteController.dispose();
+    _pasteTextController.dispose();
+    _pasteSourceNoteController.dispose();
     for (final controller in _priceControllers.values) {
       controller.dispose();
     }
@@ -152,25 +165,7 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
     }
 
     if (jumpLines.isNotEmpty) {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          key: const ValueKey('admin_large_jump_dialog'),
-          title: Text(l10n.adminMandiLargeJumpTitle),
-          content: Text(l10n.adminMandiLargeJumpBody(jumpLines.join('\n'))),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: Text(l10n.cropDoctorConsentCancel),
-            ),
-            FilledButton(
-              key: const ValueKey('admin_confirm_jump_save'),
-              onPressed: () => Navigator.of(ctx).pop(true),
-              child: Text(l10n.adminConfirmProceed),
-            ),
-          ],
-        ),
-      );
+      final confirmed = await _showLargeJumpDialog(jumpLines.join('\n'));
       if (confirmed != true || !mounted) return;
     }
 
@@ -231,6 +226,272 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
       _setFeedback(l10n.adminOfflineOrPermissionError('$e'), isError: true);
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<bool?> _showLargeJumpDialog(String summary) {
+    final l10n = context.l10n;
+    return showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const ValueKey('admin_large_jump_dialog'),
+        title: Text(l10n.adminMandiLargeJumpTitle),
+        content: Text(l10n.adminMandiLargeJumpBody(summary)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.cropDoctorConsentCancel),
+          ),
+          FilledButton(
+            key: const ValueKey('admin_confirm_jump_save'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.adminConfirmProceed),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _handleBackfillAll(AdminRepository repo) async {
+    if (_busy) return;
+    final l10n = context.l10n;
+    setState(() {
+      _busy = true;
+      _progressMessage = null;
+    });
+
+    final BackfillAllPlan plan;
+    try {
+      plan = await repo.prepareBackfillAllPlan();
+    } catch (e) {
+      if (mounted) {
+        setState(() => _busy = false);
+        _setFeedback(l10n.adminOfflineOrPermissionError('$e'), isError: true);
+      }
+      return;
+    }
+
+    if (!mounted) return;
+    setState(() => _busy = false);
+
+    if (plan.toCreate == 0) {
+      _setFeedback(
+        l10n.adminBackfillAllNothingToWrite(
+          plan.skippedExisting,
+          plan.totalPairs,
+        ),
+      );
+      return;
+    }
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const ValueKey('admin_backfill_all_confirm_dialog'),
+        title: Text(l10n.adminBackfillAllConfirmTitle),
+        content: Text(
+          l10n.adminBackfillAllConfirmBody(
+            plan.totalPairs,
+            plan.realAnchoredPairs,
+            plan.toCreate,
+            plan.skippedExisting,
+            plan.batchCount,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.cropDoctorConsentCancel),
+          ),
+          FilledButton(
+            key: const ValueKey('admin_confirm_backfill_all'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.adminConfirmProceed),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() {
+      _busy = true;
+      _progressMessage = l10n.adminBackfillAllProgress(0, plan.batchCount, 0);
+    });
+    try {
+      final result = await repo.executeBackfillAllPlan(
+        plan,
+        onProgress: (completed, total, written) {
+          if (!mounted) return;
+          setState(() {
+            _progressMessage =
+                l10n.adminBackfillAllProgress(completed, total, written);
+          });
+        },
+      );
+      await refreshAfterAdminWrite(ref, mandi: true);
+      await _loadLastPrices();
+      if (result.hasFailure) {
+        _setFeedback(
+          l10n.adminBackfillAllPartialMessage(
+            result.failedBatchIndex ?? 1,
+            result.totalBatches,
+            result.written,
+            result.skipped,
+            result.remaining,
+            result.errorMessage ?? '-',
+          ),
+          isError: true,
+        );
+      } else {
+        _setFeedback(
+          l10n.adminBackfillAllDoneMessage(
+            result.written,
+            result.skipped,
+            result.totalBatches,
+          ),
+        );
+      }
+    } catch (e) {
+      _setFeedback(l10n.adminOfflineOrPermissionError('$e'), isError: true);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _progressMessage = null;
+        });
+      }
+    }
+  }
+
+  Future<void> _handleCopyPasteTemplate() async {
+    final l10n = context.l10n;
+    await Clipboard.setData(
+      const ClipboardData(text: MandiBulkPasteParser.sampleTemplate),
+    );
+    if (!mounted) return;
+    _setFeedback(l10n.adminPasteTemplateCopied);
+  }
+
+  void _rebuildPastePreview() {
+    final parsed = _pasteParseResult;
+    final snapshot = _pasteSnapshot;
+    if (parsed == null || snapshot == null) return;
+    _pastePreview = MandiBulkPasteParser.buildPreview(
+      parseResult: parsed,
+      existingDocIds: snapshot.existingDocIds,
+      existingEntriesByPair: snapshot.entriesByPair,
+      overwriteExisting: _pasteOverwriteExisting,
+    );
+  }
+
+  Future<void> _handlePreviewPaste(AdminRepository repo) async {
+    if (_busy) return;
+    final l10n = context.l10n;
+    final note = _pasteSourceNoteController.text.trim();
+    if (note.isEmpty || note.length > 200) {
+      _setFeedback(l10n.adminPasteSourceNoteRequired, isError: true);
+      return;
+    }
+    final raw = _pasteTextController.text.trim();
+    if (raw.isEmpty) {
+      _setFeedback(l10n.adminPasteEmptyError, isError: true);
+      return;
+    }
+
+    final parsed = MandiBulkPasteParser.parse(raw, now: DateTime.now());
+    setState(() => _busy = true);
+    try {
+      final snapshot = await repo.fetchMandiExistingSnapshot();
+      if (!mounted) return;
+      setState(() {
+        _pasteParseResult = parsed;
+        _pasteSnapshot = snapshot;
+        _rebuildPastePreview();
+      });
+    } catch (e) {
+      _setFeedback(l10n.adminOfflineOrPermissionError('$e'), isError: true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _handleImportPaste(AdminRepository repo) async {
+    if (_busy) return;
+    final l10n = context.l10n;
+    final note = _pasteSourceNoteController.text.trim();
+    if (note.isEmpty || note.length > 200) {
+      _setFeedback(l10n.adminPasteSourceNoteRequired, isError: true);
+      return;
+    }
+    final preview = _pastePreview;
+    final snapshot = _pasteSnapshot;
+    if (preview == null || snapshot == null || preview.totalWriteCount == 0) {
+      return;
+    }
+
+    if (preview.largeJumpRows.isNotEmpty) {
+      final lines = [
+        for (final item in preview.largeJumpRows.take(10))
+          '• Line ${item.row.lineNumber}: ${item.row.cropId}/${item.row.cityId} (${item.row.date}) Rs. ${item.row.pricePerMaund} (prev Rs. ${item.previousPrice}, ${item.jumpPercent?.round()}% diff)',
+        if (preview.largeJumpRows.length > 10)
+          '• ...and ${preview.largeJumpRows.length - 10} more',
+      ];
+      final confirmed = await _showLargeJumpDialog(lines.join('\n'));
+      if (confirmed != true || !mounted) return;
+    }
+
+    final totalBatches =
+        (preview.totalWriteCount + 499) ~/ 500;
+    setState(() {
+      _busy = true;
+      _progressMessage = l10n.adminBackfillAllProgress(0, totalBatches, 0);
+    });
+    try {
+      final result = await repo.importPastedMandiPrices(
+        rows: preview.writeableRows,
+        source: _pasteSource,
+        sourceNote: note,
+        overwriteExisting: _pasteOverwriteExisting,
+        existingDocIds: snapshot.existingDocIds,
+        onProgress: (completed, total, written) {
+          if (!mounted) return;
+          setState(() {
+            _progressMessage =
+                l10n.adminBackfillAllProgress(completed, total, written);
+          });
+        },
+      );
+      await refreshAfterAdminWrite(ref, mandi: true);
+      await _loadLastPrices();
+      final baseMsg = l10n.adminPasteDoneMessage(
+        result.created,
+        result.overwritten,
+        result.skipped,
+        result.failed,
+      );
+      if (result.hasFailure) {
+        _setFeedback(
+          '$baseMsg ${l10n.adminPasteFailedSuffix(result.errorMessage ?? '-')}',
+          isError: true,
+        );
+      } else {
+        setState(() {
+          _pasteParseResult = null;
+          _pasteSnapshot = null;
+          _pastePreview = null;
+          _pasteTextController.clear();
+        });
+        _setFeedback(baseMsg);
+      }
+    } catch (e) {
+      _setFeedback(l10n.adminOfflineOrPermissionError('$e'), isError: true);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _progressMessage = null;
+        });
+      }
     }
   }
 
@@ -382,6 +643,16 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
                 icon: Icons.admin_panel_settings_outlined,
                 message: l10n.adminToolBadge,
               ),
+              if (_progressMessage != null) ...[
+                const SizedBox(height: AppTokens.spaceSm),
+                StatusBanner(
+                  key: const ValueKey('admin_progress_banner'),
+                  tone: StatusBannerTone.info,
+                  message: _progressMessage!,
+                ),
+                const SizedBox(height: AppTokens.spaceXs),
+                const LinearProgressIndicator(),
+              ],
               if (_feedbackMessage != null) ...[
                 const SizedBox(height: AppTokens.spaceSm),
                 StatusBanner(
@@ -578,12 +849,48 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
                       label: l10n.adminBackfillButton,
                       onPressed: _busy ? null : () => _handleBackfill(repo),
                     ),
+                    const SizedBox(height: AppTokens.spaceSm),
+                    PrimaryButton(
+                      key: const ValueKey('admin_backfill_all_button'),
+                      isLoading: _busy && _progressMessage != null,
+                      icon: Icons.public_rounded,
+                      label: l10n.adminBackfillAllButton,
+                      onPressed: _busy ? null : () => _handleBackfillAll(repo),
+                    ),
                   ],
                 ),
               ),
               const SizedBox(height: AppTokens.spaceLg),
 
-              // Section 3: Seed Catalogue
+              // Section 3: Import Prices (Paste)
+              SectionHeader(title: l10n.adminPasteSectionTitle),
+              const SizedBox(height: AppTokens.spaceXs),
+              Text(
+                l10n.adminPasteSectionSubtitle,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+              const SizedBox(height: AppTokens.spaceSm),
+              _AdminBulkPasteCard(
+                pasteController: _pasteTextController,
+                sourceNoteController: _pasteSourceNoteController,
+                source: _pasteSource,
+                overwriteExisting: _pasteOverwriteExisting,
+                busy: _busy,
+                preview: _pastePreview,
+                onCopyTemplate: _handleCopyPasteTemplate,
+                onSourceChanged: (val) => setState(() => _pasteSource = val),
+                onOverwriteChanged: (val) => setState(() {
+                  _pasteOverwriteExisting = val;
+                  _rebuildPastePreview();
+                }),
+                onPreview: () => _handlePreviewPaste(repo),
+                onImport: () => _handleImportPaste(repo),
+              ),
+              const SizedBox(height: AppTokens.spaceLg),
+
+              // Section 4: Seed Catalogue
               SectionHeader(title: l10n.adminSeedSectionTitle),
               const SizedBox(height: AppTokens.spaceXs),
               Text(
@@ -801,5 +1108,288 @@ class _VerifierNameDialogState extends State<_VerifierNameDialog> {
         ),
       ],
     );
+  }
+}
+
+class _AdminBulkPasteCard extends StatelessWidget {
+  const _AdminBulkPasteCard({
+    required this.pasteController,
+    required this.sourceNoteController,
+    required this.source,
+    required this.overwriteExisting,
+    required this.busy,
+    required this.preview,
+    required this.onCopyTemplate,
+    required this.onSourceChanged,
+    required this.onOverwriteChanged,
+    required this.onPreview,
+    required this.onImport,
+  });
+
+  final TextEditingController pasteController;
+  final TextEditingController sourceNoteController;
+  final MandiPriceSource source;
+  final bool overwriteExisting;
+  final bool busy;
+  final MandiBulkPastePreview? preview;
+  final VoidCallback onCopyTemplate;
+  final ValueChanged<MandiPriceSource> onSourceChanged;
+  final ValueChanged<bool> onOverwriteChanged;
+  final VoidCallback onPreview;
+  final VoidCallback onImport;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(AppTokens.spaceSm),
+            decoration: BoxDecoration(
+              color: AppColors.background,
+              borderRadius: BorderRadius.circular(AppTokens.chipRadius),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  MandiBulkPasteParser.sampleTemplate,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontFamily: 'monospace',
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: AppTokens.spaceXs),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton.icon(
+                    key: const ValueKey('admin_paste_copy_template_btn'),
+                    onPressed: busy ? null : onCopyTemplate,
+                    icon: const Icon(Icons.copy_rounded, size: 16),
+                    label: Text(l10n.adminPasteCopyTemplateButton),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppTokens.spaceSm),
+          DropdownButtonFormField<MandiPriceSource>(
+            key: const ValueKey('admin_paste_source_dropdown'),
+            initialValue: source,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: l10n.adminPasteSourceLabel,
+              prefixIcon: const Icon(Icons.source_outlined),
+            ),
+            items: [
+              DropdownMenuItem<MandiPriceSource>(
+                value: MandiPriceSource.amisImport,
+                child: Text(l10n.mandiSourceAmisImport),
+              ),
+              DropdownMenuItem<MandiPriceSource>(
+                value: MandiPriceSource.adminManual,
+                child: Text(l10n.mandiSourceAdminManual),
+              ),
+            ],
+            onChanged: busy
+                ? null
+                : (val) {
+                    if (val != null) onSourceChanged(val);
+                  },
+          ),
+          const SizedBox(height: AppTokens.spaceSm),
+          TextField(
+            key: const ValueKey('admin_paste_source_note_input'),
+            controller: sourceNoteController,
+            maxLength: 200,
+            enabled: !busy,
+            decoration: InputDecoration(
+              labelText: l10n.adminPasteSourceNoteLabel,
+              hintText: l10n.adminPasteSourceNoteHint,
+              prefixIcon: const Icon(Icons.edit_note_rounded),
+            ),
+          ),
+          SwitchListTile(
+            key: const ValueKey('admin_paste_overwrite_switch'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.adminPasteOverwriteSwitch),
+            value: overwriteExisting,
+            onChanged: busy ? null : onOverwriteChanged,
+          ),
+          const SizedBox(height: AppTokens.spaceXs),
+          TextField(
+            key: const ValueKey('admin_paste_text_input'),
+            controller: pasteController,
+            minLines: 4,
+            maxLines: 8,
+            enabled: !busy,
+            keyboardType: TextInputType.multiline,
+            decoration: InputDecoration(
+              labelText: l10n.adminPasteInputLabel,
+              hintText: l10n.adminPasteInputHint,
+              alignLabelWithHint: true,
+            ),
+          ),
+          const SizedBox(height: AppTokens.spaceMd),
+          SecondaryButton(
+            key: const ValueKey('admin_paste_preview_button'),
+            icon: Icons.fact_check_outlined,
+            label: l10n.adminPastePreviewButton,
+            onPressed: busy ? null : onPreview,
+          ),
+          if (preview != null) ...[
+            const SizedBox(height: AppTokens.spaceMd),
+            _PastePreviewPanel(preview: preview!),
+            if (preview!.totalWriteCount > 0) ...[
+              const SizedBox(height: AppTokens.spaceMd),
+              PrimaryButton(
+                key: const ValueKey('admin_paste_import_button'),
+                isLoading: busy,
+                icon: Icons.cloud_upload_outlined,
+                label: l10n.adminPasteImportButton(preview!.totalWriteCount),
+                onPressed: busy ? null : onImport,
+              ),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _PastePreviewPanel extends StatelessWidget {
+  const _PastePreviewPanel({required this.preview});
+
+  static const int _maxTableRows = 100;
+
+  final MandiBulkPastePreview preview;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final errors = preview.parseResult.errors;
+    final shownRows = preview.rows.take(_maxTableRows).toList(growable: false);
+
+    return Column(
+      key: const ValueKey('admin_paste_preview_panel'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        StatusBanner(
+          tone: errors.isNotEmpty
+              ? StatusBannerTone.caution
+              : StatusBannerTone.good,
+          message: l10n.adminPasteSummaryLine(
+            preview.toCreateCount,
+            preview.toOverwriteCount,
+            preview.skipExistingCount,
+            preview.errorCount,
+          ),
+        ),
+        if (errors.isNotEmpty) ...[
+          const SizedBox(height: AppTokens.spaceSm),
+          Container(
+            key: const ValueKey('admin_paste_errors_list'),
+            padding: const EdgeInsets.all(AppTokens.spaceSm),
+            decoration: BoxDecoration(
+              color: AppColors.warningSoft,
+              borderRadius: BorderRadius.circular(AppTokens.chipRadius),
+              border: Border.all(color: AppColors.warningRed),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final err in errors.take(25)) ...[
+                  Text(
+                    'Line ${err.lineNumber}: ${err.reason}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppColors.warningText,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                ],
+                if (errors.length > 25)
+                  Text(
+                    '...and ${errors.length - 25} more error lines',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppColors.warningText,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+        if (shownRows.isNotEmpty) ...[
+          const SizedBox(height: AppTokens.spaceSm),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: DataTable(
+              columnSpacing: AppTokens.spaceMd,
+              headingRowHeight: 36,
+              dataRowMinHeight: 34,
+              dataRowMaxHeight: 44,
+              columns: const [
+                DataColumn(label: Text('Line')),
+                DataColumn(label: Text('Crop')),
+                DataColumn(label: Text('City')),
+                DataColumn(label: Text('Date')),
+                DataColumn(label: Text('PKR'), numeric: true),
+                DataColumn(label: Text('Action')),
+              ],
+              rows: [
+                for (final item in shownRows)
+                  DataRow(
+                    cells: [
+                      DataCell(Text('${item.row.lineNumber}')),
+                      DataCell(Text(item.row.cropId)),
+                      DataCell(Text(item.row.cityId)),
+                      DataCell(Text(item.row.date)),
+                      DataCell(Text('${item.row.pricePerMaund}')),
+                      DataCell(
+                        Text(
+                          _statusLabel(item),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: item.exceedsJumpThreshold
+                                ? AppColors.warningText
+                                : item.willSkipExisting
+                                    ? AppColors.textMuted
+                                    : AppColors.primaryDark,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+          if (preview.rows.length > _maxTableRows)
+            Padding(
+              padding: const EdgeInsets.only(top: AppTokens.spaceXs),
+              child: Text(
+                '...and ${preview.rows.length - _maxTableRows} more valid rows',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+
+  String _statusLabel(MandiBulkPastePreviewRow item) {
+    if (item.willSkipExisting) return 'Skip (exists)';
+    final prefix = item.willOverwrite ? 'Overwrite' : 'New';
+    if (item.exceedsJumpThreshold) {
+      return '$prefix (+${item.jumpPercent!.round()}% jump)';
+    }
+    return prefix;
   }
 }

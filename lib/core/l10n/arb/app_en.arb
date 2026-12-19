@@ -1089,7 +1089,7 @@
   "adminBackfillButton": "Backfill 30-Day Demo History",
   "adminBackfillConfirmTitle": "Write demo history records?",
   "adminBackfillConfirmBody": "This writes demo_generator records marked isDemo = true for missing dates in the last 30 days. Existing real entries are skipped.",
-  "adminBackfillDoneMessage": "Backfill complete: {written} demo entries written, {skipped} existing dates skipped.",
+  "adminBackfillDoneMessage": "Backfill complete: {written} entries written, {skipped} existing dates skipped.",
   "@adminBackfillDoneMessage": {
     "placeholders": {
       "written": {
@@ -1100,7 +1100,96 @@
       }
     }
   },
-  "adminSeedSectionTitle": "3. Seed Catalogue",
+  "adminBackfillAllButton": "Backfill ALL Crops & Markets",
+  "adminBackfillAllConfirmTitle": "Backfill all crops and markets?",
+  "adminBackfillAllConfirmBody": "Pairs: {pairs} ({anchored} anchored to recorded prices)\nDocuments to create: {toCreate}\nExisting skipped: {skipped}\nBatches: {batches}",
+  "@adminBackfillAllConfirmBody": {
+    "placeholders": {
+      "pairs": { "type": "int" },
+      "anchored": { "type": "int" },
+      "toCreate": { "type": "int" },
+      "skipped": { "type": "int" },
+      "batches": { "type": "int" }
+    }
+  },
+  "adminBackfillAllNothingToWrite": "All {skipped} dates across {pairs} crop-market pairs already exist. Nothing new to write.",
+  "@adminBackfillAllNothingToWrite": {
+    "placeholders": {
+      "skipped": { "type": "int" },
+      "pairs": { "type": "int" }
+    }
+  },
+  "adminBackfillAllProgress": "Writing batch {completed} of {total} ({written} records)...",
+  "@adminBackfillAllProgress": {
+    "placeholders": {
+      "completed": { "type": "int" },
+      "total": { "type": "int" },
+      "written": { "type": "int" }
+    }
+  },
+  "adminBackfillAllDoneMessage": "Backfill ALL complete: {written} written, {skipped} existing skipped ({batches} batches).",
+  "@adminBackfillAllDoneMessage": {
+    "placeholders": {
+      "written": { "type": "int" },
+      "skipped": { "type": "int" },
+      "batches": { "type": "int" }
+    }
+  },
+  "adminBackfillAllPartialMessage": "Backfill ALL stopped at batch {failedBatch} of {totalBatches}: {written} written, {skipped} skipped, {remaining} not written. Error: {error}",
+  "@adminBackfillAllPartialMessage": {
+    "placeholders": {
+      "failedBatch": { "type": "int" },
+      "totalBatches": { "type": "int" },
+      "written": { "type": "int" },
+      "skipped": { "type": "int" },
+      "remaining": { "type": "int" },
+      "error": { "type": "String" }
+    }
+  },
+  "adminPasteSectionTitle": "3. Import Prices (Paste)",
+  "adminPasteSectionSubtitle": "Paste one row per line: cropId, cityId, date (yyyy-MM-dd), pricePerMaund (comma or tab separated).",
+  "adminPasteCopyTemplateButton": "Copy template",
+  "adminPasteTemplateCopied": "Paste template copied to clipboard.",
+  "adminPasteSourceLabel": "Record source",
+  "adminPasteSourceNoteLabel": "Batch source note (required, 1–200 chars)",
+  "adminPasteSourceNoteHint": "e.g. AMIS daily bulletin",
+  "adminPasteSourceNoteRequired": "Enter a source note (1 to 200 characters) for this import.",
+  "adminPasteOverwriteSwitch": "Overwrite existing dates",
+  "adminPasteInputLabel": "Pasted rows",
+  "adminPasteInputHint": "wheat,multan,2026-12-18,3950",
+  "adminPasteEmptyError": "Paste at least one price row first.",
+  "adminPastePreviewButton": "Validate & Preview",
+  "adminPasteImportButton": "Import {count} Valid Rows",
+  "@adminPasteImportButton": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "adminPasteSummaryLine": "Create: {create} • Overwrite: {overwrite} • Skip existing: {skip} • Errors: {errors}",
+  "@adminPasteSummaryLine": {
+    "placeholders": {
+      "create": { "type": "int" },
+      "overwrite": { "type": "int" },
+      "skip": { "type": "int" },
+      "errors": { "type": "int" }
+    }
+  },
+  "adminPasteDoneMessage": "Import complete — Created: {created}, Overwritten: {overwritten}, Skipped: {skipped}, Failed: {failed}.",
+  "@adminPasteDoneMessage": {
+    "placeholders": {
+      "created": { "type": "int" },
+      "overwritten": { "type": "int" },
+      "skipped": { "type": "int" },
+      "failed": { "type": "int" }
+    }
+  },
+  "adminPasteFailedSuffix": "Error: {error}",
+  "@adminPasteFailedSuffix": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "adminSeedSectionTitle": "4. Seed Catalogue",
   "adminSeedSectionSubtitle": "Upload validated products, diseases, and treatments to Firestore.",
   "adminSeedOverwriteSwitch": "Overwrite existing documents",
   "adminSeedButton": "Seed Catalogue to Firestore",

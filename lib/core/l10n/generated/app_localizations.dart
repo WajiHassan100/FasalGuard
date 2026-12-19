@@ -3180,13 +3180,175 @@ abstract class AppLocalizations {
   /// No description provided for @adminBackfillDoneMessage.
   ///
   /// In en, this message translates to:
-  /// **'Backfill complete: {written} demo entries written, {skipped} existing dates skipped.'**
+  /// **'Backfill complete: {written} entries written, {skipped} existing dates skipped.'**
   String adminBackfillDoneMessage(int written, int skipped);
+
+  /// No description provided for @adminBackfillAllButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Backfill ALL Crops & Markets'**
+  String get adminBackfillAllButton;
+
+  /// No description provided for @adminBackfillAllConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backfill all crops and markets?'**
+  String get adminBackfillAllConfirmTitle;
+
+  /// No description provided for @adminBackfillAllConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairs: {pairs} ({anchored} anchored to recorded prices)\nDocuments to create: {toCreate}\nExisting skipped: {skipped}\nBatches: {batches}'**
+  String adminBackfillAllConfirmBody(
+    int pairs,
+    int anchored,
+    int toCreate,
+    int skipped,
+    int batches,
+  );
+
+  /// No description provided for @adminBackfillAllNothingToWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'All {skipped} dates across {pairs} crop-market pairs already exist. Nothing new to write.'**
+  String adminBackfillAllNothingToWrite(int skipped, int pairs);
+
+  /// No description provided for @adminBackfillAllProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing batch {completed} of {total} ({written} records)...'**
+  String adminBackfillAllProgress(int completed, int total, int written);
+
+  /// No description provided for @adminBackfillAllDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Backfill ALL complete: {written} written, {skipped} existing skipped ({batches} batches).'**
+  String adminBackfillAllDoneMessage(int written, int skipped, int batches);
+
+  /// No description provided for @adminBackfillAllPartialMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Backfill ALL stopped at batch {failedBatch} of {totalBatches}: {written} written, {skipped} skipped, {remaining} not written. Error: {error}'**
+  String adminBackfillAllPartialMessage(
+    int failedBatch,
+    int totalBatches,
+    int written,
+    int skipped,
+    int remaining,
+    String error,
+  );
+
+  /// No description provided for @adminPasteSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Import Prices (Paste)'**
+  String get adminPasteSectionTitle;
+
+  /// No description provided for @adminPasteSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste one row per line: cropId, cityId, date (yyyy-MM-dd), pricePerMaund (comma or tab separated).'**
+  String get adminPasteSectionSubtitle;
+
+  /// No description provided for @adminPasteCopyTemplateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy template'**
+  String get adminPasteCopyTemplateButton;
+
+  /// No description provided for @adminPasteTemplateCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste template copied to clipboard.'**
+  String get adminPasteTemplateCopied;
+
+  /// No description provided for @adminPasteSourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Record source'**
+  String get adminPasteSourceLabel;
+
+  /// No description provided for @adminPasteSourceNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch source note (required, 1–200 chars)'**
+  String get adminPasteSourceNoteLabel;
+
+  /// No description provided for @adminPasteSourceNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. AMIS daily bulletin'**
+  String get adminPasteSourceNoteHint;
+
+  /// No description provided for @adminPasteSourceNoteRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a source note (1 to 200 characters) for this import.'**
+  String get adminPasteSourceNoteRequired;
+
+  /// No description provided for @adminPasteOverwriteSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Overwrite existing dates'**
+  String get adminPasteOverwriteSwitch;
+
+  /// No description provided for @adminPasteInputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pasted rows'**
+  String get adminPasteInputLabel;
+
+  /// No description provided for @adminPasteInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'wheat,multan,2026-12-18,3950'**
+  String get adminPasteInputHint;
+
+  /// No description provided for @adminPasteEmptyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste at least one price row first.'**
+  String get adminPasteEmptyError;
+
+  /// No description provided for @adminPastePreviewButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Validate & Preview'**
+  String get adminPastePreviewButton;
+
+  /// No description provided for @adminPasteImportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count} Valid Rows'**
+  String adminPasteImportButton(int count);
+
+  /// No description provided for @adminPasteSummaryLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Create: {create} • Overwrite: {overwrite} • Skip existing: {skip} • Errors: {errors}'**
+  String adminPasteSummaryLine(int create, int overwrite, int skip, int errors);
+
+  /// No description provided for @adminPasteDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete — Created: {created}, Overwritten: {overwritten}, Skipped: {skipped}, Failed: {failed}.'**
+  String adminPasteDoneMessage(
+    int created,
+    int overwritten,
+    int skipped,
+    int failed,
+  );
+
+  /// No description provided for @adminPasteFailedSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String adminPasteFailedSuffix(String error);
 
   /// No description provided for @adminSeedSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'3. Seed Catalogue'**
+  /// **'4. Seed Catalogue'**
   String get adminSeedSectionTitle;
 
   /// No description provided for @adminSeedSectionSubtitle.

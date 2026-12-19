@@ -1772,11 +1772,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String adminBackfillDoneMessage(int written, int skipped) {
-    return 'Backfill complete: $written demo entries written, $skipped existing dates skipped.';
+    return 'Backfill complete: $written entries written, $skipped existing dates skipped.';
   }
 
   @override
-  String get adminSeedSectionTitle => '3. Seed Catalogue';
+  String get adminBackfillAllButton => 'Backfill ALL Crops & Markets';
+
+  @override
+  String get adminBackfillAllConfirmTitle => 'Backfill all crops and markets?';
+
+  @override
+  String adminBackfillAllConfirmBody(
+    int pairs,
+    int anchored,
+    int toCreate,
+    int skipped,
+    int batches,
+  ) {
+    return 'Pairs: $pairs ($anchored anchored to recorded prices)\nDocuments to create: $toCreate\nExisting skipped: $skipped\nBatches: $batches';
+  }
+
+  @override
+  String adminBackfillAllNothingToWrite(int skipped, int pairs) {
+    return 'All $skipped dates across $pairs crop-market pairs already exist. Nothing new to write.';
+  }
+
+  @override
+  String adminBackfillAllProgress(int completed, int total, int written) {
+    return 'Writing batch $completed of $total ($written records)...';
+  }
+
+  @override
+  String adminBackfillAllDoneMessage(int written, int skipped, int batches) {
+    return 'Backfill ALL complete: $written written, $skipped existing skipped ($batches batches).';
+  }
+
+  @override
+  String adminBackfillAllPartialMessage(
+    int failedBatch,
+    int totalBatches,
+    int written,
+    int skipped,
+    int remaining,
+    String error,
+  ) {
+    return 'Backfill ALL stopped at batch $failedBatch of $totalBatches: $written written, $skipped skipped, $remaining not written. Error: $error';
+  }
+
+  @override
+  String get adminPasteSectionTitle => '3. Import Prices (Paste)';
+
+  @override
+  String get adminPasteSectionSubtitle =>
+      'Paste one row per line: cropId, cityId, date (yyyy-MM-dd), pricePerMaund (comma or tab separated).';
+
+  @override
+  String get adminPasteCopyTemplateButton => 'Copy template';
+
+  @override
+  String get adminPasteTemplateCopied => 'Paste template copied to clipboard.';
+
+  @override
+  String get adminPasteSourceLabel => 'Record source';
+
+  @override
+  String get adminPasteSourceNoteLabel =>
+      'Batch source note (required, 1–200 chars)';
+
+  @override
+  String get adminPasteSourceNoteHint => 'e.g. AMIS daily bulletin';
+
+  @override
+  String get adminPasteSourceNoteRequired =>
+      'Enter a source note (1 to 200 characters) for this import.';
+
+  @override
+  String get adminPasteOverwriteSwitch => 'Overwrite existing dates';
+
+  @override
+  String get adminPasteInputLabel => 'Pasted rows';
+
+  @override
+  String get adminPasteInputHint => 'wheat,multan,2026-12-18,3950';
+
+  @override
+  String get adminPasteEmptyError => 'Paste at least one price row first.';
+
+  @override
+  String get adminPastePreviewButton => 'Validate & Preview';
+
+  @override
+  String adminPasteImportButton(int count) {
+    return 'Import $count Valid Rows';
+  }
+
+  @override
+  String adminPasteSummaryLine(
+    int create,
+    int overwrite,
+    int skip,
+    int errors,
+  ) {
+    return 'Create: $create • Overwrite: $overwrite • Skip existing: $skip • Errors: $errors';
+  }
+
+  @override
+  String adminPasteDoneMessage(
+    int created,
+    int overwritten,
+    int skipped,
+    int failed,
+  ) {
+    return 'Import complete — Created: $created, Overwritten: $overwritten, Skipped: $skipped, Failed: $failed.';
+  }
+
+  @override
+  String adminPasteFailedSuffix(String error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get adminSeedSectionTitle => '4. Seed Catalogue';
 
   @override
   String get adminSeedSectionSubtitle =>
