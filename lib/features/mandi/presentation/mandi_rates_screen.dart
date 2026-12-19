@@ -11,6 +11,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../crops/domain/crop.dart';
+import '../../home/presentation/widgets/my_crops_section.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../domain/price_alert_evaluator.dart';
 import 'mandi_formatters.dart';
@@ -349,17 +350,24 @@ class _MandiLoadedView extends ConsumerWidget {
         SectionHeader(title: l10n.mandiNearestMandisTitle),
         const SizedBox(height: AppTokens.spaceSm),
         for (final entry in data.nearestComparisons) ...[
-          AppCard(
-            key: ValueKey('nearest_mandi_${entry.market.cityId}'),
-            borderColor: entry.market.cityId == data.city.id
-                ? AppColors.primary
-                : null,
-            backgroundColor: entry.market.cityId == data.city.id
-                ? AppColors.primarySoft.withValues(alpha: 0.45)
-                : AppColors.card,
-            onTap: () => notifier.selectCity(entry.market.cityId),
-            child: Row(
+          () {
+            final isCurrentCity = entry.market.cityId == data.city.id;
+            final cardContent = Row(
               children: [
+                IconBadge(
+                  icon: Icons.storefront_rounded,
+                  size: IconBadgeSize.sm,
+                  color: isCurrentCity
+                      ? AppColors.primary
+                      : AppColors.soilBrown,
+                  backgroundColor: isCurrentCity
+                      ? AppColors.primarySoft
+                      : AppColors.soilSoft,
+                  borderColor: isCurrentCity
+                      ? AppColors.primary.withValues(alpha: 0.25)
+                      : null,
+                ),
+                const SizedBox(width: AppTokens.spaceSmMd),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -411,8 +419,24 @@ class _MandiLoadedView extends ConsumerWidget {
                     ),
                   ),
               ],
-            ),
-          ),
+            );
+
+            return isCurrentCity
+                ? AppCard.tinted(
+                    key: ValueKey('nearest_mandi_${entry.market.cityId}'),
+                    borderColor: AppColors.primary,
+                    backgroundColor: AppColors.primarySoft.withValues(
+                      alpha: 0.45,
+                    ),
+                    onTap: () => notifier.selectCity(entry.market.cityId),
+                    child: cardContent,
+                  )
+                : AppCard.outlined(
+                    key: ValueKey('nearest_mandi_${entry.market.cityId}'),
+                    onTap: () => notifier.selectCity(entry.market.cityId),
+                    child: cardContent,
+                  );
+          }(),
           const SizedBox(height: AppTokens.spaceSm),
         ],
         const SizedBox(height: AppTokens.spaceMd),
@@ -470,8 +494,10 @@ class _HeroPriceCard extends StatelessWidget {
         ? AppColors.primaryDark
         : (diff < 0 ? AppColors.warningText : AppColors.textMuted);
 
-    return AppCard(
+    return AppCard.elevated(
+      elevation: AppElevationLevel.high,
       borderColor: data.isSimulated ? AppColors.accent : AppColors.border,
+      borderWidth: data.isSimulated ? 1.5 : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -484,22 +510,8 @@ class _HeroPriceCard extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: AppColors.primarySoft,
-                      borderRadius: BorderRadius.circular(
-                        AppTokens.chipRadius,
-                      ),
-                    ),
-                    child: Icon(
-                      MandiFormatters.cropIcon(data.crop.iconKey),
-                      color: AppColors.primary,
-                      size: 22,
-                    ),
-                  ),
-                  const SizedBox(width: AppTokens.spaceSm),
+                  CropIllustration(cropId: data.crop.id, size: 46),
+                  const SizedBox(width: AppTokens.spaceSmMd),
                   Flexible(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -527,12 +539,15 @@ class _HeroPriceCard extends StatelessWidget {
             SimulatedEventBadge(label: l10n.mandiSimulatedBadge),
           ],
           const SizedBox(height: AppTokens.spaceMd),
-          Text(
-            MandiFormatters.formatPerMann(l10n, rate.pricePerMaund),
-            key: const ValueKey('mandi_hero_price'),
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
+          CountUpNumber(
+            value: rate.pricePerMaund,
+            builder: (context, animatedValue) => Text(
+              MandiFormatters.formatPerMann(l10n, animatedValue.round()),
+              key: const ValueKey('mandi_hero_price'),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: AppColors.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: AppTokens.spaceXs),
@@ -595,46 +610,48 @@ class _CityCropRow extends StatelessWidget {
         crop?.names.resolve(lang) ??
         MandiFormatters.fallbackCropName(cropId, l10n, lang);
 
-    return AppCard(
-      key: ValueKey('city_crop_row_$cropId'),
-      borderColor: selected ? AppColors.primary : null,
-      backgroundColor: selected
-          ? AppColors.primarySoft.withValues(alpha: 0.45)
-          : AppColors.card,
-      onTap: onTap,
-      child: Row(
-        children: [
-          Icon(
-            MandiFormatters.cropIcon(crop?.iconKey ?? cropId),
-            color: selected ? AppColors.primary : AppColors.soilBrown,
-            size: 24,
+    final content = Row(
+      children: [
+        CropIllustration(cropId: cropId, size: 38),
+        const SizedBox(width: AppTokens.spaceSmMd),
+        Expanded(
+          child: Text(
+            cropName,
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
-          const SizedBox(width: AppTokens.spaceMd),
-          Expanded(
-            child: Text(
-              cropName,
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+        ),
+        const SizedBox(width: AppTokens.spaceSm),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(
+              MandiFormatters.formatPerMann(l10n, pricePerMaund),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
-          ),
-          const SizedBox(width: AppTokens.spaceSm),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                MandiFormatters.formatPerMann(l10n, pricePerMaund),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: AppTokens.spaceXs),
-              MandiChangeBadge(changePct: changePct),
-            ],
-          ),
-        ],
-      ),
+            const SizedBox(height: AppTokens.spaceXs),
+            MandiChangeBadge(changePct: changePct),
+          ],
+        ),
+      ],
     );
+
+    return selected
+        ? AppCard.tinted(
+            key: ValueKey('city_crop_row_$cropId'),
+            borderColor: AppColors.primary,
+            backgroundColor: AppColors.primarySoft.withValues(alpha: 0.45),
+            onTap: onTap,
+            child: content,
+          )
+        : AppCard.outlined(
+            key: ValueKey('city_crop_row_$cropId'),
+            onTap: onTap,
+            child: content,
+          );
   }
 }
 
@@ -646,31 +663,30 @@ class _MandiLoadingView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(AppTokens.spaceMd),
       children: const [
-        _SkeletonBox(height: 36),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 36,
+          radius: AppTokens.cardRadius,
+        ),
         SizedBox(height: AppTokens.spaceMd),
-        _SkeletonBox(height: 120),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 120,
+          radius: AppTokens.cardRadius,
+        ),
         SizedBox(height: AppTokens.spaceMd),
-        _SkeletonBox(height: 140),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 140,
+          radius: AppTokens.cardRadius,
+        ),
         SizedBox(height: AppTokens.spaceMd),
-        _SkeletonBox(height: 220),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 220,
+          radius: AppTokens.cardRadius,
+        ),
       ],
-    );
-  }
-}
-
-class _SkeletonBox extends StatelessWidget {
-  const _SkeletonBox({required this.height});
-
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      decoration: BoxDecoration(
-        color: AppColors.border.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(AppTokens.cardRadius),
-      ),
     );
   }
 }

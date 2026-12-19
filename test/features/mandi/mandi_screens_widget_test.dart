@@ -338,6 +338,16 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
+    final leadTriggeredAlert = PriceAlert(
+      id: 'pa_demo_lead',
+      cropId: 'rice',
+      cityId: 'lahore',
+      targetPrice: 4200,
+      createdAt: DateTime.utc(2026, 12, 16, 12),
+      status: PriceAlertStatus.triggered,
+      triggeredAt: DateTime.utc(2026, 12, 17, 10),
+      triggeredPrice: 4250,
+    );
     final triggeredAlert = PriceAlert(
       id: 'pa_demo_1',
       cropId: 'wheat',
@@ -353,7 +363,10 @@ void main() {
       sampleForecast: sampleForecast,
       assetLoader: assetLoader,
       extraPrefs: {
-        AppStorageKeys.priceAlerts: jsonEncode([triggeredAlert.toJson()]),
+        AppStorageKeys.priceAlerts: jsonEncode([
+          leadTriggeredAlert.toJson(),
+          triggeredAlert.toJson(),
+        ]),
       },
     );
     addTearDown(container.dispose);
@@ -366,6 +379,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    // Since Today's focus highlights the first triggered alert (pa_demo_lead)
+    // and deduplicates it from Home Alerts, pa_demo_1 appears in Alerts.
     final alertFinder = find.byKey(const ValueKey('home_price_alert_pa_demo_1'));
     await tester.ensureVisible(alertFinder);
     expect(alertFinder, findsOneWidget);

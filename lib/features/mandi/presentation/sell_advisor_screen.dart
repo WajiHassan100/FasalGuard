@@ -199,7 +199,7 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
         },
       ),
       body: asyncData.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const _SellAdvisorLoadingView(),
         error: (_, _) => ListView(
           padding: const EdgeInsets.all(AppTokens.spaceMd),
           children: [
@@ -653,29 +653,41 @@ class _DecisionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    final Color bgColor;
+    final LinearGradient cardGradient;
     final Color borderColor;
     final Color titleColor;
+    final Color iconBgColor;
     final IconData icon;
     final String headline;
 
     switch (decision.type) {
       case SellDecisionType.sellNow:
-        bgColor = AppColors.primarySoft;
+        cardGradient = const LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [AppColors.primarySoft, AppColors.primaryTint],
+        );
         borderColor = AppColors.primary;
         titleColor = AppColors.primaryDark;
+        iconBgColor = AppColors.card;
         icon = Icons.check_circle_rounded;
         headline = l10n.sellDecisionSellNow;
       case SellDecisionType.hold:
-        bgColor = AppColors.accentSoft;
+        cardGradient = AppColors.goldAccentGradient;
         borderColor = AppColors.accent;
         titleColor = AppColors.soilBrown;
+        iconBgColor = AppColors.card;
         icon = Icons.hourglass_top_rounded;
         headline = l10n.sellDecisionHold;
       case SellDecisionType.noConclusion:
-        bgColor = AppColors.surfaceTint;
+        cardGradient = const LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [AppColors.surfaceWarm, AppColors.surfaceTint],
+        );
         borderColor = AppColors.border;
         titleColor = AppColors.textPrimary;
+        iconBgColor = AppColors.card;
         icon = Icons.info_outline_rounded;
         headline = l10n.sellDecisionNoConclusion;
     }
@@ -683,15 +695,12 @@ class _DecisionCard extends StatelessWidget {
     final ownMarket = data.ownMarketRate;
     final betterNearby = decision.betterPriceNearby;
 
-    return Container(
+    return AppCard.gradient(
       key: const ValueKey('sell_decision_card'),
-      padding: const EdgeInsets.all(AppTokens.spaceMd),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(AppTokens.cardRadius),
-        border: Border.all(color: borderColor, width: 1.5),
-        boxShadow: AppTokens.cardShadow,
-      ),
+      gradient: cardGradient,
+      borderColor: borderColor,
+      borderWidth: 1.5,
+      elevation: AppElevationLevel.high,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -704,8 +713,14 @@ class _DecisionCard extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(icon, color: titleColor, size: 30),
-                  const SizedBox(width: AppTokens.spaceSm),
+                  IconBadge(
+                    icon: icon,
+                    color: titleColor,
+                    backgroundColor: iconBgColor,
+                    borderColor: borderColor.withValues(alpha: 0.35),
+                    size: IconBadgeSize.md,
+                  ),
+                  const SizedBox(width: AppTokens.spaceSmMd),
                   Flexible(
                     child: Text(
                       headline,
@@ -912,7 +927,13 @@ class _AlertRowCard extends StatelessWidget {
           color: AppColors.warningRed,
         ),
       ),
-      child: AppCard(
+      child: AppCard.outlined(
+        backgroundColor: alert.status == PriceAlertStatus.triggered
+            ? AppColors.primaryTint
+            : AppColors.card,
+        borderColor: alert.status == PriceAlertStatus.triggered
+            ? AppColors.primary.withValues(alpha: 0.35)
+            : AppColors.border,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1000,6 +1021,42 @@ class _AlertRowCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _SellAdvisorLoadingView extends StatelessWidget {
+  const _SellAdvisorLoadingView();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(AppTokens.spaceMd),
+      children: const [
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 36,
+          radius: AppTokens.cardRadius,
+        ),
+        SizedBox(height: AppTokens.spaceMd),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 150,
+          radius: AppTokens.cardRadius,
+        ),
+        SizedBox(height: AppTokens.spaceMd),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 180,
+          radius: AppTokens.cardRadius,
+        ),
+        SizedBox(height: AppTokens.spaceMd),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 120,
+          radius: AppTokens.cardRadius,
+        ),
+      ],
     );
   }
 }
