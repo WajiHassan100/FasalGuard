@@ -20,6 +20,7 @@ import '../../profile/domain/pakistan_cities.dart';
 import '../../store/data/product_firestore_mapper.dart';
 import '../../weather/domain/karachi_time.dart';
 import '../domain/admin_repository.dart';
+import '../domain/mandi_bulk_paste_parser.dart';
 
 /// Cloud Firestore implementation of [AdminRepository] requiring explicit
 /// server acknowledgment so offline or unauthorized writes never look saved.
@@ -27,14 +28,17 @@ class FirestoreAdminService implements AdminRepository {
   FirestoreAdminService({
     required this.firestore,
     this.assetLoader = const RootBundleJsonLoader(),
+    this.maxBatchOps = 500,
     DateTime Function()? now,
-  }) : _now = now ?? DateTime.now;
+  })  : assert(maxBatchOps >= 1 && maxBatchOps <= 500),
+        _now = now ?? DateTime.now;
 
   static const Duration _writeTimeout = Duration(seconds: 12);
-  static const int _maxBatchOps = 400;
+  static const String _historicalBaselineNote = 'Historical market baseline';
 
   final FirebaseFirestore firestore;
   final AssetJsonLoader assetLoader;
+  final int maxBatchOps;
   final DateTime Function() _now;
 
   @override
@@ -264,7 +268,7 @@ class FirestoreAdminService implements AdminRepository {
           date: dateIso,
           pricePerMaund: generatedPrice,
           source: MandiPriceSource.demoGenerator,
-          sourceNote: 'Backfilled demo history',
+          sourceNote: _historicalBaselineNote,
           isDemo: true,
           enteredAt: nowUtc,
         );
@@ -281,8 +285,8 @@ class FirestoreAdminService implements AdminRepository {
     }
 
     var written = 0;
-    for (var start = 0; start < pendingWrites.length; start += _maxBatchOps) {
-      final end = (start + _maxBatchOps).clamp(0, pendingWrites.length);
+    for (var start = 0; start < pendingWrites.length; start += maxBatchOps) {
+      final end = (start + maxBatchOps).clamp(0, pendingWrites.length);
       final chunk = pendingWrites.sublist(start, end);
       final batch = firestore.batch();
       for (final (ref, data) in chunk) {
@@ -293,6 +297,333 @@ class FirestoreAdminService implements AdminRepository {
     }
 
     return BackfillDemoResult(written: written, skipped: skipped);
+  }
+
+  @override
+  Future<BackfillAllPlan> prepareBackfillAllPlan({
+    int days = 30,
+  }) async {
+    if (days <= 0) {
+      throw AdminOperationException('Invalid backfill day count: $days');
+    }
+
+    final bundle = await SeedValidator.loadAndValidate(loader: assetLoader);
+    final snapshot = await fetchMandiExistingSnapshot();
+
+    final latestRealByPair = <String, MandiPriceEntry>{};
+    for (final entry in snapshot.entriesByPair.entries) {
+      MandiPriceEntry? bestReal;
+      for (final item in entry.value) {
+        final isReal =
+            !item.isDemo && item.source != MandiPriceSource.demoGenerator;
+        if (!isReal) continue;
+        if (bestReal == null || item.date.compareTo(bestReal.date) > 0) {
+          bestReal = item;
+        }
+      }
+      if (bestReal != null) {
+        latestRealByPair[entry.key] = bestReal;
+      }
+    }
+
+    final yesterday = KarachiTime.karachiDay(_now()).subtract(
+      const Duration(days: 1),
+    );
+    final nowUtc = _now().toUtc();
+    final pendingEntries = <MandiPriceEntry>[];
+    var skippedExisting = 0;
+    var realAnchoredPairs = 0;
+
+    for (final seed in bundle.mandiSeeds) {
+      for (final city in PakistanCities.all) {
+        final pairKey = '${seed.cropId}_${city.id}';
+        final realAnchor = latestRealByPair[pairKey];
+        if (realAnchor != null) {
+          realAnchoredPairs += 1;
+        }
+        final effectiveSeed = _anchorSeed(seed, city.id, realAnchor);
+
+        for (var i = 0; i < days; i++) {
+          final day = yesterday.subtract(Duration(days: i));
+          final dateIso = formatKarachiIsoDate(day);
+          final docId = FirestorePaths.mandiPriceDocId(
+            seed.cropId,
+            city.id,
+            dateIso,
+          );
+          if (snapshot.existingDocIds.contains(docId)) {
+            skippedExisting += 1;
+            continue;
+          }
+
+          final generated = MandiPriceGenerator.generatePrice(
+            seed: effectiveSeed,
+            cityId: city.id,
+            date: day,
+          ).clamp(
+            MandiBulkPasteParser.minPricePkr,
+            MandiBulkPasteParser.maxPricePkr,
+          );
+
+          pendingEntries.add(
+            MandiPriceEntry(
+              cropId: seed.cropId,
+              cityId: city.id,
+              date: dateIso,
+              pricePerMaund: generated,
+              source: MandiPriceSource.demoGenerator,
+              sourceNote: _historicalBaselineNote,
+              isDemo: true,
+              enteredAt: nowUtc,
+            ),
+          );
+        }
+      }
+    }
+
+    final batchCount = pendingEntries.isEmpty
+        ? 0
+        : (pendingEntries.length + maxBatchOps - 1) ~/ maxBatchOps;
+
+    return BackfillAllPlan(
+      pendingEntries: List<MandiPriceEntry>.unmodifiable(pendingEntries),
+      skippedExisting: skippedExisting,
+      totalPairs: bundle.mandiSeeds.length * PakistanCities.all.length,
+      realAnchoredPairs: realAnchoredPairs,
+      days: days,
+      batchCount: batchCount,
+    );
+  }
+
+  @override
+  Future<BackfillAllResult> executeBackfillAllPlan(
+    BackfillAllPlan plan, {
+    BackfillBatchProgressCallback? onProgress,
+  }) async {
+    final items = [
+      for (final entry in plan.pendingEntries) (entry: entry, wasExisting: false),
+    ];
+    final outcome = await _commitMandiEntriesInBatches(
+      items,
+      onProgress: onProgress,
+    );
+    return BackfillAllResult(
+      written: outcome.created,
+      skipped: plan.skippedExisting,
+      remaining: outcome.remaining,
+      totalBatches: outcome.totalBatches,
+      completedBatches: outcome.completedBatches,
+      failedBatchIndex: outcome.failedBatchIndex,
+      errorMessage: outcome.errorMessage,
+    );
+  }
+
+  @override
+  Future<MandiExistingSnapshot> fetchMandiExistingSnapshot() async {
+    final snap = await _serverOrDefaultQuery(
+      firestore.collection(FirestorePaths.mandiPricesCollection),
+    );
+    final existingIds = <String>{};
+    final entriesByPair = <String, List<MandiPriceEntry>>{};
+
+    for (final doc in snap.docs) {
+      existingIds.add(doc.id);
+      final parsed = MandiPriceFirestoreMapper.fromFirestore(
+        doc.data(),
+        documentId: doc.id,
+      );
+      if (parsed == null) continue;
+      final pairKey = '${parsed.cropId}_${parsed.cityId}';
+      entriesByPair.putIfAbsent(pairKey, () => []).add(parsed);
+    }
+
+    for (final list in entriesByPair.values) {
+      list.sort((a, b) => a.date.compareTo(b.date));
+    }
+
+    return MandiExistingSnapshot(
+      existingDocIds: Set<String>.unmodifiable(existingIds),
+      entriesByPair: {
+        for (final entry in entriesByPair.entries)
+          entry.key: List<MandiPriceEntry>.unmodifiable(entry.value),
+      },
+    );
+  }
+
+  @override
+  Future<BulkPasteImportResult> importPastedMandiPrices({
+    required List<MandiBulkPasteRow> rows,
+    required MandiPriceSource source,
+    required String sourceNote,
+    required bool overwriteExisting,
+    required Set<String> existingDocIds,
+    BackfillBatchProgressCallback? onProgress,
+  }) async {
+    if (source != MandiPriceSource.adminManual &&
+        source != MandiPriceSource.amisImport) {
+      throw const AdminOperationException(
+        'Bulk paste source must be admin_manual or amis_import.',
+      );
+    }
+    final cleanNote = sourceNote.trim();
+    if (cleanNote.isEmpty || cleanNote.length > 200) {
+      throw const AdminOperationException(
+        'Source note is required (1 to 200 characters).',
+      );
+    }
+
+    final nowUtc = _now().toUtc();
+    final pending = <({MandiPriceEntry entry, bool wasExisting})>[];
+    var skipped = 0;
+
+    for (final row in rows) {
+      if (CropType.fromId(row.cropId) == null ||
+          PakistanCities.findById(row.cityId) == null ||
+          row.pricePerMaund < MandiBulkPasteParser.minPricePkr ||
+          row.pricePerMaund > MandiBulkPasteParser.maxPricePkr) {
+        throw AdminOperationException(
+          'Invalid row at line ${row.lineNumber}.',
+        );
+      }
+
+      final exists = existingDocIds.contains(row.docId);
+      if (exists && !overwriteExisting) {
+        skipped += 1;
+        continue;
+      }
+
+      pending.add((
+        entry: MandiPriceEntry(
+          cropId: row.cropId,
+          cityId: row.cityId,
+          date: row.date,
+          pricePerMaund: row.pricePerMaund,
+          source: source,
+          sourceNote: cleanNote,
+          isDemo: false,
+          enteredAt: nowUtc,
+        ),
+        wasExisting: exists,
+      ));
+    }
+
+    final outcome = await _commitMandiEntriesInBatches(
+      pending,
+      onProgress: onProgress,
+    );
+    return BulkPasteImportResult(
+      created: outcome.created,
+      overwritten: outcome.overwritten,
+      skipped: skipped,
+      failed: outcome.remaining,
+      errorMessage: outcome.errorMessage,
+    );
+  }
+
+  Future<
+      ({
+        int created,
+        int overwritten,
+        int remaining,
+        int totalBatches,
+        int completedBatches,
+        int? failedBatchIndex,
+        String? errorMessage,
+      })> _commitMandiEntriesInBatches(
+    List<({MandiPriceEntry entry, bool wasExisting})> items, {
+    BackfillBatchProgressCallback? onProgress,
+  }) async {
+    final total = items.length;
+    if (total == 0) {
+      return (
+        created: 0,
+        overwritten: 0,
+        remaining: 0,
+        totalBatches: 0,
+        completedBatches: 0,
+        failedBatchIndex: null,
+        errorMessage: null,
+      );
+    }
+
+    final totalBatches = (total + maxBatchOps - 1) ~/ maxBatchOps;
+    var created = 0;
+    var overwritten = 0;
+    var processed = 0;
+    var completedBatches = 0;
+
+    for (var start = 0; start < total; start += maxBatchOps) {
+      final batchIndex = completedBatches + 1;
+      final end = (start + maxBatchOps).clamp(0, total);
+      final chunk = items.sublist(start, end);
+      final batch = firestore.batch();
+      for (final item in chunk) {
+        batch.set(
+          firestore.doc(
+            FirestorePaths.mandiPriceDoc(
+              item.entry.cropId,
+              item.entry.cityId,
+              item.entry.date,
+            ),
+          ),
+          MandiPriceFirestoreMapper.toFirestore(
+            item.entry,
+            serverTimestampEnteredAt: true,
+          ),
+        );
+      }
+      try {
+        await _commitWithAck(batch);
+        for (final item in chunk) {
+          if (item.wasExisting) {
+            overwritten += 1;
+          } else {
+            created += 1;
+          }
+        }
+        processed += chunk.length;
+        completedBatches += 1;
+        onProgress?.call(completedBatches, totalBatches, processed);
+      } on AdminOperationException catch (e) {
+        return (
+          created: created,
+          overwritten: overwritten,
+          remaining: total - processed,
+          totalBatches: totalBatches,
+          completedBatches: completedBatches,
+          failedBatchIndex: batchIndex,
+          errorMessage: e.message,
+        );
+      }
+    }
+
+    return (
+      created: created,
+      overwritten: overwritten,
+      remaining: 0,
+      totalBatches: totalBatches,
+      completedBatches: completedBatches,
+      failedBatchIndex: null,
+      errorMessage: null,
+    );
+  }
+
+  MandiSeedItem _anchorSeed(
+    MandiSeedItem seed,
+    String cityId,
+    MandiPriceEntry? realAnchor,
+  ) {
+    if (realAnchor == null) return seed;
+    return MandiSeedItem(
+      cropId: seed.cropId,
+      basePricePkr: realAnchor.pricePerMaund,
+      volatility: seed.volatility,
+      trendBias: seed.trendBias,
+      cityMultipliers: {
+        for (final city in PakistanCities.all) city.id: 1.0,
+      },
+      isDemo: true,
+    );
   }
 
   @override
@@ -359,8 +690,8 @@ class FirestoreAdminService implements AdminRepository {
     var overwritten = 0;
     var failed = 0;
 
-    for (var start = 0; start < writes.length; start += _maxBatchOps) {
-      final end = (start + _maxBatchOps).clamp(0, writes.length);
+    for (var start = 0; start < writes.length; start += maxBatchOps) {
+      final end = (start + maxBatchOps).clamp(0, writes.length);
       final chunk = writes.sublist(start, end);
       final batch = firestore.batch();
       for (final (ref, data, _) in chunk) {
