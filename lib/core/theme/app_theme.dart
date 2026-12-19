@@ -46,45 +46,91 @@ abstract final class AppTheme {
       displayColor: AppColors.textPrimary,
     );
 
+    final displayHeight = useUrduArabicFont ? 1.38 : 1.12;
+    final headlineHeight = useUrduArabicFont ? 1.50 : 1.25;
+    final titleHeight = useUrduArabicFont ? 1.52 : 1.30;
+    final bodyHeight = useUrduArabicFont ? 1.65 : 1.45;
+    final captionHeight = useUrduArabicFont ? 1.52 : 1.38;
+
     final textTheme = baseTextTheme.copyWith(
+      displayLarge: baseTextTheme.displayLarge?.copyWith(
+        fontSize: 48,
+        fontWeight: FontWeight.w700,
+        height: displayHeight,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
+      displayMedium: baseTextTheme.displayMedium?.copyWith(
+        fontSize: 38,
+        fontWeight: FontWeight.w700,
+        height: displayHeight,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
+      displaySmall: baseTextTheme.displaySmall?.copyWith(
+        fontSize: 30,
+        fontWeight: FontWeight.w700,
+        height: displayHeight,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
       headlineLarge: baseTextTheme.headlineLarge?.copyWith(
         fontSize: 28,
         fontWeight: FontWeight.w700,
-        height: 1.25,
+        height: headlineHeight,
       ),
       headlineMedium: baseTextTheme.headlineMedium?.copyWith(
         fontSize: 24,
         fontWeight: FontWeight.w700,
-        height: 1.3,
+        height: headlineHeight,
       ),
       headlineSmall: baseTextTheme.headlineSmall?.copyWith(
-        fontSize: 22,
+        fontSize: 21,
         fontWeight: FontWeight.w700,
-        height: 1.3,
+        height: headlineHeight,
       ),
       titleLarge: baseTextTheme.titleLarge?.copyWith(
-        fontSize: 20,
+        fontSize: 19,
         fontWeight: FontWeight.w700,
-        height: 1.3,
+        height: titleHeight,
       ),
       titleMedium: baseTextTheme.titleMedium?.copyWith(
-        fontSize: 18,
+        fontSize: 17,
         fontWeight: FontWeight.w600,
-        height: 1.35,
+        height: titleHeight,
+      ),
+      titleSmall: baseTextTheme.titleSmall?.copyWith(
+        fontSize: 15.5,
+        fontWeight: FontWeight.w600,
+        height: titleHeight,
       ),
       bodyLarge: baseTextTheme.bodyLarge?.copyWith(
         fontSize: 17,
         fontWeight: FontWeight.w400,
-        height: 1.45,
+        height: bodyHeight,
       ),
       bodyMedium: baseTextTheme.bodyMedium?.copyWith(
         fontSize: 16,
         fontWeight: FontWeight.w400,
-        height: 1.45,
+        height: bodyHeight,
+      ),
+      bodySmall: baseTextTheme.bodySmall?.copyWith(
+        fontSize: 13.5,
+        fontWeight: FontWeight.w400,
+        height: captionHeight,
+        color: AppColors.textSecondary,
       ),
       labelLarge: baseTextTheme.labelLarge?.copyWith(
         fontSize: 16,
         fontWeight: FontWeight.w600,
+        height: captionHeight,
+      ),
+      labelMedium: baseTextTheme.labelMedium?.copyWith(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        height: captionHeight,
+      ),
+      labelSmall: baseTextTheme.labelSmall?.copyWith(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        height: captionHeight,
       ),
     );
 
