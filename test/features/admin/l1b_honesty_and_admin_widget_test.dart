@@ -695,7 +695,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('admin_confirm_backfill')));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Backfill complete:'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('admin_backfill_inline_feedback')),
+          matching: find.textContaining('Backfill complete:'),
+        ),
+        findsOneWidget,
+      );
 
       // Seed catalogue cleanly (and test overwrite confirmation dialog)
       await _scrollTo(

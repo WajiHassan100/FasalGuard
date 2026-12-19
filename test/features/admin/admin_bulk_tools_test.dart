@@ -575,6 +575,14 @@ wheat, multan, 2026-12-18, 4500
       await tester.tap(find.byKey(const ValueKey('admin_confirm_backfill_all')));
       await tester.pumpAndSettle();
 
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('admin_backfill_inline_feedback')),
+          matching: find.textContaining('Backfill ALL complete: 1498 written'),
+        ),
+        findsOneWidget,
+      );
+
       await _scrollToWidget(
         tester,
         find.byKey(const ValueKey('admin_feedback_banner')),

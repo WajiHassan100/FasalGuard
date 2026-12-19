@@ -49,6 +49,9 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
   late final Map<String, TextEditingController> _priceControllers;
   Map<String, MandiRate?> _lastPricesByCrop = const {};
   String? _progressMessage;
+  bool _preparingBackfillAll = false;
+  String? _backfillInlineStatus;
+  bool _backfillInlineIsError = false;
   MandiPriceSource _pasteSource = MandiPriceSource.amisImport;
   bool _pasteOverwriteExisting = false;
   MandiBulkPasteParseResult? _pasteParseResult;
@@ -81,6 +84,16 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
       controller.dispose();
     }
     super.dispose();
+  }
+
+  void _setBackfillStatus(String message, {bool isError = false}) {
+    if (mounted) {
+      setState(() {
+        _backfillInlineStatus = message;
+        _backfillInlineIsError = isError;
+      });
+    }
+    _setFeedback(message, isError: isError);
   }
 
   void _setFeedback(String message, {bool isError = false}) {
@@ -211,7 +224,10 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
     );
     if (confirmed != true || !mounted) return;
 
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _backfillInlineStatus = null;
+    });
     try {
       final result = await repo.backfillDemoHistory(
         cityId: _backfillCityId,
@@ -219,11 +235,14 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
       );
       await refreshAfterAdminWrite(ref, mandi: true);
       await _loadLastPrices();
-      _setFeedback(
+      _setBackfillStatus(
         l10n.adminBackfillDoneMessage(result.written, result.skipped),
       );
     } catch (e) {
-      _setFeedback(l10n.adminOfflineOrPermissionError('$e'), isError: true);
+      _setBackfillStatus(
+        l10n.adminOfflineOrPermissionError('$e'),
+        isError: true,
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -257,7 +276,9 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
     final l10n = context.l10n;
     setState(() {
       _busy = true;
+      _preparingBackfillAll = true;
       _progressMessage = null;
+      _backfillInlineStatus = null;
     });
 
     final BackfillAllPlan plan;
@@ -265,17 +286,26 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
       plan = await repo.prepareBackfillAllPlan();
     } catch (e) {
       if (mounted) {
-        setState(() => _busy = false);
-        _setFeedback(l10n.adminOfflineOrPermissionError('$e'), isError: true);
+        setState(() {
+          _busy = false;
+          _preparingBackfillAll = false;
+        });
+        _setBackfillStatus(
+          l10n.adminOfflineOrPermissionError('$e'),
+          isError: true,
+        );
       }
       return;
     }
 
     if (!mounted) return;
-    setState(() => _busy = false);
+    setState(() {
+      _busy = false;
+      _preparingBackfillAll = false;
+    });
 
     if (plan.toCreate == 0) {
-      _setFeedback(
+      _setBackfillStatus(
         l10n.adminBackfillAllNothingToWrite(
           plan.skippedExisting,
           plan.totalPairs,
@@ -331,7 +361,7 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
       await refreshAfterAdminWrite(ref, mandi: true);
       await _loadLastPrices();
       if (result.hasFailure) {
-        _setFeedback(
+        _setBackfillStatus(
           l10n.adminBackfillAllPartialMessage(
             result.failedBatchIndex ?? 1,
             result.totalBatches,
@@ -343,7 +373,7 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
           isError: true,
         );
       } else {
-        _setFeedback(
+        _setBackfillStatus(
           l10n.adminBackfillAllDoneMessage(
             result.written,
             result.skipped,
@@ -352,7 +382,10 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
         );
       }
     } catch (e) {
-      _setFeedback(l10n.adminOfflineOrPermissionError('$e'), isError: true);
+      _setBackfillStatus(
+        l10n.adminOfflineOrPermissionError('$e'),
+        isError: true,
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -842,6 +875,25 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
                               });
                             },
                     ),
+                    if (_progressMessage != null) ...[
+                      const SizedBox(height: AppTokens.spaceMd),
+                      StatusBanner(
+                        key: const ValueKey('admin_backfill_inline_progress'),
+                        tone: StatusBannerTone.info,
+                        message: _progressMessage!,
+                      ),
+                      const SizedBox(height: AppTokens.spaceXs),
+                      const LinearProgressIndicator(),
+                    ] else if (_backfillInlineStatus != null) ...[
+                      const SizedBox(height: AppTokens.spaceMd),
+                      StatusBanner(
+                        key: const ValueKey('admin_backfill_inline_feedback'),
+                        tone: _backfillInlineIsError
+                            ? StatusBannerTone.warning
+                            : StatusBannerTone.good,
+                        message: _backfillInlineStatus!,
+                      ),
+                    ],
                     const SizedBox(height: AppTokens.spaceMd),
                     SecondaryButton(
                       key: const ValueKey('admin_backfill_button'),
@@ -852,7 +904,8 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
                     const SizedBox(height: AppTokens.spaceSm),
                     PrimaryButton(
                       key: const ValueKey('admin_backfill_all_button'),
-                      isLoading: _busy && _progressMessage != null,
+                      isLoading:
+                          _preparingBackfillAll || (_busy && _progressMessage != null),
                       icon: Icons.public_rounded,
                       label: l10n.adminBackfillAllButton,
                       onPressed: _busy ? null : () => _handleBackfillAll(repo),
