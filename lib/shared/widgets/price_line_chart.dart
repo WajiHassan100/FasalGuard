@@ -28,6 +28,7 @@ class PriceLineChart extends StatefulWidget {
     this.isDownTrend = false,
     this.height = 176,
     this.emptyText,
+    this.compact = false,
   });
 
   final List<PriceChartPoint> points;
@@ -39,6 +40,7 @@ class PriceLineChart extends StatefulWidget {
   final bool isDownTrend;
   final double height;
   final String? emptyText;
+  final bool compact;
 
   @override
   State<PriceLineChart> createState() => _PriceLineChartState();
@@ -108,6 +110,29 @@ class _PriceLineChartState extends State<PriceLineChart> {
 
     final midIndex = widget.points.length ~/ 2;
     final showMidDate = widget.points.length >= 3;
+
+    if (widget.compact) {
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: SizedBox(
+          key: const ValueKey('price_chart_canvas_box'),
+          height: widget.height,
+          width: double.infinity,
+          child: CustomPaint(
+            painter: _PriceChartPainter(
+              points: widget.points,
+              minValue: minVal,
+              maxValue: maxVal,
+              lineColor: lineColor,
+              highlightColor: AppColors.accent,
+              gridColor: AppColors.border,
+              selectedIndex: null,
+              compact: true,
+            ),
+          ),
+        ),
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -270,6 +295,7 @@ class _PriceChartPainter extends CustomPainter {
     required this.highlightColor,
     required this.gridColor,
     required this.selectedIndex,
+    this.compact = false,
   });
 
   final List<PriceChartPoint> points;
@@ -279,28 +305,31 @@ class _PriceChartPainter extends CustomPainter {
   final Color highlightColor;
   final Color gridColor;
   final int? selectedIndex;
+  final bool compact;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (points.isEmpty || size.width <= 0 || size.height <= 0) return;
 
-    const horizontalPad = 12.0;
-    const verticalPad = 14.0;
+    final horizontalPad = compact ? 6.0 : 12.0;
+    final verticalPad = compact ? 6.0 : 14.0;
     final plotWidth = math.max(1.0, size.width - horizontalPad * 2);
     final plotHeight = math.max(1.0, size.height - verticalPad * 2);
     final bottomY = verticalPad + plotHeight;
 
-    final gridPaint = Paint()
-      ..color = gridColor.withValues(alpha: 0.75)
-      ..strokeWidth = 1.0;
+    if (!compact) {
+      final gridPaint = Paint()
+        ..color = gridColor.withValues(alpha: 0.75)
+        ..strokeWidth = 1.0;
 
-    for (var i = 0; i < 3; i++) {
-      final y = verticalPad + (plotHeight * (i / 2));
-      canvas.drawLine(
-        Offset(horizontalPad, y),
-        Offset(size.width - horizontalPad, y),
-        gridPaint,
-      );
+      for (var i = 0; i < 3; i++) {
+        final y = verticalPad + (plotHeight * (i / 2));
+        canvas.drawLine(
+          Offset(horizontalPad, y),
+          Offset(size.width - horizontalPad, y),
+          gridPaint,
+        );
+      }
     }
 
     final span = maxValue - minValue;

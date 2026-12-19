@@ -49,12 +49,12 @@ class StatusChip extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppTokens.spaceSm + 4,
+        horizontal: AppTokens.spaceSmMd,
         vertical: AppTokens.spaceXs + 2,
       ),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(AppTokens.chipRadius),
+        borderRadius: BorderRadius.circular(AppTokens.pillRadius),
         border: Border.all(color: borderColor),
       ),
       child: Row(

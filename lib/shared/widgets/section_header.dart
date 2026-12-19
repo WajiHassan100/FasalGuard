@@ -3,17 +3,19 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_tokens.dart';
 
-/// Bold section heading with optional custom trailing widget or Emerald action button.
+/// Bold section heading with optional icon, custom trailing widget, or "See all" action.
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
     required this.title,
+    this.icon,
     this.trailing,
     this.actionLabel,
     this.onAction,
   });
 
   final String title;
+  final IconData? icon;
   final Widget? trailing;
   final String? actionLabel;
   final VoidCallback? onAction;
@@ -25,12 +27,18 @@ class SectionHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppTokens.spaceXs),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          if (icon != null) ...[
+            Icon(icon, size: 20, color: AppColors.primary),
+            const SizedBox(width: AppTokens.spaceSm),
+          ],
           Expanded(
             child: Text(
               title,
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: AppColors.textPrimary,
+                fontWeight: FontWeight.w800,
               ),
             ),
           ),
@@ -41,7 +49,39 @@ class SectionHeader extends StatelessWidget {
             const SizedBox(width: AppTokens.spaceSm),
             TextButton(
               onPressed: onAction,
-              child: Text(actionLabel!),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.primary,
+                backgroundColor: AppColors.primarySoft.withValues(alpha: 0.75),
+                minimumSize: const Size(
+                  AppTokens.touchTargetMin,
+                  AppTokens.touchTargetMin,
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTokens.spaceSmMd,
+                  vertical: AppTokens.spaceXs,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppTokens.pillRadius),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    actionLabel!,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: AppColors.primaryDark,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 13,
+                    color: AppColors.primaryDark,
+                  ),
+                ],
+              ),
             ),
           ],
         ],
