@@ -14,7 +14,7 @@ An Android-first Flutter MVP built for smallholder farmers in Pakistan. FasalGua
 
 - **Framework:** Flutter (`3.47.3`) & Dart (`3.13.x`), Android target (`com.fasalguard.app`), Material 3
 - **State & Navigation:** `flutter_riverpod`, `go_router`
-- **Backend / Auth & AI (M0–M1, M7, L1a–L1b):** `firebase_core`, `firebase_auth` (anonymous startup sign-in), `cloud_firestore` (owner-scoped per-UID user data + live catalog & mandi prices with 100 MB offline cache), `firebase_app_check` (Android Debug / Play Integrity), `firebase_ai` (`gemini-3.5-flash-lite` tool-calling agent via Firebase AI Logic with no hardcoded keys); mocked local phone OTP login (`123456`, no SMS sent)
+- **Backend / Auth & AI (M0–M1, M7, L1a–L1b, A1):** `firebase_core`, `firebase_auth` (anonymous startup sign-in + Google linking/switching via `google_sign_in`), `cloud_firestore` (owner-scoped per-UID user data + live catalog & mandi prices with 100 MB offline cache), `firebase_app_check` (Android Debug / Play Integrity), `firebase_ai` (`gemini-3.5-flash-lite` tool-calling agent via Firebase AI Logic with no hardcoded keys); mocked local phone OTP login (`123456`, no SMS sent)
 - **Networking & Weather (M3):** `http` calling Open-Meteo `/v1/forecast` (`Asia/Karachi`, no API key/secrets) with 6-hour `SharedPreferences` offline fallback cache
 - **Voice Capture & Speech (M9):** `record` (`AudioEncoder.wav`, 16 kHz mono PCM16 with custom pause-tolerant `SilenceDetector`) + `flutter_tts` (system Text-to-Speech with honest Urdu voice pack detection via `RECORD_AUDIO` and `TTS_SERVICE` manifest entries)
 - **Localization & Persistence:** `flutter_localizations`, `intl`, `shared_preferences` (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR)
@@ -44,7 +44,8 @@ lib/
     widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, SponsoredBadge, SectionHeader, DemoDataLabel, DataOriginBadge, TreatmentVerificationBanner, StatusBanner, EmptyStateCard, ErrorStateCard, PriceLineChart, AgentActivityTimeline, FasalAppBar, AppShellScaffold, ComingSoonTabScreen
   features/
     onboarding/   Splash (with offline sign-in gate), language selection, and onboarding state machine
-    auth/         Mock phone login, 6-box OTP input, and local session storage
+    account/      Account & Cloud Backup screen (/account), 7-day Home banner state, and session data summary
+    auth/         Mock phone login, 6-box OTP input, local session storage, and Google account linking/switching
     profile/      Farm profile setup (FirestoreProfileRepository + SharedPreferences backup), Pakistan cities reference data, and crops
     crops/        Curated crop seed models and CropRepository
     diseases/     Closed-set disease catalog, Firestore/demo treatments with expert verification, repositories
@@ -95,8 +96,8 @@ lib/
   - On first sign-in per UID, `LocalToCloudMigrator` safely uploads existing `SharedPreferences` user records once (under `450` ops/batch) while keeping the local copy intact and tagging `migrated_to_cloud_v1_<uid>`.
 - **Deploying Security Rules & Indexes (`firestore.rules`, `firestore.indexes.json`, `firebase.json`):**
   - Paste the contents of [`firestore.rules`](firestore.rules) into **Firebase Console → Firestore Database → Rules** and click **Publish**, or deploy with Firebase CLI (`firebase deploy --only firestore`). All queries sort in Dart so no composite indexes are required (`firestore.indexes.json` is intentionally empty).
-- **Known Limitations (L1a):**
-  - Anonymous Firebase Auth preserves the same `uid` across app restarts, **but reinstalling the app or clearing app data generates a new anonymous `uid` and starts cloud data empty** (real phone-number account linking is a future step).
+- **Known Limitations (L1a / A1):**
+  - Anonymous Firebase Auth preserves the same `uid` across restarts; **reinstalling the app or clearing app data generates a new anonymous `uid` unless linked with Google** on `/account` (linking keeps the same `uid`, and signing in with Google after a reinstall restores access to the saved cloud `uid` and `admins/{uid}` allowlist).
   - Leaf scan **photos remain local** in the app documents directory (`scans/<id>.jpg`) and are never uploaded to Cloud Storage; `scans/{scanId}` omits `photoPath`, so if a photo file is missing on another install/device, Crop Doctor displays a safe placeholder instead of failing.
   - Demo phone OTP login stays local only; phone numbers are never written to Firestore (`orders` persist only masked phone digits alongside owner-scoped delivery address).
 
@@ -114,6 +115,16 @@ lib/
   2. Open **Debug Seed Data** in the app (`Copy my UID`, never shown in plain text) and create `admins/<your_uid>` in Firebase Console with any field (e.g. `role: "admin"`).
   3. Restart or open the app as admin → tap **Admin tools** on Home → run **Seed Catalogue** (and optionally **Backfill Demo History** to populate missing chart days as `demo_generator` without touching real entries).
   4. **Daily 5-minute routine:** Open **Admin tools**, pick your city and today's Asia/Karachi date, enter real crop prices (PKR/maund), and tap **Save Today's Prices** (jumps >30% require confirmation; records save with `source: "admin_manual"`, `isDemo: false`).
+
+### Google Sign-In & Stable Account Console Setup (A1)
+
+- **Firebase Console Setup (no secrets or client IDs in Dart code):**
+  1. In **Firebase Console → Authentication → Sign-in method**, enable the **Google** provider and choose a project support email.
+  2. In **Firebase Console → Project Settings → Your apps (`com.fasalguard.app`)**, add the **SHA-1** and **SHA-256** fingerprints of your Android signing keystore. Because `android/app/build.gradle.kts` currently configures `buildTypes.release` with `signingConfigs.getByName("debug")`, the debug keystore's fingerprints cover both debug and current release APKs (add a dedicated release keystore's fingerprints before Play Store distribution).
+  3. Re-download the updated `android/app/google-services.json` (which contains the Android OAuth client and Web OAuth client) into `android/app/` (keep it git-ignored/untracked). `google_sign_in` reads `default_web_client_id` automatically from Android resources generated by Google Services.
+- **How Linking & Recovery Work in the App (`/account`):**
+  - Farmers start immediately with an anonymous session and can tap the Home backup banner (7-day dismissable) or **Profile → Account & Cloud Backup** (`/account`) to link with Google (`linkWithCredential` keeps the same `uid`).
+  - After reinstalling or clearing app data, choosing **Continue with Google** detects `credential-already-in-use`, warns before abandoning any temporary session items, and switches back to the previously saved Google `uid` (`signInWithCredential`). Sign-out clears local per-user caches, blocks legacy local re-migration into a fresh session, and starts a clean anonymous `uid`.
 
 ### Voice Assistant Audio, Safety & Urdu TTS (M9)
 
@@ -136,6 +147,7 @@ lib/
 - [x] **L1a — Live User Data on Cloud Firestore:** Owner-scoped `users/{uid}` schema & defensive mappers, offline-first non-blocking `Firestore*Repository` suite + server-enforced `FirestoreScanQuotaStore` (`5/month` Asia/Karachi free cap, immutable `plan`), idempotent `LocalToCloudMigrator`, Splash offline sign-in gate, `firestore.rules` + `firestore.indexes.json` + `firebase.json`, and 20 new unit/widget tests.
 - [x] **L1b — Live Catalogue, Mandi Prices & Admin Tools:** Firestore `catalog_*` (`DataOriginBadge`, treatment `verifiedBy`/`verifiedAt`), `mandi_prices` (`FieldPath.documentId` prefix queries, `source` & `includesDemo`, 3-day PKT staleness, `No price recorded` honesty), gap-tolerant `PriceTrend` & `5-in-14d` `SellAdvisor`, owner-only `admins/{uid}` + `/admin` tools console (daily prices w/ >30% confirm, demo backfill, idempotent seed, verify/unverify), hardened `firestore.rules`, and comprehensive unit/widget test suites.
 - [x] **M9 — Voice Assistant:** Pause-tolerant 16 kHz mono WAV recorder + adaptive `SilenceDetector`, `GeminiTranscriber`, `VoiceConfirmationGate` for plan-changing actions, `AgentInputMode.voice` + spoken `NumberGuard`, `SystemTtsOutput` (`flutter_tts`) with Urdu availability check & verified-only speech, privacy sheet, transcript edit-and-resend, Screen 9 (`/voice`), mic FAB & Home wiring, and 23 new unit/controller/widget tests.
+- [x] **A1 — Stable Account (Google Linking):** `google_sign_in` v7 integration via Firebase Auth (`linkWithGoogle`, `credential-already-in-use` switch dialog, `signOutToNewAnonymous`), clean UID-scoped reload across all Firestore repositories and Riverpod providers with legacy-migrator isolation, `/account` screen, Profile backup card, 7-day dismissable Home card, debug account status line, masked email handling, and unit/widget/RTL test coverage.
 - **M10 — Proactive Alerts & Demo Triggers:** Rain and price-hit simulation controls.
 - **M11 — Profile & Premium:** Farm profile and Free vs. Pro subscription plan UI (screen 14).
 - **M12 — Polish & Release:** End-to-end verification on physical Android device and release readiness.
