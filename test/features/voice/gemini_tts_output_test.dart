@@ -24,7 +24,11 @@ import 'fake_voice_services.dart';
 class _FakeGeminiTtsClient implements GeminiTtsClient {
   _FakeGeminiTtsClient();
 
-  final List<String> requestedTexts = <String>[];
+  final List<({String text, String languageCode})> requests =
+      <({String text, String languageCode})>[];
+  List<String> get requestedTexts =>
+      requests.map((r) => r.text).toList(growable: false);
+
   GeminiTtsSynthesisResult nextResult = GeminiTtsSynthesisResult.success(
     GeminiTtsAudioData(
       wavBytes: WavEncoder.wrapPcm16Mono(Uint8List(480)),
@@ -36,11 +40,12 @@ class _FakeGeminiTtsClient implements GeminiTtsClient {
   bool lastObservedCancelled = false;
 
   @override
-  Future<GeminiTtsSynthesisResult> synthesizeUrdu(
+  Future<GeminiTtsSynthesisResult> synthesize(
     String text, {
+    required String languageCode,
     bool Function()? isCancelled,
   }) async {
-    requestedTexts.add(text);
+    requests.add((text: text, languageCode: languageCode));
     final pending = pendingCompleter;
     if (pending != null) {
       final result = await pending.future;
@@ -141,7 +146,7 @@ void main() {
       await output.dispose();
     });
 
-    test('routes English replies straight to system TTS even in online mode', () async {
+    test('routes English replies through Gemini (en-US) in Better (online) mode and falls back on failure', () async {
       final result = await output.speak(
         'Wheat rate is Rs. 3200 per maund.',
         languageCode: 'en',
@@ -149,13 +154,30 @@ void main() {
       );
 
       expect(result.started, isTrue);
-      expect(geminiClient.requestedTexts, isEmpty);
-      expect(wavPlayer.playCalls, isEmpty);
+      expect(geminiClient.requests, hasLength(1));
+      expect(geminiClient.requests.first.languageCode, 'en-US');
+      expect(wavPlayer.playCalls, hasLength(1));
+      expect(fallback.spokenCalls, isEmpty);
+
+      wavPlayer.completePlayback();
+      await pumpEventQueue();
+      expect(output.currentState, SpeechOutputState.idle);
+
+      // Automatic fallback to system English TTS on Gemini error.
+      geminiClient.nextResult = const GeminiTtsSynthesisResult.failure(
+        GeminiTtsFailureReason.offline,
+      );
+      final fb = await output.speak(
+        'Spray tomorrow morning.',
+        languageCode: 'en',
+        speed: TtsSpeedOption.normal,
+      );
+      expect(fb.started, isTrue);
       expect(fallback.spokenCalls, hasLength(1));
       expect(fallback.spokenCalls.first.languageCode, 'en');
     });
 
-    test('routes Urdu-script text to Gemini even if UI languageCode was en', () async {
+    test('routes Urdu-script text to Gemini ur-PK even if UI languageCode was en', () async {
       final result = await output.speak(
         'آج موسم صاف ہے اور کل صبح اسپرے محفوظ ہے۔',
         languageCode: 'en',
@@ -163,24 +185,32 @@ void main() {
       );
 
       expect(result.started, isTrue);
-      expect(geminiClient.requestedTexts, hasLength(1));
+      expect(geminiClient.requests, hasLength(1));
+      expect(geminiClient.requests.first.languageCode, 'ur-PK');
       expect(wavPlayer.playCalls, hasLength(1));
       expect(fallback.spokenCalls, isEmpty);
     });
 
-    test('routes Urdu replies to system TTS when Phone voice setting is active', () async {
+    test('routes both Urdu and English replies to system TTS when Phone voice setting is active', () async {
       quality = VoiceQualityOption.phoneVoice;
 
-      final result = await output.speak(
+      final urResult = await output.speak(
         'ملتان میں گندم کا ریٹ 3200 روپے فی من ہے۔',
         languageCode: 'ur',
         speed: TtsSpeedOption.slow,
       );
+      final enResult = await output.speak(
+        'Tomorrow morning is safe for spraying.',
+        languageCode: 'en',
+        speed: TtsSpeedOption.normal,
+      );
 
-      expect(result.started, isTrue);
+      expect(urResult.started, isTrue);
+      expect(enResult.started, isTrue);
       expect(geminiClient.requestedTexts, isEmpty);
-      expect(fallback.spokenCalls, hasLength(1));
-      expect(fallback.spokenCalls.first.speed, TtsSpeedOption.slow);
+      expect(fallback.spokenCalls, hasLength(2));
+      expect(fallback.spokenCalls[0].speed, TtsSpeedOption.slow);
+      expect(fallback.spokenCalls[1].languageCode, 'en');
     });
 
     test('speaks sanitized Urdu text via Gemini and completes state stream cleanly', () async {

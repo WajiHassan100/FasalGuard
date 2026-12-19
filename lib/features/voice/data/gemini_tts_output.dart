@@ -7,11 +7,11 @@ import '../domain/speech_output.dart';
 import '../domain/voice_settings.dart';
 import '../domain/wav_audio_player.dart';
 
-/// Urdu-first online Gemini speech output (`gemini-3.8-flash-tts`, `Puck`, `ur-PK`)
-/// wrapped behind [SpeechOutput] with automatic fallback to system TTS.
+/// Online Gemini speech output (`gemini-3.8-flash-tts`, `Puck`) for Urdu
+/// (`ur-PK`) and English (`en-US`) wrapped behind [SpeechOutput] with automatic
+/// fallback to system TTS.
 ///
-/// - English replies always stay on system TTS.
-/// - `Phone voice` mode routes Urdu replies directly to system TTS.
+/// - `Phone voice` mode routes both Urdu and English directly to system TTS.
 /// - Any Gemini network, quota, timeout, or WAV playback failure falls back to
 ///   system TTS (which still refuses non-Urdu voices for Urdu text).
 class GeminiTtsOutput implements SpeechOutput {
@@ -135,16 +135,20 @@ class GeminiTtsOutput implements SpeechOutput {
 
     final isUrdu = languageCode.trim().toLowerCase().startsWith('ur') ||
         SpeechTextSanitizer.containsUrduScript(cleanText);
-    final useGemini = isUrdu && _isBetterOnline();
+    final fallbackLang = isUrdu ? 'ur' : 'en';
+    final useGemini = _isBetterOnline();
+    final targetTtsLang = isUrdu
+        ? GeminiTtsConfig.urduLanguageCode
+        : GeminiTtsConfig.englishLanguageCode;
     if (kDebugMode) {
       debugPrint(
-        '[GeminiTts] route=${useGemini ? 'gemini' : 'system'} lang=$languageCode',
+        '[GeminiTts] route=${useGemini ? 'gemini' : 'system'} lang=$targetTtsLang',
       );
     }
     if (!useGemini) {
       return _speakViaFallback(
         cleanText,
-        languageCode: isUrdu ? 'ur' : languageCode,
+        languageCode: fallbackLang,
         speed: speed,
         myGen: myGen,
       );
@@ -153,8 +157,9 @@ class GeminiTtsOutput implements SpeechOutput {
     _geminiActive = true;
     _emitState(SpeechOutputState.speaking);
 
-    final synth = await _geminiClient.synthesizeUrdu(
+    final synth = await _geminiClient.synthesize(
       cleanText,
+      languageCode: targetTtsLang,
       isCancelled: () => _disposed || myGen != _generation,
     );
 
@@ -187,7 +192,7 @@ class GeminiTtsOutput implements SpeechOutput {
     _geminiActive = false;
     return _speakViaFallback(
       cleanText,
-      languageCode: 'ur',
+      languageCode: fallbackLang,
       speed: speed,
       myGen: myGen,
     );

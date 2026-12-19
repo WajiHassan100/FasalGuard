@@ -9,7 +9,8 @@ import 'package:http/http.dart' show ClientException;
 import '../domain/gemini_tts_client.dart';
 import '../domain/wav_encoder.dart';
 
-/// Synthesizes Pakistani Urdu speech through Firebase AI Logic (`googleAI()` Spark path).
+/// Synthesizes Urdu (`ur-PK`) and English (`en-US`) speech through Firebase AI
+/// Logic (`googleAI()` Spark path).
 ///
 /// Privacy invariant: never logs the input sentence text or generated audio bytes.
 class FirebaseGeminiTtsClient implements GeminiTtsClient {
@@ -23,8 +24,9 @@ class FirebaseGeminiTtsClient implements GeminiTtsClient {
   final Duration requestTimeout;
 
   @override
-  Future<GeminiTtsSynthesisResult> synthesizeUrdu(
+  Future<GeminiTtsSynthesisResult> synthesize(
     String text, {
+    required String languageCode,
     bool Function()? isCancelled,
   }) async {
     if (isCancelled?.call() ?? false) {
@@ -49,7 +51,7 @@ class FirebaseGeminiTtsClient implements GeminiTtsClient {
           ],
           speechConfig: SpeechConfig(
             voiceName: GeminiTtsConfig.voiceName,
-            languageCode: GeminiTtsConfig.languageCode,
+            languageCode: languageCode,
           ),
         ),
       );
@@ -121,7 +123,7 @@ class FirebaseGeminiTtsClient implements GeminiTtsClient {
       stopwatch.stop();
       if (kDebugMode) {
         debugPrint(
-          '[GeminiTts] ok model=${GeminiTtsConfig.modelId} ms=${stopwatch.elapsedMilliseconds} audio=${durationMs}ms bytes=${wavBytes.lengthInBytes}',
+          '[GeminiTts] ok model=${GeminiTtsConfig.modelId} lang=$languageCode ms=${stopwatch.elapsedMilliseconds} audio=${durationMs}ms bytes=${wavBytes.lengthInBytes}',
         );
       }
 
