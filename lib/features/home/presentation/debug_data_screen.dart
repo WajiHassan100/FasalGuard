@@ -12,6 +12,7 @@ import '../../../core/data/firestore_sync_helper.dart';
 import '../../../core/data/seed_validator.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../features/admin/presentation/admin_providers.dart';
+import '../../../features/auth/presentation/auth_session_provider.dart';
 import '../../../features/mandi/domain/mandi_rate.dart';
 import '../../../shared/widgets/demo_data_label.dart';
 
@@ -34,6 +35,7 @@ class DebugDataScreen extends ConsumerWidget {
     final cloudSync = ref.watch(cloudSyncControllerProvider);
     final isAdmin = ref.watch(isAdminProvider).asData?.value ?? false;
     final currentUid = ref.watch(currentUidProvider);
+    final accountState = ref.watch(authAccountStateProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Debug Seed Data')),
@@ -98,6 +100,16 @@ class DebugDataScreen extends ConsumerWidget {
                 },
                 icon: const Icon(Icons.copy_rounded, size: 18),
                 label: Text(l10n.debugCopyUidLabel),
+              ),
+            ),
+            ListTile(
+              key: const ValueKey('debug_account_status'),
+              title: Text(
+                l10n.debugAccountLine(
+                  accountState.isGoogleLinked
+                      ? l10n.debugAccountGoogle
+                      : l10n.debugAccountAnonymous,
+                ),
               ),
             ),
             ListTile(title: Text('Crops: ${bundle.crops.length}')),

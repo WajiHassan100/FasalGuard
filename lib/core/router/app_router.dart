@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/account/presentation/account_screen.dart';
 import '../../features/agent/presentation/debug_agent_console_screen.dart';
 import '../../features/admin/presentation/admin_tools_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
@@ -19,16 +19,15 @@ import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/orders/presentation/order_tracking_screen.dart';
 import '../../features/orders/presentation/orders_list_screen.dart';
 import '../../features/profile/presentation/farm_profile_setup_screen.dart';
+import '../../features/profile/presentation/profile_placeholder_screen.dart';
 import '../../features/scheduler/presentation/spray_scheduler_screen.dart';
 import '../../features/store/presentation/product_detail_screen.dart';
 import '../../features/store/presentation/store_screen.dart';
 import '../../features/voice/presentation/debug_tts_spike_screen.dart';
 import '../../features/voice/presentation/voice_assistant_screen.dart';
 import '../../shared/widgets/app_shell_scaffold.dart';
-import '../../shared/widgets/coming_soon_tab_screen.dart';
 import '../constants/app_constants.dart';
 import '../data/firestore_providers.dart';
-import '../l10n/l10n_ext.dart';
 import 'onboarding_redirect.dart';
 
 class _RouterRefreshNotifier extends ChangeNotifier {
@@ -143,11 +142,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.profile,
-                builder: (context, state) => ComingSoonTabScreen(
-                  title: context.l10n.farmerProfileTitle,
-                  moduleNumber: 11,
-                  icon: Icons.person_rounded,
-                ),
+                builder: (context, state) => const ProfilePlaceholderScreen(),
               ),
             ],
           ),
@@ -182,6 +177,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.admin,
         builder: (context, state) => const AdminToolsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.account,
+        builder: (context, state) => const AccountScreen(),
       ),
       GoRoute(
         path: AppRoutes.voice,

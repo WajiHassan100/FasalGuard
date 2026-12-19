@@ -9,6 +9,7 @@ import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
+import '../../account/presentation/account_providers.dart';
 import '../../auth/presentation/auth_session_provider.dart';
 import '../../admin/presentation/admin_providers.dart';
 import '../../crop_doctor/presentation/crop_doctor_providers.dart';
@@ -62,6 +63,8 @@ class HomeDashboardScreen extends ConsumerWidget {
     final cropStatuses = ref.watch(cropStatusMapProvider);
     final diseasesById = ref.watch(cropDoctorDiseaseMapProvider);
     final isAdmin = ref.watch(isAdminProvider).asData?.value ?? false;
+    final accountState = ref.watch(authAccountStateProvider);
+    final isAccountBannerDismissed = ref.watch(accountBannerDismissedProvider);
 
     final firstName = _firstNameOf(profile?.fullName ?? '');
     final cityName = profile != null
@@ -234,6 +237,15 @@ class HomeDashboardScreen extends ConsumerWidget {
                         );
                       },
                     ),
+                    if (accountState.isAnonymous && !isAccountBannerDismissed) ...[
+                      const SizedBox(height: AppTokens.spaceMd),
+                      _HomeAccountLinkBanner(
+                        onSignIn: () => context.push(AppRoutes.account),
+                        onDismiss: () => ref
+                            .read(accountBannerDismissedProvider.notifier)
+                            .dismissFor7Days(),
+                      ),
+                    ],
                     if (profile != null && profile.crops.isNotEmpty) ...[
                       const SizedBox(height: AppTokens.spaceLg),
                       SectionHeader(title: l10n.myCropsTitle),
@@ -462,6 +474,87 @@ class HomeDashboardScreen extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _HomeAccountLinkBanner extends StatelessWidget {
+  const _HomeAccountLinkBanner({
+    required this.onSignIn,
+    required this.onDismiss,
+  });
+
+  final VoidCallback onSignIn;
+  final VoidCallback onDismiss;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+
+    return AppCard(
+      key: const ValueKey('home_account_link_banner'),
+      padding: const EdgeInsets.fromLTRB(
+        AppTokens.spaceMd,
+        AppTokens.spaceSm,
+        AppTokens.spaceXs,
+        AppTokens.spaceSm,
+      ),
+      borderColor: AppColors.accent.withValues(alpha: 0.65),
+      backgroundColor: AppColors.accentSoft.withValues(alpha: 0.35),
+      onTap: onSignIn,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: AppColors.accentSoft,
+              borderRadius: BorderRadius.circular(AppTokens.chipRadius),
+            ),
+            child: const Icon(
+              Icons.cloud_upload_outlined,
+              size: 20,
+              color: AppColors.soilBrown,
+            ),
+          ),
+          const SizedBox(width: AppTokens.spaceSm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.homeAccountBannerSubtitle,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  l10n.homeAccountBannerCta,
+                  key: const ValueKey('home_account_banner_cta'),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            key: const ValueKey('home_account_banner_dismiss'),
+            tooltip: l10n.homeAccountBannerDismissTooltip,
+            onPressed: onDismiss,
+            icon: const Icon(
+              Icons.close_rounded,
+              size: 20,
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
       ),
     );
   }

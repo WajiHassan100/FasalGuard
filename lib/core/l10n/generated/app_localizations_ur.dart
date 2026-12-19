@@ -2273,6 +2273,122 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get voiceErrToolFailed => 'یہ عمل مکمل نہ ہو سکا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get accountScreenTitle => 'اکاؤنٹ';
+
+  @override
+  String get accountTemporaryTitle => 'عارضی سیشن';
+
+  @override
+  String get accountTemporaryBody =>
+      'عارضی سیشن: آپ کا ڈیٹا صرف اسی فون پر محفوظ ہے اور ایپ دوبارہ انسٹال کرنے پر ضائع ہو سکتا ہے۔';
+
+  @override
+  String get accountLinkedTitle => 'گوگل اکاؤنٹ منسلک ہے';
+
+  @override
+  String get accountLinkedBody =>
+      'آپ کی فصلیں، سپرے کام، منڈی الرٹس، کارٹ اور اسکین گوگل اکاؤنٹ سے محفوظ ہیں اور دوبارہ انسٹال کرنے پر واپس آ جاتے ہیں۔';
+
+  @override
+  String get accountContinueWithGoogle => 'گوگل کے ساتھ جاری رکھیں';
+
+  @override
+  String get accountSignOutButton => 'سائن آؤٹ';
+
+  @override
+  String get accountLinkSuccessMessage =>
+      'گوگل اکاؤنٹ منسلک ہو گیا ہے۔ اب آپ کا ڈیٹا محفوظ رہے گا۔';
+
+  @override
+  String get accountSwitchSuccessMessage =>
+      'گوگل اکاؤنٹ پر سوئچ ہو گیا اور محفوظ ڈیٹا واپس آ گیا ہے۔';
+
+  @override
+  String get accountSignOutSuccessMessage =>
+      'سائن آؤٹ ہو گیا۔ اس فون پر نیا خالی عارضی سیشن شروع ہو گیا ہے۔';
+
+  @override
+  String get accountCancelledMessage => 'گوگل سائن ان منسوخ کر دیا گیا۔';
+
+  @override
+  String get accountOfflineError =>
+      'انٹرنیٹ کنکشن نہیں ہے۔ انٹرنیٹ آن کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get accountPlayServicesError =>
+      'اس فون پر گوگل پلے سروسز دستیاب نہیں یا اپ ڈیٹ کی ضرورت ہے۔';
+
+  @override
+  String get accountUnknownError =>
+      'اس وقت گوگل سائن ان مکمل نہ ہو سکا۔ براہِ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get accountSwitchDialogTitle => 'گوگل اکاؤنٹ پر سوئچ کریں؟';
+
+  @override
+  String get accountSwitchDialogBody =>
+      'اس گوگل اکاؤنٹ میں پہلے سے فصل گارڈ کا ڈیٹا موجود ہے۔ کیا اس پر سوئچ کریں؟ اس فون کے عارضی سیشن میں موجود ڈیٹا پیچھے رہ جائے گا۔';
+
+  @override
+  String accountSwitchDialogDataWarning(int count) {
+    return 'اس عارضی سیشن میں $count محفوظ آئٹمز ہیں (کارٹ، کام، الرٹس، آرڈرز یا اسکین)۔';
+  }
+
+  @override
+  String get accountSwitchConfirmButton => 'اکاؤنٹ تبدیل کریں';
+
+  @override
+  String get accountSignOutDialogTitle => 'سائن آؤٹ کریں؟';
+
+  @override
+  String get accountSignOutDialogBody =>
+      'آپ کا ڈیٹا آپ کے گوگل اکاؤنٹ میں محفوظ رہے گا۔ اس فون پر ایک نیا خالی سیشن شروع ہوگا۔';
+
+  @override
+  String get accountInfoBackupTitle => 'گوگل اکاؤنٹ کیوں منسلک کریں؟';
+
+  @override
+  String get accountInfoBackupPoint1 =>
+      'لنک کرنے سے اس فون کے عارضی سیشن میں موجود سارا ڈیٹا آپ کے اکاؤنٹ میں برقرار رہتا ہے۔';
+
+  @override
+  String get accountInfoBackupPoint2 =>
+      'نئے فون یا دوبارہ انسٹال کرنے پر اسی گوگل اکاؤنٹ سے سائن ان کرنے سے ڈیٹا واپس آ جاتا ہے۔';
+
+  @override
+  String get homeAccountBannerTitle => 'اپنا ڈیٹا محفوظ رکھیں';
+
+  @override
+  String get homeAccountBannerSubtitle =>
+      'اپنا ڈیٹا محفوظ رکھیں: گوگل سے سائن ان کریں';
+
+  @override
+  String get homeAccountBannerCta => 'سائن ان';
+
+  @override
+  String get homeAccountBannerDismissTooltip => '7 دن کے لیے بند کریں';
+
+  @override
+  String get profileAccountCardTitle => 'اکاؤنٹ اور کلاؤڈ بیک اپ';
+
+  @override
+  String get profileAccountStatusAnonymous => 'عارضی سیشن (منسلک نہیں)';
+
+  @override
+  String get profileAccountStatusGoogle => 'گوگل اکاؤنٹ منسلک ہے';
+
+  @override
+  String debugAccountLine(String type) {
+    return 'اکاؤنٹ: $type';
+  }
+
+  @override
+  String get debugAccountAnonymous => 'anonymous';
+
+  @override
+  String get debugAccountGoogle => 'Google';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -4560,4 +4676,120 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get voiceErrToolFailed =>
       'Yeh amal mukammal nahi ho saka. Dobara koshish karein.';
+
+  @override
+  String get accountScreenTitle => 'Account';
+
+  @override
+  String get accountTemporaryTitle => 'Aarzi session';
+
+  @override
+  String get accountTemporaryBody =>
+      'Aarzi session: aap ka data sirf isi phone par mehfooz hai aur app dubara install karne par zaya ho sakta hai.';
+
+  @override
+  String get accountLinkedTitle => 'Google account link hai';
+
+  @override
+  String get accountLinkedBody =>
+      'Aap ki faslein, spray tasks, mandi alerts, cart aur scans aap ke Google account se mehfooz hain aur dubara install par wapas aa jate hain.';
+
+  @override
+  String get accountContinueWithGoogle => 'Google ke sath jari rakhein';
+
+  @override
+  String get accountSignOutButton => 'Sign out';
+
+  @override
+  String get accountLinkSuccessMessage =>
+      'Google account link ho gaya hai. Ab aap ka data mehfooz rahe ga.';
+
+  @override
+  String get accountSwitchSuccessMessage =>
+      'Google account mein switch ho gaya aur mehfooz data wapas aa gaya hai.';
+
+  @override
+  String get accountSignOutSuccessMessage =>
+      'Sign out ho gaya. Is phone par naya khali aarzi session shuru ho gaya hai.';
+
+  @override
+  String get accountCancelledMessage => 'Google sign-in cancel kar diya gaya.';
+
+  @override
+  String get accountOfflineError =>
+      'Internet connection nahi hai. Internet chala kar dubara koshish karein.';
+
+  @override
+  String get accountPlayServicesError =>
+      'Is phone par Google Play Services dastiyab nahi ya update zaroori hai.';
+
+  @override
+  String get accountUnknownError =>
+      'Is waqt Google sign-in mukammal nahi ho saka. Dobara koshish karein.';
+
+  @override
+  String get accountSwitchDialogTitle => 'Google account par switch karein?';
+
+  @override
+  String get accountSwitchDialogBody =>
+      'Is Google account mein pehle se FasalGuard ka data mojood hai. Kya is par switch karein? Is phone ke aarzi session ka data peeche reh jaye ga.';
+
+  @override
+  String accountSwitchDialogDataWarning(int count) {
+    return 'Aap ke mojooda aarzi session mein $count mehfooz items hain (cart, tasks, alerts, orders ya scans).';
+  }
+
+  @override
+  String get accountSwitchConfirmButton => 'Account tabdeel karein';
+
+  @override
+  String get accountSignOutDialogTitle => 'Sign out karein?';
+
+  @override
+  String get accountSignOutDialogBody =>
+      'Aap ka data aap ke Google account mein mehfooz rahe ga. Is phone par ek naya khali session shuru hoga.';
+
+  @override
+  String get accountInfoBackupTitle => 'Google account kyun link karein?';
+
+  @override
+  String get accountInfoBackupPoint1 =>
+      'Link karne se is phone ke aarzi session mein mehfooz sara data aap ke account mein barqarar rehta hai.';
+
+  @override
+  String get accountInfoBackupPoint2 =>
+      'Naye phone par ya app dubara install karne par usi Google account se sign in karne se data wapas aa jata hai.';
+
+  @override
+  String get homeAccountBannerTitle => 'Apna data mehfooz rakhein';
+
+  @override
+  String get homeAccountBannerSubtitle =>
+      'Apna data mehfooz rakhein: Google se sign in karein';
+
+  @override
+  String get homeAccountBannerCta => 'Sign in';
+
+  @override
+  String get homeAccountBannerDismissTooltip => '7 din ke liye band karein';
+
+  @override
+  String get profileAccountCardTitle => 'Account aur Cloud Backup';
+
+  @override
+  String get profileAccountStatusAnonymous => 'Aarzi session (link nahi)';
+
+  @override
+  String get profileAccountStatusGoogle => 'Google account link hai';
+
+  @override
+  String debugAccountLine(String type) {
+    return 'Account: $type';
+  }
+
+  @override
+  String get debugAccountAnonymous => 'anonymous';
+
+  @override
+  String get debugAccountGoogle => 'Google';
 }

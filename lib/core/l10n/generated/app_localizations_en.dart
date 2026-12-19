@@ -2271,4 +2271,120 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get voiceErrToolFailed =>
       'Could not complete that action. Please try again.';
+
+  @override
+  String get accountScreenTitle => 'Account';
+
+  @override
+  String get accountTemporaryTitle => 'Temporary session';
+
+  @override
+  String get accountTemporaryBody =>
+      'Temporary session: your data is only safe on this phone and may be lost on reinstall.';
+
+  @override
+  String get accountLinkedTitle => 'Google account linked';
+
+  @override
+  String get accountLinkedBody =>
+      'Your crops, spray tasks, mandi alerts, cart and scans are backed up to your Google account and restore if you reinstall.';
+
+  @override
+  String get accountContinueWithGoogle => 'Continue with Google';
+
+  @override
+  String get accountSignOutButton => 'Sign out';
+
+  @override
+  String get accountLinkSuccessMessage =>
+      'Google account linked. Your data stays safe with your account.';
+
+  @override
+  String get accountSwitchSuccessMessage =>
+      'Switched to your Google account and restored your saved data.';
+
+  @override
+  String get accountSignOutSuccessMessage =>
+      'Signed out. Started a new empty temporary session on this phone.';
+
+  @override
+  String get accountCancelledMessage => 'Google sign-in was cancelled.';
+
+  @override
+  String get accountOfflineError =>
+      'No internet connection. Connect to the internet and try again.';
+
+  @override
+  String get accountPlayServicesError =>
+      'Google Play Services is unavailable or needs an update on this device.';
+
+  @override
+  String get accountUnknownError =>
+      'Could not complete Google sign-in right now. Please try again.';
+
+  @override
+  String get accountSwitchDialogTitle => 'Switch to this Google account?';
+
+  @override
+  String get accountSwitchDialogBody =>
+      'This Google account already has FasalGuard data. Switch to it? Anything saved only under this phone\'s temporary session will be left behind.';
+
+  @override
+  String accountSwitchDialogDataWarning(int count) {
+    return 'Your current temporary session has $count saved items (cart, tasks, alerts, orders, or scans).';
+  }
+
+  @override
+  String get accountSwitchConfirmButton => 'Switch account';
+
+  @override
+  String get accountSignOutDialogTitle => 'Sign out?';
+
+  @override
+  String get accountSignOutDialogBody =>
+      'Your data stays in your Google account. This phone will start a new empty session.';
+
+  @override
+  String get accountInfoBackupTitle => 'Why link a Google account?';
+
+  @override
+  String get accountInfoBackupPoint1 =>
+      'Linking keeps all data already saved in this phone\'s temporary session under your account.';
+
+  @override
+  String get accountInfoBackupPoint2 =>
+      'On a new phone or after reinstalling FasalGuard, signing in with the same Google account brings your data back.';
+
+  @override
+  String get homeAccountBannerTitle => 'Keep your data safe';
+
+  @override
+  String get homeAccountBannerSubtitle =>
+      'Keep your data safe: sign in with Google';
+
+  @override
+  String get homeAccountBannerCta => 'Sign in';
+
+  @override
+  String get homeAccountBannerDismissTooltip => 'Dismiss for 7 days';
+
+  @override
+  String get profileAccountCardTitle => 'Account & Cloud Backup';
+
+  @override
+  String get profileAccountStatusAnonymous => 'Temporary session (not linked)';
+
+  @override
+  String get profileAccountStatusGoogle => 'Google account linked';
+
+  @override
+  String debugAccountLine(String type) {
+    return 'Account: $type';
+  }
+
+  @override
+  String get debugAccountAnonymous => 'anonymous';
+
+  @override
+  String get debugAccountGoogle => 'Google';
 }

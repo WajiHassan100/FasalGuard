@@ -1354,5 +1354,52 @@
   "voiceErrBlocked": "Could not process that audio. Please rephrase your question.",
   "voiceErrModelUnavailable": "Voice service is temporarily unavailable. Try again shortly.",
   "voiceErrTranscriptionFailed": "Could not turn audio into text. Please try again.",
-  "voiceErrToolFailed": "Could not complete that action. Please try again."
+  "voiceErrToolFailed": "Could not complete that action. Please try again.",
+  "accountScreenTitle": "Account",
+  "accountTemporaryTitle": "Temporary session",
+  "accountTemporaryBody": "Temporary session: your data is only safe on this phone and may be lost on reinstall.",
+  "accountLinkedTitle": "Google account linked",
+  "accountLinkedBody": "Your crops, spray tasks, mandi alerts, cart and scans are backed up to your Google account and restore if you reinstall.",
+  "accountContinueWithGoogle": "Continue with Google",
+  "accountSignOutButton": "Sign out",
+  "accountLinkSuccessMessage": "Google account linked. Your data stays safe with your account.",
+  "accountSwitchSuccessMessage": "Switched to your Google account and restored your saved data.",
+  "accountSignOutSuccessMessage": "Signed out. Started a new empty temporary session on this phone.",
+  "accountCancelledMessage": "Google sign-in was cancelled.",
+  "accountOfflineError": "No internet connection. Connect to the internet and try again.",
+  "accountPlayServicesError": "Google Play Services is unavailable or needs an update on this device.",
+  "accountUnknownError": "Could not complete Google sign-in right now. Please try again.",
+  "accountSwitchDialogTitle": "Switch to this Google account?",
+  "accountSwitchDialogBody": "This Google account already has FasalGuard data. Switch to it? Anything saved only under this phone's temporary session will be left behind.",
+  "accountSwitchDialogDataWarning": "Your current temporary session has {count} saved items (cart, tasks, alerts, orders, or scans).",
+  "@accountSwitchDialogDataWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountSwitchConfirmButton": "Switch account",
+  "accountSignOutDialogTitle": "Sign out?",
+  "accountSignOutDialogBody": "Your data stays in your Google account. This phone will start a new empty session.",
+  "accountInfoBackupTitle": "Why link a Google account?",
+  "accountInfoBackupPoint1": "Linking keeps all data already saved in this phone's temporary session under your account.",
+  "accountInfoBackupPoint2": "On a new phone or after reinstalling FasalGuard, signing in with the same Google account brings your data back.",
+  "homeAccountBannerTitle": "Keep your data safe",
+  "homeAccountBannerSubtitle": "Keep your data safe: sign in with Google",
+  "homeAccountBannerCta": "Sign in",
+  "homeAccountBannerDismissTooltip": "Dismiss for 7 days",
+  "profileAccountCardTitle": "Account & Cloud Backup",
+  "profileAccountStatusAnonymous": "Temporary session (not linked)",
+  "profileAccountStatusGoogle": "Google account linked",
+  "debugAccountLine": "Account: {type}",
+  "@debugAccountLine": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "debugAccountAnonymous": "anonymous",
+  "debugAccountGoogle": "Google"
 }

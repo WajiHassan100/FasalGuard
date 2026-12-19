@@ -4020,6 +4020,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not complete that action. Please try again.'**
   String get voiceErrToolFailed;
+
+  /// No description provided for @accountScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountScreenTitle;
+
+  /// No description provided for @accountTemporaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary session'**
+  String get accountTemporaryTitle;
+
+  /// No description provided for @accountTemporaryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary session: your data is only safe on this phone and may be lost on reinstall.'**
+  String get accountTemporaryBody;
+
+  /// No description provided for @accountLinkedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google account linked'**
+  String get accountLinkedTitle;
+
+  /// No description provided for @accountLinkedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crops, spray tasks, mandi alerts, cart and scans are backed up to your Google account and restore if you reinstall.'**
+  String get accountLinkedBody;
+
+  /// No description provided for @accountContinueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get accountContinueWithGoogle;
+
+  /// No description provided for @accountSignOutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accountSignOutButton;
+
+  /// No description provided for @accountLinkSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Google account linked. Your data stays safe with your account.'**
+  String get accountLinkSuccessMessage;
+
+  /// No description provided for @accountSwitchSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched to your Google account and restored your saved data.'**
+  String get accountSwitchSuccessMessage;
+
+  /// No description provided for @accountSignOutSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out. Started a new empty temporary session on this phone.'**
+  String get accountSignOutSuccessMessage;
+
+  /// No description provided for @accountCancelledMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in was cancelled.'**
+  String get accountCancelledMessage;
+
+  /// No description provided for @accountOfflineError.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Connect to the internet and try again.'**
+  String get accountOfflineError;
+
+  /// No description provided for @accountPlayServicesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play Services is unavailable or needs an update on this device.'**
+  String get accountPlayServicesError;
+
+  /// No description provided for @accountUnknownError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete Google sign-in right now. Please try again.'**
+  String get accountUnknownError;
+
+  /// No description provided for @accountSwitchDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to this Google account?'**
+  String get accountSwitchDialogTitle;
+
+  /// No description provided for @accountSwitchDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This Google account already has FasalGuard data. Switch to it? Anything saved only under this phone\'s temporary session will be left behind.'**
+  String get accountSwitchDialogBody;
+
+  /// No description provided for @accountSwitchDialogDataWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current temporary session has {count} saved items (cart, tasks, alerts, orders, or scans).'**
+  String accountSwitchDialogDataWarning(int count);
+
+  /// No description provided for @accountSwitchConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch account'**
+  String get accountSwitchConfirmButton;
+
+  /// No description provided for @accountSignOutDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get accountSignOutDialogTitle;
+
+  /// No description provided for @accountSignOutDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays in your Google account. This phone will start a new empty session.'**
+  String get accountSignOutDialogBody;
+
+  /// No description provided for @accountInfoBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why link a Google account?'**
+  String get accountInfoBackupTitle;
+
+  /// No description provided for @accountInfoBackupPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking keeps all data already saved in this phone\'s temporary session under your account.'**
+  String get accountInfoBackupPoint1;
+
+  /// No description provided for @accountInfoBackupPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'On a new phone or after reinstalling FasalGuard, signing in with the same Google account brings your data back.'**
+  String get accountInfoBackupPoint2;
+
+  /// No description provided for @homeAccountBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your data safe'**
+  String get homeAccountBannerTitle;
+
+  /// No description provided for @homeAccountBannerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your data safe: sign in with Google'**
+  String get homeAccountBannerSubtitle;
+
+  /// No description provided for @homeAccountBannerCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get homeAccountBannerCta;
+
+  /// No description provided for @homeAccountBannerDismissTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss for 7 days'**
+  String get homeAccountBannerDismissTooltip;
+
+  /// No description provided for @profileAccountCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & Cloud Backup'**
+  String get profileAccountCardTitle;
+
+  /// No description provided for @profileAccountStatusAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary session (not linked)'**
+  String get profileAccountStatusAnonymous;
+
+  /// No description provided for @profileAccountStatusGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google account linked'**
+  String get profileAccountStatusGoogle;
+
+  /// No description provided for @debugAccountLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {type}'**
+  String debugAccountLine(String type);
+
+  /// No description provided for @debugAccountAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'anonymous'**
+  String get debugAccountAnonymous;
+
+  /// No description provided for @debugAccountGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get debugAccountGoogle;
 }
 
 class _AppLocalizationsDelegate

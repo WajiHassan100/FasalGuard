@@ -33,7 +33,9 @@ String? resolveOnboardingRedirect({
           ? null
           : AppRoutes.login,
     OnboardingStep.profileNeeded =>
-      location == AppRoutes.farmSetup ? null : AppRoutes.farmSetup,
+      (location == AppRoutes.farmSetup || location == AppRoutes.account)
+          ? null
+          : AppRoutes.farmSetup,
     OnboardingStep.done =>
       _isCompletedUserAllowedRoute(location) ? null : AppRoutes.home,
   };
@@ -49,6 +51,7 @@ bool _isCompletedUserAllowedRoute(String location) {
       location == AppRoutes.cart ||
       location == AppRoutes.orders ||
       location == AppRoutes.profile ||
+      location == AppRoutes.account ||
       location == AppRoutes.farmSetup ||
       location == AppRoutes.voice ||
       location == AppRoutes.admin) {
