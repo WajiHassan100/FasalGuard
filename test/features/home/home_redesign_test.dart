@@ -37,6 +37,9 @@ import 'package:fasalguard/features/weather/domain/weather_unavailable.dart';
 import 'package:fasalguard/features/weather/presentation/weather_providers.dart';
 import 'package:fasalguard/shared/widgets/motion_helpers.dart';
 import 'package:fasalguard/shared/widgets/shimmer_skeleton.dart';
+import 'package:fasalguard/features/home/presentation/widgets/alert_card.dart';
+import 'package:fasalguard/features/mandi/domain/price_alert_evaluator.dart';
+import 'package:fasalguard/features/scheduler/presentation/scheduler_providers.dart';
 
 class _DoneSplashNotifier extends SplashCompletedNotifier {
   @override
@@ -252,6 +255,101 @@ void main() {
       );
       expect(clearRes.kind, TodaysFocusKind.allClear);
       expect(clearRes.destinationRoute, AppRoutes.cropDoctor);
+    });
+  });
+
+  group('Home Alerts deduplication, max-2 cap & empty hiding', () {
+    final now = DateTime.utc(2026, 12, 17, 4, 0);
+    final tomorrow = DateTime.utc(2026, 12, 18, 4, 0);
+    final dayAfter = DateTime.utc(2026, 12, 19, 4, 0);
+
+    final alert1 = PriceAlert(
+      id: 'pa_1',
+      cropId: 'wheat',
+      cityId: 'multan',
+      targetPrice: 3800,
+      createdAt: now.subtract(const Duration(days: 1)),
+      status: PriceAlertStatus.triggered,
+      triggeredAt: now,
+      triggeredPrice: 3920,
+    );
+    final alert2 = PriceAlert(
+      id: 'pa_2',
+      cropId: 'cotton',
+      cityId: 'lahore',
+      targetPrice: 8200,
+      createdAt: now.subtract(const Duration(days: 1)),
+      status: PriceAlertStatus.triggered,
+      triggeredAt: now,
+      triggeredPrice: 8400,
+    );
+    final event1 = RescheduleEvent(
+      taskId: 'task_1',
+      cropId: 'wheat',
+      oldDate: now,
+      newDate: tomorrow,
+      reason: RescheduleReason.rain,
+      at: now,
+    );
+    final event2 = RescheduleEvent(
+      taskId: 'task_2',
+      cropId: 'rice',
+      oldDate: now,
+      newDate: dayAfter,
+      reason: RescheduleReason.wind,
+      at: now,
+    );
+    final rain1 = RainAlert(
+      date: tomorrow,
+      precipitationProbabilityMax: 80,
+      precipitationSumMm: 10.0,
+    );
+    final rain2 = RainAlert(
+      date: dayAfter,
+      precipitationProbabilityMax: 75,
+      precipitationSumMm: 8.0,
+    );
+
+    test('deduplicates Today\'s focus item and caps Alerts at 2 items', () {
+      final focus = resolveTodaysFocus(
+        now: now,
+        triggeredPriceAlerts: [alert1, alert2],
+        sprayTasks: const [],
+        recentRescheduleEvents: [event1, event2],
+        spraySuitability: null,
+        rainAlerts: [rain1, rain2],
+      );
+      expect(focus.kind, TodaysFocusKind.priceAlert);
+      expect(focus.priceAlert?.id, 'pa_1');
+
+      final alerts = resolveHomeAlerts(
+        focusItem: focus,
+        recentRescheduleEvents: [event1, event2],
+        triggeredPriceAlerts: [alert1, alert2],
+        rainAlerts: [rain1, rain2],
+      );
+      expect(alerts.length, 2);
+      expect(alerts[0].rescheduleEvent?.taskId, 'task_1');
+      expect(alerts[1].rescheduleEvent?.taskId, 'task_2');
+
+      // When only focus rain alert exists, Alerts resolves empty cleanly.
+      final weatherFocus = resolveTodaysFocus(
+        now: now,
+        triggeredPriceAlerts: const [],
+        sprayTasks: const [],
+        recentRescheduleEvents: const [],
+        spraySuitability: null,
+        rainAlerts: [rain1],
+      );
+      expect(
+        resolveHomeAlerts(
+          focusItem: weatherFocus,
+          recentRescheduleEvents: const [],
+          triggeredPriceAlerts: const [],
+          rainAlerts: [rain1],
+        ),
+        isEmpty,
+      );
     });
   });
 
@@ -537,6 +635,106 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Edit farm profile'), findsOneWidget);
+    });
+
+    testWidgets('Home alerts hide duplicate focus item, cap at 2 cards, and View all opens Notifications', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        AppStorageKeys.languageChosen: true,
+        AppStorageKeys.preferredLocale: 'en',
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final now = DateTime.utc(2026, 12, 17, 4);
+      final tomorrow = DateTime.utc(2026, 12, 18, 4);
+      final dayAfter = DateTime.utc(2026, 12, 19, 4);
+
+      final alert1 = PriceAlert(
+        id: 'pa_focus',
+        cropId: 'wheat',
+        cityId: 'multan',
+        targetPrice: 3800,
+        createdAt: now,
+        status: PriceAlertStatus.triggered,
+        triggeredAt: now,
+        triggeredPrice: 3950,
+      );
+      final alert2 = PriceAlert(
+        id: 'pa_second',
+        cropId: 'cotton',
+        cityId: 'lahore',
+        targetPrice: 8000,
+        createdAt: now,
+        status: PriceAlertStatus.triggered,
+        triggeredAt: now,
+        triggeredPrice: 8250,
+      );
+      final event1 = RescheduleEvent(
+        taskId: 't_r_1',
+        cropId: 'rice',
+        oldDate: now,
+        newDate: tomorrow,
+        reason: RescheduleReason.rain,
+        at: now,
+      );
+      final event2 = RescheduleEvent(
+        taskId: 't_r_2',
+        cropId: 'maize',
+        oldDate: now,
+        newDate: dayAfter,
+        reason: RescheduleReason.wind,
+        at: now,
+      );
+
+      final container = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          splashCompletedProvider.overrideWith(_DoneSplashNotifier.new),
+          onboardingStatusProvider.overrideWithValue(OnboardingStep.done),
+          firebaseStartupStatusProvider.overrideWithValue(
+            const FirebaseStartupStatus(
+              isInitialized: true,
+              isAnonymousSignedIn: true,
+            ),
+          ),
+          weatherRepositoryProvider.overrideWithValue(
+            _FixedWeatherRepo((_) async => sampleForecast),
+          ),
+          dataLatencyOverrideProvider.overrideWithValue(Duration.zero),
+          homeNowProvider.overrideWithValue(() => now),
+          triggeredAlertsProvider.overrideWithValue([alert1, alert2]),
+          recentRescheduleEventsProvider.overrideWithValue([event1, event2]),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await container
+          .read(authSessionProvider.notifier)
+          .loginWithPhone('+923001234567');
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const FasalGuardApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Today's focus owns pa_focus -> Alerts does NOT duplicate it, shows max 2 items + View all.
+      expect(find.byKey(const ValueKey('home_focus_priceAlert')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home_todays_focus_cta')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home_price_alert_pa_focus')), findsNothing);
+      expect(find.byKey(const ValueKey('home_alerts_section')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('home_alerts_section')),
+          matching: find.byType(AlertCard),
+        ),
+        findsNWidgets(2),
+      );
+
+      await tester.ensureVisible(find.text('View all'));
+      await tester.tap(find.text('View all'));
+      await tester.pumpAndSettle();
+      expect(find.text('Notifications'), findsOneWidget);
     });
   });
 }

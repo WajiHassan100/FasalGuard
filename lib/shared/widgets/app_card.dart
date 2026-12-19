@@ -22,6 +22,7 @@ class AppCard extends StatelessWidget {
     this.elevation,
     this.radius,
     this.gradient,
+    this.borderWidth,
   });
 
   const AppCard.elevated({
@@ -33,6 +34,7 @@ class AppCard extends StatelessWidget {
     this.backgroundColor = AppColors.card,
     this.elevation = AppElevationLevel.medium,
     this.radius,
+    this.borderWidth,
   }) : variant = AppCardVariant.elevated,
        gradient = null;
 
@@ -45,6 +47,7 @@ class AppCard extends StatelessWidget {
     this.backgroundColor = AppColors.primaryTint,
     this.elevation = AppElevationLevel.low,
     this.radius,
+    this.borderWidth,
   }) : variant = AppCardVariant.tinted,
        gradient = null;
 
@@ -56,6 +59,7 @@ class AppCard extends StatelessWidget {
     this.borderColor,
     this.backgroundColor = AppColors.card,
     this.radius,
+    this.borderWidth,
   }) : variant = AppCardVariant.outlined,
        elevation = AppElevationLevel.none,
        gradient = null;
@@ -69,6 +73,7 @@ class AppCard extends StatelessWidget {
     this.borderColor,
     this.elevation = AppElevationLevel.high,
     this.radius,
+    this.borderWidth,
   }) : variant = AppCardVariant.gradient,
        backgroundColor = Colors.transparent;
 
@@ -81,6 +86,7 @@ class AppCard extends StatelessWidget {
   final AppElevationLevel? elevation;
   final double? radius;
   final Gradient? gradient;
+  final double? borderWidth;
 
   List<BoxShadow>? _resolveShadows() {
     final level =
@@ -122,7 +128,7 @@ class AppCard extends StatelessWidget {
         borderRadius: borderRadius,
         border: Border.all(
           color: effectiveBorderColor,
-          width: variant == AppCardVariant.outlined ? 1.2 : 1.0,
+          width: borderWidth ?? (variant == AppCardVariant.outlined ? 1.2 : 1.0),
         ),
         boxShadow: _resolveShadows(),
       ),

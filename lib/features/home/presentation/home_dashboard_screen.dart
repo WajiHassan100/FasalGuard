@@ -113,6 +113,12 @@ class HomeDashboardScreen extends ConsumerWidget {
       spraySuitability: spraySuitability,
       rainAlerts: rainAlerts,
     );
+    final visibleAlerts = resolveHomeAlerts(
+      focusItem: focusItem,
+      recentRescheduleEvents: recentRescheduleEvents,
+      triggeredPriceAlerts: triggeredPriceAlerts,
+      rainAlerts: rainAlerts,
+    );
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -308,82 +314,31 @@ class HomeDashboardScreen extends ConsumerWidget {
                       ),
                     ),
 
-                    if (weatherAsync.hasValue ||
-                        triggeredPriceAlerts.isNotEmpty ||
-                        recentRescheduleEvents.isNotEmpty) ...[
+                    if (visibleAlerts.isNotEmpty) ...[
                       const SizedBox(height: AppTokens.spaceLg),
                       StaggeredEntrance(
                         index: 6,
                         child: Column(
+                          key: const ValueKey('home_alerts_section'),
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            SectionHeader(title: l10n.agentAlertsTitle),
+                            SectionHeader(
+                              title: l10n.agentAlertsTitle,
+                              actionLabel: l10n.homeAlertsViewAll,
+                              onAction: () =>
+                                  context.push(AppRoutes.notifications),
+                            ),
                             const SizedBox(height: AppTokens.spaceSm),
-                            if (rainAlerts.isEmpty &&
-                                triggeredPriceAlerts.isEmpty &&
-                                recentRescheduleEvents.isEmpty)
-                              AlertCard.empty(activeLanguage: activeLanguage)
-                            else ...[
-                              for (var i = 0;
-                                  i < recentRescheduleEvents.length;
-                                  i++) ...[
-                                AlertCard.reschedule(
-                                  rescheduleEvent: recentRescheduleEvents[i],
-                                  cropName: MandiFormatters.fallbackCropName(
-                                    recentRescheduleEvents[i].cropId,
-                                    l10n,
-                                    activeLanguage,
-                                  ),
-                                  activeLanguage: activeLanguage,
-                                  onView: () => context.push(
-                                    AppRoutes.schedulerPath(
-                                      taskId: recentRescheduleEvents[i].taskId,
-                                    ),
-                                  ),
-                                ),
-                                if (i < recentRescheduleEvents.length - 1 ||
-                                    triggeredPriceAlerts.isNotEmpty ||
-                                    rainAlerts.isNotEmpty)
-                                  const SizedBox(height: AppTokens.spaceSm),
-                              ],
-                              for (var i = 0;
-                                  i < triggeredPriceAlerts.length;
-                                  i++) ...[
-                                AlertCard.price(
-                                  priceAlert: triggeredPriceAlerts[i],
-                                  cropName: MandiFormatters.fallbackCropName(
-                                    triggeredPriceAlerts[i].cropId,
-                                    l10n,
-                                    activeLanguage,
-                                  ),
-                                  cityName:
-                                      PakistanCities.findById(
-                                        triggeredPriceAlerts[i].cityId,
-                                      )?.localizedName(activeLanguage) ??
-                                      triggeredPriceAlerts[i].cityId,
-                                  activeLanguage: activeLanguage,
-                                  onView: () => context.push(
-                                    AppRoutes.mandiAdvisorPath(
-                                      cropId: triggeredPriceAlerts[i].cropId,
-                                      cityId: triggeredPriceAlerts[i].cityId,
-                                    ),
-                                  ),
-                                ),
-                                if (i < triggeredPriceAlerts.length - 1 ||
-                                    rainAlerts.isNotEmpty)
-                                  const SizedBox(height: AppTokens.spaceSm),
-                              ],
-                              for (var i = 0; i < rainAlerts.length; i++) ...[
-                                AlertCard.rain(
-                                  alert: rainAlerts[i],
-                                  activeLanguage: activeLanguage,
-                                  isSimulated: weatherSimState.isSimulatedDay(
-                                    rainAlerts[i].date,
-                                  ),
-                                ),
-                                if (i < rainAlerts.length - 1)
-                                  const SizedBox(height: AppTokens.spaceSm),
-                              ],
+                            for (var i = 0; i < visibleAlerts.length; i++) ...[
+                              _buildAlertTile(
+                                entry: visibleAlerts[i],
+                                context: context,
+                                l10n: l10n,
+                                activeLanguage: activeLanguage,
+                                weatherSimState: weatherSimState,
+                              ),
+                              if (i < visibleAlerts.length - 1)
+                                const SizedBox(height: AppTokens.spaceSm),
                             ],
                           ],
                         ),
@@ -426,6 +381,60 @@ class HomeDashboardScreen extends ConsumerWidget {
       ),
     );
   }
+
+  Widget _buildAlertTile({
+    required HomeAlertEntry entry,
+    required BuildContext context,
+    required AppLocalizations l10n,
+    required AppLanguage activeLanguage,
+    required DemoWeatherSimulationState weatherSimState,
+  }) {
+    switch (entry.kind) {
+      case HomeAlertKind.reschedule:
+        final event = entry.rescheduleEvent!;
+        return AlertCard.reschedule(
+          rescheduleEvent: event,
+          cropName: MandiFormatters.fallbackCropName(
+            event.cropId,
+            l10n,
+            activeLanguage,
+          ),
+          activeLanguage: activeLanguage,
+          onView: () => context.push(
+            AppRoutes.schedulerPath(taskId: event.taskId),
+          ),
+        );
+      case HomeAlertKind.price:
+        final alert = entry.priceAlert!;
+        return AlertCard.price(
+          priceAlert: alert,
+          cropName: MandiFormatters.fallbackCropName(
+            alert.cropId,
+            l10n,
+            activeLanguage,
+          ),
+          cityName:
+              PakistanCities.findById(alert.cityId)?.localizedName(
+                activeLanguage,
+              ) ??
+              alert.cityId,
+          activeLanguage: activeLanguage,
+          onView: () => context.push(
+            AppRoutes.mandiAdvisorPath(
+              cropId: alert.cropId,
+              cityId: alert.cityId,
+            ),
+          ),
+        );
+      case HomeAlertKind.rain:
+        final rain = entry.rainAlert!;
+        return AlertCard.rain(
+          alert: rain,
+          activeLanguage: activeLanguage,
+          isSimulated: weatherSimState.isSimulatedDay(rain.date),
+        );
+    }
+  }
 }
 
 class _QuickActionsSection extends StatelessWidget {
@@ -448,19 +457,25 @@ class _QuickActionsSection extends StatelessWidget {
                 child: QuickActionTile(
                   key: const ValueKey('quick_scan_leaf'),
                   label: l10n.actionScanLeaf,
+                  subtitle: l10n.homeQuickScanSubtitle,
                   icon: Icons.center_focus_strong_rounded,
                   accentColor: AppColors.primary,
+                  featured: true,
+                  gradientColors: const [Color(0xFFEAF6EC), Color(0xFFD5EEDB)],
                   onTap: () => context.go(AppRoutes.cropDoctor),
                 ),
               ),
               const SizedBox(width: AppTokens.spaceSmMd),
               Expanded(
                 child: QuickActionTile(
-                  key: const ValueKey('quick_mandi_rates'),
-                  label: l10n.actionMandiRates,
-                  icon: Icons.trending_up_rounded,
-                  accentColor: AppColors.accentDark,
-                  onTap: () => context.go(AppRoutes.mandi),
+                  key: const ValueKey('quick_voice_assistant'),
+                  label: l10n.actionVoiceAssistant,
+                  subtitle: l10n.homeQuickVoiceSubtitle,
+                  icon: Icons.mic_rounded,
+                  accentColor: AppColors.soilBrown,
+                  featured: true,
+                  gradientColors: const [Color(0xFFF6EFE2), Color(0xFFECE0C8)],
+                  onTap: () => context.push(AppRoutes.voice),
                 ),
               ),
             ],
@@ -473,6 +488,16 @@ class _QuickActionsSection extends StatelessWidget {
             children: [
               Expanded(
                 child: QuickActionTile(
+                  key: const ValueKey('quick_mandi_rates'),
+                  label: l10n.actionMandiRates,
+                  icon: Icons.trending_up_rounded,
+                  accentColor: AppColors.accentDark,
+                  onTap: () => context.go(AppRoutes.mandi),
+                ),
+              ),
+              const SizedBox(width: AppTokens.spaceSm),
+              Expanded(
+                child: QuickActionTile(
                   key: const ValueKey('quick_spray_schedule'),
                   label: l10n.actionSpraySchedule,
                   icon: Icons.calendar_month_rounded,
@@ -480,27 +505,18 @@ class _QuickActionsSection extends StatelessWidget {
                   onTap: () => context.push(AppRoutes.scheduler),
                 ),
               ),
-              const SizedBox(width: AppTokens.spaceSmMd),
+              const SizedBox(width: AppTokens.spaceSm),
               Expanded(
                 child: QuickActionTile(
-                  key: const ValueKey('quick_voice_assistant'),
-                  label: l10n.actionVoiceAssistant,
-                  icon: Icons.mic_rounded,
-                  accentColor: AppColors.primaryDark,
-                  onTap: () => context.push(AppRoutes.voice),
+                  key: const ValueKey('quick_store'),
+                  label: l10n.homeQuickStore,
+                  icon: Icons.storefront_rounded,
+                  accentColor: AppColors.primary,
+                  onTap: () => context.go(AppRoutes.store),
                 ),
               ),
             ],
           ),
-        ),
-        const SizedBox(height: AppTokens.spaceSmMd),
-        QuickActionTile(
-          key: const ValueKey('quick_store'),
-          label: l10n.homeQuickStore,
-          icon: Icons.storefront_rounded,
-          accentColor: AppColors.primary,
-          horizontal: true,
-          onTap: () => context.go(AppRoutes.store),
         ),
       ],
     );

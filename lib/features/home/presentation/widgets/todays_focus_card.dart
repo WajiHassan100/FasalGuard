@@ -8,7 +8,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../shared/widgets/app_card.dart';
 import '../../../../shared/widgets/demo_data_label.dart';
-import '../../../../shared/widgets/icon_badge.dart';
 import '../../../mandi/domain/price_alert.dart';
 import '../../../mandi/presentation/mandi_formatters.dart';
 import '../../../profile/domain/pakistan_cities.dart';
@@ -159,100 +158,128 @@ class TodaysFocusCard extends StatelessWidget {
     final theme = Theme.of(context);
     final presentation = _buildPresentation(l10n);
 
-    return AppCard(
+    return AppCard.gradient(
       key: const ValueKey('home_todays_focus_card'),
-      variant: AppCardVariant.elevated,
-      backgroundColor: presentation.bgColor,
+      gradient: presentation.gradient,
+      elevation: AppElevationLevel.high,
       borderColor: presentation.borderColor,
+      borderWidth: 1.5,
+      padding: const EdgeInsets.all(AppTokens.spaceMd + 2),
       onTap: onTap,
-      child: Row(
+      child: Column(
         key: ValueKey('home_focus_${item.kind.name}'),
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          IconBadge(
-            icon: presentation.icon,
-            color: presentation.iconColor,
-            backgroundColor: presentation.iconBg,
-            size: IconBadgeSize.lg,
-          ),
-          const SizedBox(width: AppTokens.spaceMd),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: AppTokens.spaceSm,
-                  runSpacing: AppTokens.spaceXs,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      l10n.homeTodaysFocusTitle.toUpperCase(),
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: presentation.accentTextColor,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                    if (presentation.showDemoBadge)
-                      DemoDataLabel(label: l10n.demoDataBadge),
-                    if (presentation.showSimulatedTag)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppTokens.spaceSm,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.accentSoft,
-                          borderRadius:
-                              BorderRadius.circular(AppTokens.pillRadius),
-                          border: Border.all(color: AppColors.accent),
-                        ),
-                        child: Text(
-                          l10n.schedulerSimulatedTag,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: AppColors.soilBrown,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                  ],
+          Wrap(
+            spacing: AppTokens.spaceSm,
+            runSpacing: AppTokens.spaceXs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Container(
+                key: const ValueKey('home_todays_focus_pill'),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTokens.spaceSmMd,
+                  vertical: 5,
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  presentation.title,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w800,
-                  ),
+                decoration: BoxDecoration(
+                  color: presentation.pillBg,
+                  borderRadius: BorderRadius.circular(AppTokens.pillRadius),
+                  border: Border.all(color: presentation.pillBorder),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  presentation.subtitle,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                    fontSize: 15,
-                  ),
-                ),
-                const SizedBox(height: AppTokens.spaceSm),
-                Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    Icon(
+                      presentation.icon,
+                      size: 16,
+                      color: presentation.accentTextColor,
+                    ),
+                    const SizedBox(width: 6),
                     Flexible(
                       child: Text(
-                        presentation.ctaLabel,
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          color: presentation.ctaColor,
+                        l10n.homeTodaysFocusTitle,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: presentation.accentTextColor,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 4),
-                    Icon(
-                      Icons.arrow_forward_rounded,
-                      size: 18,
-                      color: presentation.ctaColor,
-                    ),
                   ],
+                ),
+              ),
+              if (presentation.showDemoBadge)
+                DemoDataLabel(label: l10n.demoDataBadge),
+              if (presentation.showSimulatedTag)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppTokens.spaceSm,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.accentSoft,
+                    borderRadius: BorderRadius.circular(AppTokens.pillRadius),
+                    border: Border.all(color: AppColors.accent),
+                  ),
+                  child: Text(
+                    l10n.schedulerSimulatedTag,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: AppColors.soilBrown,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppTokens.spaceSmMd),
+          Text(
+            presentation.title,
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: AppTokens.spaceXs),
+          Text(
+            presentation.subtitle,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: AppColors.textSecondary,
+              fontSize: 15,
+            ),
+          ),
+          const SizedBox(height: AppTokens.spaceMd),
+          FilledButton(
+            key: const ValueKey('home_todays_focus_cta'),
+            onPressed: onTap,
+            style: FilledButton.styleFrom(
+              backgroundColor: presentation.ctaBgColor,
+              foregroundColor: Colors.white,
+              minimumSize: const Size(double.infinity, AppTokens.touchTargetMin),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppTokens.spaceMd,
+                vertical: AppTokens.spaceSmMd,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppTokens.buttonRadius),
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  child: Text(
+                    presentation.ctaLabel,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppTokens.spaceSm),
+                const Icon(
+                  Icons.arrow_forward_rounded,
+                  size: 18,
+                  color: Colors.white,
                 ),
               ],
             ),
@@ -261,6 +288,24 @@ class TodaysFocusCard extends StatelessWidget {
       ),
     );
   }
+
+  static const _goldGradient = LinearGradient(
+    begin: AlignmentDirectional.topStart,
+    end: AlignmentDirectional.bottomEnd,
+    colors: [Color(0xFFFFFCF2), Color(0xFFFFEEBE)],
+  );
+
+  static const _coralGradient = LinearGradient(
+    begin: AlignmentDirectional.topStart,
+    end: AlignmentDirectional.bottomEnd,
+    colors: [Color(0xFFFFF8F8), Color(0xFFFDE0E0)],
+  );
+
+  static const _mintGradient = LinearGradient(
+    begin: AlignmentDirectional.topStart,
+    end: AlignmentDirectional.bottomEnd,
+    colors: [Color(0xFFF3FBF4), Color(0xFFD8F0DD)],
+  );
 
   _FocusVisual _buildPresentation(AppLocalizations l10n) {
     switch (item.kind) {
@@ -276,12 +321,12 @@ class TodaysFocusCard extends StatelessWidget {
                 alert.cityId;
         return _FocusVisual(
           icon: Icons.trending_up_rounded,
-          iconColor: AppColors.soilBrown,
-          iconBg: AppColors.accentSoft,
-          bgColor: AppColors.accentSoft.withValues(alpha: 0.45),
-          borderColor: AppColors.accent.withValues(alpha: 0.65),
+          gradient: _goldGradient,
+          pillBg: AppColors.accentSoft,
+          pillBorder: AppColors.accent.withValues(alpha: 0.75),
+          borderColor: AppColors.accent,
           accentTextColor: AppColors.soilBrown,
-          ctaColor: AppColors.soilBrown,
+          ctaBgColor: AppColors.soilBrown,
           title: l10n.homeFocusPriceAlertBadge,
           subtitle: l10n.homeFocusPriceTargetSubtitle(crop, city),
           ctaLabel: l10n.homeAlertViewAction,
@@ -313,12 +358,12 @@ class TodaysFocusCard extends StatelessWidget {
           );
           return _FocusVisual(
             icon: Icons.event_repeat_rounded,
-            iconColor: AppColors.soilBrown,
-            iconBg: AppColors.accentSoft,
-            bgColor: AppColors.primaryTint,
-            borderColor: AppColors.primary.withValues(alpha: 0.4),
-            accentTextColor: AppColors.primaryDark,
-            ctaColor: AppColors.primaryDark,
+            gradient: _goldGradient,
+            pillBg: AppColors.accentSoft,
+            pillBorder: AppColors.accent.withValues(alpha: 0.75),
+            borderColor: AppColors.accent,
+            accentTextColor: AppColors.soilBrown,
+            ctaBgColor: AppColors.soilBrown,
             title: l10n.homeFocusNeedsAttentionBadge,
             subtitle: l10n.homeRescheduleAlert(reason, oldDate, crop, newDate),
             ctaLabel: l10n.homeAlertViewAction,
@@ -335,17 +380,18 @@ class TodaysFocusCard extends StatelessWidget {
           icon: isAttention
               ? Icons.warning_amber_rounded
               : Icons.event_repeat_rounded,
-          iconColor: isAttention ? AppColors.warningRed : AppColors.soilBrown,
-          iconBg: isAttention ? AppColors.warningSoft : AppColors.accentSoft,
-          bgColor: isAttention
-              ? AppColors.warningSoft.withValues(alpha: 0.45)
-              : AppColors.accentSoft.withValues(alpha: 0.42),
+          gradient: isAttention ? _coralGradient : _goldGradient,
+          pillBg: isAttention ? AppColors.warningSoft : AppColors.accentSoft,
+          pillBorder: isAttention
+              ? AppColors.warningRed.withValues(alpha: 0.5)
+              : AppColors.accent.withValues(alpha: 0.75),
           borderColor: isAttention
-              ? AppColors.warningRed.withValues(alpha: 0.45)
-              : AppColors.accent.withValues(alpha: 0.65),
+              ? AppColors.warningRed.withValues(alpha: 0.65)
+              : AppColors.accent,
           accentTextColor:
               isAttention ? AppColors.warningText : AppColors.soilBrown,
-          ctaColor: isAttention ? AppColors.warningText : AppColors.soilBrown,
+          ctaBgColor:
+              isAttention ? AppColors.warningText : AppColors.soilBrown,
           title: l10n.homeFocusNeedsAttentionTitle(crop),
           subtitle: l10n.homeFocusNeedsAttentionBody,
           ctaLabel: l10n.homeFocusWeatherWarningCta,
@@ -363,12 +409,12 @@ class TodaysFocusCard extends StatelessWidget {
             : l10n.notificationsWindowEvening;
         return _FocusVisual(
           icon: Icons.event_available_rounded,
-          iconColor: AppColors.primaryDark,
-          iconBg: AppColors.primarySoft,
-          bgColor: AppColors.primaryTint,
-          borderColor: AppColors.primary.withValues(alpha: 0.4),
-          accentTextColor: AppColors.primaryDark,
-          ctaColor: AppColors.primaryDark,
+          gradient: _goldGradient,
+          pillBg: AppColors.accentSoft,
+          pillBorder: AppColors.accent.withValues(alpha: 0.75),
+          borderColor: AppColors.accent,
+          accentTextColor: AppColors.soilBrown,
+          ctaBgColor: AppColors.primary,
           title: item.isTomorrowSpray
               ? l10n.homeFocusSprayTomorrowTitle(crop)
               : l10n.homeFocusSprayTodayTitle(crop),
@@ -390,12 +436,12 @@ class TodaysFocusCard extends StatelessWidget {
             : l10n.homeFocusNeedsAttentionBody;
         return _FocusVisual(
           icon: Icons.umbrella_rounded,
-          iconColor: AppColors.warningRed,
-          iconBg: AppColors.warningSoft,
-          bgColor: AppColors.warningSoft.withValues(alpha: 0.5),
-          borderColor: AppColors.warningRed.withValues(alpha: 0.45),
+          gradient: _coralGradient,
+          pillBg: AppColors.warningSoft,
+          pillBorder: AppColors.warningRed.withValues(alpha: 0.5),
+          borderColor: AppColors.warningRed.withValues(alpha: 0.65),
           accentTextColor: AppColors.warningText,
-          ctaColor: AppColors.warningText,
+          ctaBgColor: AppColors.warningText,
           title: l10n.homeFocusWeatherWarningTitle,
           subtitle: subtitle,
           ctaLabel: l10n.homeFocusWeatherWarningCta,
@@ -405,12 +451,12 @@ class TodaysFocusCard extends StatelessWidget {
       case TodaysFocusKind.allClear:
         return _FocusVisual(
           icon: Icons.verified_outlined,
-          iconColor: AppColors.primary,
-          iconBg: AppColors.primarySoft,
-          bgColor: AppColors.card,
-          borderColor: AppColors.primary.withValues(alpha: 0.25),
+          gradient: _mintGradient,
+          pillBg: AppColors.primarySoft,
+          pillBorder: AppColors.primary.withValues(alpha: 0.4),
+          borderColor: AppColors.primary.withValues(alpha: 0.55),
           accentTextColor: AppColors.primaryDark,
-          ctaColor: AppColors.primary,
+          ctaBgColor: AppColors.primary,
           title: l10n.homeFocusAllClearTitle,
           subtitle: l10n.homeFocusAllClearBody,
           ctaLabel: l10n.homeFocusAllClearCta,
@@ -422,12 +468,12 @@ class TodaysFocusCard extends StatelessWidget {
 class _FocusVisual {
   const _FocusVisual({
     required this.icon,
-    required this.iconColor,
-    required this.iconBg,
-    required this.bgColor,
+    required this.gradient,
+    required this.pillBg,
+    required this.pillBorder,
     required this.borderColor,
     required this.accentTextColor,
-    required this.ctaColor,
+    required this.ctaBgColor,
     required this.title,
     required this.subtitle,
     required this.ctaLabel,
@@ -436,12 +482,12 @@ class _FocusVisual {
   });
 
   final IconData icon;
-  final Color iconColor;
-  final Color iconBg;
-  final Color bgColor;
+  final Gradient gradient;
+  final Color pillBg;
+  final Color pillBorder;
   final Color borderColor;
   final Color accentTextColor;
-  final Color ctaColor;
+  final Color ctaBgColor;
   final String title;
   final String subtitle;
   final String ctaLabel;

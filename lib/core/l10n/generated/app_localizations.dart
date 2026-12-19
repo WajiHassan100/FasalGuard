@@ -5161,6 +5161,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No change'**
   String get homeMandiNoChange;
+
+  /// No description provided for @homeAlertsViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get homeAlertsViewAll;
+
+  /// No description provided for @homeQuickScanSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf photo care'**
+  String get homeQuickScanSubtitle;
+
+  /// No description provided for @homeQuickVoiceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask in Urdu or EN'**
+  String get homeQuickVoiceSubtitle;
 }
 
 class _AppLocalizationsDelegate

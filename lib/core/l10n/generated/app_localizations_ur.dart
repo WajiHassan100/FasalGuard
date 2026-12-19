@@ -2986,6 +2986,15 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get homeMandiNoChange => 'کوئی تبدیلی نہیں';
+
+  @override
+  String get homeAlertsViewAll => 'سب دیکھیں';
+
+  @override
+  String get homeQuickScanSubtitle => 'پتے کی تصویر سے جانچ';
+
+  @override
+  String get homeQuickVoiceSubtitle => 'اردو یا انگلش میں پوچھیں';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -5990,4 +5999,13 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get homeMandiNoChange => 'Koi tabdeeli nahi';
+
+  @override
+  String get homeAlertsViewAll => 'Sab dekhein';
+
+  @override
+  String get homeQuickScanSubtitle => 'Patte ki tasveer se jaanch';
+
+  @override
+  String get homeQuickVoiceSubtitle => 'Urdu ya EN mein poochein';
 }

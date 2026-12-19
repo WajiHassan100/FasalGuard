@@ -335,8 +335,10 @@ class MyCropsStrip extends StatelessWidget {
     final theme = Theme.of(context);
 
     if (cropIds.isEmpty) {
-      return AppCard.tinted(
+      return AppCard.outlined(
         key: const ValueKey('home_empty_crops_card'),
+        backgroundColor: AppColors.surfaceWarm,
+        borderColor: AppColors.border,
         padding: const EdgeInsets.all(AppTokens.spaceLg),
         onTap: onAddCropsTap,
         child: Column(
@@ -416,8 +418,11 @@ class MyCropsStrip extends StatelessWidget {
                       minWidth: 162,
                       maxWidth: 220,
                     ),
-                    child: AppCard.elevated(
+                    child: AppCard.tinted(
                       key: ValueKey('home_crop_card_$cropId'),
+                      backgroundColor: AppColors.surfaceWarm,
+                      borderColor: AppColors.border,
+                      elevation: AppElevationLevel.none,
                       padding: const EdgeInsets.all(AppTokens.spaceMd),
                       onTap: onCropTap == null
                           ? null

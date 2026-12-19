@@ -831,5 +831,8 @@
   "homeCropStatusNextSpray": "اسپرے {date}",
   "homeMandiSnapshotTitle": "منڈی کا حال",
   "homeMandiOpenAdvisor": "ایڈوائزر کھولیں",
-  "homeMandiNoChange": "کوئی تبدیلی نہیں"
+  "homeMandiNoChange": "کوئی تبدیلی نہیں",
+  "homeAlertsViewAll": "سب دیکھیں",
+  "homeQuickScanSubtitle": "پتے کی تصویر سے جانچ",
+  "homeQuickVoiceSubtitle": "اردو یا انگلش میں پوچھیں"
 }

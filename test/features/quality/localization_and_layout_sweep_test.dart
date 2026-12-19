@@ -798,21 +798,28 @@ void main() {
         for (final key in const [
           ValueKey('home_notification_bell'),
           ValueKey('home_account_avatar_button'),
+          ValueKey('home_avatar_anonymous_dot'),
           ValueKey('shell_voice_mic_fab'),
           ValueKey('home_todays_focus_card'),
+          ValueKey('home_todays_focus_cta'),
           ValueKey('quick_scan_leaf'),
+          ValueKey('quick_voice_assistant'),
+          ValueKey('quick_mandi_rates'),
+          ValueKey('quick_spray_schedule'),
           ValueKey('quick_store'),
         ]) {
           final size = tester.getSize(find.byKey(key));
+          final minBound =
+              key == const ValueKey('home_avatar_anonymous_dot') ? 8.0 : AppTokens.touchTargetMin;
           expect(
             size.height,
-            greaterThanOrEqualTo(AppTokens.touchTargetMin),
-            reason: '$key height ${size.height} < 48dp in ${lang.storageCode}',
+            greaterThanOrEqualTo(minBound),
+            reason: '$key height ${size.height} < $minBound in ${lang.storageCode}',
           );
           expect(
             size.width,
-            greaterThanOrEqualTo(AppTokens.touchTargetMin),
-            reason: '$key width ${size.width} < 48dp in ${lang.storageCode}',
+            greaterThanOrEqualTo(minBound),
+            reason: '$key width ${size.width} < $minBound in ${lang.storageCode}',
           );
         }
 

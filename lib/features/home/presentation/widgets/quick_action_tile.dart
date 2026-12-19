@@ -5,7 +5,8 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../shared/widgets/app_card.dart';
 import '../../../../shared/widgets/icon_badge.dart';
 
-/// Rounded gradient quick-action tile with an [IconBadge] and >= 48dp touch area.
+/// Quick-action tile supporting either a large gradient featured card (with
+/// 1-line subtitle) or a compact 3-up tile (icon badge above wrapping label).
 class QuickActionTile extends StatelessWidget {
   const QuickActionTile({
     super.key,
@@ -13,61 +14,78 @@ class QuickActionTile extends StatelessWidget {
     required this.icon,
     required this.accentColor,
     required this.onTap,
-    this.horizontal = false,
+    this.featured = false,
+    this.subtitle,
+    this.gradientColors,
   });
 
   final String label;
   final IconData icon;
   final Color accentColor;
   final VoidCallback onTap;
-  final bool horizontal;
+  final bool featured;
+  final String? subtitle;
+  final List<Color>? gradientColors;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final gradient = LinearGradient(
-      begin: AlignmentDirectional.topStart,
-      end: AlignmentDirectional.bottomEnd,
-      colors: [
-        AppColors.card,
-        accentColor.withValues(alpha: 0.08),
-      ],
-    );
 
-    if (horizontal) {
+    if (featured) {
+      final colors = gradientColors ??
+          <Color>[
+            AppColors.card,
+            accentColor.withValues(alpha: 0.14),
+          ];
       return ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 68),
+        constraints: const BoxConstraints(minHeight: 118),
         child: AppCard.gradient(
-          gradient: gradient,
-          elevation: AppElevationLevel.low,
-          borderColor: accentColor.withValues(alpha: 0.24),
-          radius: AppTokens.tileRadius,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.spaceMd,
-            vertical: AppTokens.spaceSmMd,
+          gradient: LinearGradient(
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+            colors: colors,
           ),
+          elevation: AppElevationLevel.low,
+          borderColor: accentColor.withValues(alpha: 0.28),
+          radius: AppTokens.tileRadius,
+          padding: const EdgeInsets.all(AppTokens.spaceMd),
           onTap: onTap,
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconBadge(
                 icon: icon,
-                color: accentColor,
-                size: IconBadgeSize.md,
+                color: Colors.white,
+                backgroundColor: accentColor,
+                borderColor: accentColor,
+                size: IconBadgeSize.lg,
               ),
-              const SizedBox(width: AppTokens.spaceMd),
-              Expanded(
-                child: Text(
-                  label,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+              const SizedBox(height: AppTokens.spaceSmMd),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    maxLines: 2,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textPrimary,
+                      height: 1.25,
+                    ),
                   ),
-                ),
-              ),
-              Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 16,
-                color: accentColor,
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 3),
+                    Text(
+                      subtitle!,
+                      maxLines: 2,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ],
           ),
@@ -76,28 +94,35 @@ class QuickActionTile extends StatelessWidget {
     }
 
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 102),
-      child: AppCard.gradient(
-        gradient: gradient,
-        elevation: AppElevationLevel.low,
-        borderColor: accentColor.withValues(alpha: 0.22),
+      constraints: const BoxConstraints(minHeight: 92),
+      child: AppCard.outlined(
+        backgroundColor: AppColors.card,
+        borderColor: AppColors.border,
         radius: AppTokens.tileRadius,
-        padding: const EdgeInsets.all(AppTokens.spaceMd),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppTokens.spaceSm,
+          vertical: AppTokens.spaceSmMd,
+        ),
         onTap: onTap,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconBadge(
               icon: icon,
               color: accentColor,
-              size: IconBadgeSize.md,
+              backgroundColor: accentColor.withValues(alpha: 0.12),
+              borderColor: accentColor.withValues(alpha: 0.22),
+              size: IconBadgeSize.sm,
             ),
-            const SizedBox(height: AppTokens.spaceSmMd),
+            const SizedBox(height: AppTokens.spaceSm),
             Text(
               label,
               textAlign: TextAlign.center,
-              style: theme.textTheme.titleSmall?.copyWith(
+              maxLines: 2,
+              softWrap: true,
+              style: theme.textTheme.labelMedium?.copyWith(
+                fontSize: 13.5,
+                height: 1.25,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),

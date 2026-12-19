@@ -1934,5 +1934,8 @@
   },
   "homeMandiSnapshotTitle": "Mandi snapshot",
   "homeMandiOpenAdvisor": "Open advisor",
-  "homeMandiNoChange": "No change"
+  "homeMandiNoChange": "No change",
+  "homeAlertsViewAll": "View all",
+  "homeQuickScanSubtitle": "Leaf photo care",
+  "homeQuickVoiceSubtitle": "Ask in Urdu or EN"
 }

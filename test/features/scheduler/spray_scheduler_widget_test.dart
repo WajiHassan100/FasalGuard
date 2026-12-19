@@ -334,6 +334,14 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
+    final focusEvent = RescheduleEvent(
+      taskId: 'st_home_focus',
+      cropId: 'cotton',
+      oldDate: DateTime.utc(2026, 12, 18),
+      newDate: DateTime.utc(2026, 12, 20),
+      reason: RescheduleReason.wind,
+      at: anchorNow.subtract(const Duration(hours: 1)),
+    );
     final sampleEvent = RescheduleEvent(
       taskId: 'st_home_1',
       cropId: 'wheat',
@@ -349,7 +357,10 @@ void main() {
       assetLoader: assetLoader,
       anchorNow: anchorNow,
       extraPrefs: {
-        AppStorageKeys.sprayRescheduleLog: jsonEncode([sampleEvent.toJson()]),
+        AppStorageKeys.sprayRescheduleLog: jsonEncode([
+          focusEvent.toJson(),
+          sampleEvent.toJson(),
+        ]),
       },
     );
     addTearDown(container.dispose);

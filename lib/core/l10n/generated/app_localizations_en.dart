@@ -2980,4 +2980,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeMandiNoChange => 'No change';
+
+  @override
+  String get homeAlertsViewAll => 'View all';
+
+  @override
+  String get homeQuickScanSubtitle => 'Leaf photo care';
+
+  @override
+  String get homeQuickVoiceSubtitle => 'Ask in Urdu or EN';
 }

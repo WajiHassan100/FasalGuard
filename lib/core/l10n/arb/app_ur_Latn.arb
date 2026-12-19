@@ -831,5 +831,8 @@
   "homeCropStatusNextSpray": "Spray {date}",
   "homeMandiSnapshotTitle": "Mandi ka haal",
   "homeMandiOpenAdvisor": "Advisor kholein",
-  "homeMandiNoChange": "Koi tabdeeli nahi"
+  "homeMandiNoChange": "Koi tabdeeli nahi",
+  "homeAlertsViewAll": "Sab dekhein",
+  "homeQuickScanSubtitle": "Patte ki tasveer se jaanch",
+  "homeQuickVoiceSubtitle": "Urdu ya EN mein poochein"
 }

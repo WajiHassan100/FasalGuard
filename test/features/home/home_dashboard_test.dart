@@ -128,7 +128,8 @@ void main() {
       expect(find.text('5-Day Forecast'), findsOneWidget);
       expect(find.text('My Crops'), findsOneWidget);
       expect(find.text('No scans yet'), findsNWidgets(2));
-      expect(find.text('Agent Alerts'), findsOneWidget);
+      expect(find.byKey(const ValueKey('home_todays_focus_card')), findsOneWidget);
+      expect(find.text('Agent Alerts'), findsNothing);
       expect(find.textContaining('75%'), findsWidgets);
       expect(find.text('Quick Actions'), findsOneWidget);
       expect(find.byType(NavigationBar), findsOneWidget);
