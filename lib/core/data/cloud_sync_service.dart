@@ -17,6 +17,7 @@ import '../../features/orders/data/firestore_order_repository.dart';
 import '../../features/orders/presentation/orders_providers.dart';
 import '../../features/profile/data/firestore_profile_repository.dart';
 import '../../features/profile/presentation/farm_profile_provider.dart';
+import '../../features/profile/presentation/plan_providers.dart';
 import '../../features/scheduler/data/firestore_spray_schedule_repository.dart';
 import '../../features/scheduler/domain/spray_scheduler_service.dart';
 import '../../features/scheduler/presentation/scheduler_providers.dart';
@@ -68,8 +69,10 @@ class CloudSyncController extends Notifier<CloudSyncStatus> {
   /// BEFORE switching to another account or signing out.
   Future<void> prepareForUidChange() async {
     final prefs = ref.read(sharedPreferencesProvider);
+    final outgoingUid = ref.read(currentUidProvider);
     await LocalToCloudMigrator.disableLegacyLocalMigration(prefs);
     await LocalToCloudMigrator.clearPerUserLocalCaches(prefs);
+    await ref.read(demoProProvider.notifier).clearForUid(outgoingUid);
     _resetInMemoryPerUserCaches();
   }
 

@@ -4765,6 +4765,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version} (Build {build})'**
   String profileVersionFooter(String version, String build);
+
+  /// No description provided for @profilePlanSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan & subscription'**
+  String get profilePlanSectionTitle;
+
+  /// No description provided for @profilePlanFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get profilePlanFreeTitle;
+
+  /// No description provided for @profilePlanProTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get profilePlanProTitle;
+
+  /// No description provided for @profilePlanProDemoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro (demo, no payment)'**
+  String get profilePlanProDemoLabel;
+
+  /// No description provided for @profilePlanActiveChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get profilePlanActiveChip;
+
+  /// No description provided for @profilePlanFreeRule.
+  ///
+  /// In en, this message translates to:
+  /// **'{limit} Crop Doctor scans per month'**
+  String profilePlanFreeRule(int limit);
+
+  /// No description provided for @profilePlanProRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited Crop Doctor scans'**
+  String get profilePlanProRule;
+
+  /// No description provided for @profilePlanProPricePlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Rs {price} per month (planned)'**
+  String profilePlanProPricePlanned(int price);
+
+  /// No description provided for @profilePlanUsageLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit} scans used'**
+  String profilePlanUsageLine(int used, int limit);
+
+  /// No description provided for @profilePlanDemoUsageLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} scans used this month'**
+  String profilePlanDemoUsageLine(int used);
+
+  /// No description provided for @profilePlanUpgradeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Pro (demo)'**
+  String get profilePlanUpgradeCta;
+
+  /// No description provided for @profilePlanManageCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage plan'**
+  String get profilePlanManageCta;
+
+  /// No description provided for @profilePlanDemoSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try FasalGuard Pro (Demo)'**
+  String get profilePlanDemoSheetTitle;
+
+  /// No description provided for @profilePlanDemoSheetNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are not enabled in this MVP. Turn on Pro for this phone to try the unlimited scans.'**
+  String get profilePlanDemoSheetNotice;
+
+  /// No description provided for @profilePlanDemoTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Pro (demo)'**
+  String get profilePlanDemoTurnOn;
+
+  /// No description provided for @profilePlanDemoTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off demo Pro'**
+  String get profilePlanDemoTurnOff;
+
+  /// No description provided for @profilePlanCloudProActiveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has an active Cloud Pro plan. No changes are needed here.'**
+  String get profilePlanCloudProActiveNote;
+
+  /// No description provided for @cropDoctorDemoProUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro (demo, no payment): Unlimited scans'**
+  String get cropDoctorDemoProUnlimited;
 }
 
 class _AppLocalizationsDelegate

@@ -2722,4 +2722,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String profileVersionFooter(String version, String build) {
     return 'Version $version (Build $build)';
   }
+
+  @override
+  String get profilePlanSectionTitle => 'Plan & subscription';
+
+  @override
+  String get profilePlanFreeTitle => 'Free';
+
+  @override
+  String get profilePlanProTitle => 'Pro';
+
+  @override
+  String get profilePlanProDemoLabel => 'Pro (demo, no payment)';
+
+  @override
+  String get profilePlanActiveChip => 'Active';
+
+  @override
+  String profilePlanFreeRule(int limit) {
+    return '$limit Crop Doctor scans per month';
+  }
+
+  @override
+  String get profilePlanProRule => 'Unlimited Crop Doctor scans';
+
+  @override
+  String profilePlanProPricePlanned(int price) {
+    return 'Rs $price per month (planned)';
+  }
+
+  @override
+  String profilePlanUsageLine(int used, int limit) {
+    return '$used of $limit scans used';
+  }
+
+  @override
+  String profilePlanDemoUsageLine(int used) {
+    return '$used scans used this month';
+  }
+
+  @override
+  String get profilePlanUpgradeCta => 'Try Pro (demo)';
+
+  @override
+  String get profilePlanManageCta => 'Manage plan';
+
+  @override
+  String get profilePlanDemoSheetTitle => 'Try FasalGuard Pro (Demo)';
+
+  @override
+  String get profilePlanDemoSheetNotice =>
+      'Payments are not enabled in this MVP. Turn on Pro for this phone to try the unlimited scans.';
+
+  @override
+  String get profilePlanDemoTurnOn => 'Turn on Pro (demo)';
+
+  @override
+  String get profilePlanDemoTurnOff => 'Turn off demo Pro';
+
+  @override
+  String get profilePlanCloudProActiveNote =>
+      'Your account has an active Cloud Pro plan. No changes are needed here.';
+
+  @override
+  String get cropDoctorDemoProUnlimited =>
+      'Pro (demo, no payment): Unlimited scans';
 }

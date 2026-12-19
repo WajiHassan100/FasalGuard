@@ -1598,5 +1598,54 @@
         "type": "String"
       }
     }
-  }
+  },
+  "profilePlanSectionTitle": "Plan & subscription",
+  "profilePlanFreeTitle": "Free",
+  "profilePlanProTitle": "Pro",
+  "profilePlanProDemoLabel": "Pro (demo, no payment)",
+  "profilePlanActiveChip": "Active",
+  "profilePlanFreeRule": "{limit} Crop Doctor scans per month",
+  "@profilePlanFreeRule": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePlanProRule": "Unlimited Crop Doctor scans",
+  "profilePlanProPricePlanned": "Rs {price} per month (planned)",
+  "@profilePlanProPricePlanned": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePlanUsageLine": "{used} of {limit} scans used",
+  "@profilePlanUsageLine": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePlanDemoUsageLine": "{used} scans used this month",
+  "@profilePlanDemoUsageLine": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePlanUpgradeCta": "Try Pro (demo)",
+  "profilePlanManageCta": "Manage plan",
+  "profilePlanDemoSheetTitle": "Try FasalGuard Pro (Demo)",
+  "profilePlanDemoSheetNotice": "Payments are not enabled in this MVP. Turn on Pro for this phone to try the unlimited scans.",
+  "profilePlanDemoTurnOn": "Turn on Pro (demo)",
+  "profilePlanDemoTurnOff": "Turn off demo Pro",
+  "profilePlanCloudProActiveNote": "Your account has an active Cloud Pro plan. No changes are needed here.",
+  "cropDoctorDemoProUnlimited": "Pro (demo, no payment): Unlimited scans"
 }

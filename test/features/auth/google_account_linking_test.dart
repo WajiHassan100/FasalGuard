@@ -593,14 +593,22 @@ void main() {
         isNotNull,
       );
 
-      // Open Profile tab -> Account card -> /account.
+      // Open Profile tab -> scroll to Account card -> /account.
       await tester.tap(find.text('Profile'));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('profile_account_card')),
+        250,
+      );
       expect(find.byKey(const ValueKey('profile_account_card')), findsOneWidget);
       expect(find.text('Temporary session (not linked)'), findsOneWidget);
       // Never leak email on Profile tab.
       expect(find.textContaining('@gmail.com'), findsNothing);
 
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('profile_account_card')),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('profile_account_card')));
       await tester.pumpAndSettle();
 
@@ -639,6 +647,10 @@ void main() {
       // Back to Profile & Home -> banner hidden because Google-linked; Admin card visible.
       await tester.tap(find.byType(BackButtonIcon));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('profile_account_card')),
+        250,
+      );
       expect(find.text('Google account linked'), findsOneWidget);
 
       await tester.tap(find.text('Home'));
@@ -658,6 +670,14 @@ void main() {
       await tester.tap(find.byType(BackButtonIcon));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Profile'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('profile_account_card')),
+        250,
+      );
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('profile_account_card')),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('profile_account_card')));
       await tester.pumpAndSettle();

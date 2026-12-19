@@ -17,6 +17,7 @@ import '../../diseases/domain/disease.dart';
 import '../../diseases/domain/treatment.dart';
 import '../../profile/domain/crop_type.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
+import '../../profile/presentation/plan_providers.dart';
 import '../../scheduler/domain/spray_scheduler_service.dart';
 import '../../scheduler/presentation/scheduler_providers.dart';
 import '../../store/domain/product.dart';
@@ -42,9 +43,9 @@ final cropDoctorDocumentsDirProvider = Provider<Future<Directory> Function()>(
   (ref) => getApplicationDocumentsDirectory,
 );
 
-/// Current subscription tier driven by `users/{uid}.plan` (defaults to free).
+/// Effective subscription tier combining immutable `users/{uid}.plan` and local Demo Pro.
 final subscriptionPlanProvider = Provider<SubscriptionPlan>(
-  (ref) => ref.watch(cloudUserPlanProvider),
+  (ref) => ref.watch(effectiveUserPlanProvider).effectivePlan,
 );
 
 /// Closed-label vision classifier (overridable with `FakeDiagnosisModel` in tests).

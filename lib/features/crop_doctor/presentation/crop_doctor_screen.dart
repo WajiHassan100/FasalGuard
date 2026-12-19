@@ -14,6 +14,7 @@ import '../../diseases/domain/disease.dart';
 import '../../mandi/presentation/mandi_formatters.dart';
 import '../../profile/domain/crop_type.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
+import '../../profile/presentation/plan_providers.dart';
 import '../domain/diagnosis_model.dart';
 import '../domain/image_picker_service.dart';
 import '../domain/scan_quota.dart';
@@ -203,6 +204,7 @@ class _CropDoctorScreenState extends ConsumerState<CropDoctorScreen> {
     final lang = ref.watch(localeControllerProvider);
     final theme = Theme.of(context);
     final quota = ref.watch(scanQuotaProvider);
+    final effectivePlan = ref.watch(effectiveUserPlanProvider);
     final profile = ref.watch(farmProfileProvider);
     final availableCrops = (profile != null && profile.crops.isNotEmpty)
         ? profile.crops
@@ -227,6 +229,7 @@ class _CropDoctorScreenState extends ConsumerState<CropDoctorScreen> {
             children: [
               _QuotaBannerCard(
                 quota: quota,
+                isDemoPro: effectivePlan.isDemoProActive,
                 onGoPro: () => context.go(AppRoutes.profile),
               ),
               const SizedBox(height: AppTokens.spaceMd),
@@ -382,10 +385,12 @@ class _CropDoctorScreenState extends ConsumerState<CropDoctorScreen> {
 class _QuotaBannerCard extends StatelessWidget {
   const _QuotaBannerCard({
     required this.quota,
+    required this.isDemoPro,
     required this.onGoPro,
   });
 
   final ScanQuotaStatus quota;
+  final bool isDemoPro;
   final VoidCallback onGoPro;
 
   @override
@@ -395,9 +400,11 @@ class _QuotaBannerCard extends StatelessWidget {
 
     if (quota.isUnlimited) {
       return StatusBanner(
-        tone: StatusBannerTone.good,
+        tone: isDemoPro ? StatusBannerTone.caution : StatusBannerTone.good,
         icon: Icons.workspace_premium_rounded,
-        message: l10n.cropDoctorProUnlimited,
+        message: isDemoPro
+            ? l10n.cropDoctorDemoProUnlimited
+            : l10n.cropDoctorProUnlimited,
       );
     }
 

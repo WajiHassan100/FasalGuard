@@ -20,13 +20,7 @@ import '../domain/pakistan_cities.dart';
 import 'farm_profile_provider.dart';
 import 'widgets/edit_farm_profile_sheet.dart';
 import 'widgets/farm_profile_form_fields.dart';
-
-/// Optional builder hook allowing Commit 2 to render the Free vs Pro Plan Card
-/// cleanly inside [ProfileScreen].
-final profilePlanSectionBuilderProvider =
-    Provider<Widget Function(BuildContext)?>(
-      (ref) => null,
-    );
+import 'widgets/plan_comparison_card.dart';
 
 /// Screen 14: Farmer Profile, editable farm profile, Free vs Pro comparison,
 /// quick settings links, About Data link, and package version footer.
@@ -181,7 +175,6 @@ class ProfileScreen extends ConsumerWidget {
     final account = ref.watch(authAccountStateProvider);
     final unreadCount = ref.watch(unreadNotificationCountProvider);
     final versionAsync = ref.watch(appVersionProvider);
-    final planBuilder = ref.watch(profilePlanSectionBuilderProvider);
 
     final farmerName =
         (profile != null && profile.fullName.trim().isNotEmpty)
@@ -374,11 +367,9 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ),
 
-            // 3. Plan Card (populated in Commit 2)
-            if (planBuilder != null) ...[
-              const SizedBox(height: AppTokens.spaceLg),
-              planBuilder(context),
-            ],
+            // 3. Plan Card (Free vs Pro comparison & Demo Pro toggle)
+            const SizedBox(height: AppTokens.spaceLg),
+            const PlanComparisonSection(),
 
             const SizedBox(height: AppTokens.spaceLg),
 

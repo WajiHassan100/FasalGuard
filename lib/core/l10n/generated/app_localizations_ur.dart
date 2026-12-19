@@ -2726,6 +2726,71 @@ class AppLocalizationsUr extends AppLocalizations {
   String profileVersionFooter(String version, String build) {
     return 'ورژن $version (بلڈ $build)';
   }
+
+  @override
+  String get profilePlanSectionTitle => 'پلان اور سبسکرپشن';
+
+  @override
+  String get profilePlanFreeTitle => 'فری';
+
+  @override
+  String get profilePlanProTitle => 'پرو';
+
+  @override
+  String get profilePlanProDemoLabel => 'پرو (ڈیمو، کوئی ادائیگی نہیں)';
+
+  @override
+  String get profilePlanActiveChip => 'فعال';
+
+  @override
+  String profilePlanFreeRule(int limit) {
+    return 'ماہانہ $limit فصل ڈاکٹر اسکین';
+  }
+
+  @override
+  String get profilePlanProRule => 'لامحدود فصل ڈاکٹر اسکین';
+
+  @override
+  String profilePlanProPricePlanned(int price) {
+    return 'ماہانہ $price روپے (تجویز کردہ)';
+  }
+
+  @override
+  String profilePlanUsageLine(int used, int limit) {
+    return '$limit میں سے $used اسکین استعمال ہوئے';
+  }
+
+  @override
+  String profilePlanDemoUsageLine(int used) {
+    return 'اس ماہ $used اسکین استعمال ہوئے';
+  }
+
+  @override
+  String get profilePlanUpgradeCta => 'پرو آزمائیں (ڈیمو)';
+
+  @override
+  String get profilePlanManageCta => 'پلان دیکھیں';
+
+  @override
+  String get profilePlanDemoSheetTitle => 'فصل گارڈ پرو آزمائیں (ڈیمو)';
+
+  @override
+  String get profilePlanDemoSheetNotice =>
+      'اس ورژن میں ادائیگی شامل نہیں ہے۔ لامحدود اسکین آزمانے کے لیے اس فون پر پرو آن کریں۔';
+
+  @override
+  String get profilePlanDemoTurnOn => 'پرو آن کریں (ڈیمو)';
+
+  @override
+  String get profilePlanDemoTurnOff => 'ڈیمو پرو بند کریں';
+
+  @override
+  String get profilePlanCloudProActiveNote =>
+      'آپ کے اکاؤنٹ پر کلاؤڈ پرو پلان فعال ہے۔ یہاں کسی تبدیلی کی ضرورت نہیں۔';
+
+  @override
+  String get cropDoctorDemoProUnlimited =>
+      'پرو (ڈیمو، کوئی ادائیگی نہیں): لامحدود اسکین';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -5468,4 +5533,69 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String profileVersionFooter(String version, String build) {
     return 'Version $version (Build $build)';
   }
+
+  @override
+  String get profilePlanSectionTitle => 'Plan aur subscription';
+
+  @override
+  String get profilePlanFreeTitle => 'Free';
+
+  @override
+  String get profilePlanProTitle => 'Pro';
+
+  @override
+  String get profilePlanProDemoLabel => 'Pro (demo, koi adaigi nahi)';
+
+  @override
+  String get profilePlanActiveChip => 'Faal';
+
+  @override
+  String profilePlanFreeRule(int limit) {
+    return 'Mahana $limit Crop Doctor scans';
+  }
+
+  @override
+  String get profilePlanProRule => 'Lamahdood Crop Doctor scans';
+
+  @override
+  String profilePlanProPricePlanned(int price) {
+    return 'Rs $price mahana (tajweez karda)';
+  }
+
+  @override
+  String profilePlanUsageLine(int used, int limit) {
+    return '$limit mein se $used scans istemal hue';
+  }
+
+  @override
+  String profilePlanDemoUsageLine(int used) {
+    return 'Is mah $used scans istemal hue';
+  }
+
+  @override
+  String get profilePlanUpgradeCta => 'Pro azmayein (demo)';
+
+  @override
+  String get profilePlanManageCta => 'Plan dekhein';
+
+  @override
+  String get profilePlanDemoSheetTitle => 'FasalGuard Pro azmayein (Demo)';
+
+  @override
+  String get profilePlanDemoSheetNotice =>
+      'Is MVP mein adaigi shamil nahi hai. Lamahdood scans azmane ke liye is phone par Pro on karein.';
+
+  @override
+  String get profilePlanDemoTurnOn => 'Pro on karein (demo)';
+
+  @override
+  String get profilePlanDemoTurnOff => 'Demo Pro band karein';
+
+  @override
+  String get profilePlanCloudProActiveNote =>
+      'Aap ke account par Cloud Pro plan faal hai. Yahan kisi tabdeeli ki zaroorat nahi.';
+
+  @override
+  String get cropDoctorDemoProUnlimited =>
+      'Pro (demo, koi adaigi nahi): Lamahdood scans';
 }
