@@ -7,18 +7,11 @@
   "langRomanUrdu": "Roman Urdu",
   "continueLabel": "Continue",
   "selectLanguageTitle": "Choose Language",
-  "sharedWidgetsSection": "UI Components",
-  "sampleCardTitle": "Wheat Leaf Check",
-  "sampleCardSubtitle": "Safe spray window ready for tomorrow morning",
   "statusHealthy": "Healthy",
   "statusAttention": "Attention",
   "statusWarning": "Warning",
   "sponsoredPartner": "Sponsored / Verified Partner",
   "demoDataBadge": "Market Reference",
-  "firebaseStatusLabel": "System Status",
-  "firebaseConnectedSignedIn": "Firebase: connected / anonymous user signed in",
-  "firebaseOffline": "Firebase: unavailable or offline",
-  "foundationReadyMessage": "Foundation check ready!",
   "splashLoading": "Preparing your farm advisor...",
   "languageSubtitle": "Choose the language you are most comfortable with",
   "langEnglishHint": "English interface",
@@ -80,17 +73,6 @@
   "cropSugarcane": "Sugarcane",
   "cropMaize": "Maize",
   "saveAndContinueLabel": "Save and Continue",
-  "farmerGreeting": "Assalam-o-Alaikum, {name} ({city})",
-  "@farmerGreeting": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "city": {
-        "type": "String"
-      }
-    }
-  },
   "resetOnboardingLabel": "Reset onboarding",
   "navHome": "Home",
   "navCropDoctor": "Doctor",
@@ -326,7 +308,6 @@
   "orderNotFound": "Order not found",
   "orderSimulatedStepTag": "Tracking preview step",
   "orderViewAll": "View all orders",
-  "mandiDemoStrip": "Historical market baseline",
   "mandiRatePerMann": "Rs. {amount} / mann",
   "@mandiRatePerMann": {
     "placeholders": {
@@ -338,7 +319,6 @@
   "mandiPerMannUnit": "per 40 kg (mann)",
   "mandiUpdatedToday": "Updated today",
   "mandiCropLabel": "Crop",
-  "mandiSelectCropHint": "Select crop",
   "mandiChartTitle": "Price Trend",
   "mandiSevenDays": "7 Days",
   "mandiThirtyDays": "30 Days",
@@ -501,8 +481,6 @@
   },
   "sellAlertCancelTooltip": "Cancel alert",
   "sellAlertDeleteTooltip": "Delete alert",
-  "sellDemoControlsTitle": "Price Alert Test",
-  "sellDemoControlsSubtitle": "Simulate a market jump to test proactive alerts (cleared on app restart).",
   "sellSimulatePriceHitCta": "Simulate Price Hit",
   "sellResetSimulationCta": "Reset Simulation",
   "homeTriggeredPriceAlert": "{crop} reached {price} in {city}: Sell now?",
@@ -674,7 +652,6 @@
   "schedulerNoneOption": "General spray / None",
   "schedulerProductOptionalLabel": "Recommended Product (Optional)",
   "schedulerChooseDateLabel": "Choose Spray Day (7-Day Forecast)",
-  "schedulerFirstSafeDefault": "Recommended (First Safe Day)",
   "schedulerPlanButton": "Plan this spray",
   "schedulerManualSheetTitle": "Choose New Spray Day",
   "schedulerUnsafeDayTitle": "Unsafe Weather Day",
@@ -690,8 +667,6 @@
     }
   },
   "schedulerProceedAnywayCta": "Schedule anyway",
-  "schedulerDemoRainTitle": "Weather Alert Test",
-  "schedulerDemoRainSubtitle": "Simulate rain on a planned day to watch auto-reschedule in action (not saved across restarts).",
   "schedulerDemoPickDateLabel": "Simulate rain on",
   "schedulerSimulateRainCta": "Simulate Rain Alert",
   "schedulerResetRainCta": "Reset Simulation",
@@ -729,9 +704,6 @@
   },
   "agentTimelineTitle": "Agent Activity",
   "agentActionTakenBadge": "Action taken",
-  "agentStepStatusRunning": "Running",
-  "agentStepStatusDone": "Done",
-  "agentStepStatusFailed": "Failed",
   "agentStepGetFarmProfileRunning": "Checking farm profile...",
   "agentStepGetFarmProfileDone": "Checked farm profile",
   "agentStepGetFarmProfileFailed": "Could not read farm profile",
@@ -1037,7 +1009,6 @@
   "adminToolBadge": "Admin tool — writes go live to Cloud Firestore",
   "adminAccessDeniedTitle": "Admin access required",
   "adminAccessDeniedBody": "Your account does not have an active admin entry in Firestore.",
-  "adminSavingLabel": "Saving...",
   "adminOfflineOrPermissionError": "Save failed (offline or permission denied): {details}",
   "@adminOfflineOrPermissionError": {
     "placeholders": {
@@ -1062,7 +1033,6 @@
   },
   "adminMandiNoPreviousHint": "No previous entry",
   "adminMandiSourceNoteLabel": "Source note",
-  "adminMandiSourceNoteDefault": "Admin entry",
   "adminMandiSaveButton": "Save Today's Prices",
   "adminMandiInvalidPriceError": "Enter whole numbers between 1 and 1,000,000 PKR (or leave blank to skip).",
   "adminMandiNoPricesEntered": "Enter at least one crop price to save.",
@@ -1105,45 +1075,83 @@
   "adminBackfillAllConfirmBody": "Pairs: {pairs} ({anchored} anchored to recorded prices)\nDocuments to create: {toCreate}\nExisting skipped: {skipped}\nBatches: {batches}",
   "@adminBackfillAllConfirmBody": {
     "placeholders": {
-      "pairs": { "type": "int" },
-      "anchored": { "type": "int" },
-      "toCreate": { "type": "int" },
-      "skipped": { "type": "int" },
-      "batches": { "type": "int" }
+      "pairs": {
+        "type": "int"
+      },
+      "anchored": {
+        "type": "int"
+      },
+      "toCreate": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "batches": {
+        "type": "int"
+      }
     }
   },
   "adminBackfillAllNothingToWrite": "All {skipped} dates across {pairs} crop-market pairs already exist. Nothing new to write.",
   "@adminBackfillAllNothingToWrite": {
     "placeholders": {
-      "skipped": { "type": "int" },
-      "pairs": { "type": "int" }
+      "skipped": {
+        "type": "int"
+      },
+      "pairs": {
+        "type": "int"
+      }
     }
   },
   "adminBackfillAllProgress": "Writing batch {completed} of {total} ({written} records)...",
   "@adminBackfillAllProgress": {
     "placeholders": {
-      "completed": { "type": "int" },
-      "total": { "type": "int" },
-      "written": { "type": "int" }
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "written": {
+        "type": "int"
+      }
     }
   },
   "adminBackfillAllDoneMessage": "Backfill ALL complete: {written} written, {skipped} existing skipped ({batches} batches).",
   "@adminBackfillAllDoneMessage": {
     "placeholders": {
-      "written": { "type": "int" },
-      "skipped": { "type": "int" },
-      "batches": { "type": "int" }
+      "written": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "batches": {
+        "type": "int"
+      }
     }
   },
   "adminBackfillAllPartialMessage": "Backfill ALL stopped at batch {failedBatch} of {totalBatches}: {written} written, {skipped} skipped, {remaining} not written. Error: {error}",
   "@adminBackfillAllPartialMessage": {
     "placeholders": {
-      "failedBatch": { "type": "int" },
-      "totalBatches": { "type": "int" },
-      "written": { "type": "int" },
-      "skipped": { "type": "int" },
-      "remaining": { "type": "int" },
-      "error": { "type": "String" }
+      "failedBatch": {
+        "type": "int"
+      },
+      "totalBatches": {
+        "type": "int"
+      },
+      "written": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
     }
   },
   "adminPasteSectionTitle": "3. Import Prices (Paste)",
@@ -1162,31 +1170,51 @@
   "adminPasteImportButton": "Import {count} Valid Rows",
   "@adminPasteImportButton": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "adminPasteSummaryLine": "Create: {create} • Overwrite: {overwrite} • Skip existing: {skip} • Errors: {errors}",
   "@adminPasteSummaryLine": {
     "placeholders": {
-      "create": { "type": "int" },
-      "overwrite": { "type": "int" },
-      "skip": { "type": "int" },
-      "errors": { "type": "int" }
+      "create": {
+        "type": "int"
+      },
+      "overwrite": {
+        "type": "int"
+      },
+      "skip": {
+        "type": "int"
+      },
+      "errors": {
+        "type": "int"
+      }
     }
   },
   "adminPasteDoneMessage": "Import complete — Created: {created}, Overwritten: {overwritten}, Skipped: {skipped}, Failed: {failed}.",
   "@adminPasteDoneMessage": {
     "placeholders": {
-      "created": { "type": "int" },
-      "overwritten": { "type": "int" },
-      "skipped": { "type": "int" },
-      "failed": { "type": "int" }
+      "created": {
+        "type": "int"
+      },
+      "overwritten": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
     }
   },
   "adminPasteFailedSuffix": "Error: {error}",
   "@adminPasteFailedSuffix": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
   },
   "adminSeedSectionTitle": "4. Seed Catalogue",
@@ -1294,18 +1322,32 @@
   "voiceConfirmTargetDetail": "{crop} ({city}) • Target Rs. {target}/maund (current Rs. {current})",
   "@voiceConfirmTargetDetail": {
     "placeholders": {
-      "crop": { "type": "String" },
-      "city": { "type": "String" },
-      "target": { "type": "int" },
-      "current": { "type": "int" }
+      "crop": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
     }
   },
   "voiceConfirmSprayDetail": "{crop} • {date} ({window})",
   "@voiceConfirmSprayDetail": {
     "placeholders": {
-      "crop": { "type": "String" },
-      "date": { "type": "String" },
-      "window": { "type": "String" }
+      "crop": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
     }
   },
   "voiceConfirmSprayUnsafeWarning": "No ideal window in forecast yet — double-check weather before spraying.",
@@ -1385,7 +1427,6 @@
   "accountInfoBackupTitle": "Why link a Google account?",
   "accountInfoBackupPoint1": "Linking keeps all data already saved in this phone's temporary session under your account.",
   "accountInfoBackupPoint2": "On a new phone or after reinstalling FasalGuard, signing in with the same Google account brings your data back.",
-  "homeAccountBannerTitle": "Keep your data safe",
   "homeAccountBannerSubtitle": "Keep your data safe: sign in with Google",
   "homeAccountBannerCta": "Sign in",
   "homeAccountBannerDismissTooltip": "Dismiss for 7 days",
@@ -1478,30 +1519,48 @@
   "notificationsRescheduleSingleBody": "{crop} spray moved from {oldDate} to {newDate} ({reason}).",
   "@notificationsRescheduleSingleBody": {
     "placeholders": {
-      "crop": { "type": "String" },
-      "oldDate": { "type": "String" },
-      "newDate": { "type": "String" },
-      "reason": { "type": "String" }
+      "crop": {
+        "type": "String"
+      },
+      "oldDate": {
+        "type": "String"
+      },
+      "newDate": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
     }
   },
   "notificationsRescheduleBatchSimTitle": "Simulated rain: {count} sprays moved",
   "@notificationsRescheduleBatchSimTitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "notificationsRescheduleBatchRealTitle": "{count} sprays rescheduled",
   "@notificationsRescheduleBatchRealTitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "notificationsRescheduleBatchEntry": "{crop}: {oldDate} → {newDate}",
   "@notificationsRescheduleBatchEntry": {
     "placeholders": {
-      "crop": { "type": "String" },
-      "oldDate": { "type": "String" },
-      "newDate": { "type": "String" }
+      "crop": {
+        "type": "String"
+      },
+      "oldDate": {
+        "type": "String"
+      },
+      "newDate": {
+        "type": "String"
+      }
     }
   },
   "notificationsAttentionSimTitle": "Simulated rain: spray needs attention",
@@ -1509,38 +1568,62 @@
   "notificationsAttentionSingleBody": "{crop} spray on {oldDate} needs your attention ({reason}).",
   "@notificationsAttentionSingleBody": {
     "placeholders": {
-      "crop": { "type": "String" },
-      "oldDate": { "type": "String" },
-      "reason": { "type": "String" }
+      "crop": {
+        "type": "String"
+      },
+      "oldDate": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
     }
   },
   "notificationsAttentionBatchBody": "{count} planned sprays need your attention ({reason}).",
   "@notificationsAttentionBatchBody": {
     "placeholders": {
-      "count": { "type": "int" },
-      "reason": { "type": "String" }
+      "count": {
+        "type": "int"
+      },
+      "reason": {
+        "type": "String"
+      }
     }
   },
   "notificationsPriceTitle": "{crop} price target reached",
   "@notificationsPriceTitle": {
     "placeholders": {
-      "crop": { "type": "String" }
+      "crop": {
+        "type": "String"
+      }
     }
   },
   "notificationsPriceSimTitle": "Simulated price alert: {crop}",
   "@notificationsPriceSimTitle": {
     "placeholders": {
-      "crop": { "type": "String" }
+      "crop": {
+        "type": "String"
+      }
     }
   },
   "notificationsPriceBody": "{crop} in {city} reached {price} ({source}, {date})",
   "@notificationsPriceBody": {
     "placeholders": {
-      "crop": { "type": "String" },
-      "city": { "type": "String" },
-      "price": { "type": "String" },
-      "source": { "type": "String" },
-      "date": { "type": "String" }
+      "crop": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
     }
   },
   "notificationsPriceSourceSample": "sample data",
@@ -1655,13 +1738,17 @@
   "aboutDataWeatherLive": "Live from Open-Meteo • Updated {time}",
   "@aboutDataWeatherLive": {
     "placeholders": {
-      "time": { "type": "String" }
+      "time": {
+        "type": "String"
+      }
     }
   },
   "aboutDataWeatherCached": "Offline copy from Open-Meteo • Last updated {time}",
   "@aboutDataWeatherCached": {
     "placeholders": {
-      "time": { "type": "String" }
+      "time": {
+        "type": "String"
+      }
     }
   },
   "aboutDataWeatherLoading": "Checking live Open-Meteo forecast...",
@@ -1671,19 +1758,33 @@
   "aboutDataMandiRecorded": "Latest ({crop}, {city}): {price} on {date} • Source: {source}",
   "@aboutDataMandiRecorded": {
     "placeholders": {
-      "crop": { "type": "String" },
-      "city": { "type": "String" },
-      "price": { "type": "String" },
-      "date": { "type": "String" },
-      "source": { "type": "String" }
+      "crop": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
     }
   },
   "aboutDataMandiSampleHistoryNote": "Current chart history includes sample archive points.",
   "aboutDataMandiNoPrice": "No price recorded for {crop} in {city}.",
   "@aboutDataMandiNoPrice": {
     "placeholders": {
-      "crop": { "type": "String" },
-      "city": { "type": "String" }
+      "crop": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
     }
   },
   "aboutDataMandiLoading": "Checking latest mandi records...",
@@ -1693,8 +1794,12 @@
   "aboutDataCatalogVerifiedCount": "Expert-verified treatments: {verified} of {total}",
   "@aboutDataCatalogVerifiedCount": {
     "placeholders": {
-      "verified": { "type": "int" },
-      "total": { "type": "int" }
+      "verified": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "aboutDataCatalogUnverifiedNote": "Dosages not marked expert-verified must be confirmed with an agri expert before use.",
@@ -1711,7 +1816,9 @@
   "aboutDataStatusPlanLine": "Current plan: {planLabel}",
   "@aboutDataStatusPlanLine": {
     "placeholders": {
-      "planLabel": { "type": "String" }
+      "planLabel": {
+        "type": "String"
+      }
     }
   },
   "adminDemoControlsTitle": "Demo controls",
@@ -1725,8 +1832,12 @@
   "adminDemoPriceAppliedSnack": "Simulated price spike applied for {crop} in {city}.",
   "@adminDemoPriceAppliedSnack": {
     "placeholders": {
-      "crop": { "type": "String" },
-      "city": { "type": "String" }
+      "crop": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
     }
   },
   "adminDemoPriceClearedSnack": "Simulated price spike cleared.",

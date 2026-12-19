@@ -31,16 +31,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectLanguageTitle => 'Choose Language';
 
   @override
-  String get sharedWidgetsSection => 'UI Components';
-
-  @override
-  String get sampleCardTitle => 'Wheat Leaf Check';
-
-  @override
-  String get sampleCardSubtitle =>
-      'Safe spray window ready for tomorrow morning';
-
-  @override
   String get statusHealthy => 'Healthy';
 
   @override
@@ -54,19 +44,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoDataBadge => 'Market Reference';
-
-  @override
-  String get firebaseStatusLabel => 'System Status';
-
-  @override
-  String get firebaseConnectedSignedIn =>
-      'Firebase: connected / anonymous user signed in';
-
-  @override
-  String get firebaseOffline => 'Firebase: unavailable or offline';
-
-  @override
-  String get foundationReadyMessage => 'Foundation check ready!';
 
   @override
   String get splashLoading => 'Preparing your farm advisor...';
@@ -198,11 +175,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveAndContinueLabel => 'Save and Continue';
-
-  @override
-  String farmerGreeting(String name, String city) {
-    return 'Assalam-o-Alaikum, $name ($city)';
-  }
 
   @override
   String get resetOnboardingLabel => 'Reset onboarding';
@@ -682,9 +654,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderViewAll => 'View all orders';
 
   @override
-  String get mandiDemoStrip => 'Historical market baseline';
-
-  @override
   String mandiRatePerMann(String amount) {
     return 'Rs. $amount / mann';
   }
@@ -697,9 +666,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mandiCropLabel => 'Crop';
-
-  @override
-  String get mandiSelectCropHint => 'Select crop';
 
   @override
   String get mandiChartTitle => 'Price Trend';
@@ -884,13 +850,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellAlertDeleteTooltip => 'Delete alert';
-
-  @override
-  String get sellDemoControlsTitle => 'Price Alert Test';
-
-  @override
-  String get sellDemoControlsSubtitle =>
-      'Simulate a market jump to test proactive alerts (cleared on app restart).';
 
   @override
   String get sellSimulatePriceHitCta => 'Simulate Price Hit';
@@ -1088,9 +1047,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schedulerChooseDateLabel => 'Choose Spray Day (7-Day Forecast)';
 
   @override
-  String get schedulerFirstSafeDefault => 'Recommended (First Safe Day)';
-
-  @override
   String get schedulerPlanButton => 'Plan this spray';
 
   @override
@@ -1106,13 +1062,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schedulerProceedAnywayCta => 'Schedule anyway';
-
-  @override
-  String get schedulerDemoRainTitle => 'Weather Alert Test';
-
-  @override
-  String get schedulerDemoRainSubtitle =>
-      'Simulate rain on a planned day to watch auto-reschedule in action (not saved across restarts).';
 
   @override
   String get schedulerDemoPickDateLabel => 'Simulate rain on';
@@ -1156,15 +1105,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agentActionTakenBadge => 'Action taken';
-
-  @override
-  String get agentStepStatusRunning => 'Running';
-
-  @override
-  String get agentStepStatusDone => 'Done';
-
-  @override
-  String get agentStepStatusFailed => 'Failed';
 
   @override
   String get agentStepGetFarmProfileRunning => 'Checking farm profile...';
@@ -1693,9 +1633,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your account does not have an active admin entry in Firestore.';
 
   @override
-  String get adminSavingLabel => 'Saving...';
-
-  @override
   String adminOfflineOrPermissionError(String details) {
     return 'Save failed (offline or permission denied): $details';
   }
@@ -1720,9 +1657,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminMandiSourceNoteLabel => 'Source note';
-
-  @override
-  String get adminMandiSourceNoteDefault => 'Admin entry';
 
   @override
   String get adminMandiSaveButton => 'Save Today\'s Prices';
@@ -2354,9 +2288,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountInfoBackupPoint2 =>
       'On a new phone or after reinstalling FasalGuard, signing in with the same Google account brings your data back.';
-
-  @override
-  String get homeAccountBannerTitle => 'Keep your data safe';
 
   @override
   String get homeAccountBannerSubtitle =>

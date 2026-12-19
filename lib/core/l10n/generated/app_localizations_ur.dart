@@ -31,15 +31,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get selectLanguageTitle => 'زبان منتخب کریں';
 
   @override
-  String get sharedWidgetsSection => 'یو آئی اجزاء';
-
-  @override
-  String get sampleCardTitle => 'گندم کے پتے کا معائنہ';
-
-  @override
-  String get sampleCardSubtitle => 'کل صبح اسپرے کے لیے محفوظ وقت موجود ہے';
-
-  @override
   String get statusHealthy => 'صحت مند';
 
   @override
@@ -53,19 +44,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get demoDataBadge => 'مارکیٹ ریفرنس';
-
-  @override
-  String get firebaseStatusLabel => 'سسٹم کی صورتحال';
-
-  @override
-  String get firebaseConnectedSignedIn =>
-      'فائر بیس: منسلک / گمنام صارف لاگ ان ہے';
-
-  @override
-  String get firebaseOffline => 'فائر بیس: دستیاب نہیں یا آف لائن';
-
-  @override
-  String get foundationReadyMessage => 'بنیادی جانچ مکمل ہے!';
 
   @override
   String get splashLoading => 'آپ کا زرعی مشیر تیار ہو رہا ہے...';
@@ -198,11 +176,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get saveAndContinueLabel => 'محفوظ کریں اور آگے بڑھیں';
-
-  @override
-  String farmerGreeting(String name, String city) {
-    return 'السلام علیکم، $name ($city)';
-  }
 
   @override
   String get resetOnboardingLabel => 'آن بورڈنگ ری سیٹ کریں';
@@ -682,9 +655,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get orderViewAll => 'تمام آرڈرز دیکھیں';
 
   @override
-  String get mandiDemoStrip => 'تاریخی منڈی ریٹس';
-
-  @override
   String mandiRatePerMann(String amount) {
     return 'Rs. $amount / من';
   }
@@ -697,9 +667,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get mandiCropLabel => 'فصل';
-
-  @override
-  String get mandiSelectCropHint => 'فصل منتخب کریں';
 
   @override
   String get mandiChartTitle => 'قیمت کا رجحان';
@@ -883,13 +850,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get sellAlertDeleteTooltip => 'الرٹ حذف کریں';
-
-  @override
-  String get sellDemoControlsTitle => 'پرائس الرٹ ٹیسٹ';
-
-  @override
-  String get sellDemoControlsSubtitle =>
-      'الرٹ جانچنے کے لیے منڈی میں تبدیلی چلائیں (ایپ دوبارہ چلانے پر ری سیٹ ہو جائے گا)۔';
 
   @override
   String get sellSimulatePriceHitCta => 'قیمت ہدف الرٹ چلائیں';
@@ -1087,9 +1047,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get schedulerChooseDateLabel => 'سپرے کا دن منتخب کریں (7 دن)';
 
   @override
-  String get schedulerFirstSafeDefault => 'تجویز کردہ (پہلا محفوظ دن)';
-
-  @override
   String get schedulerPlanButton => 'یہ سپرے شیڈیول کریں';
 
   @override
@@ -1105,13 +1062,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get schedulerProceedAnywayCta => 'پھر بھی شیڈیول کریں';
-
-  @override
-  String get schedulerDemoRainTitle => 'بارش الرٹ ٹیسٹ';
-
-  @override
-  String get schedulerDemoRainSubtitle =>
-      'کسی طے شدہ دن پر بارش کا ٹیسٹ چلا کر خودکار تبدیلی دیکھیں (ایپ دوبارہ چلانے پر ری سیٹ ہو جائے گا)۔';
 
   @override
   String get schedulerDemoPickDateLabel => 'بارش کی تاریخ منتخب کریں';
@@ -1155,15 +1105,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get agentActionTakenBadge => 'عمل مکمل';
-
-  @override
-  String get agentStepStatusRunning => 'جاری';
-
-  @override
-  String get agentStepStatusDone => 'مکمل';
-
-  @override
-  String get agentStepStatusFailed => 'ناکام';
 
   @override
   String get agentStepGetFarmProfileRunning => 'فارم پروفائل دیکھ رہے ہیں...';
@@ -1695,9 +1636,6 @@ class AppLocalizationsUr extends AppLocalizations {
       'Your account does not have an active admin entry in Firestore.';
 
   @override
-  String get adminSavingLabel => 'Saving...';
-
-  @override
   String adminOfflineOrPermissionError(String details) {
     return 'Save failed (offline or permission denied): $details';
   }
@@ -1722,9 +1660,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get adminMandiSourceNoteLabel => 'Source note';
-
-  @override
-  String get adminMandiSourceNoteDefault => 'Admin entry';
 
   @override
   String get adminMandiSaveButton => 'Save Today\'s Prices';
@@ -2358,9 +2293,6 @@ class AppLocalizationsUr extends AppLocalizations {
       'نئے فون یا دوبارہ انسٹال کرنے پر اسی گوگل اکاؤنٹ سے سائن ان کرنے سے ڈیٹا واپس آ جاتا ہے۔';
 
   @override
-  String get homeAccountBannerTitle => 'اپنا ڈیٹا محفوظ رکھیں';
-
-  @override
   String get homeAccountBannerSubtitle =>
       'اپنا ڈیٹا محفوظ رکھیں: گوگل سے سائن ان کریں';
 
@@ -2984,16 +2916,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get selectLanguageTitle => 'Zuban Chunein';
 
   @override
-  String get sharedWidgetsSection => 'UI Components';
-
-  @override
-  String get sampleCardTitle => 'Gandum ke Pattay ka Muaina';
-
-  @override
-  String get sampleCardSubtitle =>
-      'Kal subah spray ke liye mehfooz waqt mojood hai';
-
-  @override
   String get statusHealthy => 'Sehatmand';
 
   @override
@@ -3007,19 +2929,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get demoDataBadge => 'Market Reference';
-
-  @override
-  String get firebaseStatusLabel => 'System Status';
-
-  @override
-  String get firebaseConnectedSignedIn =>
-      'Firebase: connected / anonymous user signed in';
-
-  @override
-  String get firebaseOffline => 'Firebase: offline ya connected nahi';
-
-  @override
-  String get foundationReadyMessage => 'Foundation check tayyar hai!';
 
   @override
   String get splashLoading => 'Aap ka zarai mashwara tayyar ho raha hai...';
@@ -3151,11 +3060,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get saveAndContinueLabel => 'Save Karein aur Aagay Barhein';
-
-  @override
-  String farmerGreeting(String name, String city) {
-    return 'Assalam-o-Alaikum, $name ($city)';
-  }
 
   @override
   String get resetOnboardingLabel => 'Onboarding Reset Karein';
@@ -3638,9 +3542,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get orderViewAll => 'Tamam Orders Dekhein';
 
   @override
-  String get mandiDemoStrip => 'Tareekhi mandi rates';
-
-  @override
   String mandiRatePerMann(String amount) {
     return 'Rs. $amount / mann';
   }
@@ -3653,9 +3554,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get mandiCropLabel => 'Fasal';
-
-  @override
-  String get mandiSelectCropHint => 'Fasal muntakhib karein';
 
   @override
   String get mandiChartTitle => 'Qeemat ka Rujhan';
@@ -3839,13 +3737,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get sellAlertDeleteTooltip => 'Alert delete karein';
-
-  @override
-  String get sellDemoControlsTitle => 'Price Alert Test';
-
-  @override
-  String get sellDemoControlsSubtitle =>
-      'Alert test karne ke liye mandi mein tabdeeli chalayein (restart par reset ho jayega).';
 
   @override
   String get sellSimulatePriceHitCta => 'Simulate Price Hit';
@@ -4044,9 +3935,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
       'Spray ka din muntakhib karein (7 din)';
 
   @override
-  String get schedulerFirstSafeDefault => 'Tajweez karda (Pehla mehfooz din)';
-
-  @override
   String get schedulerPlanButton => 'Yeh spray schedule karein';
 
   @override
@@ -4062,13 +3950,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get schedulerProceedAnywayCta => 'Phir bhi schedule karein';
-
-  @override
-  String get schedulerDemoRainTitle => 'Barish Alert Test';
-
-  @override
-  String get schedulerDemoRainSubtitle =>
-      'Kisi din par barish test chala kar auto-reschedule check karein (restart par reset ho jayega).';
 
   @override
   String get schedulerDemoPickDateLabel => 'Barish ki tareekh chunein';
@@ -4112,15 +3993,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get agentActionTakenBadge => 'Amal hua';
-
-  @override
-  String get agentStepStatusRunning => 'Jari';
-
-  @override
-  String get agentStepStatusDone => 'Mukammal';
-
-  @override
-  String get agentStepStatusFailed => 'Nakaam';
 
   @override
   String get agentStepGetFarmProfileRunning => 'Farm profile dekh rahe hain...';
@@ -4662,9 +4534,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
       'Your account does not have an active admin entry in Firestore.';
 
   @override
-  String get adminSavingLabel => 'Saving...';
-
-  @override
   String adminOfflineOrPermissionError(String details) {
     return 'Save failed (offline or permission denied): $details';
   }
@@ -4689,9 +4558,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get adminMandiSourceNoteLabel => 'Source note';
-
-  @override
-  String get adminMandiSourceNoteDefault => 'Admin entry';
 
   @override
   String get adminMandiSaveButton => 'Save Today\'s Prices';
@@ -5326,9 +5192,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get accountInfoBackupPoint2 =>
       'Naye phone par ya app dubara install karne par usi Google account se sign in karne se data wapas aa jata hai.';
-
-  @override
-  String get homeAccountBannerTitle => 'Apna data mehfooz rakhein';
 
   @override
   String get homeAccountBannerSubtitle =>

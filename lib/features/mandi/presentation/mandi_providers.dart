@@ -105,11 +105,6 @@ final allCropsCatalogProvider = FutureProvider<List<Crop>>(
   retry: (_, _) => null,
 );
 
-final allMandiMarketsProvider = FutureProvider<List<MandiMarket>>(
-  (ref) => ref.watch(mandiRepositoryProvider).getMarkets(),
-  retry: (_, _) => null,
-);
-
 @immutable
 class MandiRatesData {
   const MandiRatesData({

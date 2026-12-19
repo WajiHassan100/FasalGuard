@@ -51,7 +51,9 @@ Future<bool> runBackgroundAlertCheck({required String taskName}) async {
         !status.isAnonymousSignedIn ||
         uid == null ||
         uid.trim().isEmpty) {
-      debugPrint('[BackgroundCheck] exited: no signed-in user ($taskName)');
+      if (kDebugMode) {
+        debugPrint('[BackgroundCheck] exited: no signed-in user ($taskName)');
+      }
       return true;
     }
 
@@ -61,7 +63,9 @@ Future<bool> runBackgroundAlertCheck({required String taskName}) async {
     final languageChosen =
         prefs.getBool(AppStorageKeys.languageChosen) ?? false;
     if (!languageChosen) {
-      debugPrint('[BackgroundCheck] exited: language not chosen');
+      if (kDebugMode) {
+        debugPrint('[BackgroundCheck] exited: language not chosen');
+      }
       return true;
     }
 
@@ -76,13 +80,17 @@ Future<bool> runBackgroundAlertCheck({required String taskName}) async {
       await _runWithContainer(container).timeout(
         BackgroundAlertTasks.workerTimeout,
       );
-      debugPrint('[BackgroundCheck] completed task=$taskName');
+      if (kDebugMode) {
+        debugPrint('[BackgroundCheck] completed task=$taskName');
+      }
       return true;
     } finally {
       container.dispose();
     }
   } catch (e) {
-    debugPrint('[BackgroundCheck] skipped (${e.runtimeType})');
+    if (kDebugMode) {
+      debugPrint('[BackgroundCheck] skipped (${e.runtimeType})');
+    }
     // Return true so offline/transient failures wait for the next periodic slot
     // instead of spinning background retry loops.
     return true;
@@ -132,7 +140,9 @@ abstract final class BackgroundCheckScheduler {
         constraints: Constraints(networkType: NetworkType.connected),
       );
     } catch (e) {
-      debugPrint('[BackgroundCheck] schedule skipped (${e.runtimeType})');
+      if (kDebugMode) {
+        debugPrint('[BackgroundCheck] schedule skipped (${e.runtimeType})');
+      }
     }
   }
 

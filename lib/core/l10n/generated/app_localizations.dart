@@ -141,24 +141,6 @@ abstract class AppLocalizations {
   /// **'Choose Language'**
   String get selectLanguageTitle;
 
-  /// No description provided for @sharedWidgetsSection.
-  ///
-  /// In en, this message translates to:
-  /// **'UI Components'**
-  String get sharedWidgetsSection;
-
-  /// No description provided for @sampleCardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Wheat Leaf Check'**
-  String get sampleCardTitle;
-
-  /// No description provided for @sampleCardSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Safe spray window ready for tomorrow morning'**
-  String get sampleCardSubtitle;
-
   /// No description provided for @statusHealthy.
   ///
   /// In en, this message translates to:
@@ -188,30 +170,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Market Reference'**
   String get demoDataBadge;
-
-  /// No description provided for @firebaseStatusLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'System Status'**
-  String get firebaseStatusLabel;
-
-  /// No description provided for @firebaseConnectedSignedIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Firebase: connected / anonymous user signed in'**
-  String get firebaseConnectedSignedIn;
-
-  /// No description provided for @firebaseOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Firebase: unavailable or offline'**
-  String get firebaseOffline;
-
-  /// No description provided for @foundationReadyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Foundation check ready!'**
-  String get foundationReadyMessage;
 
   /// No description provided for @splashLoading.
   ///
@@ -452,12 +410,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save and Continue'**
   String get saveAndContinueLabel;
-
-  /// No description provided for @farmerGreeting.
-  ///
-  /// In en, this message translates to:
-  /// **'Assalam-o-Alaikum, {name} ({city})'**
-  String farmerGreeting(String name, String city);
 
   /// No description provided for @resetOnboardingLabel.
   ///
@@ -1347,12 +1299,6 @@ abstract class AppLocalizations {
   /// **'View all orders'**
   String get orderViewAll;
 
-  /// No description provided for @mandiDemoStrip.
-  ///
-  /// In en, this message translates to:
-  /// **'Historical market baseline'**
-  String get mandiDemoStrip;
-
   /// No description provided for @mandiRatePerMann.
   ///
   /// In en, this message translates to:
@@ -1376,12 +1322,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crop'**
   String get mandiCropLabel;
-
-  /// No description provided for @mandiSelectCropHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Select crop'**
-  String get mandiSelectCropHint;
 
   /// No description provided for @mandiChartTitle.
   ///
@@ -1682,18 +1622,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete alert'**
   String get sellAlertDeleteTooltip;
-
-  /// No description provided for @sellDemoControlsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Price Alert Test'**
-  String get sellDemoControlsTitle;
-
-  /// No description provided for @sellDemoControlsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Simulate a market jump to test proactive alerts (cleared on app restart).'**
-  String get sellDemoControlsSubtitle;
 
   /// No description provided for @sellSimulatePriceHitCta.
   ///
@@ -2014,12 +1942,6 @@ abstract class AppLocalizations {
   /// **'Choose Spray Day (7-Day Forecast)'**
   String get schedulerChooseDateLabel;
 
-  /// No description provided for @schedulerFirstSafeDefault.
-  ///
-  /// In en, this message translates to:
-  /// **'Recommended (First Safe Day)'**
-  String get schedulerFirstSafeDefault;
-
   /// No description provided for @schedulerPlanButton.
   ///
   /// In en, this message translates to:
@@ -2049,18 +1971,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Schedule anyway'**
   String get schedulerProceedAnywayCta;
-
-  /// No description provided for @schedulerDemoRainTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Weather Alert Test'**
-  String get schedulerDemoRainTitle;
-
-  /// No description provided for @schedulerDemoRainSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Simulate rain on a planned day to watch auto-reschedule in action (not saved across restarts).'**
-  String get schedulerDemoRainSubtitle;
 
   /// No description provided for @schedulerDemoPickDateLabel.
   ///
@@ -2132,24 +2042,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Action taken'**
   String get agentActionTakenBadge;
-
-  /// No description provided for @agentStepStatusRunning.
-  ///
-  /// In en, this message translates to:
-  /// **'Running'**
-  String get agentStepStatusRunning;
-
-  /// No description provided for @agentStepStatusDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get agentStepStatusDone;
-
-  /// No description provided for @agentStepStatusFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed'**
-  String get agentStepStatusFailed;
 
   /// No description provided for @agentStepGetFarmProfileRunning.
   ///
@@ -3051,12 +2943,6 @@ abstract class AppLocalizations {
   /// **'Your account does not have an active admin entry in Firestore.'**
   String get adminAccessDeniedBody;
 
-  /// No description provided for @adminSavingLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Saving...'**
-  String get adminSavingLabel;
-
   /// No description provided for @adminOfflineOrPermissionError.
   ///
   /// In en, this message translates to:
@@ -3098,12 +2984,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Source note'**
   String get adminMandiSourceNoteLabel;
-
-  /// No description provided for @adminMandiSourceNoteDefault.
-  ///
-  /// In en, this message translates to:
-  /// **'Admin entry'**
-  String get adminMandiSourceNoteDefault;
 
   /// No description provided for @adminMandiSaveButton.
   ///
@@ -4158,12 +4038,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On a new phone or after reinstalling FasalGuard, signing in with the same Google account brings your data back.'**
   String get accountInfoBackupPoint2;
-
-  /// No description provided for @homeAccountBannerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep your data safe'**
-  String get homeAccountBannerTitle;
 
   /// No description provided for @homeAccountBannerSubtitle.
   ///

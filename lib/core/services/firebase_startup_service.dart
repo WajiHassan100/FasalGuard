@@ -74,9 +74,13 @@ Future<bool> _initializeFirebaseInfrastructure() async {
           : const AndroidPlayIntegrityProvider(),
     );
   } on FirebaseException catch (e) {
-    debugPrint('Firebase App Check skipped (${e.code}): ${e.message}');
+    if (kDebugMode) {
+      debugPrint('Firebase App Check skipped (${e.code}): ${e.message}');
+    }
   } catch (e) {
-    debugPrint('Firebase App Check unexpected error: $e');
+    if (kDebugMode) {
+      debugPrint('Firebase App Check unexpected error: $e');
+    }
   }
 
   return Firebase.apps.isNotEmpty;
@@ -96,21 +100,27 @@ Future<FirebaseStartupStatus> initializeFirebaseAndSignInAnonymously() async {
     }
 
     final signedIn = user != null;
-    debugPrint('Firebase initialized; anonymous sign-in: $signedIn');
+    if (kDebugMode) {
+      debugPrint('Firebase initialized; anonymous sign-in: $signedIn');
+    }
     return FirebaseStartupStatus(
       isInitialized: true,
       isAnonymousSignedIn: signedIn,
       uid: user?.uid,
     );
   } on FirebaseException catch (e) {
-    debugPrint('Firebase startup failed (${e.code}): ${e.message}');
+    if (kDebugMode) {
+      debugPrint('Firebase startup failed (${e.code}): ${e.message}');
+    }
     return FirebaseStartupStatus(
       isInitialized: Firebase.apps.isNotEmpty,
       isAnonymousSignedIn: false,
       errorCode: e.code,
     );
   } catch (e) {
-    debugPrint('Firebase startup unexpected error: $e');
+    if (kDebugMode) {
+      debugPrint('Firebase startup unexpected error: $e');
+    }
     return FirebaseStartupStatus(
       isInitialized: Firebase.apps.isNotEmpty,
       isAnonymousSignedIn: false,
@@ -135,14 +145,18 @@ Future<FirebaseStartupStatus> initializeFirebaseForBackgroundWorker() async {
       uid: user?.uid,
     );
   } on FirebaseException catch (e) {
-    debugPrint('Firebase background init failed (${e.code})');
+    if (kDebugMode) {
+      debugPrint('Firebase background init failed (${e.code})');
+    }
     return FirebaseStartupStatus(
       isInitialized: Firebase.apps.isNotEmpty,
       isAnonymousSignedIn: false,
       errorCode: e.code,
     );
   } catch (e) {
-    debugPrint('Firebase background init error (${e.runtimeType})');
+    if (kDebugMode) {
+      debugPrint('Firebase background init error (${e.runtimeType})');
+    }
     return FirebaseStartupStatus(
       isInitialized: Firebase.apps.isNotEmpty,
       isAnonymousSignedIn: false,
