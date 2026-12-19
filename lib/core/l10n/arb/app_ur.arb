@@ -694,5 +694,19 @@
   "notificationsPermissionStatusNotAsked": "نوٹیفکیشنز ابھی آن نہیں کیے گئے",
   "notificationsPermissionStatusDenied": "نوٹیفکیشنز بند ہیں",
   "notificationsPermissionStatusPermanentlyDenied": "فون سیٹنگز میں نوٹیفکیشنز بند ہیں",
-  "notificationsPermissionDeniedHelper": "تمام سپرے، موسم اور قیمت کے الرٹس پھر بھی ایپ کے اندر اس ان باکس میں آتے رہیں گے۔ آپ جب چاہیں سیٹنگز سے نوٹیفکیشنز آن کر سکتے ہیں۔"
+  "notificationsPermissionDeniedHelper": "تمام سپرے، موسم اور قیمت کے الرٹس پھر بھی ایپ کے اندر اس ان باکس میں آتے رہیں گے۔ آپ جب چاہیں سیٹنگز سے نوٹیفکیشنز آن کر سکتے ہیں۔",
+  "notificationsTitle": "اطلاعات",
+  "notificationsSettingsTooltip": "نوٹیفکیشن سیٹنگز",
+  "notificationsMarkAllRead": "سب پڑھی ہوئی کریں",
+  "notificationsClearAll": "سب صاف کریں",
+  "notificationsClearConfirmTitle": "اطلاعات صاف کریں؟",
+  "notificationsClearConfirmBody": "کیا ایپ ان باکس سے تمام پیغامات ہٹا دیے جائیں؟",
+  "notificationsEmptyTitle": "ابھی کوئی اطلاع نہیں",
+  "notificationsEmptySubtitle": "سپرے یاد دہانیاں، موسمی تبدیلی کے الرٹس، اور قیمت کی اطلاعات یہاں آئیں گی۔",
+  "notificationsLoadError": "اطلاعات لوڈ نہ ہو سکیں۔",
+  "notificationsUnreadCount": "{count} نئی",
+  "notificationsTodayLabel": "آج",
+  "notificationsYesterdayLabel": "کل",
+  "notificationsSimulatedTag": "فرضی",
+  "notificationsSampleTag": "نمونہ ڈیٹا"
 }

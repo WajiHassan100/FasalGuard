@@ -2444,6 +2444,52 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get notificationsPermissionDeniedHelper =>
       'تمام سپرے، موسم اور قیمت کے الرٹس پھر بھی ایپ کے اندر اس ان باکس میں آتے رہیں گے۔ آپ جب چاہیں سیٹنگز سے نوٹیفکیشنز آن کر سکتے ہیں۔';
+
+  @override
+  String get notificationsTitle => 'اطلاعات';
+
+  @override
+  String get notificationsSettingsTooltip => 'نوٹیفکیشن سیٹنگز';
+
+  @override
+  String get notificationsMarkAllRead => 'سب پڑھی ہوئی کریں';
+
+  @override
+  String get notificationsClearAll => 'سب صاف کریں';
+
+  @override
+  String get notificationsClearConfirmTitle => 'اطلاعات صاف کریں؟';
+
+  @override
+  String get notificationsClearConfirmBody =>
+      'کیا ایپ ان باکس سے تمام پیغامات ہٹا دیے جائیں؟';
+
+  @override
+  String get notificationsEmptyTitle => 'ابھی کوئی اطلاع نہیں';
+
+  @override
+  String get notificationsEmptySubtitle =>
+      'سپرے یاد دہانیاں، موسمی تبدیلی کے الرٹس، اور قیمت کی اطلاعات یہاں آئیں گی۔';
+
+  @override
+  String get notificationsLoadError => 'اطلاعات لوڈ نہ ہو سکیں۔';
+
+  @override
+  String notificationsUnreadCount(int count) {
+    return '$count نئی';
+  }
+
+  @override
+  String get notificationsTodayLabel => 'آج';
+
+  @override
+  String get notificationsYesterdayLabel => 'کل';
+
+  @override
+  String get notificationsSimulatedTag => 'فرضی';
+
+  @override
+  String get notificationsSampleTag => 'نمونہ ڈیٹا';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -4903,4 +4949,50 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get notificationsPermissionDeniedHelper =>
       'Tamam spray, mausam aur qeemat ke alerts phir bhi app ke andar is inbox mein aate rahenge. Aap jab chahein settings se notifications on kar sakte hain.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsSettingsTooltip => 'Notification settings';
+
+  @override
+  String get notificationsMarkAllRead => 'Sab parhi hui karein';
+
+  @override
+  String get notificationsClearAll => 'Sab saaf karein';
+
+  @override
+  String get notificationsClearConfirmTitle => 'Notifications saaf karein?';
+
+  @override
+  String get notificationsClearConfirmBody =>
+      'Kya app inbox se tamam paighamat hata diye jayein?';
+
+  @override
+  String get notificationsEmptyTitle => 'Abhi koi ittela nahi';
+
+  @override
+  String get notificationsEmptySubtitle =>
+      'Spray yaad-dihaniyan, mausam tabdeeli ke alerts, aur qeemat ki ittelat yahan aayengi.';
+
+  @override
+  String get notificationsLoadError => 'Notifications load na ho sakein.';
+
+  @override
+  String notificationsUnreadCount(int count) {
+    return '$count nayi';
+  }
+
+  @override
+  String get notificationsTodayLabel => 'Aaj';
+
+  @override
+  String get notificationsYesterdayLabel => 'Kal';
+
+  @override
+  String get notificationsSimulatedTag => 'Simulated';
+
+  @override
+  String get notificationsSampleTag => 'Sample data';
 }

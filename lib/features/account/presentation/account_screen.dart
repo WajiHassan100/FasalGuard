@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/data/cloud_sync_service.dart';
+import '../../../core/data/firestore_providers.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../auth/domain/account_auth.dart';
 import '../../auth/presentation/auth_session_provider.dart';
+import '../../notifications/presentation/notification_inbox_provider.dart';
 import 'account_providers.dart';
 
 /// Account & Cloud Backup screen (`/account`) allowing farmers to link their
@@ -129,10 +131,16 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       _statusMessage = null;
     });
     try {
+      final outgoingUid = ref.read(currentUidProvider);
       await ref.read(cloudSyncControllerProvider.notifier).prepareForUidChange();
       final result = await ref
           .read(authRepositoryProvider)
           .signOutToNewAnonymous();
+      if (result is SignOutSuccess) {
+        await ref
+            .read(notificationInboxProvider.notifier)
+            .clearForUid(outgoingUid);
+      }
       if (!mounted) return;
       switch (result) {
         case SignOutSuccess():

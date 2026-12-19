@@ -1417,5 +1417,26 @@
   "notificationsPermissionStatusNotAsked": "Notifications not turned on yet",
   "notificationsPermissionStatusDenied": "Notifications are off",
   "notificationsPermissionStatusPermanentlyDenied": "Notifications blocked in phone settings",
-  "notificationsPermissionDeniedHelper": "All spray, weather, and price updates will still appear here in the in-app inbox. Turn notifications on anytime in Settings."
+  "notificationsPermissionDeniedHelper": "All spray, weather, and price updates will still appear here in the in-app inbox. Turn notifications on anytime in Settings.",
+  "notificationsTitle": "Notifications",
+  "notificationsSettingsTooltip": "Notification settings",
+  "notificationsMarkAllRead": "Mark all read",
+  "notificationsClearAll": "Clear all",
+  "notificationsClearConfirmTitle": "Clear notifications?",
+  "notificationsClearConfirmBody": "Remove all messages from your in-app notification inbox?",
+  "notificationsEmptyTitle": "No notifications yet",
+  "notificationsEmptySubtitle": "Spray reminders, weather reschedule alerts, and price updates will appear here.",
+  "notificationsLoadError": "Could not load notifications.",
+  "notificationsUnreadCount": "{count} unread",
+  "@notificationsUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsTodayLabel": "Today",
+  "notificationsYesterdayLabel": "Yesterday",
+  "notificationsSimulatedTag": "Simulated",
+  "notificationsSampleTag": "Sample data"
 }

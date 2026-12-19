@@ -4314,6 +4314,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All spray, weather, and price updates will still appear here in the in-app inbox. Turn notifications on anytime in Settings.'**
   String get notificationsPermissionDeniedHelper;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsSettingsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notificationsSettingsTooltip;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get notificationsClearAll;
+
+  /// No description provided for @notificationsClearConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear notifications?'**
+  String get notificationsClearConfirmTitle;
+
+  /// No description provided for @notificationsClearConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all messages from your in-app notification inbox?'**
+  String get notificationsClearConfirmBody;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray reminders, weather reschedule alerts, and price updates will appear here.'**
+  String get notificationsEmptySubtitle;
+
+  /// No description provided for @notificationsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load notifications.'**
+  String get notificationsLoadError;
+
+  /// No description provided for @notificationsUnreadCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread'**
+  String notificationsUnreadCount(int count);
+
+  /// No description provided for @notificationsTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get notificationsTodayLabel;
+
+  /// No description provided for @notificationsYesterdayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get notificationsYesterdayLabel;
+
+  /// No description provided for @notificationsSimulatedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated'**
+  String get notificationsSimulatedTag;
+
+  /// No description provided for @notificationsSampleTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data'**
+  String get notificationsSampleTag;
 }
 
 class _AppLocalizationsDelegate

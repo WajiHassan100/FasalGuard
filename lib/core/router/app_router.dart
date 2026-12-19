@@ -13,6 +13,7 @@ import '../../features/home/presentation/debug_data_screen.dart';
 import '../../features/home/presentation/home_dashboard_screen.dart';
 import '../../features/mandi/presentation/mandi_rates_screen.dart';
 import '../../features/mandi/presentation/sell_advisor_screen.dart';
+import '../../features/notifications/presentation/notification_center_screen.dart';
 import '../../features/onboarding/presentation/language_screen.dart';
 import '../../features/onboarding/presentation/onboarding_providers.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
@@ -59,6 +60,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       // screen stays visible when a UID change temporarily clears FarmProfile.
       var effectiveLocation = state.topRoute?.path ?? state.matchedLocation;
       if (effectiveLocation != AppRoutes.account &&
+          effectiveLocation != AppRoutes.notifications &&
           effectiveLocation != AppRoutes.debugData &&
           effectiveLocation != AppRoutes.debugAgent &&
           effectiveLocation != AppRoutes.debugTts) {
@@ -71,6 +73,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         if (topMatch is ImperativeRouteMatch) {
           final pushedPath = topMatch.route.path;
           if (pushedPath == AppRoutes.account ||
+              pushedPath == AppRoutes.notifications ||
               pushedPath == AppRoutes.debugData ||
               pushedPath == AppRoutes.debugAgent ||
               pushedPath == AppRoutes.debugTts) {
@@ -213,6 +216,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.voice,
         builder: (context, state) => const VoiceAssistantScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (context, state) => const NotificationCenterScreen(),
       ),
       if (kDebugMode) ...[
         GoRoute(

@@ -694,5 +694,19 @@
   "notificationsPermissionStatusNotAsked": "Notifications abhi on nahi kiye gaye",
   "notificationsPermissionStatusDenied": "Notifications band hain",
   "notificationsPermissionStatusPermanentlyDenied": "Phone settings mein notifications band hain",
-  "notificationsPermissionDeniedHelper": "Tamam spray, mausam aur qeemat ke alerts phir bhi app ke andar is inbox mein aate rahenge. Aap jab chahein settings se notifications on kar sakte hain."
+  "notificationsPermissionDeniedHelper": "Tamam spray, mausam aur qeemat ke alerts phir bhi app ke andar is inbox mein aate rahenge. Aap jab chahein settings se notifications on kar sakte hain.",
+  "notificationsTitle": "Notifications",
+  "notificationsSettingsTooltip": "Notification settings",
+  "notificationsMarkAllRead": "Sab parhi hui karein",
+  "notificationsClearAll": "Sab saaf karein",
+  "notificationsClearConfirmTitle": "Notifications saaf karein?",
+  "notificationsClearConfirmBody": "Kya app inbox se tamam paighamat hata diye jayein?",
+  "notificationsEmptyTitle": "Abhi koi ittela nahi",
+  "notificationsEmptySubtitle": "Spray yaad-dihaniyan, mausam tabdeeli ke alerts, aur qeemat ki ittelat yahan aayengi.",
+  "notificationsLoadError": "Notifications load na ho sakein.",
+  "notificationsUnreadCount": "{count} nayi",
+  "notificationsTodayLabel": "Aaj",
+  "notificationsYesterdayLabel": "Kal",
+  "notificationsSimulatedTag": "Simulated",
+  "notificationsSampleTag": "Sample data"
 }

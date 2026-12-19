@@ -2443,4 +2443,50 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationsPermissionDeniedHelper =>
       'All spray, weather, and price updates will still appear here in the in-app inbox. Turn notifications on anytime in Settings.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsSettingsTooltip => 'Notification settings';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all read';
+
+  @override
+  String get notificationsClearAll => 'Clear all';
+
+  @override
+  String get notificationsClearConfirmTitle => 'Clear notifications?';
+
+  @override
+  String get notificationsClearConfirmBody =>
+      'Remove all messages from your in-app notification inbox?';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications yet';
+
+  @override
+  String get notificationsEmptySubtitle =>
+      'Spray reminders, weather reschedule alerts, and price updates will appear here.';
+
+  @override
+  String get notificationsLoadError => 'Could not load notifications.';
+
+  @override
+  String notificationsUnreadCount(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get notificationsTodayLabel => 'Today';
+
+  @override
+  String get notificationsYesterdayLabel => 'Yesterday';
+
+  @override
+  String get notificationsSimulatedTag => 'Simulated';
+
+  @override
+  String get notificationsSampleTag => 'Sample data';
 }
