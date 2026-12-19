@@ -11,6 +11,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../diseases/domain/disease.dart';
+import '../../home/presentation/widgets/my_crops_section.dart';
 import '../../mandi/presentation/mandi_formatters.dart';
 import '../../profile/domain/crop_type.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
@@ -249,6 +250,9 @@ class _CropDoctorScreenState extends ConsumerState<CropDoctorScreen> {
                     ChoiceChip(
                       selected: cropId == selectedCropId,
                       showCheckmark: true,
+                      avatar: cropId == selectedCropId
+                          ? null
+                          : CropIllustration(cropId: cropId, size: 20),
                       label: Text(
                         MandiFormatters.fallbackCropName(cropId, l10n, lang),
                       ),
@@ -401,19 +405,21 @@ class _QuotaBannerCard extends StatelessWidget {
       );
     }
 
-    return AppCard(
+    return AppCard.tinted(
       padding: const EdgeInsets.symmetric(
         horizontal: AppTokens.spaceMd,
         vertical: AppTokens.spaceSm + 4,
       ),
-      borderColor: AppColors.primary.withValues(alpha: 0.25),
+      borderColor: AppColors.primary.withValues(alpha: 0.28),
       backgroundColor: AppColors.primarySoft,
+      elevation: AppElevationLevel.low,
       child: Row(
         children: [
-          const Icon(
-            Icons.biotech_rounded,
-            size: 22,
+          const IconBadge(
+            icon: Icons.biotech_rounded,
             color: AppColors.primary,
+            backgroundColor: AppColors.card,
+            size: IconBadgeSize.sm,
           ),
           const SizedBox(width: AppTokens.spaceSm + 2),
           Expanded(
@@ -432,10 +438,13 @@ class _QuotaBannerCard extends StatelessWidget {
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.accentSoft,
               foregroundColor: AppColors.soilBrown,
-              minimumSize: const Size(0, 38),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              minimumSize: const Size(
+                AppTokens.touchTargetMin,
+                AppTokens.touchTargetMin,
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppTokens.chipRadius),
+                borderRadius: BorderRadius.circular(AppTokens.pillRadius),
                 side: const BorderSide(color: AppColors.accent),
               ),
             ),
@@ -465,15 +474,11 @@ class _LeafViewfinderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Container(
+    return DecoratedBox(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: AppColors.weatherClearGradient,
-        ),
-        borderRadius: BorderRadius.circular(AppTokens.cardRadius),
-        boxShadow: AppTokens.cardShadow,
+        gradient: AppColors.emeraldHeroGradient,
+        borderRadius: BorderRadius.circular(AppTokens.cardRadiusLg),
+        boxShadow: AppTokens.elevationHigh,
       ),
       child: CustomPaint(
         painter: _ViewfinderBracketsPainter(

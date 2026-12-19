@@ -23,6 +23,7 @@ import '../../scheduler/domain/dosage_planner.dart';
 import '../../scheduler/presentation/scheduler_providers.dart';
 import '../../store/domain/product.dart';
 import '../../store/domain/store_rules.dart';
+import '../../store/presentation/widgets/product_visual_tile.dart';
 import '../domain/diagnosis_model.dart';
 import '../domain/plan_verifier.dart';
 import '../domain/scan_record.dart';
@@ -117,7 +118,16 @@ class _DiagnosisResultScreenState extends ConsumerState<DiagnosisResultScreen> {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: FasalAppBar.light(title: l10n.cropDoctorResultTitle),
-        body: const Center(child: CircularProgressIndicator()),
+        body: ListView(
+          padding: const EdgeInsets.all(AppTokens.spaceMd),
+          children: const [
+            ShimmerSkeletonBox(width: double.infinity, height: 190),
+            SizedBox(height: AppTokens.spaceMd),
+            ShimmerSkeletonBox(width: double.infinity, height: 120),
+            SizedBox(height: AppTokens.spaceMd),
+            ShimmerSkeletonBox(width: double.infinity, height: 180),
+          ],
+        ),
       );
     }
 
@@ -645,8 +655,14 @@ class _HealthyOutcomeCard extends StatelessWidget {
     final theme = Theme.of(context);
     final pct = (confidence * 100).round().clamp(0, 100);
 
-    return AppCard(
-      borderColor: AppColors.primary.withValues(alpha: 0.35),
+    return AppCard.gradient(
+      gradient: const LinearGradient(
+        begin: AlignmentDirectional.topStart,
+        end: AlignmentDirectional.bottomEnd,
+        colors: [Color(0xFFF3FBF4), Color(0xFFE0F3E3)],
+      ),
+      borderColor: AppColors.primary.withValues(alpha: 0.4),
+      elevation: AppElevationLevel.medium,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -697,8 +713,10 @@ class _NotSureOutcomeCard extends StatelessWidget {
             DiagnosisUncertainReason.unknownLabel,
           ];
 
-    return AppCard(
+    return AppCard.gradient(
+      gradient: AppColors.goldAccentGradient,
       borderColor: AppColors.accent.withValues(alpha: 0.65),
+      elevation: AppElevationLevel.medium,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -796,7 +814,10 @@ class _DiseaseSummaryCard extends StatelessWidget {
       ),
     };
 
-    return AppCard(
+    return AppCard.elevated(
+      borderColor: severity == DiagnosisSeverity.high
+          ? AppColors.warningRed.withValues(alpha: 0.45)
+          : AppColors.border,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -871,11 +892,14 @@ class _ConfidenceMeterRow extends StatelessWidget {
             ),
             Directionality(
               textDirection: TextDirection.ltr,
-              child: Text(
-                '$percent%',
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w800,
+              child: CountUpNumber(
+                value: percent,
+                builder: (_, animatedPct) => Text(
+                  '${animatedPct.round()}%',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
             ),
@@ -921,7 +945,7 @@ class _TreatmentPlanCard extends StatelessWidget {
         if (productsById.containsKey(id)) productsById[id]!,
     ];
 
-    return AppCard(
+    return AppCard.elevated(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -971,54 +995,72 @@ class _TreatmentPlanCard extends StatelessWidget {
               ),
               const SizedBox(height: AppTokens.spaceXs + 2),
               for (final product in matchedProducts) ...[
-                Container(
-                  padding: const EdgeInsets.all(AppTokens.spaceSm + 4),
-                  margin: const EdgeInsets.only(bottom: AppTokens.spaceSm),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceTint,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.medication_outlined,
-                        color: AppColors.primary,
-                      ),
-                      const SizedBox(width: AppTokens.spaceSm + 2),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              product.names.resolve(activeLanguage),
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            Text(
-                              '${product.packSize} ${product.unit}',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: AppColors.textMuted,
-                              ),
-                            ),
-                          ],
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppTokens.spaceSm),
+                  child: AppCard.tinted(
+                    backgroundColor: AppColors.surfaceWarm,
+                    borderColor: AppColors.border,
+                    elevation: AppElevationLevel.none,
+                    padding: const EdgeInsets.all(AppTokens.spaceSm + 4),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ProductVisualTile(
+                          iconKey: product.iconKey,
+                          product: product,
+                          language: activeLanguage,
+                          width: 54,
+                          height: 54,
+                          borderRadius: 12,
                         ),
-                      ),
-                      const SizedBox(width: AppTokens.spaceSm),
-                      Directionality(
-                        textDirection: TextDirection.ltr,
-                        child: Text(
-                          l10n.pricePkr(
-                            StoreRules.formatNumber(product.pricePkr),
-                          ),
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w800,
+                        const SizedBox(width: AppTokens.spaceSmMd),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                product.names.resolve(activeLanguage),
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Wrap(
+                                spacing: AppTokens.spaceSm,
+                                runSpacing: 2,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  Text(
+                                    ProductVisualTile.formatPackSize(
+                                      product.packSize,
+                                      product.unit,
+                                    ),
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: AppColors.textMuted,
+                                    ),
+                                  ),
+                                  Directionality(
+                                    textDirection: TextDirection.ltr,
+                                    child: Text(
+                                      l10n.pricePkr(
+                                        StoreRules.formatNumber(
+                                          product.pricePkr,
+                                        ),
+                                      ),
+                                      style: theme.textTheme.titleSmall
+                                          ?.copyWith(
+                                            color: AppColors.primary,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -1244,7 +1286,7 @@ class _SymptomsCard extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
 
-    return AppCard(
+    return AppCard.outlined(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1303,26 +1345,19 @@ class _AgentSummaryCard extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
 
-    return AppCard(
-      backgroundColor: AppColors.card,
-      borderColor: AppColors.primary.withValues(alpha: 0.25),
+    return AppCard.tinted(
+      backgroundColor: AppColors.primaryTint,
+      borderColor: AppColors.primary.withValues(alpha: 0.28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Container(
-                width: 30,
-                height: 30,
-                decoration: BoxDecoration(
-                  color: AppColors.primarySoft,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Icon(
-                  Icons.assistant_outlined,
-                  size: 18,
-                  color: AppColors.primary,
-                ),
+              const IconBadge(
+                icon: Icons.assistant_outlined,
+                color: AppColors.primary,
+                backgroundColor: AppColors.primarySoft,
+                size: IconBadgeSize.sm,
               ),
               const SizedBox(width: AppTokens.spaceSm),
               Expanded(
