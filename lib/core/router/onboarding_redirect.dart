@@ -55,6 +55,7 @@ bool _isCompletedUserAllowedRoute(String location) {
       location == AppRoutes.farmSetup ||
       location == AppRoutes.voice ||
       location == AppRoutes.notifications ||
+      location == AppRoutes.aboutData ||
       location == AppRoutes.admin) {
     return true;
   }

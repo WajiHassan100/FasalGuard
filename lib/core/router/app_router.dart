@@ -20,7 +20,7 @@ import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/orders/presentation/order_tracking_screen.dart';
 import '../../features/orders/presentation/orders_list_screen.dart';
 import '../../features/profile/presentation/farm_profile_setup_screen.dart';
-import '../../features/profile/presentation/profile_placeholder_screen.dart';
+import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/scheduler/presentation/spray_scheduler_screen.dart';
 import '../../features/store/presentation/product_detail_screen.dart';
 import '../../features/store/presentation/store_screen.dart';
@@ -61,6 +61,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       var effectiveLocation = state.topRoute?.path ?? state.matchedLocation;
       if (effectiveLocation != AppRoutes.account &&
           effectiveLocation != AppRoutes.notifications &&
+          effectiveLocation != AppRoutes.aboutData &&
           effectiveLocation != AppRoutes.debugData &&
           effectiveLocation != AppRoutes.debugAgent &&
           effectiveLocation != AppRoutes.debugTts) {
@@ -74,6 +75,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final pushedPath = topMatch.route.path;
           if (pushedPath == AppRoutes.account ||
               pushedPath == AppRoutes.notifications ||
+              pushedPath == AppRoutes.aboutData ||
               pushedPath == AppRoutes.debugData ||
               pushedPath == AppRoutes.debugAgent ||
               pushedPath == AppRoutes.debugTts) {
@@ -173,7 +175,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.profile,
-                builder: (context, state) => const ProfilePlaceholderScreen(),
+                builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),

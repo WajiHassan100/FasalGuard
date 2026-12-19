@@ -2,6 +2,7 @@ package com.fasalguard.app
 
 import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -91,6 +92,35 @@ class MainActivity : FlutterActivity() {
             } catch (_: Exception) {
               result.success(false)
             }
+          }
+        }
+
+        "getAppVersion" -> {
+          try {
+            val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+              packageManager.getPackageInfo(
+                packageName,
+                PackageManager.PackageInfoFlags.of(0),
+              )
+            } else {
+              @Suppress("DEPRECATION")
+              packageManager.getPackageInfo(packageName, 0)
+            }
+            val versionName = pkgInfo.versionName ?: "1.0.0"
+            val buildNumber = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+              pkgInfo.longVersionCode.toString()
+            } else {
+              @Suppress("DEPRECATION")
+              pkgInfo.versionCode.toString()
+            }
+            result.success(
+              mapOf(
+                "versionName" to versionName,
+                "buildNumber" to buildNumber,
+              ),
+            )
+          } catch (_: Exception) {
+            result.success(null)
           }
         }
 

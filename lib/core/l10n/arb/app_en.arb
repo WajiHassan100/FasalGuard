@@ -1561,5 +1561,42 @@
   "notificationsBatteryBody": "Some phones pause scheduled alerts when battery saver is strict. Allow auto-launch and unrestricted battery for FasalGuard in App settings.",
   "notificationsOpenAppSettings": "Open app settings",
   "profileNotificationsTitle": "Notifications & alerts",
-  "profileNotificationsSubtitle": "View inbox, channels, and reminder timing"
+  "profileNotificationsSubtitle": "View inbox, channels, and reminder timing",
+  "profileDefaultFarmerName": "Farmer",
+  "profileEmptyTitle": "No farm profile yet",
+  "profileEmptySubtitle": "Add your city, land size, and crops to get local weather, mandi, and spray advice.",
+  "profileAddProfileCta": "Set up farm profile",
+  "profileEditProfileCta": "Edit farm details",
+  "profileFarmSectionTitle": "Farm profile",
+  "profileEditSheetTitle": "Edit farm profile",
+  "profileSaveChangesCta": "Save changes",
+  "profileSavedSnack": "Farm profile updated",
+  "profileSaveError": "Could not save farm profile right now. Please try again.",
+  "profileCropsRequiredError": "Select at least one crop",
+  "profileCityRequiredError": "Select a city",
+  "profileAcresValue": "{acres} acres",
+  "@profileAcresValue": {
+    "placeholders": {
+      "acres": {
+        "type": "String"
+      }
+    }
+  },
+  "profileQuickLinksTitle": "Account & preferences",
+  "profileVoiceSettingsTitle": "Voice assistant settings",
+  "profileVoiceSettingsSubtitle": "Silence pause, auto-speak, speed, and voice quality",
+  "profileLanguageTitle": "App language",
+  "profileAboutDataTitle": "About this app's data",
+  "profileAboutDataSubtitle": "See what is live, cached, sample, or simulated",
+  "profileVersionFooter": "Version {version} (Build {build})",
+  "@profileVersionFooter": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  }
 }

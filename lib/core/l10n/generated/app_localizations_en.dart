@@ -2654,4 +2654,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get profileNotificationsSubtitle =>
       'View inbox, channels, and reminder timing';
+
+  @override
+  String get profileDefaultFarmerName => 'Farmer';
+
+  @override
+  String get profileEmptyTitle => 'No farm profile yet';
+
+  @override
+  String get profileEmptySubtitle =>
+      'Add your city, land size, and crops to get local weather, mandi, and spray advice.';
+
+  @override
+  String get profileAddProfileCta => 'Set up farm profile';
+
+  @override
+  String get profileEditProfileCta => 'Edit farm details';
+
+  @override
+  String get profileFarmSectionTitle => 'Farm profile';
+
+  @override
+  String get profileEditSheetTitle => 'Edit farm profile';
+
+  @override
+  String get profileSaveChangesCta => 'Save changes';
+
+  @override
+  String get profileSavedSnack => 'Farm profile updated';
+
+  @override
+  String get profileSaveError =>
+      'Could not save farm profile right now. Please try again.';
+
+  @override
+  String get profileCropsRequiredError => 'Select at least one crop';
+
+  @override
+  String get profileCityRequiredError => 'Select a city';
+
+  @override
+  String profileAcresValue(String acres) {
+    return '$acres acres';
+  }
+
+  @override
+  String get profileQuickLinksTitle => 'Account & preferences';
+
+  @override
+  String get profileVoiceSettingsTitle => 'Voice assistant settings';
+
+  @override
+  String get profileVoiceSettingsSubtitle =>
+      'Silence pause, auto-speak, speed, and voice quality';
+
+  @override
+  String get profileLanguageTitle => 'App language';
+
+  @override
+  String get profileAboutDataTitle => 'About this app\'s data';
+
+  @override
+  String get profileAboutDataSubtitle =>
+      'See what is live, cached, sample, or simulated';
+
+  @override
+  String profileVersionFooter(String version, String build) {
+    return 'Version $version (Build $build)';
+  }
 }

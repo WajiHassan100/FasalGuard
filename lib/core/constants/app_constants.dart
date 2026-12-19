@@ -19,6 +19,7 @@ abstract final class AppRoutes {
   static const String account = '/account';
   static const String voice = '/voice';
   static const String notifications = '/notifications';
+  static const String aboutData = '/about-data';
   static const String foundation = home;
   static const String debugData = '/debug/data';
   static const String debugAgent = '/debug/agent';
@@ -77,4 +78,6 @@ abstract final class AppStorageKeys {
   static const String notificationInboxPrefix = 'notification_inbox_v1_';
   static const String notificationDedupePrefix = 'notification_dedupe_v1_';
   static const String scheduledRemindersPrefix = 'scheduled_reminders_v1_';
+  static const String demoProPrefix = 'demo_pro_enabled_v1_';
+  static const String scanDemoProQuotaPrefix = 'scan_demo_pro_quota_v1_';
 }

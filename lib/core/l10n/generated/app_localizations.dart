@@ -4645,6 +4645,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View inbox, channels, and reminder timing'**
   String get profileNotificationsSubtitle;
+
+  /// No description provided for @profileDefaultFarmerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer'**
+  String get profileDefaultFarmerName;
+
+  /// No description provided for @profileEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No farm profile yet'**
+  String get profileEmptyTitle;
+
+  /// No description provided for @profileEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your city, land size, and crops to get local weather, mandi, and spray advice.'**
+  String get profileEmptySubtitle;
+
+  /// No description provided for @profileAddProfileCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up farm profile'**
+  String get profileAddProfileCta;
+
+  /// No description provided for @profileEditProfileCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit farm details'**
+  String get profileEditProfileCta;
+
+  /// No description provided for @profileFarmSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm profile'**
+  String get profileFarmSectionTitle;
+
+  /// No description provided for @profileEditSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit farm profile'**
+  String get profileEditSheetTitle;
+
+  /// No description provided for @profileSaveChangesCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get profileSaveChangesCta;
+
+  /// No description provided for @profileSavedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm profile updated'**
+  String get profileSavedSnack;
+
+  /// No description provided for @profileSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save farm profile right now. Please try again.'**
+  String get profileSaveError;
+
+  /// No description provided for @profileCropsRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one crop'**
+  String get profileCropsRequiredError;
+
+  /// No description provided for @profileCityRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a city'**
+  String get profileCityRequiredError;
+
+  /// No description provided for @profileAcresValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{acres} acres'**
+  String profileAcresValue(String acres);
+
+  /// No description provided for @profileQuickLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & preferences'**
+  String get profileQuickLinksTitle;
+
+  /// No description provided for @profileVoiceSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice assistant settings'**
+  String get profileVoiceSettingsTitle;
+
+  /// No description provided for @profileVoiceSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Silence pause, auto-speak, speed, and voice quality'**
+  String get profileVoiceSettingsSubtitle;
+
+  /// No description provided for @profileLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get profileLanguageTitle;
+
+  /// No description provided for @profileAboutDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About this app\'s data'**
+  String get profileAboutDataTitle;
+
+  /// No description provided for @profileAboutDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See what is live, cached, sample, or simulated'**
+  String get profileAboutDataSubtitle;
+
+  /// No description provided for @profileVersionFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} (Build {build})'**
+  String profileVersionFooter(String version, String build);
 }
 
 class _AppLocalizationsDelegate

@@ -2658,6 +2658,74 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get profileNotificationsSubtitle =>
       'ان باکس، چینلز اور یاد دہانی کا وقت دیکھیں';
+
+  @override
+  String get profileDefaultFarmerName => 'کسان';
+
+  @override
+  String get profileEmptyTitle => 'ابھی کھیت کی تفصیل درج نہیں';
+
+  @override
+  String get profileEmptySubtitle =>
+      'مقامی موسم، منڈی اور سپرے مشوروں کے لیے اپنا شہر، رقبہ اور فصلیں شامل کریں۔';
+
+  @override
+  String get profileAddProfileCta => 'کھیت کی تفصیل شامل کریں';
+
+  @override
+  String get profileEditProfileCta => 'کھیت کی تفصیل بدلیں';
+
+  @override
+  String get profileFarmSectionTitle => 'کھیت کی تفصیل';
+
+  @override
+  String get profileEditSheetTitle => 'کھیت کی تفصیل تبدیل کریں';
+
+  @override
+  String get profileSaveChangesCta => 'تبدیلیاں محفوظ کریں';
+
+  @override
+  String get profileSavedSnack => 'کھیت کی تفصیل محفوظ ہو گئی';
+
+  @override
+  String get profileSaveError =>
+      'کھیت کی تفصیل ابھی محفوظ نہ ہو سکی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get profileCropsRequiredError => 'کم از کم ایک فصل منتخب کریں';
+
+  @override
+  String get profileCityRequiredError => 'اپنا شہر منتخب کریں';
+
+  @override
+  String profileAcresValue(String acres) {
+    return '$acres ایکڑ';
+  }
+
+  @override
+  String get profileQuickLinksTitle => 'اکاؤنٹ اور ترجیحات';
+
+  @override
+  String get profileVoiceSettingsTitle => 'وائس اسسٹنٹ کی ترتیبات';
+
+  @override
+  String get profileVoiceSettingsSubtitle =>
+      'وقفے کا دورانیہ، خودکار آواز، رفتار اور معیار';
+
+  @override
+  String get profileLanguageTitle => 'ایپ کی زبان';
+
+  @override
+  String get profileAboutDataTitle => 'اس ایپ کے ڈیٹا کے بارے میں';
+
+  @override
+  String get profileAboutDataSubtitle =>
+      'دیکھیں کیا لائیو ہے، کیا محفوظ ہے اور کیا نمونہ یا فرضی ہے';
+
+  @override
+  String profileVersionFooter(String version, String build) {
+    return 'ورژن $version (بلڈ $build)';
+  }
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -5331,4 +5399,73 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get profileNotificationsSubtitle =>
       'Inbox, channels aur yaad-dahani ka waqt dekhein';
+
+  @override
+  String get profileDefaultFarmerName => 'Kissan';
+
+  @override
+  String get profileEmptyTitle => 'Abhi khet ki tafseel darj nahi';
+
+  @override
+  String get profileEmptySubtitle =>
+      'Maqami mausam, mandi aur spray mashwaron ke liye apna shehar, raqba aur faslein shamil karein.';
+
+  @override
+  String get profileAddProfileCta => 'Khet ki tafseel shamil karein';
+
+  @override
+  String get profileEditProfileCta => 'Khet ki tafseel badlein';
+
+  @override
+  String get profileFarmSectionTitle => 'Khet ki tafseel';
+
+  @override
+  String get profileEditSheetTitle => 'Khet ki tafseel tabdeel karein';
+
+  @override
+  String get profileSaveChangesCta => 'Tabdeelian mehfooz karein';
+
+  @override
+  String get profileSavedSnack => 'Khet ki tafseel mehfooz ho gayi';
+
+  @override
+  String get profileSaveError =>
+      'Khet ki tafseel abhi mehfooz na ho saki. Dubara koshish karein.';
+
+  @override
+  String get profileCropsRequiredError =>
+      'Kam az kam ek fasal muntakhib karein';
+
+  @override
+  String get profileCityRequiredError => 'Apna shehar muntakhib karein';
+
+  @override
+  String profileAcresValue(String acres) {
+    return '$acres acre';
+  }
+
+  @override
+  String get profileQuickLinksTitle => 'Account aur tarjeehat';
+
+  @override
+  String get profileVoiceSettingsTitle => 'Voice assistant ki tarteeb';
+
+  @override
+  String get profileVoiceSettingsSubtitle =>
+      'Waqfe ka dauraniya, auto-speak, raftar aur miyar';
+
+  @override
+  String get profileLanguageTitle => 'App ki zaban';
+
+  @override
+  String get profileAboutDataTitle => 'Is app ke data ke baare mein';
+
+  @override
+  String get profileAboutDataSubtitle =>
+      'Dekhein kya live hai, kya mehfooz hai aur kya sample ya simulated hai';
+
+  @override
+  String profileVersionFooter(String version, String build) {
+    return 'Version $version (Build $build)';
+  }
 }
