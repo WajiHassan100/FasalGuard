@@ -188,7 +188,7 @@ class HomeDashboardScreen extends ConsumerWidget {
                         child: InkWell(
                           key: const ValueKey('home_account_avatar_button'),
                           customBorder: const CircleBorder(),
-                          onTap: () => context.push(AppRoutes.account),
+                          onTap: () => context.go(AppRoutes.profile),
                           child: CircleAvatar(
                             radius: 22,
                             backgroundColor: AppColors.primarySoft,

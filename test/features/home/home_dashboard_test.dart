@@ -11,12 +11,14 @@ import 'package:fasalguard/app.dart';
 import 'package:fasalguard/core/constants/app_constants.dart';
 import 'package:fasalguard/core/l10n/locale_provider.dart';
 import 'package:fasalguard/core/services/firebase_startup_service.dart';
+import 'package:fasalguard/features/account/presentation/account_screen.dart';
 import 'package:fasalguard/features/auth/presentation/auth_session_provider.dart';
 import 'package:fasalguard/features/home/presentation/widgets/weather_state_cards.dart';
 import 'package:fasalguard/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:fasalguard/features/profile/domain/farm_profile.dart';
 import 'package:fasalguard/features/profile/domain/pakistan_cities.dart';
 import 'package:fasalguard/features/profile/presentation/farm_profile_provider.dart';
+import 'package:fasalguard/features/profile/presentation/profile_screen.dart';
 import 'package:fasalguard/features/weather/domain/weather_forecast.dart';
 import 'package:fasalguard/features/weather/domain/weather_repository.dart';
 import 'package:fasalguard/features/weather/domain/weather_unavailable.dart';
@@ -179,6 +181,28 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('(offline)'), findsOneWidget);
+    });
+
+    testWidgets('tapping top-right avatar opens Profile tab instead of Account screen',
+        (WidgetTester tester) async {
+      final container = await _createCompletedContainer(
+        weatherRepo: _ConfigurableWeatherRepository((_) async => sampleForecast),
+      );
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const FasalGuardApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('home_account_avatar_button')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ProfileScreen), findsOneWidget);
+      expect(find.byType(AccountScreen), findsNothing);
     });
 
     testWidgets('Urdu RTL with 1.3x text scale renders without overflow',
