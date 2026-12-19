@@ -202,21 +202,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('cart_confirm_order_button')));
     await tester.pumpAndSettle();
 
-    // Lands on Order Tracking screen with Placed step & demo skip button
+    // Lands on Order Tracking screen with Placed step & demo skip hidden for non-admin farmers
     expect(find.text('Order placed'), findsOneWidget);
     expect(find.text('Placed'), findsWidgets);
-    final skipBtn = find.byKey(const ValueKey('order_skip_demo_button'));
-    expect(skipBtn, findsOneWidget);
-
-    await tester.ensureVisible(skipBtn);
-    await tester.tap(skipBtn);
-    await tester.pumpAndSettle();
-
+    expect(find.byKey(const ValueKey('order_skip_demo_button')), findsNothing);
     expect(
       tester
           .widget<Text>(find.byKey(const ValueKey('order_current_status_label')))
           .data,
-      'Packed',
+      'Placed',
     );
 
     await tester.pumpWidget(const SizedBox.shrink());

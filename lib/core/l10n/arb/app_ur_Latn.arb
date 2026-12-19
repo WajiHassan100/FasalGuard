@@ -814,5 +814,17 @@
   "aboutDataAccountDesc": "Phone OTP login is phone par simulated code istemal karta hai (koi SMS nahi bheja jata). Google sign-in aapki profile aur data mehfooz rakhta hai.",
   "aboutDataAccountGoogle": "Account backup: Google account munsalik hai",
   "aboutDataAccountAnonymous": "Account backup: Sirf is phone par arzi session",
-  "aboutDataStatusPlanLine": "Mojooda plan: {planLabel}"
+  "aboutDataStatusPlanLine": "Mojooda plan: {planLabel}",
+  "adminDemoControlsTitle": "Demo controls",
+  "adminDemoControlsSubtitle": "Mausam reschedule, mandi rate spike aur test notification check karne ke liye sirf admin tools (kisan screens se hata diye gaye).",
+  "adminDemoRainTitle": "Peshgoi mein farzi barish",
+  "adminDemoRainBody": "Muntakhib din par arzi shadeed barish laga kar Spray Scheduler ka auto-reschedule chalata hai.",
+  "adminDemoRainNoForecast": "Is waqt live mausam dastiyab nahi; test se pehle mausam refresh karein.",
+  "adminDemoRainClearedSnack": "Farzi barish saaf kar di gayi.",
+  "adminDemoPriceTitle": "Mandi rate mein farzi izafa",
+  "adminDemoPriceBody": "Muntakhib fasal aur shehar ke liye arzi rate barha kar price alerts check karta hai.",
+  "adminDemoPriceAppliedSnack": "{city} mein {crop} ke liye farzi qeemat laagu ho gayi.",
+  "adminDemoPriceClearedSnack": "Farzi mandi izafa saaf kar diya gaya.",
+  "adminDemoNotifTitle": "Test notification",
+  "adminDemoNotifBody": "Is phone par awaz aur inbox alert check karne ke liye ek namuna notification bhejta hai."
 }

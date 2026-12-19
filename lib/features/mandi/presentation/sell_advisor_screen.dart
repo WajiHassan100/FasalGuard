@@ -17,7 +17,6 @@ import '../../crops/domain/crop.dart';
 import '../../notifications/presentation/notification_permission_prompt.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../weather/domain/karachi_time.dart';
-import '../domain/demo_event_controller.dart';
 import '../domain/price_alert.dart';
 import '../domain/price_alert_evaluator.dart';
 import '../domain/sell_advisor.dart';
@@ -28,8 +27,7 @@ import 'widgets/mandi_change_badge.dart';
 import 'widgets/mandi_honesty_widgets.dart';
 
 /// Screen 11: Rule-based Sell-Time Advisor with target price slider/steppers,
-/// explainable Sell Now / Hold / No Conclusion decision, persisted price alerts,
-/// and in-memory demo spike simulation controls.
+/// explainable Sell Now / Hold / No Conclusion decision, and persisted price alerts.
 class SellAdvisorScreen extends ConsumerStatefulWidget {
   const SellAdvisorScreen({
     super.key,
@@ -177,29 +175,6 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
           );
         await maybePromptNotificationPermission(context, ref);
     }
-  }
-
-  Future<void> _simulateHit(MandiAdvisorData data) async {
-    final currentRate = data.currentRate;
-    if (currentRate == null) return;
-    final typed = int.tryParse(_targetController.text.trim());
-    final target = (typed != null && typed > 0)
-        ? typed
-        : (_targetPrice != null && _targetPrice! > 0
-              ? _targetPrice!
-              : _defaultTargetFor(currentRate.pricePerMaund));
-
-    ref.read(demoEventControllerProvider.notifier).simulatePriceHit(
-          cropId: data.crop.id,
-          cityId: data.city.id,
-          targetPrice: target,
-        );
-    await ref.read(priceAlertEvaluatorProvider).evaluateAll();
-  }
-
-  Future<void> _resetSimulation() async {
-    ref.read(demoEventControllerProvider.notifier).clear();
-    await ref.read(priceAlertEvaluatorProvider).evaluateAll();
   }
 
   @override
@@ -586,42 +561,6 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
                 icon: Icons.notifications_active_outlined,
                 label: l10n.sellSaveAlertCta,
                 onPressed: () => _saveAlert(data, lang),
-              ),
-              const SizedBox(height: AppTokens.spaceLg),
-
-              // Demo Controls Section
-              AppCard(
-                borderColor: AppColors.accent.withValues(alpha: 0.7),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    DemoDataLabel(label: l10n.sellDemoControlsTitle),
-                    const SizedBox(height: AppTokens.spaceSm),
-                    Text(
-                      l10n.sellDemoControlsSubtitle,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: AppTokens.spaceMd),
-                    SecondaryButton(
-                      key: const ValueKey('simulate_price_hit_button'),
-                      icon: Icons.bolt_rounded,
-                      label: l10n.sellSimulatePriceHitCta,
-                      onPressed: () => _simulateHit(data),
-                    ),
-                    const SizedBox(height: AppTokens.spaceSm),
-                    SizedBox(
-                      height: AppTokens.touchTargetMin,
-                      child: TextButton.icon(
-                        key: const ValueKey('reset_simulation_button'),
-                        onPressed: data.isSimulated ? _resetSimulation : null,
-                        icon: const Icon(Icons.restart_alt_rounded),
-                        label: Text(l10n.sellResetSimulationCta),
-                      ),
-                    ),
-                  ],
-                ),
               ),
               const SizedBox(height: AppTokens.spaceLg),
               ],

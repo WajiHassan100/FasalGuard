@@ -814,5 +814,17 @@
   "aboutDataAccountDesc": "فون او ٹی پی لاگ ان اس فون پر فرضی کوڈ استعمال کرتا ہے (کوئی ایس ایم ایس نہیں بھیجا جاتا)۔ گوگل سائن اِن آپ کی پروفائل اور ڈیٹا محفوظ رکھتا ہے۔",
   "aboutDataAccountGoogle": "اکاؤنٹ بیک اپ: گوگل اکاؤنٹ منسلک ہے",
   "aboutDataAccountAnonymous": "اکاؤنٹ بیک اپ: صرف اس فون پر عارضی سیشن",
-  "aboutDataStatusPlanLine": "موجودہ پلان: {planLabel}"
+  "aboutDataStatusPlanLine": "موجودہ پلان: {planLabel}",
+  "adminDemoControlsTitle": "ڈیمو کنٹرولز",
+  "adminDemoControlsSubtitle": "موسم ری شیڈول، منڈی قیمت اور ٹیسٹ نوٹیفکیشن آزمانے کے لیے صرف ایڈمن ٹولز (کسان اسکرینز سے ہٹائے گئے)۔",
+  "adminDemoRainTitle": "پیش گوئی میں فرضی بارش",
+  "adminDemoRainBody": "منتخب دن پر عارضی شدید بارش لگا کر اسپرے شیڈولر کا آٹو ری شیڈول چلاتا ہے۔",
+  "adminDemoRainNoForecast": "اس وقت لائیو موسم دستیاب نہیں؛ بارش کی جانچ سے پہلے موسم ریفریش کریں۔",
+  "adminDemoRainClearedSnack": "فرضی بارش صاف کر دی گئی۔",
+  "adminDemoPriceTitle": "منڈی ریٹ میں فرضی اضافہ",
+  "adminDemoPriceBody": "منتخب فصل اور شہر کے لیے عارضی ریٹ بڑھا کر قیمت الرٹس چیک کرتا ہے۔",
+  "adminDemoPriceAppliedSnack": "{city} میں {crop} کے لیے فرضی قیمت لاگو ہو گئی۔",
+  "adminDemoPriceClearedSnack": "فرضی منڈی اضافہ صاف کر دیا گیا۔",
+  "adminDemoNotifTitle": "ٹیسٹ نوٹیفکیشن",
+  "adminDemoNotifBody": "اس فون پر آواز اور ان باکس الرٹ چیک کرنے کے لیے ایک نمونہ نوٹیفکیشن بھیجتا ہے۔"
 }

@@ -231,21 +231,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(appSettingsOpened, isTrue);
 
-      // Send a test notification sends OS popup & inserts inbox test item.
-      await tester.ensureVisible(
+      // Farmer notification settings sheet no longer exposes test notification button.
+      expect(
         find.byKey(const ValueKey('notifications_send_test_button')),
+        findsNothing,
       );
-      await tester.tap(
-        find.byKey(const ValueKey('notifications_send_test_button')),
-      );
-      await tester.pumpAndSettle();
-      expect(fakeNotifs.shown, hasLength(1));
 
       final container = ProviderScope.containerOf(
         tester.element(find.byType(NotificationSettingsSheet)),
       );
-      final inbox = container.read(notificationInboxProvider).asData!.value;
-      expect(inbox.first.type, NotificationInboxType.test);
 
       // Toggle spray timing & master switch cleanly.
       await tester.tap(

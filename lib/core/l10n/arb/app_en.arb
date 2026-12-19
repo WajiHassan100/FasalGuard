@@ -1713,5 +1713,23 @@
     "placeholders": {
       "planLabel": { "type": "String" }
     }
-  }
+  },
+  "adminDemoControlsTitle": "Demo controls",
+  "adminDemoControlsSubtitle": "Admin-only simulation tools for testing weather auto-reschedule, price spike alerts, and notifications away from farmer screens.",
+  "adminDemoRainTitle": "Simulate rain in forecast",
+  "adminDemoRainBody": "Applies an in-memory heavy rain overlay to the chosen day and evaluates Spray Scheduler auto-reschedule.",
+  "adminDemoRainNoForecast": "Live weather forecast is unavailable right now; refresh weather before simulating rain.",
+  "adminDemoRainClearedSnack": "Simulated rain cleared.",
+  "adminDemoPriceTitle": "Simulate mandi price spike",
+  "adminDemoPriceBody": "Applies an in-memory simulated price hit for a crop and market and evaluates saved price alerts.",
+  "adminDemoPriceAppliedSnack": "Simulated price spike applied for {crop} in {city}.",
+  "@adminDemoPriceAppliedSnack": {
+    "placeholders": {
+      "crop": { "type": "String" },
+      "city": { "type": "String" }
+    }
+  },
+  "adminDemoPriceClearedSnack": "Simulated price spike cleared.",
+  "adminDemoNotifTitle": "Test notification",
+  "adminDemoNotifBody": "Sends one sample notification to test alert sound and in-app inbox delivery on this device."
 }

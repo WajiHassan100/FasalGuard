@@ -9,6 +9,7 @@ import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
+import '../../admin/presentation/admin_providers.dart';
 import '../../cart/domain/cart_item.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../store/domain/store_rules.dart';
@@ -31,6 +32,7 @@ class OrderTrackingScreen extends ConsumerWidget {
     final language = ref.watch(localeControllerProvider);
     final order = ref.watch(orderByIdProvider(orderId));
     final now = ref.watch(orderTickerProvider);
+    final isAdmin = ref.watch(isAdminProvider).asData?.value ?? false;
 
     return Scaffold(
       appBar: FasalAppBar.light(
@@ -69,6 +71,7 @@ class OrderTrackingScreen extends ConsumerWidget {
               language: language,
               timeFormatter: _timeFmt,
               dateTimeFormatter: _dateTimeFmt,
+              isAdmin: isAdmin,
             ),
     );
   }
@@ -81,6 +84,7 @@ class _OrderTrackingBody extends ConsumerWidget {
     required this.language,
     required this.timeFormatter,
     required this.dateTimeFormatter,
+    required this.isAdmin,
   });
 
   final Order order;
@@ -88,6 +92,7 @@ class _OrderTrackingBody extends ConsumerWidget {
   final AppLanguage language;
   final DateFormat timeFormatter;
   final DateFormat dateTimeFormatter;
+  final bool isAdmin;
 
   String _stepLabel(BuildContext context, OrderStatus status) {
     final l10n = context.l10n;
@@ -216,7 +221,7 @@ class _OrderTrackingBody extends ConsumerWidget {
                   ),
                 ),
               ],
-              if (currentStatus != OrderStatus.delivered) ...[
+              if (isAdmin && currentStatus != OrderStatus.delivered) ...[
                 const SizedBox(height: AppTokens.spaceSm),
                 SizedBox(
                   height: AppTokens.buttonMinHeight,

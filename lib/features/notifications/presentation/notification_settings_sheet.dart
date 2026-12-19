@@ -2,17 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_constants.dart';
 import '../../../core/l10n/l10n_ext.dart';
-import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
-import '../domain/notification_channel_spec.dart';
-import '../domain/notification_inbox_item.dart';
-import '../domain/notification_service.dart';
 import '../domain/notification_settings.dart';
-import 'notification_inbox_provider.dart';
 import 'notification_permission_prompt.dart';
 import 'notification_service_providers.dart';
 import 'notification_settings_provider.dart';
@@ -22,8 +16,8 @@ const MethodChannel _systemSettingsChannel = MethodChannel(
 );
 
 /// Modal bottom sheet allowing the farmer to inspect permission status,
-/// toggle channels and spray reminder timing, adjust Oppo/ColorOS battery
-/// settings, and send a sample test notification.
+/// toggle channels and spray reminder timing, and adjust Oppo/ColorOS battery
+/// settings.
 class NotificationSettingsSheet extends ConsumerStatefulWidget {
   const NotificationSettingsSheet({
     super.key,
@@ -40,8 +34,6 @@ class NotificationSettingsSheet extends ConsumerStatefulWidget {
 
 class _NotificationSettingsSheetState
     extends ConsumerState<NotificationSettingsSheet> {
-  bool _sendingTest = false;
-
   Future<void> _openAppSettings() async {
     final override = widget.onOpenAppSettings;
     if (override != null) {
@@ -52,56 +44,6 @@ class _NotificationSettingsSheetState
       await _systemSettingsChannel.invokeMethod<bool>('openAppSettings');
     } catch (_) {
       await ref.read(notificationPermissionProvider.notifier).openSettings();
-    }
-  }
-
-  Future<void> _sendTestNotification() async {
-    if (_sendingTest) return;
-    setState(() => _sendingTest = true);
-    try {
-      final l10n = context.l10n;
-      final service = ref.read(notificationServiceProvider);
-      final language = ref.read(localeControllerProvider);
-      final nowUtc = ref.read(notificationNowProvider)().toUtc();
-
-      await service.initialize();
-      await syncLocalizedNotificationChannels(service, language);
-
-      final notificationId =
-          900000 + (nowUtc.millisecondsSinceEpoch % 100000);
-      await service.showNow(
-        NotificationDispatchRequest(
-          id: notificationId,
-          channelId: NotificationChannelIds.sprayReminders,
-          channelName: l10n.notificationsChannelSprayName,
-          channelDescription: l10n.notificationsChannelSprayDesc,
-          title: l10n.notificationsTestTitle,
-          body: l10n.notificationsTestBody,
-          payload: AppRoutes.notifications,
-        ),
-      );
-
-      await ref.read(notificationInboxProvider.notifier).addItem(
-            NotificationInboxItem(
-              id: 'test_${nowUtc.microsecondsSinceEpoch}',
-              type: NotificationInboxType.test,
-              title: l10n.notificationsTestTitle,
-              body: l10n.notificationsTestBody,
-              payload: AppRoutes.notifications,
-              createdAt: nowUtc,
-            ),
-          );
-
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.notificationsTestSentSnack)),
-        );
-    } finally {
-      if (mounted) {
-        setState(() => _sendingTest = false);
-      }
     }
   }
 
@@ -315,14 +257,6 @@ class _NotificationSettingsSheetState
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: AppTokens.spaceMd),
-                  PrimaryButton(
-                    key: const ValueKey('notifications_send_test_button'),
-                    label: l10n.notificationsSendTestButton,
-                    icon: Icons.notifications_active_outlined,
-                    isLoading: _sendingTest,
-                    onPressed: _sendingTest ? null : _sendTestNotification,
                   ),
                   const SizedBox(height: AppTokens.spaceMd),
                   AppCard(

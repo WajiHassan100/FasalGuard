@@ -40,7 +40,7 @@ final _allDiseasesCatalogProvider = FutureProvider<List<Disease>>((ref) async {
 }, retry: (_, _) => null);
 
 /// Screen 8: Smart Spray Scheduler with 7-day weather calendar,
-/// weather-aware auto-reschedule, dosage calculation, and demo rain trigger.
+/// weather-aware auto-reschedule, and dosage calculation.
 class SpraySchedulerScreen extends ConsumerStatefulWidget {
   const SpraySchedulerScreen({super.key, this.highlightedTaskId});
 
@@ -53,7 +53,6 @@ class SpraySchedulerScreen extends ConsumerStatefulWidget {
 
 class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
   DateTime? _selectedDay;
-  DateTime? _selectedSimDay;
 
   @override
   void initState() {
@@ -86,65 +85,6 @@ class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
       }
     }
     return KarachiTime.karachiDay(forecast.daily.first.date);
-  }
-
-  DateTime _defaultSimDay(
-    WeatherForecast forecast,
-    List<SprayTask> tasks,
-    DateTime todayDay,
-  ) {
-    final firstDay = KarachiTime.karachiDay(forecast.daily.first.date);
-    final lastDay = KarachiTime.karachiDay(forecast.daily.last.date);
-
-    for (final task in tasks) {
-      if (!task.isActiveForAutoReschedule) continue;
-      final d = KarachiTime.karachiDay(task.scheduledDate);
-      if (!d.isBefore(todayDay) &&
-          !d.isBefore(firstDay) &&
-          !d.isAfter(lastDay)) {
-        return d;
-      }
-    }
-    if (forecast.daily.length > 1) {
-      return KarachiTime.karachiDay(forecast.daily[1].date);
-    }
-    return firstDay;
-  }
-
-  Future<void> _simulateRain(
-    WeatherForecast forecast,
-    DateTime targetDate,
-  ) async {
-    final l10n = context.l10n;
-    final lang = ref.read(localeControllerProvider);
-
-    ref.read(demoWeatherControllerProvider.notifier).simulateRain(targetDate);
-    final events = await ref
-        .read(spraySchedulerServiceProvider)
-        .evaluateReschedules();
-    if (!mounted) return;
-
-    setState(() {
-      _selectedDay = KarachiTime.karachiDay(targetDate);
-    });
-
-    final dateLabel = SchedulerFormatters.shortDateWithWeekday(
-      targetDate,
-      lang,
-      l10n,
-    );
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.schedulerSimulatedSnack(dateLabel, events.length)),
-        ),
-      );
-  }
-
-  Future<void> _resetSimulation() async {
-    ref.read(demoWeatherControllerProvider.notifier).clear();
-    await ref.read(spraySchedulerServiceProvider).evaluateReschedules();
   }
 
   Future<void> _cancelWithUndo(SprayTask task) async {
@@ -258,13 +198,6 @@ class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
                 )
                 .length;
 
-            final simDayCandidate = _selectedSimDay != null &&
-                    forecast.daily.any(
-                      (d) => KarachiTime.karachiDay(d.date) == _selectedSimDay,
-                    )
-                ? _selectedSimDay!
-                : _defaultSimDay(forecast, tasks, todayDay);
-
             return ListView(
               padding: const EdgeInsets.fromLTRB(
                 AppTokens.spaceMd,
@@ -308,6 +241,29 @@ class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: AppColors.soilBrown,
                           fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    if (simState.isActive)
+                      Container(
+                        key: const ValueKey('scheduler_sim_badge'),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppTokens.spaceSm,
+                          vertical: AppTokens.spaceXs,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.accentSoft,
+                          borderRadius: BorderRadius.circular(
+                            AppTokens.pillRadius,
+                          ),
+                          border: Border.all(color: AppColors.accent),
+                        ),
+                        child: Text(
+                          l10n.schedulerSimulatedTag,
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: AppColors.soilBrown,
+                                fontWeight: FontWeight.w700,
+                              ),
                         ),
                       ),
                   ],
@@ -407,105 +363,6 @@ class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
                     ),
                     const SizedBox(height: AppTokens.spaceSm),
                   ],
-
-                const SizedBox(height: AppTokens.spaceMd),
-
-                // Demo Rain Simulation Section
-                AppCard(
-                  borderColor: AppColors.accent.withValues(alpha: 0.7),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Wrap(
-                        spacing: AppTokens.spaceSm,
-                        runSpacing: AppTokens.spaceXs,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          DemoDataLabel(label: l10n.schedulerDemoRainTitle),
-                          if (simState.isActive)
-                            Container(
-                              key: const ValueKey('scheduler_sim_badge'),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppTokens.spaceSm,
-                                vertical: AppTokens.spaceXs,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColors.accentSoft,
-                                borderRadius: BorderRadius.circular(
-                                  AppTokens.pillRadius,
-                                ),
-                                border: Border.all(color: AppColors.accent),
-                              ),
-                              child: Text(
-                                l10n.schedulerSimulatedTag,
-                                style: Theme.of(context).textTheme.labelMedium
-                                    ?.copyWith(
-                                      color: AppColors.soilBrown,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: AppTokens.spaceSm),
-                      Text(
-                        l10n.schedulerDemoRainSubtitle,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                      const SizedBox(height: AppTokens.spaceMd),
-                      DropdownButtonFormField<DateTime>(
-                        key: const ValueKey('scheduler_sim_date_dropdown'),
-                        initialValue: simDayCandidate,
-                        isExpanded: true,
-                        decoration: InputDecoration(
-                          labelText: l10n.schedulerDemoPickDateLabel,
-                          prefixIcon: const Icon(
-                            Icons.umbrella_rounded,
-                            color: AppColors.rainBlue,
-                          ),
-                        ),
-                        items: [
-                          for (final d in forecast.daily.take(7))
-                            DropdownMenuItem<DateTime>(
-                              value: KarachiTime.karachiDay(d.date),
-                              child: Text(
-                                SchedulerFormatters.shortDateWithWeekday(
-                                  d.date,
-                                  lang,
-                                  l10n,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                        ],
-                        onChanged: (val) {
-                          if (val != null) {
-                            setState(() => _selectedSimDay = val);
-                          }
-                        },
-                      ),
-                      const SizedBox(height: AppTokens.spaceMd),
-                      SecondaryButton(
-                        key: const ValueKey('scheduler_sim_rain_button'),
-                        icon: Icons.cloudy_snowing,
-                        label: l10n.schedulerSimulateRainCta,
-                        onPressed: () => _simulateRain(forecast, simDayCandidate),
-                      ),
-                      const SizedBox(height: AppTokens.spaceSm),
-                      SizedBox(
-                        height: AppTokens.touchTargetMin,
-                        child: TextButton.icon(
-                          key: const ValueKey('scheduler_reset_sim_button'),
-                          onPressed: simState.isActive ? _resetSimulation : null,
-                          icon: const Icon(Icons.restart_alt_rounded),
-                          label: Text(l10n.schedulerResetRainCta),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ],
             );
           },

@@ -2913,6 +2913,49 @@ class AppLocalizationsUr extends AppLocalizations {
   String aboutDataStatusPlanLine(String planLabel) {
     return 'موجودہ پلان: $planLabel';
   }
+
+  @override
+  String get adminDemoControlsTitle => 'ڈیمو کنٹرولز';
+
+  @override
+  String get adminDemoControlsSubtitle =>
+      'موسم ری شیڈول، منڈی قیمت اور ٹیسٹ نوٹیفکیشن آزمانے کے لیے صرف ایڈمن ٹولز (کسان اسکرینز سے ہٹائے گئے)۔';
+
+  @override
+  String get adminDemoRainTitle => 'پیش گوئی میں فرضی بارش';
+
+  @override
+  String get adminDemoRainBody =>
+      'منتخب دن پر عارضی شدید بارش لگا کر اسپرے شیڈولر کا آٹو ری شیڈول چلاتا ہے۔';
+
+  @override
+  String get adminDemoRainNoForecast =>
+      'اس وقت لائیو موسم دستیاب نہیں؛ بارش کی جانچ سے پہلے موسم ریفریش کریں۔';
+
+  @override
+  String get adminDemoRainClearedSnack => 'فرضی بارش صاف کر دی گئی۔';
+
+  @override
+  String get adminDemoPriceTitle => 'منڈی ریٹ میں فرضی اضافہ';
+
+  @override
+  String get adminDemoPriceBody =>
+      'منتخب فصل اور شہر کے لیے عارضی ریٹ بڑھا کر قیمت الرٹس چیک کرتا ہے۔';
+
+  @override
+  String adminDemoPriceAppliedSnack(String crop, String city) {
+    return '$city میں $crop کے لیے فرضی قیمت لاگو ہو گئی۔';
+  }
+
+  @override
+  String get adminDemoPriceClearedSnack => 'فرضی منڈی اضافہ صاف کر دیا گیا۔';
+
+  @override
+  String get adminDemoNotifTitle => 'ٹیسٹ نوٹیفکیشن';
+
+  @override
+  String get adminDemoNotifBody =>
+      'اس فون پر آواز اور ان باکس الرٹ چیک کرنے کے لیے ایک نمونہ نوٹیفکیشن بھیجتا ہے۔';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -5844,4 +5887,48 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String aboutDataStatusPlanLine(String planLabel) {
     return 'Mojooda plan: $planLabel';
   }
+
+  @override
+  String get adminDemoControlsTitle => 'Demo controls';
+
+  @override
+  String get adminDemoControlsSubtitle =>
+      'Mausam reschedule, mandi rate spike aur test notification check karne ke liye sirf admin tools (kisan screens se hata diye gaye).';
+
+  @override
+  String get adminDemoRainTitle => 'Peshgoi mein farzi barish';
+
+  @override
+  String get adminDemoRainBody =>
+      'Muntakhib din par arzi shadeed barish laga kar Spray Scheduler ka auto-reschedule chalata hai.';
+
+  @override
+  String get adminDemoRainNoForecast =>
+      'Is waqt live mausam dastiyab nahi; test se pehle mausam refresh karein.';
+
+  @override
+  String get adminDemoRainClearedSnack => 'Farzi barish saaf kar di gayi.';
+
+  @override
+  String get adminDemoPriceTitle => 'Mandi rate mein farzi izafa';
+
+  @override
+  String get adminDemoPriceBody =>
+      'Muntakhib fasal aur shehar ke liye arzi rate barha kar price alerts check karta hai.';
+
+  @override
+  String adminDemoPriceAppliedSnack(String crop, String city) {
+    return '$city mein $crop ke liye farzi qeemat laagu ho gayi.';
+  }
+
+  @override
+  String get adminDemoPriceClearedSnack =>
+      'Farzi mandi izafa saaf kar diya gaya.';
+
+  @override
+  String get adminDemoNotifTitle => 'Test notification';
+
+  @override
+  String get adminDemoNotifBody =>
+      'Is phone par awaz aur inbox alert check karne ke liye ek namuna notification bhejta hai.';
 }

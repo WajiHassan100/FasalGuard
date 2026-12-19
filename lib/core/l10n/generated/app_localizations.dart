@@ -5059,6 +5059,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Current plan: {planLabel}'**
   String aboutDataStatusPlanLine(String planLabel);
+
+  /// No description provided for @adminDemoControlsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo controls'**
+  String get adminDemoControlsTitle;
+
+  /// No description provided for @adminDemoControlsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin-only simulation tools for testing weather auto-reschedule, price spike alerts, and notifications away from farmer screens.'**
+  String get adminDemoControlsSubtitle;
+
+  /// No description provided for @adminDemoRainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate rain in forecast'**
+  String get adminDemoRainTitle;
+
+  /// No description provided for @adminDemoRainBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies an in-memory heavy rain overlay to the chosen day and evaluates Spray Scheduler auto-reschedule.'**
+  String get adminDemoRainBody;
+
+  /// No description provided for @adminDemoRainNoForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Live weather forecast is unavailable right now; refresh weather before simulating rain.'**
+  String get adminDemoRainNoForecast;
+
+  /// No description provided for @adminDemoRainClearedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated rain cleared.'**
+  String get adminDemoRainClearedSnack;
+
+  /// No description provided for @adminDemoPriceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate mandi price spike'**
+  String get adminDemoPriceTitle;
+
+  /// No description provided for @adminDemoPriceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies an in-memory simulated price hit for a crop and market and evaluates saved price alerts.'**
+  String get adminDemoPriceBody;
+
+  /// No description provided for @adminDemoPriceAppliedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated price spike applied for {crop} in {city}.'**
+  String adminDemoPriceAppliedSnack(String crop, String city);
+
+  /// No description provided for @adminDemoPriceClearedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated price spike cleared.'**
+  String get adminDemoPriceClearedSnack;
+
+  /// No description provided for @adminDemoNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notification'**
+  String get adminDemoNotifTitle;
+
+  /// No description provided for @adminDemoNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends one sample notification to test alert sound and in-app inbox delivery on this device.'**
+  String get adminDemoNotifBody;
 }
 
 class _AppLocalizationsDelegate

@@ -19,9 +19,11 @@ import 'package:fasalguard/features/profile/domain/farm_profile.dart';
 import 'package:fasalguard/features/profile/domain/pakistan_cities.dart';
 import 'package:fasalguard/features/profile/presentation/farm_profile_provider.dart';
 import 'package:fasalguard/features/scheduler/domain/reschedule_event.dart';
+import 'package:fasalguard/features/scheduler/domain/spray_scheduler_service.dart';
 import 'package:fasalguard/features/scheduler/domain/spray_task.dart';
 import 'package:fasalguard/features/scheduler/presentation/scheduler_providers.dart';
 import 'package:fasalguard/features/scheduler/presentation/spray_scheduler_screen.dart';
+import 'package:fasalguard/features/weather/domain/demo_weather_controller.dart';
 import 'package:fasalguard/features/weather/domain/karachi_time.dart';
 import 'package:fasalguard/features/weather/domain/weather_forecast.dart';
 import 'package:fasalguard/features/weather/domain/weather_repository.dart';
@@ -255,16 +257,15 @@ void main() {
     expect(task.scheduledDate, DateTime.utc(2026, 12, 17));
     expect(task.status, SprayTaskStatus.scheduled);
 
-    // Scroll down to Demo Rain section -> Simulate rain alert on default/scheduled day
-    final simBtn = find.byKey(const ValueKey('scheduler_sim_rain_button'));
-    await tester.scrollUntilVisible(
-      simBtn,
-      250,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await Scrollable.ensureVisible(tester.element(simBtn), alignment: 0.4);
-    await tester.pumpAndSettle();
-    await tester.tap(simBtn);
+    // Farmer SpraySchedulerScreen never exposes rain simulation controls
+    expect(find.byKey(const ValueKey('scheduler_sim_rain_button')), findsNothing);
+    expect(find.byKey(const ValueKey('scheduler_reset_sim_button')), findsNothing);
+
+    // Admin-triggered rain simulation on Dec 17 flips task to Rescheduled + Simulated badge
+    container
+        .read(demoWeatherControllerProvider.notifier)
+        .simulateRain(DateTime.utc(2026, 12, 17));
+    await container.read(spraySchedulerServiceProvider).evaluateReschedules();
     await tester.pumpAndSettle();
 
     // Task flips visibly to Rescheduled card with rain banner + Simulated badge
@@ -278,20 +279,9 @@ void main() {
       DateTime.utc(2026, 12, 18),
     );
 
-    // Allow confirmation SnackBar to dismiss before tapping Reset
-    await tester.pump(const Duration(seconds: 5));
-    await tester.pumpAndSettle();
-
-    // Reset clears simulation badge but leaves task safely rescheduled
-    final resetBtn = find.byKey(const ValueKey('scheduler_reset_sim_button'));
-    await tester.scrollUntilVisible(
-      resetBtn,
-      250,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await Scrollable.ensureVisible(tester.element(resetBtn), alignment: 0.3);
-    await tester.pumpAndSettle();
-    await tester.tap(resetBtn);
+    // Resetting simulation clears simulation badge while task remains safely rescheduled
+    container.read(demoWeatherControllerProvider.notifier).clear();
+    await container.read(spraySchedulerServiceProvider).evaluateReschedules();
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('scheduler_sim_badge')), findsNothing);
     expect(

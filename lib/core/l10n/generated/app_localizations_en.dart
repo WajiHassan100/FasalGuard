@@ -2908,4 +2908,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String aboutDataStatusPlanLine(String planLabel) {
     return 'Current plan: $planLabel';
   }
+
+  @override
+  String get adminDemoControlsTitle => 'Demo controls';
+
+  @override
+  String get adminDemoControlsSubtitle =>
+      'Admin-only simulation tools for testing weather auto-reschedule, price spike alerts, and notifications away from farmer screens.';
+
+  @override
+  String get adminDemoRainTitle => 'Simulate rain in forecast';
+
+  @override
+  String get adminDemoRainBody =>
+      'Applies an in-memory heavy rain overlay to the chosen day and evaluates Spray Scheduler auto-reschedule.';
+
+  @override
+  String get adminDemoRainNoForecast =>
+      'Live weather forecast is unavailable right now; refresh weather before simulating rain.';
+
+  @override
+  String get adminDemoRainClearedSnack => 'Simulated rain cleared.';
+
+  @override
+  String get adminDemoPriceTitle => 'Simulate mandi price spike';
+
+  @override
+  String get adminDemoPriceBody =>
+      'Applies an in-memory simulated price hit for a crop and market and evaluates saved price alerts.';
+
+  @override
+  String adminDemoPriceAppliedSnack(String crop, String city) {
+    return 'Simulated price spike applied for $crop in $city.';
+  }
+
+  @override
+  String get adminDemoPriceClearedSnack => 'Simulated price spike cleared.';
+
+  @override
+  String get adminDemoNotifTitle => 'Test notification';
+
+  @override
+  String get adminDemoNotifBody =>
+      'Sends one sample notification to test alert sound and in-app inbox delivery on this device.';
 }

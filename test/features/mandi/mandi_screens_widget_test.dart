@@ -14,6 +14,7 @@ import 'package:fasalguard/core/l10n/locale_provider.dart';
 import 'package:fasalguard/core/router/app_router.dart';
 import 'package:fasalguard/core/services/firebase_startup_service.dart';
 import 'package:fasalguard/features/auth/presentation/auth_session_provider.dart';
+import 'package:fasalguard/features/mandi/domain/demo_event_controller.dart';
 import 'package:fasalguard/features/mandi/domain/price_alert.dart';
 import 'package:fasalguard/features/mandi/domain/price_alert_evaluator.dart';
 import 'package:fasalguard/features/mandi/presentation/mandi_rates_screen.dart';
@@ -294,16 +295,19 @@ void main() {
       PriceAlertStatus.active,
     );
 
-    // Simulate Price Hit flips decision to SELL NOW, shows badge, triggers alert
-    final simBtn = find.byKey(const ValueKey('simulate_price_hit_button'));
-    await tester.scrollUntilVisible(
-      simBtn,
-      250,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await Scrollable.ensureVisible(tester.element(simBtn), alignment: 0.4);
-    await tester.pumpAndSettle();
-    await tester.tap(simBtn);
+    // Farmer SellAdvisorScreen never exposes demo simulation buttons
+    expect(find.byKey(const ValueKey('simulate_price_hit_button')), findsNothing);
+    expect(find.byKey(const ValueKey('reset_simulation_button')), findsNothing);
+
+    // Admin-triggered simulated price hit still flips decision to SELL NOW,
+    // shows the Simulated badge cleanly, and triggers alert.
+    final savedAlert = container.read(priceAlertsProvider).first;
+    container.read(demoEventControllerProvider.notifier).simulatePriceHit(
+          cropId: savedAlert.cropId,
+          cityId: savedAlert.cityId,
+          targetPrice: savedAlert.targetPrice,
+        );
+    await container.read(priceAlertEvaluatorProvider).evaluateAll();
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
@@ -319,16 +323,9 @@ void main() {
     );
     expect(container.read(triggeredAlertsProvider).length, 1);
 
-    // Reset Simulation clears simulated event badge
-    final resetBtn = find.byKey(const ValueKey('reset_simulation_button'));
-    await tester.scrollUntilVisible(
-      resetBtn,
-      250,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await Scrollable.ensureVisible(tester.element(resetBtn), alignment: 0.4);
-    await tester.pumpAndSettle();
-    await tester.tap(resetBtn);
+    // Clearing simulation clears the simulated event badge
+    container.read(demoEventControllerProvider.notifier).clear();
+    await container.read(priceAlertEvaluatorProvider).evaluateAll();
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('simulated_event_badge')), findsNothing);
   });

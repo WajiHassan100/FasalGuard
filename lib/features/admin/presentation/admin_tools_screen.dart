@@ -20,6 +20,7 @@ import '../../weather/domain/karachi_time.dart';
 import '../domain/admin_repository.dart';
 import '../domain/mandi_bulk_paste_parser.dart';
 import 'admin_providers.dart';
+import 'widgets/admin_demo_controls_section.dart';
 
 /// Owner-only management console for live mandi prices, demo history backfill,
 /// Firestore catalog seeding, and expert treatment verification.
@@ -1018,6 +1019,10 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: AppTokens.spaceLg),
+
+              // Section 5: Admin-only Demo Controls (moved off farmer screens)
+              AdminDemoControlsSection(onFeedback: _setFeedback),
             ],
           );
         },
