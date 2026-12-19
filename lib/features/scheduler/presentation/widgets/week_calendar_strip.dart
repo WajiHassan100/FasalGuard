@@ -74,10 +74,13 @@ class WeekCalendarStrip extends StatelessWidget {
                     color: Colors.transparent,
                     child: InkWell(
                       key: ValueKey('scheduler_day_cell_$i'),
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(AppTokens.tileRadius),
                       onTap: () => onSelectDay(dayKey),
                       child: AnimatedContainer(
-                        duration: AppTokens.transitionFast,
+                        duration: AppTokens.isReducedMotion(context)
+                            ? Duration.zero
+                            : AppTokens.transitionFast,
+                        curve: AppTokens.motionCurve,
                         constraints: const BoxConstraints(
                           minWidth: 74,
                           minHeight: AppTokens.touchTargetMin,
@@ -88,12 +91,16 @@ class WeekCalendarStrip extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: bgColor,
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(
+                            AppTokens.tileRadius,
+                          ),
                           border: Border.all(
                             color: borderColor,
                             width: isSelected ? 2 : 1,
                           ),
-                          boxShadow: isSelected ? null : AppTokens.cardShadow,
+                          boxShadow: isSelected
+                              ? AppTokens.elevationMedium
+                              : AppTokens.elevationLow,
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,

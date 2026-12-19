@@ -452,31 +452,30 @@ class _SchedulerLoadingView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(AppTokens.spaceMd),
       children: const [
-        _LoadingSkeleton(height: 24),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 24,
+          radius: AppTokens.cardRadius,
+        ),
         SizedBox(height: AppTokens.spaceMd),
-        _LoadingSkeleton(height: 112),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 112,
+          radius: AppTokens.cardRadius,
+        ),
         SizedBox(height: AppTokens.spaceMd),
-        _LoadingSkeleton(height: 60),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 60,
+          radius: AppTokens.cardRadius,
+        ),
         SizedBox(height: AppTokens.spaceMd),
-        _LoadingSkeleton(height: 180),
+        ShimmerSkeletonBox(
+          width: double.infinity,
+          height: 180,
+          radius: AppTokens.cardRadius,
+        ),
       ],
-    );
-  }
-}
-
-class _LoadingSkeleton extends StatelessWidget {
-  const _LoadingSkeleton({required this.height});
-
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      decoration: BoxDecoration(
-        color: AppColors.border.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(AppTokens.cardRadius),
-      ),
     );
   }
 }

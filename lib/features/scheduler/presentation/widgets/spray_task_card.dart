@@ -8,6 +8,7 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../crops/domain/crop.dart';
 import '../../../diseases/domain/disease.dart';
+import '../../../home/presentation/widgets/my_crops_section.dart';
 import '../../../mandi/presentation/mandi_formatters.dart';
 import '../../domain/dosage_planner.dart';
 import '../../domain/spray_task.dart';
@@ -77,17 +78,30 @@ class SprayTaskCard extends StatelessWidget {
         task.status == SprayTaskStatus.rescheduled &&
         task.lastRescheduleReason != null &&
         task.lastRescheduleReason != RescheduleReason.manual;
+    final needsUrgentBorder =
+        task.status == SprayTaskStatus.needsAttention || isOverdue;
 
     return AppCard(
       key: ValueKey('scheduler_task_card_${task.id}'),
+      variant: (highlighted || needsUrgentBorder)
+          ? AppCardVariant.tinted
+          : AppCardVariant.elevated,
+      elevation: highlighted
+          ? AppElevationLevel.medium
+          : (needsUrgentBorder
+                ? AppElevationLevel.low
+                : AppElevationLevel.medium),
       borderColor: highlighted
           ? AppColors.primary
-          : (task.status == SprayTaskStatus.needsAttention || isOverdue)
+          : needsUrgentBorder
           ? AppColors.accent
           : null,
+      borderWidth: (highlighted || needsUrgentBorder) ? 1.5 : null,
       backgroundColor: highlighted
-          ? AppColors.primarySoft.withValues(alpha: 0.25)
-          : AppColors.card,
+          ? AppColors.primarySoft.withValues(alpha: 0.3)
+          : (needsUrgentBorder
+                ? AppColors.warningSoft.withValues(alpha: 0.25)
+                : AppColors.card),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -100,22 +114,8 @@ class SprayTaskCard extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: AppColors.primarySoft,
-                      borderRadius: BorderRadius.circular(
-                        AppTokens.chipRadius,
-                      ),
-                    ),
-                    child: Icon(
-                      MandiFormatters.cropIcon(crop?.iconKey ?? task.cropId),
-                      color: AppColors.primary,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: AppTokens.spaceSm),
+                  CropIllustration(cropId: task.cropId, size: 42),
+                  const SizedBox(width: AppTokens.spaceSmMd),
                   Flexible(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
