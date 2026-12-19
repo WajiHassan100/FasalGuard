@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Single-tone Android 13+ monochrome silhouette (shield with leaf cutout) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,25.5 C45,29 36,31 31.5,31.5 C31.5,48 34,67 54,82.5 C74,67 76.5,48 76.5,31.5 C72,31 63,29 54,25.5 Z M45.2,63.2 C43.2,52 49.5,42.2 64.2,40.8 C63.8,54 56,62.8 45.2,63.2 Z" />
+</vector>

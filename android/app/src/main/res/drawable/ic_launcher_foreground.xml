@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Harvest Gold shield mark centered inside the 66dp adaptive safe zone -->
+    <path
+        android:fillColor="#E5981A"
+        android:pathData="M54,25.5 C45,29 36,31 31.5,31.5 C31.5,48 34,67 54,82.5 C74,67 76.5,48 76.5,31.5 C72,31 63,29 54,25.5 Z" />
+    <!-- Subtle golden inner highlight on left half for depth -->
+    <path
+        android:fillColor="#F0AC33"
+        android:fillAlpha="0.5"
+        android:pathData="M54,25.5 C45,29 36,31 31.5,31.5 C31.5,48 34,67 54,82.5 L54,25.5 Z" />
+    <!-- Inner Emerald shield core -->
+    <path
+        android:fillColor="#13462B"
+        android:pathData="M54,31 C47,33.6 39.8,35.2 36.2,35.7 C36.5,49.5 39,63.8 54,76.4 C69,63.8 71.5,49.5 71.8,35.7 C68.2,35.2 61,33.6 54,31 Z" />
+    <!-- Stylized crop leaf silhouette cleanly framed inside inner shield -->
+    <path
+        android:fillColor="#E8F5E9"
+        android:pathData="M45.2,63.2 C43.2,52 49.5,42.2 64.2,40.8 C63.8,54 56,62.8 45.2,63.2 Z" />
+    <!-- Leaf central vein & stem cleanly inside core -->
+    <path
+        android:pathData="M44.5,64.2 L59.8,45.6"
+        android:strokeColor="#1B5E3A"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M50.5,56.8 L56.8,55.8 M53.5,52.8 L58.4,51.4"
+        android:strokeColor="#1B5E3A"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round" />
+</vector>
