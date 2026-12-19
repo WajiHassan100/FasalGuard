@@ -4218,6 +4218,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Google'**
   String get debugAccountGoogle;
+
+  /// No description provided for @notificationsChannelSprayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray reminders'**
+  String get notificationsChannelSprayName;
+
+  /// No description provided for @notificationsChannelSprayDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening-before and window-opening reminders for planned crop sprays'**
+  String get notificationsChannelSprayDesc;
+
+  /// No description provided for @notificationsChannelWeatherName.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather and reschedule alerts'**
+  String get notificationsChannelWeatherName;
+
+  /// No description provided for @notificationsChannelWeatherDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts when rain or unsafe weather moves a planned spray'**
+  String get notificationsChannelWeatherDesc;
+
+  /// No description provided for @notificationsChannelPriceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi price alerts'**
+  String get notificationsChannelPriceName;
+
+  /// No description provided for @notificationsChannelPriceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts when a crop reaches your target mandi price'**
+  String get notificationsChannelPriceDesc;
+
+  /// No description provided for @notificationsPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on farm alerts?'**
+  String get notificationsPermissionTitle;
+
+  /// No description provided for @notificationsPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get timely reminders before planned sprays, alerts if rain moves a spray, and updates when your target mandi price is reached.'**
+  String get notificationsPermissionBody;
+
+  /// No description provided for @notificationsPermissionAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get notificationsPermissionAllow;
+
+  /// No description provided for @notificationsPermissionNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notificationsPermissionNotNow;
+
+  /// No description provided for @notificationsPermissionOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open notification settings'**
+  String get notificationsPermissionOpenSettings;
+
+  /// No description provided for @notificationsPermissionStatusGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications allowed'**
+  String get notificationsPermissionStatusGranted;
+
+  /// No description provided for @notificationsPermissionStatusNotAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications not turned on yet'**
+  String get notificationsPermissionStatusNotAsked;
+
+  /// No description provided for @notificationsPermissionStatusDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get notificationsPermissionStatusDenied;
+
+  /// No description provided for @notificationsPermissionStatusPermanentlyDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications blocked in phone settings'**
+  String get notificationsPermissionStatusPermanentlyDenied;
+
+  /// No description provided for @notificationsPermissionDeniedHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'All spray, weather, and price updates will still appear here in the in-app inbox. Turn notifications on anytime in Settings.'**
+  String get notificationsPermissionDeniedHelper;
 }
 
 class _AppLocalizationsDelegate

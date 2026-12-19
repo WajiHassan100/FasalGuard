@@ -2389,6 +2389,61 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get debugAccountGoogle => 'Google';
+
+  @override
+  String get notificationsChannelSprayName => 'سپرے کی یاد دہانیاں';
+
+  @override
+  String get notificationsChannelSprayDesc =>
+      'طے شدہ فصل سپرے کے لیے شام اور وقت شروع ہونے کی یاد دہانیاں';
+
+  @override
+  String get notificationsChannelWeatherName => 'موسم اور تبدیلی کے الرٹس';
+
+  @override
+  String get notificationsChannelWeatherDesc =>
+      'بارش یا خراب موسم کی وجہ سے سپرے کی تاریخ بدلنے کے الرٹس';
+
+  @override
+  String get notificationsChannelPriceName => 'منڈی قیمت کے الرٹس';
+
+  @override
+  String get notificationsChannelPriceDesc =>
+      'جب کسی فصل کا ریٹ آپ کی مقررہ قیمت تک پہنچے';
+
+  @override
+  String get notificationsPermissionTitle => 'فصل کے الرٹس آن کریں؟';
+
+  @override
+  String get notificationsPermissionBody =>
+      'طے شدہ سپرے سے پہلے یاد دہانی، بارش سے سپرے کی تاریخ بدلنے کا الرٹ، اور منڈی قیمت پوری ہونے کی اطلاع وقت پر پائیں۔';
+
+  @override
+  String get notificationsPermissionAllow => 'اطلاعات کی اجازت دیں';
+
+  @override
+  String get notificationsPermissionNotNow => 'ابھی نہیں';
+
+  @override
+  String get notificationsPermissionOpenSettings => 'نوٹیفکیشن سیٹنگز کھولیں';
+
+  @override
+  String get notificationsPermissionStatusGranted => 'نوٹیفکیشنز آن ہیں';
+
+  @override
+  String get notificationsPermissionStatusNotAsked =>
+      'نوٹیفکیشنز ابھی آن نہیں کیے گئے';
+
+  @override
+  String get notificationsPermissionStatusDenied => 'نوٹیفکیشنز بند ہیں';
+
+  @override
+  String get notificationsPermissionStatusPermanentlyDenied =>
+      'فون سیٹنگز میں نوٹیفکیشنز بند ہیں';
+
+  @override
+  String get notificationsPermissionDeniedHelper =>
+      'تمام سپرے، موسم اور قیمت کے الرٹس پھر بھی ایپ کے اندر اس ان باکس میں آتے رہیں گے۔ آپ جب چاہیں سیٹنگز سے نوٹیفکیشنز آن کر سکتے ہیں۔';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -4792,4 +4847,60 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get debugAccountGoogle => 'Google';
+
+  @override
+  String get notificationsChannelSprayName => 'Spray ki yaad-dihaniyan';
+
+  @override
+  String get notificationsChannelSprayDesc =>
+      'Tay shuda fasal spray ke liye shaam aur waqt shuru hone ki yaad-dihaniyan';
+
+  @override
+  String get notificationsChannelWeatherName => 'Mausam aur tabdeeli ke alerts';
+
+  @override
+  String get notificationsChannelWeatherDesc =>
+      'Baarish ya kharab mausam ki wajah se spray ki tareekh badalne ke alerts';
+
+  @override
+  String get notificationsChannelPriceName => 'Mandi qeemat ke alerts';
+
+  @override
+  String get notificationsChannelPriceDesc =>
+      'Jab kisi fasal ka rate aap ki muqarrara qeemat tak pohnche';
+
+  @override
+  String get notificationsPermissionTitle => 'Fasal ke alerts on karein?';
+
+  @override
+  String get notificationsPermissionBody =>
+      'Tay shuda spray se pehle yaad-dihani, baarish se spray ki tareekh badalne ka alert, aur mandi qeemat puri hone ki ittela waqt par paayein.';
+
+  @override
+  String get notificationsPermissionAllow => 'Notifications ki ijazat dein';
+
+  @override
+  String get notificationsPermissionNotNow => 'Abhi nahi';
+
+  @override
+  String get notificationsPermissionOpenSettings =>
+      'Notification settings kholein';
+
+  @override
+  String get notificationsPermissionStatusGranted => 'Notifications on hain';
+
+  @override
+  String get notificationsPermissionStatusNotAsked =>
+      'Notifications abhi on nahi kiye gaye';
+
+  @override
+  String get notificationsPermissionStatusDenied => 'Notifications band hain';
+
+  @override
+  String get notificationsPermissionStatusPermanentlyDenied =>
+      'Phone settings mein notifications band hain';
+
+  @override
+  String get notificationsPermissionDeniedHelper =>
+      'Tamam spray, mausam aur qeemat ke alerts phir bhi app ke andar is inbox mein aate rahenge. Aap jab chahein settings se notifications on kar sakte hain.';
 }

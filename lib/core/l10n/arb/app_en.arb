@@ -1401,5 +1401,21 @@
     }
   },
   "debugAccountAnonymous": "anonymous",
-  "debugAccountGoogle": "Google"
+  "debugAccountGoogle": "Google",
+  "notificationsChannelSprayName": "Spray reminders",
+  "notificationsChannelSprayDesc": "Evening-before and window-opening reminders for planned crop sprays",
+  "notificationsChannelWeatherName": "Weather and reschedule alerts",
+  "notificationsChannelWeatherDesc": "Alerts when rain or unsafe weather moves a planned spray",
+  "notificationsChannelPriceName": "Mandi price alerts",
+  "notificationsChannelPriceDesc": "Alerts when a crop reaches your target mandi price",
+  "notificationsPermissionTitle": "Turn on farm alerts?",
+  "notificationsPermissionBody": "Get timely reminders before planned sprays, alerts if rain moves a spray, and updates when your target mandi price is reached.",
+  "notificationsPermissionAllow": "Allow notifications",
+  "notificationsPermissionNotNow": "Not now",
+  "notificationsPermissionOpenSettings": "Open notification settings",
+  "notificationsPermissionStatusGranted": "Notifications allowed",
+  "notificationsPermissionStatusNotAsked": "Notifications not turned on yet",
+  "notificationsPermissionStatusDenied": "Notifications are off",
+  "notificationsPermissionStatusPermanentlyDenied": "Notifications blocked in phone settings",
+  "notificationsPermissionDeniedHelper": "All spray, weather, and price updates will still appear here in the in-app inbox. Turn notifications on anytime in Settings."
 }

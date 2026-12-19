@@ -18,6 +18,7 @@ abstract final class AppRoutes {
   static const String profile = '/profile';
   static const String account = '/account';
   static const String voice = '/voice';
+  static const String notifications = '/notifications';
   static const String foundation = home;
   static const String debugData = '/debug/data';
   static const String debugAgent = '/debug/agent';
@@ -68,4 +69,12 @@ abstract final class AppStorageKeys {
   static const String catalogDiseasesFetchAt = 'catalog_diseases_fetch_at';
   static const String catalogTreatmentsFetchAt = 'catalog_treatments_fetch_at';
   static const String mandiLastLiveFetchAt = 'mandi_last_live_fetch_at';
+  static const String notificationPermissionAsked =
+      'notification_permission_asked';
+  static const String notificationRationalePrompted =
+      'notification_rationale_prompted';
+  static const String notificationSettings = 'notification_settings_v1';
+  static const String notificationInboxPrefix = 'notification_inbox_v1_';
+  static const String notificationDedupePrefix = 'notification_dedupe_v1_';
+  static const String scheduledRemindersPrefix = 'scheduled_reminders_v1_';
 }

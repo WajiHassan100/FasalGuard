@@ -3,6 +3,7 @@ package com.fasalguard.app
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import io.flutter.embedding.android.FlutterActivity
@@ -49,6 +50,48 @@ class MainActivity : FlutterActivity() {
               Manifest.permission.RECORD_AUDIO,
             ),
           )
+        }
+
+        "shouldShowNotificationRationale" -> {
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            result.success(
+              ActivityCompat.shouldShowRequestPermissionRationale(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS,
+              ),
+            )
+          } else {
+            result.success(false)
+          }
+        }
+
+        "openNotificationSettings" -> {
+          val notificationIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+              putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+              addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+          } else {
+            Intent(
+              Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+              Uri.fromParts("package", packageName, null),
+            ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+          }
+          val fallbackIntent = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.fromParts("package", packageName, null),
+          ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+          try {
+            startActivity(notificationIntent)
+            result.success(true)
+          } catch (_: Exception) {
+            try {
+              startActivity(fallbackIntent)
+              result.success(true)
+            } catch (_: Exception) {
+              result.success(false)
+            }
+          }
         }
 
         else -> result.notImplemented()

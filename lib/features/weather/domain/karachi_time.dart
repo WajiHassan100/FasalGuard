@@ -1,3 +1,6 @@
+import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
+
 import 'weather_unavailable.dart';
 
 /// Time helpers anchored to Asia/Karachi (UTC+5, no DST).
@@ -7,6 +10,33 @@ import 'weather_unavailable.dart';
 /// device's system timezone.
 abstract final class KarachiTime {
   static const Duration karachiOffset = Duration(hours: 5);
+  static const String ianaTimeZone = 'Asia/Karachi';
+
+  static bool _tzInitialized = false;
+  static tz.Location? _karachiLocation;
+
+  /// Initializes the timezone database once and returns `Asia/Karachi`.
+  static tz.Location karachiTzLocation() {
+    if (!_tzInitialized) {
+      tz_data.initializeTimeZones();
+      _tzInitialized = true;
+    }
+    return _karachiLocation ??= tz.getLocation(ianaTimeZone);
+  }
+
+  /// Converts [instant] to a [tz.TZDateTime] anchored to `Asia/Karachi`.
+  static tz.TZDateTime toTzDateTime(DateTime instant) =>
+      tz.TZDateTime.from(instant.toUtc(), karachiTzLocation());
+
+  /// Constructs a [tz.TZDateTime] in `Asia/Karachi` wall-clock components.
+  static tz.TZDateTime tzWallDateTime(
+    int year,
+    int month,
+    int day, [
+    int hour = 0,
+    int minute = 0,
+    int second = 0,
+  ]) => tz.TZDateTime(karachiTzLocation(), year, month, day, hour, minute, second);
 
   /// Parses an Open-Meteo `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` string as Asia/Karachi.
   static DateTime parseOpenMeteoLocal(String raw) {

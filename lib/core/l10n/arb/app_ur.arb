@@ -678,5 +678,21 @@
   "profileAccountStatusGoogle": "گوگل اکاؤنٹ منسلک ہے",
   "debugAccountLine": "اکاؤنٹ: {type}",
   "debugAccountAnonymous": "anonymous",
-  "debugAccountGoogle": "Google"
+  "debugAccountGoogle": "Google",
+  "notificationsChannelSprayName": "سپرے کی یاد دہانیاں",
+  "notificationsChannelSprayDesc": "طے شدہ فصل سپرے کے لیے شام اور وقت شروع ہونے کی یاد دہانیاں",
+  "notificationsChannelWeatherName": "موسم اور تبدیلی کے الرٹس",
+  "notificationsChannelWeatherDesc": "بارش یا خراب موسم کی وجہ سے سپرے کی تاریخ بدلنے کے الرٹس",
+  "notificationsChannelPriceName": "منڈی قیمت کے الرٹس",
+  "notificationsChannelPriceDesc": "جب کسی فصل کا ریٹ آپ کی مقررہ قیمت تک پہنچے",
+  "notificationsPermissionTitle": "فصل کے الرٹس آن کریں؟",
+  "notificationsPermissionBody": "طے شدہ سپرے سے پہلے یاد دہانی، بارش سے سپرے کی تاریخ بدلنے کا الرٹ، اور منڈی قیمت پوری ہونے کی اطلاع وقت پر پائیں۔",
+  "notificationsPermissionAllow": "اطلاعات کی اجازت دیں",
+  "notificationsPermissionNotNow": "ابھی نہیں",
+  "notificationsPermissionOpenSettings": "نوٹیفکیشن سیٹنگز کھولیں",
+  "notificationsPermissionStatusGranted": "نوٹیفکیشنز آن ہیں",
+  "notificationsPermissionStatusNotAsked": "نوٹیفکیشنز ابھی آن نہیں کیے گئے",
+  "notificationsPermissionStatusDenied": "نوٹیفکیشنز بند ہیں",
+  "notificationsPermissionStatusPermanentlyDenied": "فون سیٹنگز میں نوٹیفکیشنز بند ہیں",
+  "notificationsPermissionDeniedHelper": "تمام سپرے، موسم اور قیمت کے الرٹس پھر بھی ایپ کے اندر اس ان باکس میں آتے رہیں گے۔ آپ جب چاہیں سیٹنگز سے نوٹیفکیشنز آن کر سکتے ہیں۔"
 }

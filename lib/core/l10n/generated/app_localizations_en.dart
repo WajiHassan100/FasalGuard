@@ -2387,4 +2387,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get debugAccountGoogle => 'Google';
+
+  @override
+  String get notificationsChannelSprayName => 'Spray reminders';
+
+  @override
+  String get notificationsChannelSprayDesc =>
+      'Evening-before and window-opening reminders for planned crop sprays';
+
+  @override
+  String get notificationsChannelWeatherName => 'Weather and reschedule alerts';
+
+  @override
+  String get notificationsChannelWeatherDesc =>
+      'Alerts when rain or unsafe weather moves a planned spray';
+
+  @override
+  String get notificationsChannelPriceName => 'Mandi price alerts';
+
+  @override
+  String get notificationsChannelPriceDesc =>
+      'Alerts when a crop reaches your target mandi price';
+
+  @override
+  String get notificationsPermissionTitle => 'Turn on farm alerts?';
+
+  @override
+  String get notificationsPermissionBody =>
+      'Get timely reminders before planned sprays, alerts if rain moves a spray, and updates when your target mandi price is reached.';
+
+  @override
+  String get notificationsPermissionAllow => 'Allow notifications';
+
+  @override
+  String get notificationsPermissionNotNow => 'Not now';
+
+  @override
+  String get notificationsPermissionOpenSettings =>
+      'Open notification settings';
+
+  @override
+  String get notificationsPermissionStatusGranted => 'Notifications allowed';
+
+  @override
+  String get notificationsPermissionStatusNotAsked =>
+      'Notifications not turned on yet';
+
+  @override
+  String get notificationsPermissionStatusDenied => 'Notifications are off';
+
+  @override
+  String get notificationsPermissionStatusPermanentlyDenied =>
+      'Notifications blocked in phone settings';
+
+  @override
+  String get notificationsPermissionDeniedHelper =>
+      'All spray, weather, and price updates will still appear here in the in-app inbox. Turn notifications on anytime in Settings.';
 }

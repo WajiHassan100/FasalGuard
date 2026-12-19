@@ -678,5 +678,21 @@
   "profileAccountStatusGoogle": "Google account link hai",
   "debugAccountLine": "Account: {type}",
   "debugAccountAnonymous": "anonymous",
-  "debugAccountGoogle": "Google"
+  "debugAccountGoogle": "Google",
+  "notificationsChannelSprayName": "Spray ki yaad-dihaniyan",
+  "notificationsChannelSprayDesc": "Tay shuda fasal spray ke liye shaam aur waqt shuru hone ki yaad-dihaniyan",
+  "notificationsChannelWeatherName": "Mausam aur tabdeeli ke alerts",
+  "notificationsChannelWeatherDesc": "Baarish ya kharab mausam ki wajah se spray ki tareekh badalne ke alerts",
+  "notificationsChannelPriceName": "Mandi qeemat ke alerts",
+  "notificationsChannelPriceDesc": "Jab kisi fasal ka rate aap ki muqarrara qeemat tak pohnche",
+  "notificationsPermissionTitle": "Fasal ke alerts on karein?",
+  "notificationsPermissionBody": "Tay shuda spray se pehle yaad-dihani, baarish se spray ki tareekh badalne ka alert, aur mandi qeemat puri hone ki ittela waqt par paayein.",
+  "notificationsPermissionAllow": "Notifications ki ijazat dein",
+  "notificationsPermissionNotNow": "Abhi nahi",
+  "notificationsPermissionOpenSettings": "Notification settings kholein",
+  "notificationsPermissionStatusGranted": "Notifications on hain",
+  "notificationsPermissionStatusNotAsked": "Notifications abhi on nahi kiye gaye",
+  "notificationsPermissionStatusDenied": "Notifications band hain",
+  "notificationsPermissionStatusPermanentlyDenied": "Phone settings mein notifications band hain",
+  "notificationsPermissionDeniedHelper": "Tamam spray, mausam aur qeemat ke alerts phir bhi app ke andar is inbox mein aate rahenge. Aap jab chahein settings se notifications on kar sakte hain."
 }
