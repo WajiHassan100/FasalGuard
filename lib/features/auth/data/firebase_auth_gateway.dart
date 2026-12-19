@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../domain/account_auth.dart';
@@ -31,17 +33,45 @@ class LiveFirebaseAuthGateway implements FirebaseAuthGateway {
   LiveFirebaseAuthGateway(this._auth);
 
   final FirebaseAuth _auth;
+  final StreamController<AuthAccountState> _localChanges =
+      StreamController<AuthAccountState>.broadcast();
   bool _inSignOutTransition = false;
+
+  void _emitLocal(AuthAccountState next) {
+    if (!_localChanges.isClosed) {
+      _localChanges.add(next);
+    }
+  }
+
+  void dispose() {
+    unawaited(_localChanges.close());
+  }
 
   @override
   AuthAccountState get currentAccount => _mapUser(_auth.currentUser);
 
   @override
-  Stream<AuthAccountState> get accountChanges => _auth
-      .userChanges()
-      .where((user) => !(_inSignOutTransition && user == null))
-      .map(_mapUser)
-      .distinct();
+  Stream<AuthAccountState> get accountChanges => Stream<AuthAccountState>.multi((
+    controller,
+  ) {
+    // FirebaseAuth's MethodChannelUser.linkWithCredential updates currentUser
+    // without calling sendAuthChangesEvent, and Android IdTokenChannelStreamHandler
+    // drops its first callback when currentUser != null. Merge explicit
+    // gateway outcomes with userChanges() so UI & UID listeners always update.
+    final userSub = _auth
+        .userChanges()
+        .where((user) => !(_inSignOutTransition && user == null))
+        .map(_mapUser)
+        .listen(controller.add, onError: controller.addError);
+    final localSub = _localChanges.stream.listen(
+      controller.add,
+      onError: controller.addError,
+    );
+    controller.onCancel = () async {
+      await userSub.cancel();
+      await localSub.cancel();
+    };
+  }).distinct();
 
   static AuthAccountState _mapUser(User? user) {
     if (user == null) {
@@ -84,7 +114,9 @@ class LiveFirebaseAuthGateway implements FirebaseAuthGateway {
     final credential = GoogleAuthProvider.credential(idToken: idToken);
     try {
       final linked = await user.linkWithCredential(credential);
-      return _mapUser(linked.user ?? _auth.currentUser);
+      final mapped = _mapUser(linked.user ?? _auth.currentUser);
+      _emitLocal(mapped);
+      return mapped;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'credential-already-in-use' ||
           e.code == 'email-already-in-use') {
@@ -95,6 +127,7 @@ class LiveFirebaseAuthGateway implements FirebaseAuthGateway {
       if (e.code == 'provider-already-linked') {
         final mapped = _mapUser(_auth.currentUser);
         if (mapped.isGoogleLinked) {
+          _emitLocal(mapped);
           return mapped;
         }
       }
@@ -120,7 +153,9 @@ class LiveFirebaseAuthGateway implements FirebaseAuthGateway {
     }
 
     final signedIn = await _auth.signInWithCredential(credential);
-    return _mapUser(signedIn.user ?? _auth.currentUser);
+    final mapped = _mapUser(signedIn.user ?? _auth.currentUser);
+    _emitLocal(mapped);
+    return mapped;
   }
 
   @override
@@ -129,7 +164,9 @@ class LiveFirebaseAuthGateway implements FirebaseAuthGateway {
     try {
       await _auth.signOut();
       final created = await _auth.signInAnonymously();
-      return _mapUser(created.user ?? _auth.currentUser);
+      final mapped = _mapUser(created.user ?? _auth.currentUser);
+      _emitLocal(mapped);
+      return mapped;
     } finally {
       _inSignOutTransition = false;
     }

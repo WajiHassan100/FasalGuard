@@ -17,7 +17,9 @@ final googleSignInClientProvider = Provider<GoogleSignInClient>(
 final firebaseAuthGatewayProvider = Provider<FirebaseAuthGateway?>((ref) {
   final auth = ref.watch(firebaseAuthProvider);
   if (auth == null) return null;
-  return LiveFirebaseAuthGateway(auth);
+  final gateway = LiveFirebaseAuthGateway(auth);
+  ref.onDispose(gateway.dispose);
+  return gateway;
 });
 
 /// Provides the active [AuthRepository] implementation.
