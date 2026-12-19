@@ -36,8 +36,17 @@ class AlertNotificationCoordinator {
   StreamSubscription<List<RescheduleEvent>>? _rescheduleSub;
   StreamSubscription<List<SprayNeedsAttentionEvent>>? _attentionSub;
   StreamSubscription<List<TriggeredPriceAlertDetail>>? _priceSub;
+  final List<Future<void>> _inFlightDispatches = [];
   Future<void>? _activeEvaluation;
   bool _started = false;
+
+  void _trackDispatch(Future<Object?> future) {
+    late final Future<void> tracked;
+    tracked = future
+        .then<void>((_) {}, onError: (_, _) {})
+        .whenComplete(() => _inFlightDispatches.remove(tracked));
+    _inFlightDispatches.add(tracked);
+  }
 
   void start() {
     if (_started || !_ref.mounted) return;
@@ -45,7 +54,7 @@ class AlertNotificationCoordinator {
 
     _rescheduleSub = _ref.read(rescheduleEventsStreamProvider).listen((events) {
       if (!_ref.mounted) return;
-      unawaited(
+      _trackDispatch(
         _ref.read(alertNotificationServiceProvider).handleRescheduleBatch(
               events: events,
               settings: _ref.read(notificationSettingsProvider),
@@ -58,7 +67,7 @@ class AlertNotificationCoordinator {
       events,
     ) {
       if (!_ref.mounted) return;
-      unawaited(
+      _trackDispatch(
         _ref.read(alertNotificationServiceProvider).handleNeedsAttentionBatch(
               events: events,
               settings: _ref.read(notificationSettingsProvider),
@@ -72,7 +81,7 @@ class AlertNotificationCoordinator {
         .newlyTriggeredDetailsStream
         .listen((details) {
           if (!_ref.mounted) return;
-          unawaited(
+          _trackDispatch(
             _ref
                 .read(alertNotificationServiceProvider)
                 .handleTriggeredPriceAlerts(
@@ -82,6 +91,16 @@ class AlertNotificationCoordinator {
                 ),
           );
         });
+  }
+
+  /// Waits until any alert notifications triggered by [evaluateOnAppActive]
+  /// finish writing to the inbox and OS tray (essential for WorkManager isolates).
+  Future<void> flushDispatches() async {
+    await Future<void>.delayed(Duration.zero);
+    while (_inFlightDispatches.isNotEmpty) {
+      await Future.wait<void>(List<Future<void>>.of(_inFlightDispatches));
+      await Future<void>.delayed(Duration.zero);
+    }
   }
 
   /// Safely evaluates spray reschedules and price alerts when the app opens

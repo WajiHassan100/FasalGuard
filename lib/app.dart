@@ -8,6 +8,7 @@ import 'core/l10n/generated/app_localizations.dart';
 import 'core/l10n/locale_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/notifications/data/background_alert_worker.dart';
 import 'features/notifications/presentation/alert_notification_providers.dart';
 import 'features/notifications/presentation/notification_service_providers.dart';
 import 'features/notifications/presentation/notification_tap_coordinator.dart';
@@ -33,6 +34,7 @@ class _FasalGuardAppState extends ConsumerState<FasalGuardApp>
     unawaited(ref.read(notificationTapCoordinatorProvider).start());
     ref.read(reminderSyncCoordinatorProvider).start();
     ref.read(alertNotificationCoordinatorProvider).start();
+    unawaited(BackgroundCheckScheduler.initializeAndRegisterPeriodic());
     Future.microtask(() async {
       await ref.read(cloudSyncControllerProvider.notifier).syncForCurrentUser();
       await _evaluateAlerts();

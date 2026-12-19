@@ -49,36 +49,44 @@ final firebaseStartupControllerProvider =
       FirebaseStartupController.new,
     );
 
+/// Shared setup initializing Firebase Core, Firestore offline persistence
+/// (100 MB), and App Check. Used by both app launch and WorkManager workers.
+Future<bool> _initializeFirebaseInfrastructure() async {
+  if (Firebase.apps.isEmpty) {
+    await Firebase.initializeApp();
+  }
+
+  try {
+    FirebaseFirestore.instance.settings = const Settings(
+      persistenceEnabled: true,
+      cacheSizeBytes: 100 * 1024 * 1024,
+    );
+  } catch (e) {
+    if (kDebugMode) {
+      debugPrint('Firestore settings skipped: ${e.runtimeType}');
+    }
+  }
+
+  try {
+    await FirebaseAppCheck.instance.activate(
+      providerAndroid: kDebugMode
+          ? const AndroidDebugProvider()
+          : const AndroidPlayIntegrityProvider(),
+    );
+  } on FirebaseException catch (e) {
+    debugPrint('Firebase App Check skipped (${e.code}): ${e.message}');
+  } catch (e) {
+    debugPrint('Firebase App Check unexpected error: $e');
+  }
+
+  return Firebase.apps.isNotEmpty;
+}
+
 /// Initializes Firebase, configures Firestore offline persistence (100 MB),
 /// activates App Check, and signs in anonymously if no cached user exists yet.
 Future<FirebaseStartupStatus> initializeFirebaseAndSignInAnonymously() async {
   try {
-    if (Firebase.apps.isEmpty) {
-      await Firebase.initializeApp();
-    }
-
-    try {
-      FirebaseFirestore.instance.settings = const Settings(
-        persistenceEnabled: true,
-        cacheSizeBytes: 100 * 1024 * 1024,
-      );
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('Firestore settings skipped: ${e.runtimeType}');
-      }
-    }
-
-    try {
-      await FirebaseAppCheck.instance.activate(
-        providerAndroid: kDebugMode
-            ? const AndroidDebugProvider()
-            : const AndroidPlayIntegrityProvider(),
-      );
-    } on FirebaseException catch (e) {
-      debugPrint('Firebase App Check skipped (${e.code}): ${e.message}');
-    } catch (e) {
-      debugPrint('Firebase App Check unexpected error: $e');
-    }
+    await _initializeFirebaseInfrastructure();
 
     // Reuse cached Firebase user on subsequent launches so offline launch works.
     var user = FirebaseAuth.instance.currentUser;
@@ -103,6 +111,38 @@ Future<FirebaseStartupStatus> initializeFirebaseAndSignInAnonymously() async {
     );
   } catch (e) {
     debugPrint('Firebase startup unexpected error: $e');
+    return FirebaseStartupStatus(
+      isInitialized: Firebase.apps.isNotEmpty,
+      isAnonymousSignedIn: false,
+      errorCode: 'unknown',
+    );
+  }
+}
+
+/// Initializes Firebase for headless WorkManager execution WITHOUT signing in a
+/// new anonymous user if none is already persisted on disk.
+Future<FirebaseStartupStatus> initializeFirebaseForBackgroundWorker() async {
+  try {
+    await _initializeFirebaseInfrastructure();
+    var user = FirebaseAuth.instance.currentUser;
+    user ??= await FirebaseAuth.instance
+        .authStateChanges()
+        .first
+        .timeout(const Duration(seconds: 1), onTimeout: () => null);
+    return FirebaseStartupStatus(
+      isInitialized: Firebase.apps.isNotEmpty,
+      isAnonymousSignedIn: user != null,
+      uid: user?.uid,
+    );
+  } on FirebaseException catch (e) {
+    debugPrint('Firebase background init failed (${e.code})');
+    return FirebaseStartupStatus(
+      isInitialized: Firebase.apps.isNotEmpty,
+      isAnonymousSignedIn: false,
+      errorCode: e.code,
+    );
+  } catch (e) {
+    debugPrint('Firebase background init error (${e.runtimeType})');
     return FirebaseStartupStatus(
       isInitialized: Firebase.apps.isNotEmpty,
       isAnonymousSignedIn: false,

@@ -15,6 +15,7 @@ import '../../../core/l10n/locale_provider.dart';
 import '../../../features/admin/presentation/admin_providers.dart';
 import '../../../features/auth/presentation/auth_session_provider.dart';
 import '../../../features/mandi/domain/mandi_rate.dart';
+import '../../../features/notifications/data/background_alert_worker.dart';
 import '../../../features/notifications/domain/notification_channel_spec.dart';
 import '../../../features/notifications/domain/notification_service.dart';
 import '../../../features/notifications/presentation/notification_service_providers.dart';
@@ -151,6 +152,15 @@ class DebugDataScreen extends ConsumerWidget {
                 ),
                 onTap: () => _showPendingNotificationsDialog(context, ref),
               ),
+              ListTile(
+                key: const ValueKey('debug_trigger_workmanager_tile'),
+                leading: const Icon(Icons.work_history_outlined),
+                title: const Text('Run background alert check in 5s'),
+                subtitle: const Text(
+                  'Enqueues a one-off Android WorkManager task (swipe app away to test)',
+                ),
+                onTap: () => _triggerDebugWorkmanager(context),
+              ),
             ],
             const Divider(),
             const Padding(
@@ -258,5 +268,19 @@ class DebugDataScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _triggerDebugWorkmanager(BuildContext context) async {
+    await BackgroundCheckScheduler.triggerDebugOneOffCheck();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text(
+            'WorkManager check enqueued (5s). Check logcat for [BackgroundCheck].',
+          ),
+        ),
+      );
   }
 }
