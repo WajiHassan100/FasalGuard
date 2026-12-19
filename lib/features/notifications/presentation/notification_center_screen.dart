@@ -16,6 +16,7 @@ import '../domain/notification_route_parser.dart';
 import 'notification_inbox_provider.dart';
 import 'notification_permission_prompt.dart';
 import 'notification_service_providers.dart';
+import 'notification_settings_sheet.dart';
 
 /// Optional builder hook overridden in Step 6 to show full notification settings.
 final notificationSettingsSheetBuilderProvider =
@@ -39,13 +40,8 @@ class NotificationCenterScreen extends ConsumerWidget {
         ),
       ),
       builder: (sheetContext) {
-        if (customBuilder != null) {
-          return customBuilder(sheetContext);
-        }
-        return const SingleChildScrollView(
-          padding: EdgeInsets.all(AppTokens.spaceMd),
-          child: NotificationPermissionCard(),
-        );
+        return customBuilder?.call(sheetContext) ??
+            const NotificationSettingsSheet();
       },
     );
   }

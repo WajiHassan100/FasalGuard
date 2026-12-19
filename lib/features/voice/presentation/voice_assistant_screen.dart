@@ -12,6 +12,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../agent/domain/agent_model.dart';
 import '../../agent/presentation/agent_session_provider.dart';
+import '../../notifications/presentation/notification_permission_prompt.dart';
 import '../domain/speech_output.dart';
 import '../domain/voice_confirmation_gate.dart';
 import 'voice_controller.dart';
@@ -228,14 +229,25 @@ class _VoiceAssistantScreenState extends ConsumerState<VoiceAssistantScreen>
                           ignoreUnverifiedGuard: true,
                         ),
                         onStop: _voiceController.stopSpeaking,
-                        onConfirmRequest: (req) =>
-                            _voiceController.confirmToolRequest(
-                          req.id,
-                          doneMessage: req.kind ==
-                                  VoiceConfirmationKind.createPriceAlert
-                              ? l10n.voiceConfirmationDoneAlert
-                              : l10n.voiceConfirmationDoneSpray,
-                        ),
+                        onConfirmRequest: (req) async {
+                          final execution = await _voiceController
+                              .confirmToolRequest(
+                                req.id,
+                                doneMessage:
+                                    req.kind ==
+                                        VoiceConfirmationKind.createPriceAlert
+                                    ? l10n.voiceConfirmationDoneAlert
+                                    : l10n.voiceConfirmationDoneSpray,
+                              );
+                          if (execution != null &&
+                              execution.toolResult.ok &&
+                              context.mounted) {
+                            await maybePromptNotificationPermission(
+                              context,
+                              ref,
+                            );
+                          }
+                        },
                         onCancelRequest: (req) =>
                             _voiceController.cancelToolRequest(req.id),
                         onNavigateRoute: (route) => context.push(route),

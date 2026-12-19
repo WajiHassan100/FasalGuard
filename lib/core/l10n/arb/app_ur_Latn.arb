@@ -729,5 +729,22 @@
   "notificationsPriceSimTitle": "Simulated qeemat alert: {crop}",
   "notificationsPriceBody": "{city} mein {crop} {price} tak pohnch gayi ({source}, {date})",
   "notificationsPriceSourceSample": "sample data",
-  "notificationsPriceSourceSimulated": "Simulated"
+  "notificationsPriceSourceSimulated": "Simulated",
+  "notificationsSettingsTitle": "Notification ki tarteeb",
+  "notificationsMasterToggle": "Tamam notifications",
+  "notificationsMasterSubtitle": "Is phone par tamam yaad-dahaniyan aur alerts rokne ke liye band karein",
+  "notificationsCategoriesHeading": "Notification ki qismein",
+  "notificationsSprayTimingHeading": "Spray yaad-dahani ka waqt",
+  "notificationsTimingOff": "Band",
+  "notificationsTimingMorningOnly": "Sirf subah (30 min pehle)",
+  "notificationsTimingEveningAndMorning": "Pehli shaam + subah",
+  "notificationsSendTestButton": "Test notification bhejein",
+  "notificationsTestTitle": "Test notification",
+  "notificationsTestBody": "Yeh FasalGuard ka ek test notification hai taake tasdeeq ho ke aap ke phone par alerts chal rahe hain.",
+  "notificationsTestSentSnack": "Test notification bhej diya gaya",
+  "notificationsBatteryTitle": "Background alerts chalti rakhein (Oppo / Realme)",
+  "notificationsBatteryBody": "Kuch phones battery bachane ke liye alerts rok dete hain. App settings mein FasalGuard ke liye auto-launch aur unrestricted battery allow karein.",
+  "notificationsOpenAppSettings": "App settings kholein",
+  "profileNotificationsTitle": "Notifications aur alerts",
+  "profileNotificationsSubtitle": "Inbox, channels aur yaad-dahani ka waqt dekhein"
 }

@@ -2602,6 +2602,62 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notificationsPriceSourceSimulated => 'فرضی';
+
+  @override
+  String get notificationsSettingsTitle => 'نوٹیفکیشن کی ترتیبات';
+
+  @override
+  String get notificationsMasterToggle => 'تمام نوٹیفکیشنز';
+
+  @override
+  String get notificationsMasterSubtitle =>
+      'اس فون پر تمام یاد دہانیاں اور الرٹس روکنے کے لیے بند کریں';
+
+  @override
+  String get notificationsCategoriesHeading => 'نوٹیفکیشن کی اقسام';
+
+  @override
+  String get notificationsSprayTimingHeading => 'سپرے یاد دہانی کا وقت';
+
+  @override
+  String get notificationsTimingOff => 'بند';
+
+  @override
+  String get notificationsTimingMorningOnly => 'صرف صبح (30 منٹ پہلے)';
+
+  @override
+  String get notificationsTimingEveningAndMorning => 'پہلی شام + صبح';
+
+  @override
+  String get notificationsSendTestButton => 'ٹیسٹ نوٹیفکیشن بھیجیں';
+
+  @override
+  String get notificationsTestTitle => 'ٹیسٹ نوٹیفکیشن';
+
+  @override
+  String get notificationsTestBody =>
+      'یہ فصل گارڈ کا ایک ٹیسٹ نوٹیفکیشن ہے تاکہ تصدیق ہو سکے کہ آپ کے فون پر الرٹس کام کر رہے ہیں۔';
+
+  @override
+  String get notificationsTestSentSnack => 'ٹیسٹ نوٹیفکیشن بھیج دیا گیا';
+
+  @override
+  String get notificationsBatteryTitle =>
+      'بیک گراؤنڈ الرٹس کو فعال رکھیں (Oppo / Realme)';
+
+  @override
+  String get notificationsBatteryBody =>
+      'کچھ فون بیٹری بچانے کے لیے طے شدہ الرٹس روک دیتے ہیں۔ ایپ سیٹنگز میں فصل گارڈ کے لیے آٹو لانچ اور غیر محدود بیٹری کی اجازت دیں۔';
+
+  @override
+  String get notificationsOpenAppSettings => 'ایپ سیٹنگز کھولیں';
+
+  @override
+  String get profileNotificationsTitle => 'نوٹیفکیشنز اور الرٹس';
+
+  @override
+  String get profileNotificationsSubtitle =>
+      'ان باکس، چینلز اور یاد دہانی کا وقت دیکھیں';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -5219,4 +5275,60 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get notificationsPriceSourceSimulated => 'Simulated';
+
+  @override
+  String get notificationsSettingsTitle => 'Notification ki tarteeb';
+
+  @override
+  String get notificationsMasterToggle => 'Tamam notifications';
+
+  @override
+  String get notificationsMasterSubtitle =>
+      'Is phone par tamam yaad-dahaniyan aur alerts rokne ke liye band karein';
+
+  @override
+  String get notificationsCategoriesHeading => 'Notification ki qismein';
+
+  @override
+  String get notificationsSprayTimingHeading => 'Spray yaad-dahani ka waqt';
+
+  @override
+  String get notificationsTimingOff => 'Band';
+
+  @override
+  String get notificationsTimingMorningOnly => 'Sirf subah (30 min pehle)';
+
+  @override
+  String get notificationsTimingEveningAndMorning => 'Pehli shaam + subah';
+
+  @override
+  String get notificationsSendTestButton => 'Test notification bhejein';
+
+  @override
+  String get notificationsTestTitle => 'Test notification';
+
+  @override
+  String get notificationsTestBody =>
+      'Yeh FasalGuard ka ek test notification hai taake tasdeeq ho ke aap ke phone par alerts chal rahe hain.';
+
+  @override
+  String get notificationsTestSentSnack => 'Test notification bhej diya gaya';
+
+  @override
+  String get notificationsBatteryTitle =>
+      'Background alerts chalti rakhein (Oppo / Realme)';
+
+  @override
+  String get notificationsBatteryBody =>
+      'Kuch phones battery bachane ke liye alerts rok dete hain. App settings mein FasalGuard ke liye auto-launch aur unrestricted battery allow karein.';
+
+  @override
+  String get notificationsOpenAppSettings => 'App settings kholein';
+
+  @override
+  String get profileNotificationsTitle => 'Notifications aur alerts';
+
+  @override
+  String get profileNotificationsSubtitle =>
+      'Inbox, channels aur yaad-dahani ka waqt dekhein';
 }

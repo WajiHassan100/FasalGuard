@@ -2598,4 +2598,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsPriceSourceSimulated => 'Simulated';
+
+  @override
+  String get notificationsSettingsTitle => 'Notification settings';
+
+  @override
+  String get notificationsMasterToggle => 'All notifications';
+
+  @override
+  String get notificationsMasterSubtitle =>
+      'Turn off to pause all reminders and alerts on this phone';
+
+  @override
+  String get notificationsCategoriesHeading => 'Notification types';
+
+  @override
+  String get notificationsSprayTimingHeading => 'Spray reminder timing';
+
+  @override
+  String get notificationsTimingOff => 'Off';
+
+  @override
+  String get notificationsTimingMorningOnly => 'Morning only (30 min before)';
+
+  @override
+  String get notificationsTimingEveningAndMorning => 'Evening before + morning';
+
+  @override
+  String get notificationsSendTestButton => 'Send a test notification';
+
+  @override
+  String get notificationsTestTitle => 'Test notification';
+
+  @override
+  String get notificationsTestBody =>
+      'This is a sample FasalGuard notification to confirm sound and alerts work on your phone.';
+
+  @override
+  String get notificationsTestSentSnack => 'Test notification sent';
+
+  @override
+  String get notificationsBatteryTitle =>
+      'Reliable background alerts (Oppo / Realme)';
+
+  @override
+  String get notificationsBatteryBody =>
+      'Some phones pause scheduled alerts when battery saver is strict. Allow auto-launch and unrestricted battery for FasalGuard in App settings.';
+
+  @override
+  String get notificationsOpenAppSettings => 'Open app settings';
+
+  @override
+  String get profileNotificationsTitle => 'Notifications & alerts';
+
+  @override
+  String get profileNotificationsSubtitle =>
+      'View inbox, channels, and reminder timing';
 }

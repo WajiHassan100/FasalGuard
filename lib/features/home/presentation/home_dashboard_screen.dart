@@ -15,6 +15,7 @@ import '../../admin/presentation/admin_providers.dart';
 import '../../crop_doctor/presentation/crop_doctor_providers.dart';
 import '../../mandi/domain/price_alert_evaluator.dart';
 import '../../mandi/presentation/mandi_formatters.dart';
+import '../../notifications/presentation/notification_inbox_provider.dart';
 import '../../onboarding/presentation/onboarding_providers.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
@@ -151,18 +152,35 @@ class HomeDashboardScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(width: AppTokens.spaceXs),
-                      IconButton(
-                        key: const ValueKey('home_notification_bell'),
-                        onPressed: () {},
-                        constraints: const BoxConstraints(
-                          minWidth: AppTokens.touchTargetMin,
-                          minHeight: AppTokens.touchTargetMin,
-                        ),
-                        icon: const Icon(
-                          Icons.notifications_none_rounded,
-                          color: Colors.white,
-                          size: 26,
-                        ),
+                      Builder(
+                        builder: (context) {
+                          final unreadCount = ref.watch(
+                            unreadNotificationCountProvider,
+                          );
+                          return IconButton(
+                            key: const ValueKey('home_notification_bell'),
+                            onPressed: () =>
+                                context.push(AppRoutes.notifications),
+                            constraints: const BoxConstraints(
+                              minWidth: AppTokens.touchTargetMin,
+                              minHeight: AppTokens.touchTargetMin,
+                            ),
+                            icon: Badge.count(
+                              key: const ValueKey(
+                                'home_notification_unread_badge',
+                              ),
+                              count: unreadCount,
+                              isLabelVisible: unreadCount > 0,
+                              backgroundColor: AppColors.warningRed,
+                              textColor: Colors.white,
+                              child: const Icon(
+                                Icons.notifications_none_rounded,
+                                color: Colors.white,
+                                size: 26,
+                              ),
+                            ),
+                          );
+                        },
                       ),
                       const SizedBox(width: AppTokens.spaceXs),
                       Material(

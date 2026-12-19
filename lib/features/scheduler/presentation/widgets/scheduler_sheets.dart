@@ -65,13 +65,13 @@ Future<bool> _confirmUnsafeDayDialog(
 }
 
 /// Opens the Add Spray planning bottom sheet.
-Future<void> showAddSprayBottomSheet(
+Future<bool?> showAddSprayBottomSheet(
   BuildContext context, {
   required WeatherForecast forecast,
   required List<Crop> allCrops,
   required DateTime initialFocusDay,
 }) {
-  return showModalBottomSheet<void>(
+  return showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
@@ -251,7 +251,7 @@ class _AddSpraySheetState extends ConsumerState<_AddSpraySheet> {
             createdBy: SprayTaskSource.user,
           );
       if (!mounted) return;
-      Navigator.of(context).pop();
+      Navigator.of(context).pop(true);
     } finally {
       if (mounted) {
         setState(() => _isSubmitting = false);

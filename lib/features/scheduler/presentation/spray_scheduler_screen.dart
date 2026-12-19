@@ -12,6 +12,7 @@ import '../../../shared/widgets/shared_widgets.dart';
 import '../../crops/domain/crop.dart';
 import '../../diseases/domain/disease.dart';
 import '../../mandi/presentation/mandi_providers.dart';
+import '../../notifications/presentation/notification_permission_prompt.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
 import '../../weather/domain/demo_weather_controller.dart';
@@ -345,12 +346,17 @@ class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
                   key: const ValueKey('scheduler_add_spray_button'),
                   icon: Icons.add_circle_outline_rounded,
                   label: l10n.schedulerAddSprayCta,
-                  onPressed: () => showAddSprayBottomSheet(
-                    context,
-                    forecast: forecast,
-                    allCrops: crops,
-                    initialFocusDay: selectedDay,
-                  ),
+                  onPressed: () async {
+                    final created = await showAddSprayBottomSheet(
+                      context,
+                      forecast: forecast,
+                      allCrops: crops,
+                      initialFocusDay: selectedDay,
+                    );
+                    if (created == true && context.mounted) {
+                      await maybePromptNotificationPermission(context, ref);
+                    }
+                  },
                 ),
                 const SizedBox(height: AppTokens.spaceLg),
 
@@ -364,12 +370,17 @@ class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
                     subtitle: l10n.schedulerEmptySubtitle,
                     actionKey: const ValueKey('scheduler_empty_plan_button'),
                     actionLabel: l10n.schedulerPlanFirstCta,
-                    onAction: () => showAddSprayBottomSheet(
-                      context,
-                      forecast: forecast,
-                      allCrops: crops,
-                      initialFocusDay: selectedDay,
-                    ),
+                    onAction: () async {
+                      final created = await showAddSprayBottomSheet(
+                        context,
+                        forecast: forecast,
+                        allCrops: crops,
+                        initialFocusDay: selectedDay,
+                      );
+                      if (created == true && context.mounted) {
+                        await maybePromptNotificationPermission(context, ref);
+                      }
+                    },
                   )
                 else
                   for (final task in tasks) ...[

@@ -37,10 +37,12 @@ class LocalNotificationsService implements NotificationService {
   bool _initialPayloadConsumed = false;
   bool _disposed = false;
 
-  AndroidFlutterLocalNotificationsPlugin? get _androidPlugin =>
-      _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >();
+  AndroidFlutterLocalNotificationsPlugin? get _androidPlugin {
+    if (!_isSupportedMobileHost) return null;
+    return _plugin.resolvePlatformSpecificImplementation<
+      AndroidFlutterLocalNotificationsPlugin
+    >();
+  }
 
   @override
   Future<void> initialize() {
@@ -163,6 +165,7 @@ class LocalNotificationsService implements NotificationService {
   @override
   Future<void> syncChannels(List<NotificationChannelConfig> channels) async {
     await initialize();
+    if (!_isSupportedMobileHost) return;
     final android = _androidPlugin;
     if (android == null) return;
     for (final channel in channels) {

@@ -729,5 +729,22 @@
   "notificationsPriceSimTitle": "فرضی قیمت الرٹ: {crop}",
   "notificationsPriceBody": "{city} میں {crop} {price} تک پہنچ گئی ({source}، {date})",
   "notificationsPriceSourceSample": "نمونہ ڈیٹا",
-  "notificationsPriceSourceSimulated": "فرضی"
+  "notificationsPriceSourceSimulated": "فرضی",
+  "notificationsSettingsTitle": "نوٹیفکیشن کی ترتیبات",
+  "notificationsMasterToggle": "تمام نوٹیفکیشنز",
+  "notificationsMasterSubtitle": "اس فون پر تمام یاد دہانیاں اور الرٹس روکنے کے لیے بند کریں",
+  "notificationsCategoriesHeading": "نوٹیفکیشن کی اقسام",
+  "notificationsSprayTimingHeading": "سپرے یاد دہانی کا وقت",
+  "notificationsTimingOff": "بند",
+  "notificationsTimingMorningOnly": "صرف صبح (30 منٹ پہلے)",
+  "notificationsTimingEveningAndMorning": "پہلی شام + صبح",
+  "notificationsSendTestButton": "ٹیسٹ نوٹیفکیشن بھیجیں",
+  "notificationsTestTitle": "ٹیسٹ نوٹیفکیشن",
+  "notificationsTestBody": "یہ فصل گارڈ کا ایک ٹیسٹ نوٹیفکیشن ہے تاکہ تصدیق ہو سکے کہ آپ کے فون پر الرٹس کام کر رہے ہیں۔",
+  "notificationsTestSentSnack": "ٹیسٹ نوٹیفکیشن بھیج دیا گیا",
+  "notificationsBatteryTitle": "بیک گراؤنڈ الرٹس کو فعال رکھیں (Oppo / Realme)",
+  "notificationsBatteryBody": "کچھ فون بیٹری بچانے کے لیے طے شدہ الرٹس روک دیتے ہیں۔ ایپ سیٹنگز میں فصل گارڈ کے لیے آٹو لانچ اور غیر محدود بیٹری کی اجازت دیں۔",
+  "notificationsOpenAppSettings": "ایپ سیٹنگز کھولیں",
+  "profileNotificationsTitle": "نوٹیفکیشنز اور الرٹس",
+  "profileNotificationsSubtitle": "ان باکس، چینلز اور یاد دہانی کا وقت دیکھیں"
 }

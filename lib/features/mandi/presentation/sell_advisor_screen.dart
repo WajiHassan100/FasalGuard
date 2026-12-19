@@ -14,6 +14,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../crops/domain/crop.dart';
+import '../../notifications/presentation/notification_permission_prompt.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../weather/domain/karachi_time.dart';
 import '../domain/demo_event_controller.dart';
@@ -174,6 +175,7 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
               ),
             ),
           );
+        await maybePromptNotificationPermission(context, ref);
     }
   }
 

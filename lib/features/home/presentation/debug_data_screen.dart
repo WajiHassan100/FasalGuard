@@ -11,9 +11,15 @@ import '../../../core/data/firestore_providers.dart';
 import '../../../core/data/firestore_sync_helper.dart';
 import '../../../core/data/seed_validator.dart';
 import '../../../core/l10n/l10n_ext.dart';
+import '../../../core/l10n/locale_provider.dart';
 import '../../../features/admin/presentation/admin_providers.dart';
 import '../../../features/auth/presentation/auth_session_provider.dart';
 import '../../../features/mandi/domain/mandi_rate.dart';
+import '../../../features/notifications/domain/notification_channel_spec.dart';
+import '../../../features/notifications/domain/notification_service.dart';
+import '../../../features/notifications/presentation/notification_service_providers.dart';
+import '../../../features/notifications/presentation/reminder_sync_providers.dart';
+import '../../../features/weather/domain/karachi_time.dart';
 import '../../../shared/widgets/demo_data_label.dart';
 
 final _debugMandiSampleProvider = FutureProvider<MandiRate>(
@@ -127,6 +133,24 @@ class DebugDataScreen extends ConsumerWidget {
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => context.push(AppRoutes.debugTts),
               ),
+              ListTile(
+                key: const ValueKey('debug_schedule_1min_reminder_tile'),
+                leading: const Icon(Icons.alarm_add_outlined),
+                title: const Text('Schedule a test reminder in 1 minute'),
+                subtitle: const Text(
+                  'Schedules 60s ahead via inexactAllowWhileIdle (PKT)',
+                ),
+                onTap: () => _scheduleDebugOneMinuteReminder(context, ref),
+              ),
+              ListTile(
+                key: const ValueKey('debug_list_pending_notifications_tile'),
+                leading: const Icon(Icons.pending_actions_outlined),
+                title: const Text('List pending notifications'),
+                subtitle: const Text(
+                  'Inspect scheduled IDs & Asia/Karachi fire times',
+                ),
+                onTap: () => _showPendingNotificationsDialog(context, ref),
+              ),
             ],
             const Divider(),
             const Padding(
@@ -155,6 +179,83 @@ class DebugDataScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Future<void> _scheduleDebugOneMinuteReminder(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final l10n = context.l10n;
+    final lang = ref.read(localeControllerProvider);
+    final service = ref.read(notificationServiceProvider);
+    final nowUtc = ref.read(notificationNowProvider)().toUtc();
+    final targetUtc = nowUtc.add(const Duration(minutes: 1));
+
+    await service.initialize();
+    await syncLocalizedNotificationChannels(service, lang);
+    await service.scheduleInexactAt(
+      NotificationDispatchRequest(
+        id: 950001,
+        channelId: NotificationChannelIds.sprayReminders,
+        channelName: l10n.notificationsChannelSprayName,
+        channelDescription: l10n.notificationsChannelSprayDesc,
+        title: 'Debug test spray reminder',
+        body: 'Sample 1-minute scheduled reminder from Debug Seed Data.',
+        payload: AppRoutes.scheduler,
+      ),
+      scheduledAt: targetUtc,
+    );
+
+    final pktText = KarachiTime.formatWallClock12h(targetUtc);
+    debugPrint('[NotificationsDebug] scheduled id=950001 at=$pktText PKT');
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('Scheduled 1-min test reminder for $pktText PKT'),
+        ),
+      );
+  }
+
+  Future<void> _showPendingNotificationsDialog(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final pending = await ref.read(notificationServiceProvider).listPending();
+    final tracked = ref
+        .read(reminderSyncCoordinatorProvider)
+        .trackedForCurrentUser();
+    final trackedById = {for (final item in tracked) item.id: item};
+
+    final lines = pending.map((entry) {
+      final fireAt = entry.scheduledAtUtc ?? trackedById[entry.id]?.fireAtUtc;
+      final timeText = fireAt != null
+          ? '${KarachiTime.toTzDateTime(fireAt)}'.substring(0, 16)
+          : 'time unknown';
+      debugPrint(
+        '[NotificationsDebug] pending id=${entry.id} at=$timeText PKT',
+      );
+      return 'ID ${entry.id} • $timeText PKT';
+    }).toList(growable: false);
+
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const ValueKey('debug_pending_notifications_dialog'),
+        title: Text('Pending notifications (${pending.length})'),
+        content: pending.isEmpty
+            ? const Text('No pending scheduled notifications.')
+            : SingleChildScrollView(child: Text(lines.join('\n'))),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('OK'),
+          ),
+        ],
       ),
     );
   }

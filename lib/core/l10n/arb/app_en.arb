@@ -1544,5 +1544,22 @@
     }
   },
   "notificationsPriceSourceSample": "sample data",
-  "notificationsPriceSourceSimulated": "Simulated"
+  "notificationsPriceSourceSimulated": "Simulated",
+  "notificationsSettingsTitle": "Notification settings",
+  "notificationsMasterToggle": "All notifications",
+  "notificationsMasterSubtitle": "Turn off to pause all reminders and alerts on this phone",
+  "notificationsCategoriesHeading": "Notification types",
+  "notificationsSprayTimingHeading": "Spray reminder timing",
+  "notificationsTimingOff": "Off",
+  "notificationsTimingMorningOnly": "Morning only (30 min before)",
+  "notificationsTimingEveningAndMorning": "Evening before + morning",
+  "notificationsSendTestButton": "Send a test notification",
+  "notificationsTestTitle": "Test notification",
+  "notificationsTestBody": "This is a sample FasalGuard notification to confirm sound and alerts work on your phone.",
+  "notificationsTestSentSnack": "Test notification sent",
+  "notificationsBatteryTitle": "Reliable background alerts (Oppo / Realme)",
+  "notificationsBatteryBody": "Some phones pause scheduled alerts when battery saver is strict. Allow auto-launch and unrestricted battery for FasalGuard in App settings.",
+  "notificationsOpenAppSettings": "Open app settings",
+  "profileNotificationsTitle": "Notifications & alerts",
+  "profileNotificationsSubtitle": "View inbox, channels, and reminder timing"
 }

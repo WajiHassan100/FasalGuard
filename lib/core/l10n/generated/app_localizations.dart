@@ -4543,6 +4543,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Simulated'**
   String get notificationsPriceSourceSimulated;
+
+  /// No description provided for @notificationsSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notificationsSettingsTitle;
+
+  /// No description provided for @notificationsMasterToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'All notifications'**
+  String get notificationsMasterToggle;
+
+  /// No description provided for @notificationsMasterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off to pause all reminders and alerts on this phone'**
+  String get notificationsMasterSubtitle;
+
+  /// No description provided for @notificationsCategoriesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification types'**
+  String get notificationsCategoriesHeading;
+
+  /// No description provided for @notificationsSprayTimingHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray reminder timing'**
+  String get notificationsSprayTimingHeading;
+
+  /// No description provided for @notificationsTimingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get notificationsTimingOff;
+
+  /// No description provided for @notificationsTimingMorningOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning only (30 min before)'**
+  String get notificationsTimingMorningOnly;
+
+  /// No description provided for @notificationsTimingEveningAndMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening before + morning'**
+  String get notificationsTimingEveningAndMorning;
+
+  /// No description provided for @notificationsSendTestButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test notification'**
+  String get notificationsSendTestButton;
+
+  /// No description provided for @notificationsTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notification'**
+  String get notificationsTestTitle;
+
+  /// No description provided for @notificationsTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a sample FasalGuard notification to confirm sound and alerts work on your phone.'**
+  String get notificationsTestBody;
+
+  /// No description provided for @notificationsTestSentSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notification sent'**
+  String get notificationsTestSentSnack;
+
+  /// No description provided for @notificationsBatteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliable background alerts (Oppo / Realme)'**
+  String get notificationsBatteryTitle;
+
+  /// No description provided for @notificationsBatteryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some phones pause scheduled alerts when battery saver is strict. Allow auto-launch and unrestricted battery for FasalGuard in App settings.'**
+  String get notificationsBatteryBody;
+
+  /// No description provided for @notificationsOpenAppSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app settings'**
+  String get notificationsOpenAppSettings;
+
+  /// No description provided for @profileNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications & alerts'**
+  String get profileNotificationsTitle;
+
+  /// No description provided for @profileNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View inbox, channels, and reminder timing'**
+  String get profileNotificationsSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -17,6 +17,7 @@ import '../../cart/presentation/cart_providers.dart';
 import '../../diseases/domain/disease.dart';
 import '../../diseases/domain/treatment.dart';
 import '../../mandi/presentation/mandi_formatters.dart';
+import '../../notifications/presentation/notification_permission_prompt.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
 import '../../scheduler/domain/dosage_planner.dart';
 import '../../scheduler/presentation/scheduler_providers.dart';
@@ -50,6 +51,9 @@ class _DiagnosisResultScreenState extends ConsumerState<DiagnosisResultScreen> {
       await ref
           .read(diagnosisFlowControllerProvider.notifier)
           .completeSprayManually(widget.scanId);
+      if (mounted) {
+        await maybePromptNotificationPermission(context, ref);
+      }
     } finally {
       if (mounted) setState(() => _manualBusy = false);
     }
@@ -69,6 +73,18 @@ class _DiagnosisResultScreenState extends ConsumerState<DiagnosisResultScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<DiagnosisFlowState>(diagnosisFlowControllerProvider, (
+      prev,
+      next,
+    ) {
+      if (prev?.phase == DiagnosisFlowPhase.planningTreatment &&
+          next.phase != DiagnosisFlowPhase.planningTreatment &&
+          next.latestScan?.sprayTaskId != null &&
+          mounted) {
+        maybePromptNotificationPermission(context, ref);
+      }
+    });
+
     final l10n = context.l10n;
     final lang = ref.watch(localeControllerProvider);
     final theme = Theme.of(context);

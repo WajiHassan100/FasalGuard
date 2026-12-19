@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,7 +8,10 @@ import 'core/l10n/generated/app_localizations.dart';
 import 'core/l10n/locale_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
-import 'features/mandi/domain/price_alert_evaluator.dart';
+import 'features/notifications/presentation/alert_notification_providers.dart';
+import 'features/notifications/presentation/notification_service_providers.dart';
+import 'features/notifications/presentation/notification_tap_coordinator.dart';
+import 'features/notifications/presentation/reminder_sync_providers.dart';
 import 'features/scheduler/domain/spray_scheduler_service.dart';
 import 'features/weather/domain/weather_forecast.dart';
 import 'features/weather/presentation/weather_providers.dart';
@@ -25,6 +30,9 @@ class _FasalGuardAppState extends ConsumerState<FasalGuardApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(ref.read(notificationTapCoordinatorProvider).start());
+    ref.read(reminderSyncCoordinatorProvider).start();
+    ref.read(alertNotificationCoordinatorProvider).start();
     Future.microtask(() async {
       await ref.read(cloudSyncControllerProvider.notifier).syncForCurrentUser();
       await _evaluateAlerts();
@@ -40,15 +48,15 @@ class _FasalGuardAppState extends ConsumerState<FasalGuardApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      _evaluateAlerts();
+      unawaited(ref.read(notificationPermissionProvider.notifier).refresh());
+      unawaited(ref.read(reminderSyncCoordinatorProvider).syncNow());
+      unawaited(_evaluateAlerts());
     }
   }
 
   Future<void> _evaluateAlerts() async {
     if (!mounted) return;
-    await ref.read(priceAlertEvaluatorProvider).evaluateAll();
-    if (!mounted) return;
-    await ref.read(spraySchedulerServiceProvider).evaluateReschedules();
+    await ref.read(alertNotificationCoordinatorProvider).evaluateOnAppActive();
   }
 
   @override
@@ -56,6 +64,9 @@ class _FasalGuardAppState extends ConsumerState<FasalGuardApp>
     final router = ref.watch(appRouterProvider);
     final appLanguage = ref.watch(localeControllerProvider);
     ref.watch(cloudSyncControllerProvider);
+    ref.watch(notificationTapCoordinatorProvider);
+    ref.watch(reminderSyncCoordinatorProvider);
+    ref.watch(alertNotificationCoordinatorProvider);
     ref.listen<AsyncValue<WeatherForecast>>(
       effectiveWeatherForecastProvider,
       (_, next) {
