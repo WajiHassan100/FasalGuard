@@ -5054,6 +5054,12 @@ abstract class AppLocalizations {
   /// **'Price alert'**
   String get homeFocusPriceAlertBadge;
 
+  /// No description provided for @homeFocusPriceTargetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Target reached for {crop} in {city}. Review Sell-Time Advisor.'**
+  String homeFocusPriceTargetSubtitle(String crop, String city);
+
   /// No description provided for @homeFocusNeedsAttentionBadge.
   ///
   /// In en, this message translates to:

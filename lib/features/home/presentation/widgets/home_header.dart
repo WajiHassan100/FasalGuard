@@ -73,18 +73,12 @@ class HomeHeader extends StatelessWidget {
         ? firstName.trim().characters.first.toUpperCase()
         : 'F';
 
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: AppColors.emeraldHeroGradient,
-        borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(AppTokens.cardRadiusLg + 4),
-        ),
-      ),
+    return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppTokens.spaceMd,
         AppTokens.spaceSmMd,
         AppTokens.spaceMd,
-        AppTokens.spaceXl + AppTokens.spaceMd,
+        AppTokens.spaceMd,
       ),
       child: SafeArea(
         bottom: false,

@@ -814,6 +814,7 @@
   "homeGreetingEveningName": "شام بخیر، {name}",
   "homeTodaysFocusTitle": "آج کی اہم توجہ",
   "homeFocusPriceAlertBadge": "قیمت الرٹ",
+  "homeFocusPriceTargetSubtitle": "{city} میں {crop} کا ہدف پورا ہوا۔ فروخت مشورہ دیکھیں۔",
   "homeFocusNeedsAttentionBadge": "توجہ درکار",
   "homeFocusSprayTodayTitle": "آج اسپرے طے ہے: {crop}",
   "homeFocusSprayTomorrowTitle": "کل اسپرے طے ہے: {crop}",

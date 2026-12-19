@@ -26,65 +26,76 @@ class SectionHeader extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppTokens.spaceXs),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          if (icon != null) ...[
-            Icon(icon, size: 20, color: AppColors.primary),
-            const SizedBox(width: AppTokens.spaceSm),
-          ],
-          Expanded(
-            child: Text(
-              title,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-          if (trailing != null) ...[
-            const SizedBox(width: AppTokens.spaceSm),
-            trailing!,
-          ] else if (actionLabel != null && onAction != null) ...[
-            const SizedBox(width: AppTokens.spaceSm),
-            TextButton(
-              onPressed: onAction,
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.primary,
-                backgroundColor: AppColors.primarySoft.withValues(alpha: 0.75),
-                minimumSize: const Size(
-                  AppTokens.touchTargetMin,
-                  AppTokens.touchTargetMin,
-                ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppTokens.spaceSmMd,
-                  vertical: AppTokens.spaceXs,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppTokens.pillRadius),
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    actionLabel!,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: AppColors.primaryDark,
-                      fontWeight: FontWeight.w700,
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppTokens.spaceSm,
+          runSpacing: AppTokens.spaceXs,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(icon, size: 20, color: AppColors.primary),
+                  const SizedBox(width: AppTokens.spaceSm),
+                ],
+                Flexible(
+                  child: Text(
+                    title,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: AppColors.textPrimary,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
-                  const SizedBox(width: 4),
-                  const Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 13,
-                    color: AppColors.primaryDark,
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
+            if (trailing != null)
+              trailing!
+            else if (actionLabel != null && onAction != null)
+              TextButton(
+                onPressed: onAction,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.primary,
+                  backgroundColor:
+                      AppColors.primarySoft.withValues(alpha: 0.75),
+                  minimumSize: const Size(
+                    AppTokens.touchTargetMin,
+                    AppTokens.touchTargetMin,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppTokens.spaceSmMd,
+                    vertical: AppTokens.spaceXs,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppTokens.pillRadius),
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        actionLabel!,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: AppColors.primaryDark,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      size: 13,
+                      color: AppColors.primaryDark,
+                    ),
+                  ],
+                ),
+              ),
           ],
-        ],
+        ),
       ),
     );
   }

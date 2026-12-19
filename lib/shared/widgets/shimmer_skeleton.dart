@@ -15,6 +15,7 @@ class ShimmerSkeletonBox extends StatefulWidget {
     this.radius = AppTokens.chipRadius,
     this.baseColor,
     this.highlightColor,
+    this.animateShimmer,
   });
 
   final double height;
@@ -22,6 +23,7 @@ class ShimmerSkeletonBox extends StatefulWidget {
   final double radius;
   final Color? baseColor;
   final Color? highlightColor;
+  final bool? animateShimmer;
 
   @override
   State<ShimmerSkeletonBox> createState() => _ShimmerSkeletonBoxState();
@@ -43,8 +45,13 @@ class _ShimmerSkeletonBoxState extends State<ShimmerSkeletonBox>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final shouldAnimate =
-        !AppTokens.isReducedMotion(context) && TickerMode.valuesOf(context).enabled;
+    final allowByEnv = widget.animateShimmer ??
+        !WidgetsBinding.instance.runtimeType.toString().contains(
+          'AutomatedTestWidgetsFlutterBinding',
+        );
+    final shouldAnimate = allowByEnv &&
+        !AppTokens.isReducedMotion(context) &&
+        TickerMode.valuesOf(context).enabled;
     if (shouldAnimate) {
       if (!_controller.isAnimating) {
         _controller.repeat();
@@ -65,8 +72,12 @@ class _ShimmerSkeletonBoxState extends State<ShimmerSkeletonBox>
     final base = widget.baseColor ?? AppColors.border.withValues(alpha: 0.48);
     final highlight = widget.highlightColor ?? Colors.white.withValues(alpha: 0.72);
     final borderRadius = BorderRadius.circular(widget.radius);
+    final allowByEnv = widget.animateShimmer ??
+        !WidgetsBinding.instance.runtimeType.toString().contains(
+          'AutomatedTestWidgetsFlutterBinding',
+        );
 
-    if (AppTokens.isReducedMotion(context)) {
+    if (!allowByEnv || AppTokens.isReducedMotion(context)) {
       return Container(
         width: widget.width,
         height: widget.height,

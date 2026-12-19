@@ -8,6 +8,7 @@ import 'package:fasalguard/core/constants/app_constants.dart';
 import 'package:fasalguard/core/l10n/locale_provider.dart';
 import 'package:fasalguard/core/services/firebase_startup_service.dart';
 import 'package:fasalguard/features/auth/presentation/auth_session_provider.dart';
+import 'package:fasalguard/features/home/presentation/home_providers.dart';
 import 'package:fasalguard/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:fasalguard/features/profile/domain/farm_profile.dart';
 import 'package:fasalguard/features/profile/domain/pakistan_cities.dart';
@@ -45,6 +46,7 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           weatherRepositoryProvider.overrideWithValue(_OfflineStubWeatherRepo()),
+          homeNowProvider.overrideWithValue(() => DateTime.utc(2026, 12, 17, 4)),
           splashCompletedProvider.overrideWith(_DoneSplashNotifier.new),
           firebaseStartupStatusProvider.overrideWithValue(
             const FirebaseStartupStatus(
@@ -77,7 +79,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Assalam o Alaikum, Ali'), findsOneWidget);
+      expect(find.text('Good morning, Ali'), findsOneWidget);
       expect(find.byType(NavigationBar), findsOneWidget);
 
       // Tapping floating mic navigates directly to full-screen Voice Assistant.
@@ -97,7 +99,7 @@ void main() {
           .setLanguage(AppLanguage.urdu);
       await tester.pumpAndSettle();
       expect(
-        Directionality.of(tester.element(find.text('السلام علیکم، Ali'))),
+        Directionality.of(tester.element(find.text('صبح بخیر، Ali'))),
         TextDirection.rtl,
       );
 

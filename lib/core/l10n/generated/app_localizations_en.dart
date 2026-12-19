@@ -2914,6 +2914,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeFocusPriceAlertBadge => 'Price alert';
 
   @override
+  String homeFocusPriceTargetSubtitle(String crop, String city) {
+    return 'Target reached for $crop in $city. Review Sell-Time Advisor.';
+  }
+
+  @override
   String get homeFocusNeedsAttentionBadge => 'Action needed';
 
   @override

@@ -127,8 +127,10 @@ class WeatherHeroCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: AppTokens.spaceSmMd),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppTokens.spaceSmMd,
+                  runSpacing: AppTokens.spaceXs,
                   children: [
                     Directionality(
                       textDirection: TextDirection.ltr,
@@ -152,33 +154,28 @@ class WeatherHeroCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (todayDaily != null) ...[
-                      const SizedBox(width: AppTokens.spaceSmMd),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Directionality(
-                          textDirection: TextDirection.ltr,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.black.withValues(alpha: 0.28),
-                              borderRadius:
-                                  BorderRadius.circular(AppTokens.pillRadius),
-                            ),
-                            child: Text(
-                              '${todayDaily.tempMaxC.round()}° / ${todayDaily.tempMinC.round()}°',
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700,
-                              ),
+                    if (todayDaily != null)
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withValues(alpha: 0.28),
+                            borderRadius:
+                                BorderRadius.circular(AppTokens.pillRadius),
+                          ),
+                          child: Text(
+                            '${todayDaily.tempMaxC.round()}° / ${todayDaily.tempMinC.round()}°',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
                       ),
-                    ],
                   ],
                 ),
                 const SizedBox(height: AppTokens.spaceMd),

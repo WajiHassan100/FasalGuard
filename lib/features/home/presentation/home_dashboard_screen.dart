@@ -4,33 +4,44 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../account/presentation/account_providers.dart';
-import '../../auth/presentation/auth_session_provider.dart';
 import '../../admin/presentation/admin_providers.dart';
+import '../../auth/presentation/auth_session_provider.dart';
 import '../../crop_doctor/presentation/crop_doctor_providers.dart';
 import '../../mandi/domain/price_alert_evaluator.dart';
 import '../../mandi/presentation/mandi_formatters.dart';
+import '../../mandi/presentation/mandi_providers.dart';
 import '../../notifications/presentation/notification_inbox_provider.dart';
 import '../../onboarding/presentation/onboarding_providers.dart';
+import '../../profile/domain/crop_type.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
+import '../../profile/presentation/widgets/edit_farm_profile_sheet.dart';
 import '../../scheduler/presentation/scheduler_providers.dart';
 import '../../weather/domain/demo_weather_controller.dart';
-import '../../weather/presentation/weather_date_formatter.dart';
+import '../../weather/domain/spray_advisor.dart';
+import '../../weather/domain/weather_forecast.dart';
 import '../../weather/presentation/weather_providers.dart';
+import 'home_providers.dart';
 import 'widgets/alert_card.dart';
 import 'widgets/forecast_day_chip.dart';
+import 'widgets/home_header.dart';
+import 'widgets/home_mandi_snapshot.dart';
 import 'widgets/my_crops_section.dart';
 import 'widgets/quick_action_tile.dart';
+import 'widgets/todays_focus_card.dart';
 import 'widgets/weather_hero_card.dart';
 import 'widgets/weather_state_cards.dart';
 
-/// Screen 5: Farmer Home Dashboard displaying live weather, crops, alerts, and quick actions.
+/// Screen 5: Restyled Farmer Home Dashboard with illustrated weather hero,
+/// Today's focus card, balanced quick actions, forecast strip, crop cards,
+/// mandi sparkline snapshot, and alerts.
 class HomeDashboardScreen extends ConsumerWidget {
   const HomeDashboardScreen({super.key});
 
@@ -49,16 +60,25 @@ class HomeDashboardScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _onRefresh(WidgetRef ref, String mainCropId, String mainCityId) {
+    ref.invalidate(
+      mandiAdvisorDataProvider((cropId: mainCropId, cityId: mainCityId)),
+    );
+    return ref.read(weatherForecastProvider.notifier).refresh();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final activeLanguage = ref.watch(localeControllerProvider);
+    final now = ref.watch(homeNowProvider)();
     final profile = ref.watch(farmProfileProvider);
     final weatherAsync = ref.watch(effectiveWeatherForecastProvider);
     final spraySuitability = ref.watch(todaySprayProvider);
     final rainAlerts = ref.watch(rainAlertsProvider);
     final triggeredPriceAlerts = ref.watch(triggeredAlertsProvider);
+    final sprayTasks = ref.watch(sprayTasksProvider);
     final recentRescheduleEvents = ref.watch(recentRescheduleEventsProvider);
     final weatherSimState = ref.watch(demoWeatherControllerProvider);
     final cropStatuses = ref.watch(cropStatusMapProvider);
@@ -66,378 +86,338 @@ class HomeDashboardScreen extends ConsumerWidget {
     final isAdmin = ref.watch(isAdminProvider).asData?.value ?? false;
     final accountState = ref.watch(authAccountStateProvider);
     final isAccountBannerDismissed = ref.watch(accountBannerDismissedProvider);
+    final unreadNotifications = ref.watch(unreadNotificationCountProvider);
 
     final firstName = _firstNameOf(profile?.fullName ?? '');
+    final mainCityId = (profile != null &&
+            PakistanCities.findById(profile.cityId) != null)
+        ? profile.cityId
+        : PakistanCities.all.first.id;
+    final mainCropId = (profile != null && profile.crops.isNotEmpty)
+        ? profile.crops.first
+        : CropType.wheat.id;
     final cityName = profile != null
         ? (PakistanCities.findById(profile.cityId)?.localizedName(
               activeLanguage,
             ) ??
             profile.cityId)
         : '';
-    final avatarInitial =
-        firstName.isNotEmpty ? firstName.characters.first.toUpperCase() : 'F';
-    final headerDate = WeatherDateFormatter.formatHeaderDate(
-      weatherAsync.asData?.value.daily.firstOrNull?.date ?? DateTime.now(),
-      activeLanguage,
-      l10n,
+
+    final headerDate = weatherAsync.asData?.value.daily.firstOrNull?.date ?? now;
+    final forecastValue = weatherAsync.asData?.value;
+    final isTodayWeatherSimulated =
+        forecastValue != null &&
+        forecastValue.daily.isNotEmpty &&
+        forecastValue.daily.first.isSimulated;
+
+    final focusItem = resolveTodaysFocus(
+      now: now,
+      triggeredPriceAlerts: triggeredPriceAlerts,
+      sprayTasks: sprayTasks,
+      recentRescheduleEvents: recentRescheduleEvents,
+      spraySuitability: spraySuitability,
+      rainAlerts: rainAlerts,
     );
 
     return Scaffold(
       backgroundColor: AppColors.background,
       body: RefreshIndicator(
         color: AppColors.primary,
-        onRefresh: () => ref.read(weatherForecastProvider.notifier).refresh(),
+        backgroundColor: AppColors.card,
+        displacement: 44,
+        onRefresh: () => _onRefresh(ref, mainCropId, mainCityId),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.only(bottom: 96),
+          padding: const EdgeInsets.only(bottom: 108),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: AppColors.weatherClearGradient,
-                  ),
-                  borderRadius: BorderRadius.vertical(
-                    bottom: Radius.circular(24),
-                  ),
-                ),
-                padding: const EdgeInsets.fromLTRB(
-                  AppTokens.spaceMd,
-                  AppTokens.spaceMd,
-                  AppTokens.spaceMd,
-                  AppTokens.spaceLg,
-                ),
-                child: SafeArea(
-                  bottom: false,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.greetingFirstName(firstName),
-                              style: theme.textTheme.headlineSmall?.copyWith(
-                                color: Colors.white,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Row(
-                              children: [
-                                Icon(
-                                  Icons.location_on_outlined,
-                                  size: 17,
-                                  color: Colors.white.withValues(alpha: 0.88),
-                                ),
-                                const SizedBox(width: 4),
-                                Flexible(
-                                  child: Text(
-                                    cityName.isEmpty
-                                        ? headerDate
-                                        : '$cityName • $headerDate',
-                                    style: theme.textTheme.bodyMedium?.copyWith(
-                                      fontSize: 15,
-                                      color:
-                                          Colors.white.withValues(alpha: 0.9),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+              // Flowing emerald gradient framing Header into Hero edge
+              Stack(
+                children: [
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: 220,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            AppColors.primaryDark,
+                            AppColors.primary.withValues(alpha: 0.92),
+                            AppColors.background,
                           ],
+                          stops: const [0.0, 0.56, 1.0],
                         ),
                       ),
-                      const SizedBox(width: AppTokens.spaceXs),
-                      Builder(
-                        builder: (context) {
-                          final unreadCount = ref.watch(
-                            unreadNotificationCountProvider,
-                          );
-                          return IconButton(
-                            key: const ValueKey('home_notification_bell'),
-                            onPressed: () =>
-                                context.push(AppRoutes.notifications),
-                            constraints: const BoxConstraints(
-                              minWidth: AppTokens.touchTargetMin,
-                              minHeight: AppTokens.touchTargetMin,
-                            ),
-                            icon: Badge.count(
-                              key: const ValueKey(
-                                'home_notification_unread_badge',
-                              ),
-                              count: unreadCount,
-                              isLabelVisible: unreadCount > 0,
-                              backgroundColor: AppColors.warningRed,
-                              textColor: Colors.white,
-                              child: const Icon(
-                                Icons.notifications_none_rounded,
-                                color: Colors.white,
-                                size: 26,
-                              ),
-                            ),
-                          );
-                        },
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      HomeHeader(
+                        firstName: firstName,
+                        cityName: cityName,
+                        date: headerDate,
+                        now: now,
+                        unreadNotifications: unreadNotifications,
+                        activeLanguage: activeLanguage,
+                        onNotificationTap: () =>
+                            context.push(AppRoutes.notifications),
+                        onAvatarTap: () => context.go(AppRoutes.profile),
                       ),
-                      const SizedBox(width: AppTokens.spaceXs),
-                      Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          key: const ValueKey('home_account_avatar_button'),
-                          customBorder: const CircleBorder(),
-                          onTap: () => context.go(AppRoutes.profile),
-                          child: CircleAvatar(
-                            radius: 22,
-                            backgroundColor: AppColors.primarySoft,
-                            child: Text(
-                              avatarInitial,
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                color: AppColors.primaryDark,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppTokens.spaceMd,
+                          0,
+                          AppTokens.spaceMd,
+                          AppTokens.spaceMd,
+                        ),
+                        child: weatherAsync.when(
+                          loading: () => const WeatherLoadingSkeleton(),
+                          error: (error, _) => WeatherErrorCard(
+                            error: error,
+                            onRetry: () => ref
+                                .read(weatherForecastProvider.notifier)
+                                .refresh(),
+                          ),
+                          data: (forecast) => WeatherHeroCard(
+                            forecast: forecast,
+                            spraySuitability: spraySuitability,
+                            activeLanguage: activeLanguage,
+                            currentTime: now,
                           ),
                         ),
                       ),
                     ],
                   ),
-                ),
+                ],
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppTokens.spaceMd,
-                  AppTokens.spaceMd,
-                  AppTokens.spaceMd,
-                  0,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTokens.spaceMd,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    weatherAsync.when(
-                      loading: () => const WeatherLoadingSkeleton(),
-                      error: (error, _) => WeatherErrorCard(
-                        error: error,
-                        onRetry: () => ref
-                            .read(weatherForecastProvider.notifier)
-                            .refresh(),
-                      ),
-                      data: (forecast) {
-                        final fiveDays = forecast.daily.take(5).toList();
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            WeatherHeroCard(
-                              forecast: forecast,
-                              spraySuitability: spraySuitability,
-                              activeLanguage: activeLanguage,
-                            ),
-                            const SizedBox(height: AppTokens.spaceLg),
-                            SectionHeader(title: l10n.fiveDayForecastTitle),
-                            const SizedBox(height: AppTokens.spaceSm),
-                            SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: IntrinsicHeight(
-                                child: Row(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    for (var i = 0;
-                                        i < fiveDays.length;
-                                        i++) ...[
-                                      ForecastDayChip(
-                                        day: fiveDays[i],
-                                        isToday: i == 0,
-                                        activeLanguage: activeLanguage,
-                                      ),
-                                      if (i < fiveDays.length - 1)
-                                        const SizedBox(width: 10),
-                                    ],
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                    if (accountState.isAnonymous && !isAccountBannerDismissed) ...[
-                      const SizedBox(height: AppTokens.spaceMd),
+                    if (accountState.isAnonymous &&
+                        !isAccountBannerDismissed) ...[
                       _HomeAccountLinkBanner(
                         onSignIn: () => context.push(AppRoutes.account),
                         onDismiss: () => ref
                             .read(accountBannerDismissedProvider.notifier)
                             .dismissFor7Days(),
                       ),
+                      const SizedBox(height: AppTokens.spaceMd),
                     ],
-                    if (profile != null && profile.crops.isNotEmpty) ...[
-                      const SizedBox(height: AppTokens.spaceLg),
-                      SectionHeader(title: l10n.myCropsTitle),
-                      const SizedBox(height: AppTokens.spaceSm),
-                      MyCropsStrip(
-                        cropIds: profile.crops,
-                        cropStatuses: cropStatuses,
-                        diseasesById: diseasesById,
+
+                    StaggeredEntrance(
+                      index: 1,
+                      child: TodaysFocusCard(
+                        item: focusItem,
                         activeLanguage: activeLanguage,
-                        onCropTap: (cropId, latestScan) {
-                          if (latestScan != null) {
-                            context.push(
-                              AppRoutes.cropDoctorResultPath(latestScan.id),
-                            );
+                        isWeatherSimulated: isTodayWeatherSimulated,
+                        onTap: () {
+                          final route = focusItem.destinationRoute;
+                          if (route == AppRoutes.cropDoctor ||
+                              route == AppRoutes.mandi) {
+                            context.go(route);
                           } else {
-                            context.go(AppRoutes.cropDoctor);
+                            context.push(route);
                           }
                         },
                       ),
+                    ),
+                    const SizedBox(height: AppTokens.spaceLg),
+
+                    StaggeredEntrance(
+                      index: 2,
+                      child: _QuickActionsSection(l10n: l10n),
+                    ),
+
+                    if (forecastValue != null &&
+                        forecastValue.daily.isNotEmpty) ...[
+                      const SizedBox(height: AppTokens.spaceLg),
+                      StaggeredEntrance(
+                        index: 3,
+                        child: _FiveDayForecastSection(
+                          forecast: forecastValue,
+                          activeLanguage: activeLanguage,
+                        ),
+                      ),
                     ],
+
+                    const SizedBox(height: AppTokens.spaceLg),
+                    StaggeredEntrance(
+                      index: 4,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SectionHeader(
+                            title: l10n.myCropsTitle,
+                            actionLabel: (profile != null &&
+                                    profile.crops.isNotEmpty)
+                                ? l10n.profileEditProfileCta
+                                : null,
+                            onAction: (profile != null &&
+                                    profile.crops.isNotEmpty)
+                                ? () => showEditFarmProfileSheet(
+                                      context,
+                                      initialProfile: profile,
+                                    )
+                                : null,
+                          ),
+                          const SizedBox(height: AppTokens.spaceSm),
+                          MyCropsStrip(
+                            cropIds: profile?.crops ?? const <String>[],
+                            cropStatuses: cropStatuses,
+                            diseasesById: diseasesById,
+                            sprayTasks: sprayTasks,
+                            activeLanguage: activeLanguage,
+                            onAddCropsTap: () => showEditFarmProfileSheet(
+                              context,
+                              initialProfile: profile,
+                            ),
+                            onCropTap: (cropId, latestScan) {
+                              if (latestScan != null) {
+                                context.push(
+                                  AppRoutes.cropDoctorResultPath(latestScan.id),
+                                );
+                              } else {
+                                context.go(AppRoutes.cropDoctor);
+                              }
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: AppTokens.spaceLg),
+                    StaggeredEntrance(
+                      index: 5,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SectionHeader(
+                            title: l10n.homeMandiSnapshotTitle,
+                            actionLabel: l10n.homeSeeAllAction,
+                            onAction: () => context.go(AppRoutes.mandi),
+                          ),
+                          const SizedBox(height: AppTokens.spaceSm),
+                          HomeMandiSnapshot(
+                            cropId: mainCropId,
+                            cityId: mainCityId,
+                            activeLanguage: activeLanguage,
+                            onOpenAdvisor: () => context.push(
+                              AppRoutes.mandiAdvisorPath(
+                                cropId: mainCropId,
+                                cityId: mainCityId,
+                              ),
+                            ),
+                            onOpenMandi: () => context.go(AppRoutes.mandi),
+                          ),
+                        ],
+                      ),
+                    ),
+
                     if (weatherAsync.hasValue ||
                         triggeredPriceAlerts.isNotEmpty ||
                         recentRescheduleEvents.isNotEmpty) ...[
                       const SizedBox(height: AppTokens.spaceLg),
-                      SectionHeader(title: l10n.agentAlertsTitle),
-                      const SizedBox(height: AppTokens.spaceSm),
-                      if (rainAlerts.isEmpty &&
-                          triggeredPriceAlerts.isEmpty &&
-                          recentRescheduleEvents.isEmpty)
-                        AlertCard.empty(activeLanguage: activeLanguage)
-                      else ...[
-                        for (var i = 0; i < recentRescheduleEvents.length; i++) ...[
-                          AlertCard.reschedule(
-                            rescheduleEvent: recentRescheduleEvents[i],
-                            cropName: MandiFormatters.fallbackCropName(
-                              recentRescheduleEvents[i].cropId,
-                              l10n,
-                              activeLanguage,
-                            ),
-                            activeLanguage: activeLanguage,
-                            onView: () => context.push(
-                              AppRoutes.schedulerPath(
-                                taskId: recentRescheduleEvents[i].taskId,
-                              ),
-                            ),
-                          ),
-                          if (i < recentRescheduleEvents.length - 1 ||
-                              triggeredPriceAlerts.isNotEmpty ||
-                              rainAlerts.isNotEmpty)
+                      StaggeredEntrance(
+                        index: 6,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            SectionHeader(title: l10n.agentAlertsTitle),
                             const SizedBox(height: AppTokens.spaceSm),
-                        ],
-                        for (var i = 0; i < triggeredPriceAlerts.length; i++) ...[
-                          AlertCard.price(
-                            priceAlert: triggeredPriceAlerts[i],
-                            cropName: MandiFormatters.fallbackCropName(
-                              triggeredPriceAlerts[i].cropId,
-                              l10n,
-                              activeLanguage,
-                            ),
-                            cityName:
-                                PakistanCities.findById(
-                                  triggeredPriceAlerts[i].cityId,
-                                )?.localizedName(activeLanguage) ??
-                                triggeredPriceAlerts[i].cityId,
-                            activeLanguage: activeLanguage,
-                            onView: () => context.push(
-                              AppRoutes.mandiAdvisorPath(
-                                cropId: triggeredPriceAlerts[i].cropId,
-                                cityId: triggeredPriceAlerts[i].cityId,
-                              ),
-                            ),
-                          ),
-                          if (i < triggeredPriceAlerts.length - 1 ||
-                              rainAlerts.isNotEmpty)
-                            const SizedBox(height: AppTokens.spaceSm),
-                        ],
-                        for (var i = 0; i < rainAlerts.length; i++) ...[
-                          AlertCard.rain(
-                            alert: rainAlerts[i],
-                            activeLanguage: activeLanguage,
-                            isSimulated: weatherSimState.isSimulatedDay(
-                              rainAlerts[i].date,
-                            ),
-                          ),
-                          if (i < rainAlerts.length - 1)
-                            const SizedBox(height: AppTokens.spaceSm),
-                        ],
-                      ],
+                            if (rainAlerts.isEmpty &&
+                                triggeredPriceAlerts.isEmpty &&
+                                recentRescheduleEvents.isEmpty)
+                              AlertCard.empty(activeLanguage: activeLanguage)
+                            else ...[
+                              for (var i = 0;
+                                  i < recentRescheduleEvents.length;
+                                  i++) ...[
+                                AlertCard.reschedule(
+                                  rescheduleEvent: recentRescheduleEvents[i],
+                                  cropName: MandiFormatters.fallbackCropName(
+                                    recentRescheduleEvents[i].cropId,
+                                    l10n,
+                                    activeLanguage,
+                                  ),
+                                  activeLanguage: activeLanguage,
+                                  onView: () => context.push(
+                                    AppRoutes.schedulerPath(
+                                      taskId: recentRescheduleEvents[i].taskId,
+                                    ),
+                                  ),
+                                ),
+                                if (i < recentRescheduleEvents.length - 1 ||
+                                    triggeredPriceAlerts.isNotEmpty ||
+                                    rainAlerts.isNotEmpty)
+                                  const SizedBox(height: AppTokens.spaceSm),
+                              ],
+                              for (var i = 0;
+                                  i < triggeredPriceAlerts.length;
+                                  i++) ...[
+                                AlertCard.price(
+                                  priceAlert: triggeredPriceAlerts[i],
+                                  cropName: MandiFormatters.fallbackCropName(
+                                    triggeredPriceAlerts[i].cropId,
+                                    l10n,
+                                    activeLanguage,
+                                  ),
+                                  cityName:
+                                      PakistanCities.findById(
+                                        triggeredPriceAlerts[i].cityId,
+                                      )?.localizedName(activeLanguage) ??
+                                      triggeredPriceAlerts[i].cityId,
+                                  activeLanguage: activeLanguage,
+                                  onView: () => context.push(
+                                    AppRoutes.mandiAdvisorPath(
+                                      cropId: triggeredPriceAlerts[i].cropId,
+                                      cityId: triggeredPriceAlerts[i].cityId,
+                                    ),
+                                  ),
+                                ),
+                                if (i < triggeredPriceAlerts.length - 1 ||
+                                    rainAlerts.isNotEmpty)
+                                  const SizedBox(height: AppTokens.spaceSm),
+                              ],
+                              for (var i = 0; i < rainAlerts.length; i++) ...[
+                                AlertCard.rain(
+                                  alert: rainAlerts[i],
+                                  activeLanguage: activeLanguage,
+                                  isSimulated: weatherSimState.isSimulatedDay(
+                                    rainAlerts[i].date,
+                                  ),
+                                ),
+                                if (i < rainAlerts.length - 1)
+                                  const SizedBox(height: AppTokens.spaceSm),
+                              ],
+                            ],
+                          ],
+                        ),
+                      ),
                     ],
-                    const SizedBox(height: AppTokens.spaceLg),
-                    SectionHeader(title: l10n.quickActionsTitle),
-                    const SizedBox(height: AppTokens.spaceSm),
-                    IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Expanded(
-                            child: QuickActionTile(
-                              key: const ValueKey('quick_scan_leaf'),
-                              label: l10n.actionScanLeaf,
-                              icon: Icons.center_focus_strong_rounded,
-                              accentColor: AppColors.primary,
-                              onTap: () => context.go(AppRoutes.cropDoctor),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: QuickActionTile(
-                              key: const ValueKey('quick_mandi_rates'),
-                              label: l10n.actionMandiRates,
-                              icon: Icons.trending_up_rounded,
-                              accentColor: AppColors.accent,
-                              onTap: () => context.go(AppRoutes.mandi),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Expanded(
-                            child: QuickActionTile(
-                              key: const ValueKey('quick_spray_schedule'),
-                              label: l10n.actionSpraySchedule,
-                              icon: Icons.calendar_month_rounded,
-                              accentColor: AppColors.soilBrown,
-                              onTap: () => context.push(AppRoutes.scheduler),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: QuickActionTile(
-                              key: const ValueKey('quick_voice_assistant'),
-                              label: l10n.actionVoiceAssistant,
-                              icon: Icons.mic_rounded,
-                              accentColor: AppColors.primaryDark,
-                              onTap: () => context.push(AppRoutes.voice),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+
                     if (isAdmin) ...[
                       const SizedBox(height: AppTokens.spaceLg),
-                      AppCard(
+                      AppCard.tinted(
                         key: const ValueKey('home_admin_tools_tile'),
                         borderColor: AppColors.primary.withValues(alpha: 0.45),
                         onTap: () => context.push(AppRoutes.admin),
                         child: Row(
                           children: [
-                            Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(
-                                color: AppColors.primarySoft,
-                                borderRadius: BorderRadius.circular(
-                                  AppTokens.chipRadius,
-                                ),
-                              ),
-                              child: const Icon(
-                                Icons.admin_panel_settings_outlined,
-                                color: AppColors.primary,
-                              ),
+                            const IconBadge(
+                              icon: Icons.admin_panel_settings_outlined,
+                              color: AppColors.primary,
+                              backgroundColor: AppColors.primarySoft,
+                              size: IconBadgeSize.md,
                             ),
                             const SizedBox(width: AppTokens.spaceMd),
                             Expanded(
@@ -452,9 +432,7 @@ class HomeDashboardScreen extends ConsumerWidget {
                                   const SizedBox(height: 2),
                                   Text(
                                     l10n.homeAdminToolsSubtitle,
-                                    style: theme.textTheme.bodySmall?.copyWith(
-                                      color: AppColors.textSecondary,
-                                    ),
+                                    style: theme.textTheme.bodySmall,
                                   ),
                                 ],
                               ),
@@ -467,6 +445,7 @@ class HomeDashboardScreen extends ConsumerWidget {
                         ),
                       ),
                     ],
+
                     if (kDebugMode) ...[
                       const SizedBox(height: AppTokens.spaceLg),
                       Wrap(
@@ -505,6 +484,130 @@ class HomeDashboardScreen extends ConsumerWidget {
   }
 }
 
+class _QuickActionsSection extends StatelessWidget {
+  const _QuickActionsSection({required this.l10n});
+
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(title: l10n.quickActionsTitle),
+        const SizedBox(height: AppTokens.spaceSm),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: QuickActionTile(
+                  key: const ValueKey('quick_scan_leaf'),
+                  label: l10n.actionScanLeaf,
+                  icon: Icons.center_focus_strong_rounded,
+                  accentColor: AppColors.primary,
+                  onTap: () => context.go(AppRoutes.cropDoctor),
+                ),
+              ),
+              const SizedBox(width: AppTokens.spaceSmMd),
+              Expanded(
+                child: QuickActionTile(
+                  key: const ValueKey('quick_mandi_rates'),
+                  label: l10n.actionMandiRates,
+                  icon: Icons.trending_up_rounded,
+                  accentColor: AppColors.accentDark,
+                  onTap: () => context.go(AppRoutes.mandi),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppTokens.spaceSmMd),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: QuickActionTile(
+                  key: const ValueKey('quick_spray_schedule'),
+                  label: l10n.actionSpraySchedule,
+                  icon: Icons.calendar_month_rounded,
+                  accentColor: AppColors.soilBrown,
+                  onTap: () => context.push(AppRoutes.scheduler),
+                ),
+              ),
+              const SizedBox(width: AppTokens.spaceSmMd),
+              Expanded(
+                child: QuickActionTile(
+                  key: const ValueKey('quick_voice_assistant'),
+                  label: l10n.actionVoiceAssistant,
+                  icon: Icons.mic_rounded,
+                  accentColor: AppColors.primaryDark,
+                  onTap: () => context.push(AppRoutes.voice),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppTokens.spaceSmMd),
+        QuickActionTile(
+          key: const ValueKey('quick_store'),
+          label: l10n.homeQuickStore,
+          icon: Icons.storefront_rounded,
+          accentColor: AppColors.primary,
+          horizontal: true,
+          onTap: () => context.go(AppRoutes.store),
+        ),
+      ],
+    );
+  }
+}
+
+class _FiveDayForecastSection extends StatelessWidget {
+  const _FiveDayForecastSection({
+    required this.forecast,
+    required this.activeLanguage,
+  });
+
+  final WeatherForecast forecast;
+  final AppLanguage activeLanguage;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final fiveDays = forecast.daily.take(5).toList(growable: false);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(title: l10n.fiveDayForecastTitle),
+        const SizedBox(height: AppTokens.spaceSm),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < fiveDays.length; i++) ...[
+                  ForecastDayChip(
+                    day: fiveDays[i],
+                    isToday: i == 0,
+                    activeLanguage: activeLanguage,
+                    sprayLevel:
+                        SprayAdvisor.evaluateDay(forecast, fiveDays[i].date)
+                            .level,
+                  ),
+                  if (i < fiveDays.length - 1) const SizedBox(width: 10),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _HomeAccountLinkBanner extends StatelessWidget {
   const _HomeAccountLinkBanner({
     required this.onSignIn,
@@ -519,7 +622,7 @@ class _HomeAccountLinkBanner extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
 
-    return AppCard(
+    return AppCard.tinted(
       key: const ValueKey('home_account_link_banner'),
       padding: const EdgeInsets.fromLTRB(
         AppTokens.spaceMd,
@@ -528,25 +631,18 @@ class _HomeAccountLinkBanner extends StatelessWidget {
         AppTokens.spaceSm,
       ),
       borderColor: AppColors.accent.withValues(alpha: 0.65),
-      backgroundColor: AppColors.accentSoft.withValues(alpha: 0.35),
+      backgroundColor: AppColors.accentSoft.withValues(alpha: 0.45),
       onTap: onSignIn,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: AppColors.accentSoft,
-              borderRadius: BorderRadius.circular(AppTokens.chipRadius),
-            ),
-            child: const Icon(
-              Icons.cloud_upload_outlined,
-              size: 20,
-              color: AppColors.soilBrown,
-            ),
+          const IconBadge(
+            icon: Icons.cloud_upload_outlined,
+            color: AppColors.soilBrown,
+            backgroundColor: AppColors.accentSoft,
+            size: IconBadgeSize.sm,
           ),
-          const SizedBox(width: AppTokens.spaceSm),
+          const SizedBox(width: AppTokens.spaceSmMd),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -564,7 +660,7 @@ class _HomeAccountLinkBanner extends StatelessWidget {
                   key: const ValueKey('home_account_banner_cta'),
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: AppColors.primary,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
               ],
@@ -574,6 +670,10 @@ class _HomeAccountLinkBanner extends StatelessWidget {
             key: const ValueKey('home_account_banner_dismiss'),
             tooltip: l10n.homeAccountBannerDismissTooltip,
             onPressed: onDismiss,
+            constraints: const BoxConstraints(
+              minWidth: AppTokens.touchTargetMin,
+              minHeight: AppTokens.touchTargetMin,
+            ),
             icon: const Icon(
               Icons.close_rounded,
               size: 20,

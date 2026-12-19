@@ -9,10 +9,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fasalguard/app.dart';
 import 'package:fasalguard/core/constants/app_constants.dart';
+import 'package:fasalguard/core/data/data_providers.dart';
 import 'package:fasalguard/core/l10n/locale_provider.dart';
 import 'package:fasalguard/core/services/firebase_startup_service.dart';
 import 'package:fasalguard/features/account/presentation/account_screen.dart';
 import 'package:fasalguard/features/auth/presentation/auth_session_provider.dart';
+import 'package:fasalguard/features/home/presentation/home_providers.dart';
 import 'package:fasalguard/features/home/presentation/widgets/weather_state_cards.dart';
 import 'package:fasalguard/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:fasalguard/features/profile/domain/farm_profile.dart';
@@ -64,6 +66,8 @@ Future<ProviderContainer> _createCompletedContainer({
         ),
       ),
       weatherRepositoryProvider.overrideWithValue(weatherRepo),
+      dataLatencyOverrideProvider.overrideWithValue(Duration.zero),
+      homeNowProvider.overrideWithValue(() => DateTime.utc(2026, 12, 17, 4)),
     ],
   );
 
@@ -115,7 +119,7 @@ void main() {
       await tester.pump();
 
       expect(find.byType(WeatherLoadingSkeleton), findsOneWidget);
-      expect(find.text('Assalam o Alaikum, Tariq'), findsOneWidget);
+      expect(find.text('Good morning, Tariq'), findsOneWidget);
 
       completer.complete(sampleForecast);
       await tester.pumpAndSettle();

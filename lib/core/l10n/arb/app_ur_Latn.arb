@@ -814,6 +814,7 @@
   "homeGreetingEveningName": "Sham bakhair, {name}",
   "homeTodaysFocusTitle": "Aaj ki ahem tawajjuh",
   "homeFocusPriceAlertBadge": "Qeemat alert",
+  "homeFocusPriceTargetSubtitle": "{city} mein {crop} ka hadaf poora hua. Farokht mashwara dekhein.",
   "homeFocusNeedsAttentionBadge": "Tawajjuh darkar",
   "homeFocusSprayTodayTitle": "Aaj spray tay hai: {crop}",
   "homeFocusSprayTomorrowTitle": "Kal spray tay hai: {crop}",

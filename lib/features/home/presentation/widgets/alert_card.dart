@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../shared/widgets/app_card.dart';
 import '../../../../shared/widgets/demo_data_label.dart';
+import '../../../../shared/widgets/icon_badge.dart';
 import '../../../mandi/domain/price_alert.dart';
 import '../../../mandi/presentation/mandi_formatters.dart';
 import '../../../scheduler/domain/reschedule_event.dart';
@@ -93,27 +94,20 @@ class AlertCard extends StatelessWidget {
         l10n,
       );
 
-      return AppCard(
+      return AppCard.tinted(
         key: ValueKey(
           'home_reschedule_alert_${currentReschedule.taskId}_${currentReschedule.at.millisecondsSinceEpoch}',
         ),
-        backgroundColor: AppColors.primarySoft.withValues(alpha: 0.7),
+        backgroundColor: AppColors.primarySoft.withValues(alpha: 0.72),
         borderColor: AppColors.primary.withValues(alpha: 0.45),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.14),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.event_repeat_rounded,
-                color: AppColors.primaryDark,
-                size: 24,
-              ),
+            const IconBadge(
+              icon: Icons.event_repeat_rounded,
+              color: AppColors.primaryDark,
+              backgroundColor: AppColors.primarySoft,
+              size: IconBadgeSize.md,
             ),
             const SizedBox(width: AppTokens.spaceMd),
             Expanded(
@@ -139,26 +133,7 @@ class AlertCard extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       if (currentReschedule.isSimulated)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppTokens.spaceSm,
-                            vertical: AppTokens.spaceXs,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.accentSoft,
-                            borderRadius: BorderRadius.circular(
-                              AppTokens.pillRadius,
-                            ),
-                            border: Border.all(color: AppColors.accent),
-                          ),
-                          child: Text(
-                            l10n.schedulerSimulatedTag,
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: AppColors.soilBrown,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
+                        _SimulatedChip(label: l10n.schedulerSimulatedTag),
                       TextButton(
                         key: ValueKey(
                           'home_reschedule_view_${currentReschedule.taskId}',
@@ -188,25 +163,18 @@ class AlertCard extends StatelessWidget {
     if (currentPriceAlert != null) {
       final displayPrice =
           currentPriceAlert.triggeredPrice ?? currentPriceAlert.targetPrice;
-      return AppCard(
+      return AppCard.tinted(
         key: ValueKey('home_price_alert_${currentPriceAlert.id}'),
         backgroundColor: AppColors.accentSoft,
         borderColor: AppColors.accent.withValues(alpha: 0.65),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: AppColors.accent.withValues(alpha: 0.2),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.trending_up_rounded,
-                color: AppColors.soilBrown,
-                size: 24,
-              ),
+            const IconBadge(
+              icon: Icons.trending_up_rounded,
+              color: AppColors.soilBrown,
+              backgroundColor: AppColors.accentSoft,
+              size: IconBadgeSize.md,
             ),
             const SizedBox(width: AppTokens.spaceMd),
             Expanded(
@@ -258,22 +226,14 @@ class AlertCard extends StatelessWidget {
     }
 
     if (currentAlert == null) {
-      return AppCard(
-        backgroundColor: AppColors.card,
+      return AppCard.outlined(
         child: Row(
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: const BoxDecoration(
-                color: AppColors.successSoft,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.shield_outlined,
-                color: AppColors.primary,
-                size: 24,
-              ),
+            const IconBadge(
+              icon: Icons.shield_outlined,
+              color: AppColors.primary,
+              backgroundColor: AppColors.primarySoft,
+              size: IconBadgeSize.md,
             ),
             const SizedBox(width: AppTokens.spaceMd),
             Expanded(
@@ -295,24 +255,17 @@ class AlertCard extends StatelessWidget {
       l10n,
     );
 
-    return AppCard(
+    return AppCard.tinted(
       backgroundColor: AppColors.warningSoft,
       borderColor: AppColors.warningRed.withValues(alpha: 0.45),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: AppColors.warningRed.withValues(alpha: 0.14),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.warning_amber_rounded,
-              color: AppColors.warningRed,
-              size: 24,
-            ),
+          const IconBadge(
+            icon: Icons.warning_amber_rounded,
+            color: AppColors.warningRed,
+            backgroundColor: AppColors.warningSoft,
+            size: IconBadgeSize.md,
           ),
           const SizedBox(width: AppTokens.spaceMd),
           Expanded(
@@ -326,34 +279,45 @@ class AlertCard extends StatelessWidget {
                   ),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: AppColors.warningText,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 if (isSimulated) ...[
                   const SizedBox(height: AppTokens.spaceXs),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppTokens.spaceSm,
-                      vertical: AppTokens.spaceXs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.accentSoft,
-                      borderRadius: BorderRadius.circular(AppTokens.pillRadius),
-                      border: Border.all(color: AppColors.accent),
-                    ),
-                    child: Text(
-                      l10n.schedulerSimulatedTag,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: AppColors.soilBrown,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
+                  _SimulatedChip(label: l10n.schedulerSimulatedTag),
                 ],
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _SimulatedChip extends StatelessWidget {
+  const _SimulatedChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppTokens.spaceSm,
+        vertical: AppTokens.spaceXs,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.accentSoft,
+        borderRadius: BorderRadius.circular(AppTokens.pillRadius),
+        border: Border.all(color: AppColors.accent),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: AppColors.soilBrown,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }

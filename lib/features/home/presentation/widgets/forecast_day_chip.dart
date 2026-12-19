@@ -4,8 +4,10 @@ import '../../../../core/l10n/l10n_ext.dart';
 import '../../../../core/l10n/locale_provider.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../weather/domain/spray_advisor.dart';
 import '../../../weather/domain/weather_forecast.dart';
 import '../../../weather/presentation/weather_date_formatter.dart';
+import 'weather_scene_painter.dart';
 
 /// Compact vertical chip for one day inside the 5-day forecast strip.
 class ForecastDayChip extends StatelessWidget {
@@ -14,11 +16,21 @@ class ForecastDayChip extends StatelessWidget {
     required this.day,
     required this.isToday,
     required this.activeLanguage,
+    this.sprayLevel,
   });
 
   final DailyForecast day;
   final bool isToday;
   final AppLanguage activeLanguage;
+  final SpraySuitabilityLevel? sprayLevel;
+
+  Color _dotColor(SpraySuitabilityLevel level) {
+    return switch (level) {
+      SpraySuitabilityLevel.good => AppColors.primary,
+      SpraySuitabilityLevel.caution => AppColors.accent,
+      SpraySuitabilityLevel.avoid => AppColors.warningRed,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,57 +39,82 @@ class ForecastDayChip extends StatelessWidget {
     final condition = day.condition;
 
     return Container(
-      constraints: const BoxConstraints(minWidth: 88),
+      constraints: const BoxConstraints(minWidth: 92),
       padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 12,
+        horizontal: AppTokens.spaceSmMd,
+        vertical: AppTokens.spaceSmMd,
       ),
       decoration: BoxDecoration(
-        color: isToday ? AppColors.primarySoft : AppColors.card,
-        borderRadius: BorderRadius.circular(18),
+        gradient: isToday
+            ? LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  AppColors.primarySoft,
+                  AppColors.primarySoft.withValues(alpha: 0.6),
+                ],
+              )
+            : null,
+        color: isToday ? null : AppColors.card,
+        borderRadius: BorderRadius.circular(AppTokens.tileRadius),
         border: Border.all(
           color: isToday
               ? AppColors.primary
-              : AppColors.border.withValues(alpha: 0.7),
-          width: isToday ? 1.8 : 1,
+              : AppColors.border.withValues(alpha: 0.75),
+          width: isToday ? 1.8 : 1.0,
         ),
-        boxShadow: isToday ? null : AppTokens.cardShadow,
+        boxShadow: isToday ? AppTokens.elevationLow : AppTokens.elevationLow,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            WeatherDateFormatter.shortDayName(
-              day.date,
-              activeLanguage,
-              l10n,
-              isToday: isToday,
-            ),
-            style: theme.textTheme.bodyMedium?.copyWith(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: isToday ? AppColors.primaryDark : AppColors.textPrimary,
-            ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                WeatherDateFormatter.shortDayName(
+                  day.date,
+                  activeLanguage,
+                  l10n,
+                  isToday: isToday,
+                ),
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: isToday ? AppColors.primaryDark : AppColors.textPrimary,
+                ),
+              ),
+              if (sprayLevel != null) ...[
+                const SizedBox(width: 5),
+                Container(
+                  key: ValueKey('forecast_spray_dot_${day.date.toIso8601String()}'),
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: _dotColor(sprayLevel!),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ],
+            ],
           ),
-          const SizedBox(height: 8),
-          Icon(
-            condition.icon,
-            size: 28,
-            color: isToday ? AppColors.primary : AppColors.textSecondary,
+          const SizedBox(height: AppTokens.spaceSm),
+          WeatherGlyphIcon(
+            category: condition.category,
+            size: 30,
+            highlight: isToday,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.spaceSm),
           Directionality(
             textDirection: TextDirection.ltr,
             child: Text(
               '${day.tempMaxC.round()}° / ${day.tempMinC.round()}°',
-              style: theme.textTheme.bodyMedium?.copyWith(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
+              style: theme.textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.w800,
                 color: AppColors.textPrimary,
               ),
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 5),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -89,10 +126,9 @@ class ForecastDayChip extends StatelessWidget {
               const SizedBox(width: 2),
               Text(
                 '${day.precipitationProbabilityMax}%',
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  fontSize: 14,
-                  color: AppColors.rainBlue,
-                  fontWeight: FontWeight.w600,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: AppColors.rainDark,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -109,7 +145,7 @@ class ForecastDayChip extends StatelessWidget {
               child: Text(
                 l10n.schedulerSimulatedTag,
                 style: theme.textTheme.labelSmall?.copyWith(
-                  fontSize: 10,
+                  fontSize: 10.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.soilBrown,
                 ),

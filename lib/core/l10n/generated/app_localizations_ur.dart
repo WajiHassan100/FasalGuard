@@ -2920,6 +2920,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get homeFocusPriceAlertBadge => 'قیمت الرٹ';
 
   @override
+  String homeFocusPriceTargetSubtitle(String crop, String city) {
+    return '$city میں $crop کا ہدف پورا ہوا۔ فروخت مشورہ دیکھیں۔';
+  }
+
+  @override
   String get homeFocusNeedsAttentionBadge => 'توجہ درکار';
 
   @override
@@ -5927,6 +5932,11 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get homeFocusPriceAlertBadge => 'Qeemat alert';
+
+  @override
+  String homeFocusPriceTargetSubtitle(String crop, String city) {
+    return '$city mein $crop ka hadaf poora hua. Farokht mashwara dekhein.';
+  }
 
   @override
   String get homeFocusNeedsAttentionBadge => 'Tawajjuh darkar';

@@ -237,11 +237,13 @@ class TodaysFocusCard extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      presentation.ctaLabel,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: presentation.ctaColor,
-                        fontWeight: FontWeight.w800,
+                    Flexible(
+                      child: Text(
+                        presentation.ctaLabel,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: presentation.ctaColor,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -272,10 +274,6 @@ class TodaysFocusCard extends StatelessWidget {
         final city =
             PakistanCities.findById(alert.cityId)?.localizedName(activeLanguage) ??
                 alert.cityId;
-        final price = MandiFormatters.formatPkr(
-          l10n,
-          alert.triggeredPrice ?? alert.targetPrice,
-        );
         return _FocusVisual(
           icon: Icons.trending_up_rounded,
           iconColor: AppColors.soilBrown,
@@ -285,7 +283,7 @@ class TodaysFocusCard extends StatelessWidget {
           accentTextColor: AppColors.soilBrown,
           ctaColor: AppColors.soilBrown,
           title: l10n.homeFocusPriceAlertBadge,
-          subtitle: l10n.homeTriggeredPriceAlert(crop, price, city),
+          subtitle: l10n.homeFocusPriceTargetSubtitle(crop, city),
           ctaLabel: l10n.homeAlertViewAction,
           showDemoBadge: true,
         );

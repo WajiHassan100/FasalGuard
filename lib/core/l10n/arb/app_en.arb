@@ -1872,6 +1872,17 @@
   },
   "homeTodaysFocusTitle": "Today's focus",
   "homeFocusPriceAlertBadge": "Price alert",
+  "homeFocusPriceTargetSubtitle": "Target reached for {crop} in {city}. Review Sell-Time Advisor.",
+  "@homeFocusPriceTargetSubtitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
   "homeFocusNeedsAttentionBadge": "Action needed",
   "homeFocusSprayTodayTitle": "Spray planned today: {crop}",
   "@homeFocusSprayTodayTitle": {
