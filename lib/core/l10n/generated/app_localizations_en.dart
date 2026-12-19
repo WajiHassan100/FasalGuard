@@ -2290,16 +2290,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'On a new phone or after reinstalling FasalGuard, signing in with the same Google account brings your data back.';
 
   @override
-  String get homeAccountBannerSubtitle =>
-      'Keep your data safe: sign in with Google';
-
-  @override
-  String get homeAccountBannerCta => 'Sign in';
-
-  @override
-  String get homeAccountBannerDismissTooltip => 'Dismiss for 7 days';
-
-  @override
   String get profileAccountCardTitle => 'Account & Cloud Backup';
 
   @override

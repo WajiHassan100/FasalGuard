@@ -10,7 +10,6 @@ import 'package:fasalguard/core/data/firestore_providers.dart';
 import 'package:fasalguard/core/data/local_to_cloud_migrator.dart';
 import 'package:fasalguard/core/data/localized_text.dart';
 import 'package:fasalguard/core/l10n/locale_provider.dart';
-import 'package:fasalguard/features/account/presentation/account_providers.dart';
 import 'package:fasalguard/features/account/presentation/account_screen.dart';
 import 'package:fasalguard/features/admin/presentation/admin_providers.dart';
 import 'package:fasalguard/features/auth/data/auth_repository.dart';
@@ -493,7 +492,6 @@ void main() {
       required FakeAuthRepository fakeAuth,
       required FakeFirebaseFirestore firestore,
       required Directory tempDir,
-      DateTime Function()? bannerNow,
       double textScale = 1.0,
       String localeCode = 'en',
     }) async {
@@ -508,8 +506,6 @@ void main() {
           splashCompletedProvider.overrideWith(_DoneSplashNotifier.new),
           cropDoctorDocumentsDirProvider.overrideWithValue(() async => tempDir),
           weatherRepositoryProvider.overrideWithValue(_OfflineStubWeatherRepo()),
-          if (bannerNow != null)
-            accountBannerNowProvider.overrideWithValue(bannerNow),
         ],
       );
       addTearDown(container.dispose);
@@ -536,7 +532,7 @@ void main() {
       return container;
     }
 
-    testWidgets('Home banner shows only when anonymous, remembers 7-day dismiss, Profile opens /account, switch dialog & sign-out work end-to-end', (
+    testWidgets('Home shows anonymous avatar dot only when anonymous, Profile opens /account and hosts Admin row only for admins, switch & sign-out work end-to-end', (
       WidgetTester tester,
     ) async {
       final firestore = FakeFirebaseFirestore();
@@ -570,36 +566,27 @@ void main() {
       );
       addTearDown(fakeAuth.dispose);
 
-      var now = DateTime.utc(2026, 12, 19, 12);
       await pumpShellApp(
         tester,
         prefs: prefs,
         fakeAuth: fakeAuth,
         firestore: firestore,
         tempDir: tempDir,
-        bannerNow: () => now,
       );
 
-      // Home shows dismissable backup card while anonymous.
-      expect(find.byKey(const ValueKey('home_account_link_banner')), findsOneWidget);
-      expect(find.text('Keep your data safe: sign in with Google'), findsOneWidget);
-
-      // Dismiss persists for 7 days.
-      await tester.tap(find.byKey(const ValueKey('home_account_banner_dismiss')));
-      await tester.pumpAndSettle();
+      // Home has no intrusive backup banner; only subtle dot on avatar while anonymous.
       expect(find.byKey(const ValueKey('home_account_link_banner')), findsNothing);
-      expect(
-        prefs.getString(AppStorageKeys.accountLinkBannerDismissedAt),
-        isNotNull,
-      );
+      expect(find.byKey(const ValueKey('home_avatar_anonymous_dot')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home_admin_tools_tile')), findsNothing);
 
-      // Open Profile tab -> scroll to Account card -> /account.
+      // Open Profile tab -> non-admin does not see Admin row -> open /account.
       await tester.tap(find.text('Profile'));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey('profile_account_card')),
         250,
       );
+      expect(find.byKey(const ValueKey('profile_admin_tools_tile')), findsNothing);
       expect(find.byKey(const ValueKey('profile_account_card')), findsOneWidget);
       expect(find.text('Temporary session (not linked)'), findsOneWidget);
       // Never leak email on Profile tab.
@@ -644,7 +631,7 @@ void main() {
       expect(find.text('w***@gmail.com'), findsOneWidget);
       expect(find.text('wajihassan100@gmail.com'), findsNothing);
 
-      // Back to Profile & Home -> banner hidden because Google-linked; Admin card visible.
+      // Back to Profile -> Google linked + Admin row visible in Profile only -> Home stays calm without dot or Admin tile.
       await tester.tap(find.byType(BackButtonIcon));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
@@ -652,12 +639,17 @@ void main() {
         250,
       );
       expect(find.text('Google account linked'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('profile_admin_tools_tile')),
+        250,
+      );
+      expect(find.byKey(const ValueKey('profile_admin_tools_tile')), findsOneWidget);
 
       await tester.tap(find.text('Home'));
       await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('home_avatar_anonymous_dot')), findsNothing);
       expect(find.byKey(const ValueKey('home_account_link_banner')), findsNothing);
-      await tester.ensureVisible(find.byKey(const ValueKey('home_admin_tools_tile')));
-      expect(find.byKey(const ValueKey('home_admin_tools_tile')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home_admin_tools_tile')), findsNothing);
 
       // Open Debug Data screen -> shows "Account: Google" (no email).
       await tester.ensureVisible(find.byKey(const ValueKey('debug_data_btn')));
@@ -697,7 +689,7 @@ void main() {
       expect(find.text('Temporary session'), findsOneWidget);
     });
 
-    testWidgets('7-day banner dismissal expires after 7 days and offline Account shows error calmly', (
+    testWidgets('Anonymous user opens Profile from Home avatar cue and offline Account link shows calm error', (
       WidgetTester tester,
     ) async {
       final firestore = FakeFirebaseFirestore();
@@ -709,16 +701,9 @@ void main() {
         isAdmin: false,
       );
 
-      final clockNow = DateTime.utc(2026, 12, 10);
-      final sixDaysAgo = clockNow.subtract(const Duration(days: 6));
-      final eightDaysAgo = clockNow.subtract(const Duration(days: 8));
-
-      // Dismissed 6 days ago -> still hidden.
-      SharedPreferences.setMockInitialValues({
-        AppStorageKeys.accountLinkBannerDismissedAt: sixDaysAgo.toIso8601String(),
-      });
-      var prefs = await SharedPreferences.getInstance();
-      final tempDir = Directory.systemTemp.createTempSync('fg_a1_7d_');
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final tempDir = Directory.systemTemp.createTempSync('fg_a1_off_');
       addTearDown(() => tempDir.deleteSync(recursive: true));
 
       final fakeAuth = FakeAuthRepository(
@@ -728,38 +713,31 @@ void main() {
       );
       addTearDown(fakeAuth.dispose);
 
-      final container1 = await pumpShellApp(
-        tester,
-        prefs: prefs,
-        fakeAuth: fakeAuth,
-        firestore: firestore,
-        tempDir: tempDir,
-        bannerNow: () => clockNow,
-      );
-      expect(find.byKey(const ValueKey('home_account_link_banner')), findsNothing);
-
-      // Unmount first app/container cleanly before simulating day-8 relaunch.
-      await tester.pumpWidget(const SizedBox.shrink());
-      container1.dispose();
-
-      // Dismissed 8 days ago -> reappears.
-      await prefs.setString(
-        AppStorageKeys.accountLinkBannerDismissedAt,
-        eightDaysAgo.toIso8601String(),
-      );
       await pumpShellApp(
         tester,
         prefs: prefs,
         fakeAuth: fakeAuth,
         firestore: firestore,
         tempDir: tempDir,
-        bannerNow: () => clockNow,
       );
-      expect(find.byKey(const ValueKey('home_account_link_banner')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home_account_link_banner')), findsNothing);
+      expect(find.byKey(const ValueKey('home_avatar_anonymous_dot')), findsOneWidget);
 
-      // Tap banner CTA to open /account, tap Continue with Google offline -> clear message.
-      await tester.tap(find.byKey(const ValueKey('home_account_banner_cta')));
+      // Tap avatar -> Profile -> /account -> tap Continue with Google offline -> clear message.
+      await tester.tap(find.byKey(const ValueKey('home_account_avatar_button')));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('profile_account_card')),
+        200,
+      );
+      await Scrollable.ensureVisible(
+        tester.element(find.byKey(const ValueKey('profile_account_card'))),
+        alignment: 0.25,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('profile_account_card')));
+      await tester.pumpAndSettle();
+
       await tester.tap(find.byKey(const ValueKey('account_continue_google_button')));
       await tester.pumpAndSettle();
       expect(
@@ -773,13 +751,15 @@ void main() {
       // Check DebugDataScreen shows "Account: anonymous" cleanly.
       await tester.tap(find.byType(BackButtonIcon));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Home'));
+      await tester.pumpAndSettle();
       await tester.ensureVisible(find.byKey(const ValueKey('debug_data_btn')));
       await tester.tap(find.byKey(const ValueKey('debug_data_btn')));
       await tester.pumpAndSettle();
       expect(find.text('Account: anonymous'), findsOneWidget);
     });
 
-    testWidgets('AccountScreen, dialogs, Home banner, and Profile card render cleanly in Urdu RTL at 1.3x font scale without overflow', (
+    testWidgets('AccountScreen, dialogs, Home avatar cue, and Profile card render cleanly in Urdu RTL at 1.3x font scale without overflow', (
       WidgetTester tester,
     ) async {
       final errors = <FlutterErrorDetails>[];
@@ -825,9 +805,21 @@ void main() {
         Directionality.of(tester.element(find.byType(Scaffold).first)),
         TextDirection.rtl,
       );
-      expect(find.byKey(const ValueKey('home_account_link_banner')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home_account_link_banner')), findsNothing);
+      expect(find.byKey(const ValueKey('home_avatar_anonymous_dot')), findsOneWidget);
 
-      await tester.tap(find.byKey(const ValueKey('home_account_banner_cta')));
+      await tester.tap(find.byKey(const ValueKey('home_account_avatar_button')));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('profile_account_card')),
+        200,
+      );
+      await Scrollable.ensureVisible(
+        tester.element(find.byKey(const ValueKey('profile_account_card'))),
+        alignment: 0.25,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('profile_account_card')));
       await tester.pumpAndSettle();
       expect(find.byType(AccountScreen), findsOneWidget);
 

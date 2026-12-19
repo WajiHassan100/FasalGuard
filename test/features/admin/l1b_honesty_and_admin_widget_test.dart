@@ -598,6 +598,14 @@ void main() {
 
       expect(find.byKey(const ValueKey('home_admin_tools_tile')), findsNothing);
 
+      await tester.tap(find.byKey(const ValueKey('home_account_avatar_button')));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('profile_about_data_tile')),
+        250,
+      );
+      expect(find.byKey(const ValueKey('profile_admin_tools_tile')), findsNothing);
+
       // Navigate to Debug Data screen and verify Admin: no & UID copy without printing UID
       container.read(appRouterProvider).push(AppRoutes.debugData);
       await tester.pumpAndSettle();
@@ -618,7 +626,7 @@ void main() {
       expect(find.byKey(const ValueKey('admin_save_prices_button')), findsNothing);
     });
 
-    testWidgets('admin sees Home tile and completes daily price >30% confirmation, backfill, seed, verify and unverify', (tester) async {
+    testWidgets('admin sees Admin row on Profile only and completes daily price >30% confirmation, backfill, seed, verify and unverify', (tester) async {
       final firestore = FakeFirebaseFirestore();
       const adminUid = 'admin-owner-1';
       await firestore
@@ -647,11 +655,20 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final homeTile = find.byKey(const ValueKey('home_admin_tools_tile'));
-      await _scrollTo(tester, homeTile);
-      expect(homeTile, findsOneWidget);
+      expect(find.byKey(const ValueKey('home_admin_tools_tile')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('home_account_avatar_button')));
+      await tester.pumpAndSettle();
 
-      await tester.tap(homeTile);
+      final profileAdminTile = find.byKey(const ValueKey('profile_admin_tools_tile'));
+      await tester.scrollUntilVisible(profileAdminTile, 200);
+      await Scrollable.ensureVisible(
+        tester.element(profileAdminTile),
+        alignment: 0.25,
+      );
+      await tester.pumpAndSettle();
+      expect(profileAdminTile, findsOneWidget);
+
+      await tester.tap(profileAdminTile);
       await tester.pumpAndSettle();
 
       final adminScrollable = find

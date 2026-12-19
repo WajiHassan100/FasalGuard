@@ -64,8 +64,6 @@ abstract final class AppStorageKeys {
   static const String migratedToCloudV1Prefix = 'migrated_to_cloud_v1_';
   static const String legacyLocalMigrationDisabled =
       'legacy_local_migration_disabled';
-  static const String accountLinkBannerDismissedAt =
-      'account_link_banner_dismissed_at';
   static const String catalogProductsFetchAt = 'catalog_products_fetch_at';
   static const String catalogDiseasesFetchAt = 'catalog_diseases_fetch_at';
   static const String catalogTreatmentsFetchAt = 'catalog_treatments_fetch_at';

@@ -10,6 +10,7 @@ import '../../../core/services/app_version_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
+import '../../admin/presentation/admin_providers.dart';
 import '../../auth/presentation/auth_session_provider.dart';
 import '../../mandi/presentation/mandi_formatters.dart';
 import '../../notifications/presentation/notification_inbox_provider.dart';
@@ -173,6 +174,7 @@ class ProfileScreen extends ConsumerWidget {
     final lang = ref.watch(localeControllerProvider);
     final profile = ref.watch(farmProfileProvider);
     final account = ref.watch(authAccountStateProvider);
+    final isAdmin = ref.watch(isAdminProvider).asData?.value ?? false;
     final unreadCount = ref.watch(unreadNotificationCountProvider);
     final versionAsync = ref.watch(appVersionProvider);
 
@@ -466,6 +468,18 @@ class ProfileScreen extends ConsumerWidget {
                     subtitle: l10n.profileAboutDataSubtitle,
                     onTap: () => context.push(AppRoutes.aboutData),
                   ),
+                  if (isAdmin) ...[
+                    const Divider(height: 1),
+                    _QuickLinkTile(
+                      key: const ValueKey('profile_admin_tools_tile'),
+                      icon: Icons.admin_panel_settings_outlined,
+                      iconBg: AppColors.primarySoft,
+                      iconColor: AppColors.primary,
+                      title: l10n.homeAdminToolsTitle,
+                      subtitle: l10n.homeAdminToolsSubtitle,
+                      onTap: () => context.push(AppRoutes.admin),
+                    ),
+                  ],
                 ],
               ),
             ),

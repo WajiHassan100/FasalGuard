@@ -32,6 +32,7 @@ class HomeHeader extends StatelessWidget {
     required this.activeLanguage,
     required this.onNotificationTap,
     required this.onAvatarTap,
+    this.isAnonymousAccount = false,
   });
 
   final String firstName;
@@ -42,6 +43,7 @@ class HomeHeader extends StatelessWidget {
   final AppLanguage activeLanguage;
   final VoidCallback onNotificationTap;
   final VoidCallback onAvatarTap;
+  final bool isAnonymousAccount;
 
   String _greetingText(AppLocalizations l10n) {
     final period = resolveGreetingPeriod(now);
@@ -131,26 +133,51 @@ class HomeHeader extends StatelessWidget {
                         minHeight: AppTokens.touchTargetMin,
                       ),
                       child: Center(
-                        child: Container(
-                          width: 44,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: AppColors.primarySoft,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.7),
-                              width: 1.5,
-                            ),
-                          ),
-                          child: Center(
-                            child: Text(
-                              avatarInitial,
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                color: AppColors.primaryDark,
-                                fontWeight: FontWeight.w800,
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(
+                                color: AppColors.primarySoft,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.7),
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  avatarInitial,
+                                  style: theme.textTheme.titleLarge?.copyWith(
+                                    color: AppColors.primaryDark,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
+                            if (isAnonymousAccount)
+                              PositionedDirectional(
+                                bottom: -1,
+                                end: -1,
+                                child: Container(
+                                  key: const ValueKey(
+                                    'home_avatar_anonymous_dot',
+                                  ),
+                                  width: 11,
+                                  height: 11,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.accent,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: Colors.white,
+                                      width: 1.8,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                       ),
                     ),

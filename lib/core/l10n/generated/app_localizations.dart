@@ -4039,24 +4039,6 @@ abstract class AppLocalizations {
   /// **'On a new phone or after reinstalling FasalGuard, signing in with the same Google account brings your data back.'**
   String get accountInfoBackupPoint2;
 
-  /// No description provided for @homeAccountBannerSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep your data safe: sign in with Google'**
-  String get homeAccountBannerSubtitle;
-
-  /// No description provided for @homeAccountBannerCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in'**
-  String get homeAccountBannerCta;
-
-  /// No description provided for @homeAccountBannerDismissTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Dismiss for 7 days'**
-  String get homeAccountBannerDismissTooltip;
-
   /// No description provided for @profileAccountCardTitle.
   ///
   /// In en, this message translates to:

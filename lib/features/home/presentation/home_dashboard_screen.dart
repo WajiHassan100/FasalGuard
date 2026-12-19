@@ -10,8 +10,6 @@ import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
-import '../../account/presentation/account_providers.dart';
-import '../../admin/presentation/admin_providers.dart';
 import '../../auth/presentation/auth_session_provider.dart';
 import '../../crop_doctor/presentation/crop_doctor_providers.dart';
 import '../../mandi/domain/price_alert_evaluator.dart';
@@ -70,7 +68,6 @@ class HomeDashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final activeLanguage = ref.watch(localeControllerProvider);
     final now = ref.watch(homeNowProvider)();
     final profile = ref.watch(farmProfileProvider);
@@ -83,9 +80,7 @@ class HomeDashboardScreen extends ConsumerWidget {
     final weatherSimState = ref.watch(demoWeatherControllerProvider);
     final cropStatuses = ref.watch(cropStatusMapProvider);
     final diseasesById = ref.watch(cropDoctorDiseaseMapProvider);
-    final isAdmin = ref.watch(isAdminProvider).asData?.value ?? false;
     final accountState = ref.watch(authAccountStateProvider);
-    final isAccountBannerDismissed = ref.watch(accountBannerDismissedProvider);
     final unreadNotifications = ref.watch(unreadNotificationCountProvider);
 
     final firstName = _firstNameOf(profile?.fullName ?? '');
@@ -165,6 +160,7 @@ class HomeDashboardScreen extends ConsumerWidget {
                         now: now,
                         unreadNotifications: unreadNotifications,
                         activeLanguage: activeLanguage,
+                        isAnonymousAccount: accountState.isAnonymous,
                         onNotificationTap: () =>
                             context.push(AppRoutes.notifications),
                         onAvatarTap: () => context.go(AppRoutes.profile),
@@ -203,17 +199,6 @@ class HomeDashboardScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (accountState.isAnonymous &&
-                        !isAccountBannerDismissed) ...[
-                      _HomeAccountLinkBanner(
-                        onSignIn: () => context.push(AppRoutes.account),
-                        onDismiss: () => ref
-                            .read(accountBannerDismissedProvider.notifier)
-                            .dismissFor7Days(),
-                      ),
-                      const SizedBox(height: AppTokens.spaceMd),
-                    ],
-
                     StaggeredEntrance(
                       index: 1,
                       child: TodaysFocusCard(
@@ -405,47 +390,6 @@ class HomeDashboardScreen extends ConsumerWidget {
                       ),
                     ],
 
-                    if (isAdmin) ...[
-                      const SizedBox(height: AppTokens.spaceLg),
-                      AppCard.tinted(
-                        key: const ValueKey('home_admin_tools_tile'),
-                        borderColor: AppColors.primary.withValues(alpha: 0.45),
-                        onTap: () => context.push(AppRoutes.admin),
-                        child: Row(
-                          children: [
-                            const IconBadge(
-                              icon: Icons.admin_panel_settings_outlined,
-                              color: AppColors.primary,
-                              backgroundColor: AppColors.primarySoft,
-                              size: IconBadgeSize.md,
-                            ),
-                            const SizedBox(width: AppTokens.spaceMd),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    l10n.homeAdminToolsTitle,
-                                    style: theme.textTheme.titleMedium
-                                        ?.copyWith(fontWeight: FontWeight.w700),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    l10n.homeAdminToolsSubtitle,
-                                    style: theme.textTheme.bodySmall,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const Icon(
-                              Icons.chevron_right_rounded,
-                              color: AppColors.textSecondary,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-
                     if (kDebugMode) ...[
                       const SizedBox(height: AppTokens.spaceLg),
                       Wrap(
@@ -604,84 +548,6 @@ class _FiveDayForecastSection extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _HomeAccountLinkBanner extends StatelessWidget {
-  const _HomeAccountLinkBanner({
-    required this.onSignIn,
-    required this.onDismiss,
-  });
-
-  final VoidCallback onSignIn;
-  final VoidCallback onDismiss;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-
-    return AppCard.tinted(
-      key: const ValueKey('home_account_link_banner'),
-      padding: const EdgeInsets.fromLTRB(
-        AppTokens.spaceMd,
-        AppTokens.spaceSm,
-        AppTokens.spaceXs,
-        AppTokens.spaceSm,
-      ),
-      borderColor: AppColors.accent.withValues(alpha: 0.65),
-      backgroundColor: AppColors.accentSoft.withValues(alpha: 0.45),
-      onTap: onSignIn,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const IconBadge(
-            icon: Icons.cloud_upload_outlined,
-            color: AppColors.soilBrown,
-            backgroundColor: AppColors.accentSoft,
-            size: IconBadgeSize.sm,
-          ),
-          const SizedBox(width: AppTokens.spaceSmMd),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.homeAccountBannerSubtitle,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  l10n.homeAccountBannerCta,
-                  key: const ValueKey('home_account_banner_cta'),
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            key: const ValueKey('home_account_banner_dismiss'),
-            tooltip: l10n.homeAccountBannerDismissTooltip,
-            onPressed: onDismiss,
-            constraints: const BoxConstraints(
-              minWidth: AppTokens.touchTargetMin,
-              minHeight: AppTokens.touchTargetMin,
-            ),
-            icon: const Icon(
-              Icons.close_rounded,
-              size: 20,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

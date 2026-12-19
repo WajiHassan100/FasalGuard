@@ -2293,16 +2293,6 @@ class AppLocalizationsUr extends AppLocalizations {
       'نئے فون یا دوبارہ انسٹال کرنے پر اسی گوگل اکاؤنٹ سے سائن ان کرنے سے ڈیٹا واپس آ جاتا ہے۔';
 
   @override
-  String get homeAccountBannerSubtitle =>
-      'اپنا ڈیٹا محفوظ رکھیں: گوگل سے سائن ان کریں';
-
-  @override
-  String get homeAccountBannerCta => 'سائن ان';
-
-  @override
-  String get homeAccountBannerDismissTooltip => '7 دن کے لیے بند کریں';
-
-  @override
   String get profileAccountCardTitle => 'اکاؤنٹ اور کلاؤڈ بیک اپ';
 
   @override
@@ -5300,16 +5290,6 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get accountInfoBackupPoint2 =>
       'Naye phone par ya app dubara install karne par usi Google account se sign in karne se data wapas aa jata hai.';
-
-  @override
-  String get homeAccountBannerSubtitle =>
-      'Apna data mehfooz rakhein: Google se sign in karein';
-
-  @override
-  String get homeAccountBannerCta => 'Sign in';
-
-  @override
-  String get homeAccountBannerDismissTooltip => '7 din ke liye band karein';
 
   @override
   String get profileAccountCardTitle => 'Account aur Cloud Backup';
