@@ -122,23 +122,36 @@ final scanRecordsProvider =
 /// Quota store backed by `users/{uid}/meta/scanQuota` (Firestore) or SharedPreferences.
 final scanQuotaStoreProvider = Provider<ScanQuotaStore>((ref) {
   final firestore = ref.watch(firebaseFirestoreProvider);
+  final prefs = ref.watch(sharedPreferencesProvider);
   if (firestore != null) {
     return FirestoreScanQuotaStore(
       firestore: firestore,
       readUid: () => ref.read(currentUidProvider),
+      preferences: prefs,
     );
   }
-  return ScanQuotaStore(preferences: ref.watch(sharedPreferencesProvider));
+  return ScanQuotaStore(preferences: prefs);
 });
 
 /// Reactive monthly scan quota state for the active user plan.
 class ScanQuotaNotifier extends Notifier<ScanQuotaStatus> {
   int _mutationEpoch = 0;
 
+  SubscriptionPlan _resolveCloudPlan(SubscriptionPlan effectivePlan) {
+    final effective = ref.read(effectiveUserPlanProvider);
+    return (effectivePlan == effective.effectivePlan)
+        ? effective.cloudPlan
+        : effectivePlan;
+  }
+
   @override
   ScanQuotaStatus build() {
     final store = ref.watch(scanQuotaStoreProvider);
     final plan = ref.watch(subscriptionPlanProvider);
+    final effective = ref.watch(effectiveUserPlanProvider);
+    final cloudPlan = (plan == effective.effectivePlan)
+        ? effective.cloudPlan
+        : plan;
     final now = ref.watch(cropDoctorNowProvider);
     final uid = ref.watch(currentUidProvider);
 
@@ -147,6 +160,7 @@ class ScanQuotaNotifier extends Notifier<ScanQuotaStatus> {
     }
     return store.readStatus(
       plan: plan,
+      cloudPlan: cloudPlan,
       now: now(),
     );
   }
@@ -154,25 +168,32 @@ class ScanQuotaNotifier extends Notifier<ScanQuotaStatus> {
   Future<void> hydrate() async {
     final store = ref.read(scanQuotaStoreProvider);
     final plan = ref.read(subscriptionPlanProvider);
+    final cloudPlan = _resolveCloudPlan(plan);
     final now = ref.read(cropDoctorNowProvider);
     final startEpoch = _mutationEpoch;
 
     if (store is FirestoreScanQuotaStore) {
-      final hydrated = await store.hydrate(plan: plan, now: now());
+      final hydrated = await store.hydrate(
+        plan: plan,
+        cloudPlan: cloudPlan,
+        now: now(),
+      );
       if (!ref.mounted || startEpoch != _mutationEpoch) return;
       state = hydrated;
       return;
     }
-    state = store.readStatus(plan: plan, now: now());
+    state = store.readStatus(plan: plan, cloudPlan: cloudPlan, now: now());
   }
 
   Future<void> recordSuccessfulScan() async {
     _mutationEpoch += 1;
     final store = ref.read(scanQuotaStoreProvider);
     final plan = ref.read(subscriptionPlanProvider);
+    final cloudPlan = _resolveCloudPlan(plan);
     final now = ref.read(cropDoctorNowProvider);
     state = await store.incrementUsed(
       plan: plan,
+      cloudPlan: cloudPlan,
       now: now(),
     );
   }
@@ -180,9 +201,11 @@ class ScanQuotaNotifier extends Notifier<ScanQuotaStatus> {
   void refresh() {
     final store = ref.read(scanQuotaStoreProvider);
     final plan = ref.read(subscriptionPlanProvider);
+    final cloudPlan = _resolveCloudPlan(plan);
     final now = ref.read(cropDoctorNowProvider);
     state = store.readStatus(
       plan: plan,
+      cloudPlan: cloudPlan,
       now: now(),
     );
     if (store is FirestoreScanQuotaStore) {

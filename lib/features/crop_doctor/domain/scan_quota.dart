@@ -54,6 +54,7 @@ class ScanQuotaStore {
 
   ScanQuotaStatus readStatus({
     required SubscriptionPlan plan,
+    SubscriptionPlan? cloudPlan,
     required DateTime now,
   }) {
     final currentMonthKey = monthKeyFor(now);
@@ -69,6 +70,7 @@ class ScanQuotaStore {
   /// Records one consumed diagnosis call for the active Asia/Karachi month.
   Future<ScanQuotaStatus> incrementUsed({
     required SubscriptionPlan plan,
+    SubscriptionPlan? cloudPlan,
     required DateTime now,
   }) async {
     final currentMonthKey = monthKeyFor(now);

@@ -26,6 +26,7 @@ import 'package:fasalguard/features/scheduler/data/firestore_spray_schedule_repo
 import 'package:fasalguard/features/scheduler/domain/reschedule_event.dart';
 import 'package:fasalguard/features/scheduler/domain/spray_task.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // ignore: subtype_of_sealed_class
 class _HangingDocumentReference extends Fake
@@ -665,6 +666,75 @@ void main() {
       expect(proStatus.usedThisMonth, 7);
       expect(proStatus.isUnlimited, isTrue);
       expect(proStatus.canScan, isTrue);
+    });
+
+    test('FirestoreScanQuotaStore Demo Pro skips Firestore writes above 5 and restores Free cap when turned off', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final prefs = await SharedPreferences.getInstance();
+      final firestore = FakeFirebaseFirestore();
+      final store = FirestoreScanQuotaStore(
+        firestore: firestore,
+        readUid: () => testUid,
+        preferences: prefs,
+      );
+      final now = DateTime.utc(2026, 12, 19, 10);
+
+      // Start on Free for 2 scans -> cloud has 2.
+      for (var i = 0; i < 2; i++) {
+        await store.incrementUsed(
+          plan: SubscriptionPlan.free,
+          cloudPlan: SubscriptionPlan.free,
+          now: now,
+        );
+      }
+      await Future<void>.delayed(Duration.zero);
+      var quotaSnap =
+          await firestore.doc(FirestorePaths.scanQuotaDoc(testUid)).get();
+      expect(quotaSnap.data()?['used'], 2);
+
+      // Turn Demo Pro ON and run 5 more scans (scans 3..7).
+      ScanQuotaStatus? status;
+      for (var i = 3; i <= 7; i++) {
+        status = await store.incrementUsed(
+          plan: SubscriptionPlan.pro,
+          cloudPlan: SubscriptionPlan.free,
+          now: now,
+        );
+        expect(status.usedThisMonth, i);
+        expect(status.isUnlimited, isTrue);
+        expect(status.canScan, isTrue);
+      }
+      await Future<void>.delayed(Duration.zero);
+
+      // Cloud document NEVER exceeded 5 (respecting firestore.rules free cap).
+      quotaSnap =
+          await firestore.doc(FirestorePaths.scanQuotaDoc(testUid)).get();
+      expect(quotaSnap.data()?['used'], 5);
+
+      // Switching Demo Pro OFF drops back to the true Free status (5/5, blocked).
+      final afterOff = store.readStatus(
+        plan: SubscriptionPlan.free,
+        cloudPlan: SubscriptionPlan.free,
+        now: now,
+      );
+      expect(afterOff.usedThisMonth, 5);
+      expect(afterOff.isUnlimited, isFalse);
+      expect(afterOff.remaining, 0);
+      expect(afterOff.canScan, isFalse);
+
+      // Recreating store (simulating restart) retains local Demo Pro display count 7.
+      final storeRestarted = FirestoreScanQuotaStore(
+        firestore: firestore,
+        readUid: () => testUid,
+        preferences: prefs,
+      );
+      final hydratedDemoPro = await storeRestarted.hydrate(
+        plan: SubscriptionPlan.pro,
+        cloudPlan: SubscriptionPlan.free,
+        now: now,
+      );
+      expect(hydratedDemoPro.usedThisMonth, 7);
+      expect(hydratedDemoPro.canScan, isTrue);
     });
 
     test('getDocCacheSafe handles cold offline cache misses without throwing unavailable', () async {
