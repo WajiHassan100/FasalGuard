@@ -7,13 +7,13 @@ An Android-first Flutter application built for smallholder farmers in Pakistan (
 ## Features by Screen
 
 - **Splash, Language & Farm Onboarding (Screens 1–4):** Language selection (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR), local mock phone + 6-digit OTP verification, city & crop setup, and a first-launch anonymous Firebase Auth connectivity gate.
-- **Home Dashboard (Screen 5, `/`):** Live Open-Meteo current weather card, rule-based spray suitability banner, 5-day forecast strip, recent Crop Doctor status cards, active weather/price/reschedule alert cards, backup prompt, unread notifications badge (`/notifications`), and top-right avatar opening **My Profile**.
+- **Home Dashboard (Screen 5, `/`):** Live Open-Meteo current weather scene hero card, rule-based spray suitability banner, prioritized gradient **Today's focus** card, 2 featured + 3 compact quick actions, 5-day forecast strip, crop summary cards, mandi sparkline snapshot, deduplicated Alerts (capped at 2 + **View all**), unread notifications badge (`/notifications`), and top-right avatar (with a subtle dot while anonymous) opening **My Profile**.
 - **Crop Doctor & Diagnosis Plan (Screens 6–7, `/crop-doctor`, `/crop-doctor/result/:scanId`):** Closed-set leaf photo diagnosis, confidence & photo quality gating, local image storage, and an autonomous agent pipeline (`get_treatment` → `schedule_spray` → `add_to_cart`) with a live expandable step trail and `"Approve & Order"` handoff.
 - **Smart Spray Scheduler (Screen 8, `/scheduler`):** 7-day weather-integrated spray calendar, farm-acre dosage calculation, automatic rule-based rescheduling (`morning` / `evening` safe windows) when rain/wind/heat strikes, and a 20-entry reschedule event log.
 - **Urdu & English Voice Assistant (Screen 9, `/voice`):** Tap-to-speak microphone capture tolerant of natural thinking pauses (`2.0 s` default, configurable), live transcription preview with `"Wrong? Edit & resend"`, explicit **Voice Confirmation Cards** before `create_price_alert` or `schedule_spray`, typed fallback input, and verified-only spoken replies.
 - **Mandi Rates & Sell-Time Advisor (Screens 10–11, `/mandi`, `/mandi/advisor`):** Daily PKR/maund rates across 10 Pakistani grain markets sorted by Haversine distance, custom `CustomPaint` 7d/30d price trend charts, deterministic **Sell Now / Hold / No Conclusion** decisions, and persisted target-price alerts.
-- **Agri-Store, Cart & COD Order Tracking (Screens 12–13, `/store`, `/cart`, `/orders`, `/orders/:orderId`):** Localized product search & crop/category filters, verified partner badges, persisted Cart with free-delivery threshold (`Rs. 5,000`), and simulated Cash-on-Delivery checkout & order timeline.
-- **Profile, Plan, Data Transparency & Admin (Screen 14, `/profile`, `/account`, `/about-data`, `/notifications`, `/admin`):** Inline farm profile editing, Google account linking/switching (`/account`), notification center & Android settings links, **Free vs. Pro** tier comparison with local **Demo Pro** mode, **About this app's data** live status dashboard, and owner-only **Admin tools** (`/admin`) gated by Firestore `admins/{uid}`.
+- **Agri-Store, Cart & COD Order Tracking (Screens 12–13, `/store`, `/cart`, `/orders`, `/orders/:orderId`):** Localized product search & crop/category filters, verified partner badges, deterministic code-drawn `ProductPackArt` (`bottle`, `pouch`, `sack`, `seedPacket`) with `"Pack illustration, not an actual photo."` caption and optional `assets/images/products/<id>.(webp|png|jpg)` image overrides, persisted Cart with free-delivery threshold (`Rs. 5,000`), and simulated Cash-on-Delivery checkout & order timeline.
+- **Profile, Plan, Data Transparency & Admin (Screen 14, `/profile`, `/account`, `/about-data`, `/notifications`, `/admin`):** Inline farm profile editing, Google account linking/switching (`/account`), notification center & Android settings links, **Free vs. Pro** tier comparison with local **Demo Pro** mode, **About this app's data** live status dashboard, and owner-only **Admin tools** row (visible exclusively to admins from Profile `/profile`) gated by Firestore `admins/{uid}`.
 
 ---
 
@@ -21,7 +21,7 @@ An Android-first Flutter application built for smallholder farmers in Pakistan (
 
 ### Layers & State Management
 - **Feature-first Clean Architecture (`lib/features/*`):** Pure `domain/` models and deterministic rules, interface-backed `data/` repositories (Cloud Firestore, Open-Meteo HTTP, Android method channels, `SharedPreferences` backups), and `presentation/` Riverpod providers + Material 3 widgets.
-- **Central Theme & Localization (`lib/core/theme/`, `lib/core/l10n/`):** Material 3 tokens (`#1B5E3A` Emerald, `#E5981A` Harvest Gold, `#7A431D` Soil Brown, `#D9383A` Coral Warning, `#E8F5E9` Mint), offline bundled `NotoSans` / `NotoNaskhArabic`, RTL layout support, verified zero-overflow at `360×800` and `1.3×` system font scale.
+- **Central Theme & Localization (`lib/core/theme/`, `lib/core/l10n/`):** Material 3 tokens (`#1B5E3A` Emerald, `#E5981A` Harvest Gold, `#7A431D` Soil Brown, `#D9383A` Coral Warning, `#E8F5E9` Mint), 3-level emerald-tinted elevation, gradients, offline bundled `NotoSans` / `NotoNaskhArabic`, RTL layout support, reduced-motion awareness, and verified zero-overflow across both `360×800` and `360×640` viewports at `1.3×` system font scale.
 - **Routing (`lib/core/router/app_router.dart`):** `GoRouter` with onboarding redirects and strictly `kDebugMode`-guarded developer routes (`/debug/data`, `/debug/agent`, `/debug/tts`).
 
 ### Agent Loop & Safety Rails
@@ -43,10 +43,12 @@ lib/
     services/     Firebase startup (App Check + persistence), version channel, timing
     theme/        Material 3 colors, typography, and spacing tokens
   shared/
-    widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, SponsoredBadge,
-                  SectionHeader, DemoDataLabel, DataOriginBadge, StatusBanner,
-                  TreatmentVerificationBanner, EmptyStateCard, ErrorStateCard,
-                  PriceLineChart, AgentActivityTimeline, FasalAppBar, AppShellScaffold
+    widgets/      PrimaryButton, SecondaryButton, AppCard, StatusChip, IconBadge,
+                  SponsoredBadge, SectionHeader, DemoDataLabel, DataOriginBadge,
+                  StatusBanner, TreatmentVerificationBanner, EmptyStateCard,
+                  EmptyStateIllustration, ErrorStateCard, ShimmerSkeletonBox,
+                  StaggeredEntrance, CountUpNumber, PriceLineChart,
+                  AgentActivityTimeline, FasalAppBar, AppShellScaffold
   features/
     onboarding/ account/ auth/ profile/ crops/ diseases/
     store/ cart/ orders/ mandi/ weather/ scheduler/
@@ -92,7 +94,7 @@ Every screen reports its source truthfully in-app and under **Profile → About 
 ### 3. Admin Setup (`admins/{uid}`) & Daily Mandi Routine
 1. Launch a debug build, open **Debug Seed Data** (`/debug/data`), tap **Copy my UID**, and link your Google account under `/account` so the UID persists across reinstalls.
 2. In Firebase Console Firestore, manually create document `admins/<your_uid>` (e.g., field `role: "admin"`). Client apps can only read their own `admins/{uid}` document (`list/create/update/delete` denied by rules).
-3. Restart the app → open **Admin tools** (`/admin` from Home) → run **Seed Catalogue** once, verify treatments as needed, and optionally backfill missing demo history days.
+3. Restart the app → open **Admin tools** (`/admin` from Profile) → run **Seed Catalogue** once, verify treatments as needed, and optionally backfill missing demo history days.
 4. **Daily entry:** Open **Admin tools**, choose crop/city/date (`Asia/Karachi`), enter actual market prices (`PKR/maund`), or use bulk paste (`admin_manual` / `amis_import`) with a required source note.
 
 ---
@@ -155,3 +157,4 @@ flutter build apk --release --no-pub
 - [x] **M10 — Notifications & Alerts:** Localized channels, `Asia/Karachi` reminders, batched alert inbox, `WorkManager` periodic checks.
 - [x] **M11 — Profile, Free vs Pro & Transparency:** Screen 14 Profile tab, inline farm editor, **Demo Pro** toggle, `/about-data`, test controls moved to `/admin`.
 - [x] **M12 — Polish & Release:** Avatar→Profile fix, dead code/log/string cleanup, adaptive+monochrome launcher icon & splash, quality & overflow sweeps, release device audit, README & demo script.
+- [x] **UI Upgrade — Phase 1 & Phase 2:** Design system tokens, `ShimmerSkeletonBox`, `CountUpNumber`, `EmptyStateIllustration`, calmer Home hierarchy (anonymous avatar dot, Profile admin link, distinct Focus card, 2+3 Quick Actions, deduplicated capped Alerts), deterministic `ProductPackArt` + optional `assets/images/products/` overrides, cross-screen roll-out, and `360×640` `1.3×` layout sweeps.
