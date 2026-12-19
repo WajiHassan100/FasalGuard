@@ -42,4 +42,17 @@ abstract final class NotificationRouteParser {
 
     return AppRoutes.notifications;
   }
+
+  /// Whether [resolvedRoute] lives inside the main `StatefulShellRoute`
+  /// (and therefore must use `go(...)` rather than `push(...)` to avoid
+  /// nesting a second shell instance onto the root Navigator).
+  static bool usesShellBranch(String resolvedRoute) {
+    final path = Uri.tryParse(resolvedRoute)?.path ?? resolvedRoute;
+    return path == AppRoutes.mandi ||
+        path == AppRoutes.mandiAdvisor ||
+        path == AppRoutes.home ||
+        path == AppRoutes.cropDoctor ||
+        path == AppRoutes.store ||
+        path == AppRoutes.profile;
+  }
 }

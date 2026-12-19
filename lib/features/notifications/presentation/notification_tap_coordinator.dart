@@ -69,7 +69,11 @@ class NotificationTapCoordinator {
       final router = _ref.read(appRouterProvider);
       final currentUri = router.routeInformationProvider.value.uri.toString();
       if (currentUri != route) {
-        router.push(route);
+        if (NotificationRouteParser.usesShellBranch(route)) {
+          router.go(route);
+        } else {
+          router.push(route);
+        }
       }
     });
   }

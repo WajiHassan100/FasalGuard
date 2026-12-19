@@ -80,7 +80,10 @@ class NotificationCenterScreen extends ConsumerWidget {
     await ref.read(notificationInboxProvider.notifier).markRead(item.id);
     if (!context.mounted) return;
     final route = NotificationRouteParser.resolveTargetRoute(item.payload);
-    if (route != AppRoutes.notifications) {
+    if (route == AppRoutes.notifications) return;
+    if (NotificationRouteParser.usesShellBranch(route)) {
+      context.go(route);
+    } else {
       await context.push(route);
     }
   }
