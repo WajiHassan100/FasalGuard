@@ -44,15 +44,43 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   ref.listen(requiresCloudAuthGateProvider, (_, _) => refreshNotifier.refresh());
   ref.onDispose(refreshNotifier.dispose);
 
-  final router = GoRouter(
+  late final GoRouter router;
+  router = GoRouter(
     initialLocation: AppRoutes.splash,
     refreshListenable: refreshNotifier,
     redirect: (context, state) {
       final requiresAuth = ref.read(requiresCloudAuthGateProvider);
       final uid = ref.read(currentUidProvider);
       final cloudAuthBlocked = requiresAuth && (uid == null || uid.trim().isEmpty);
+
+      // During a refreshListenable re-evaluation (`NavigatingType.restore`),
+      // go_router re-parses the shell's URI without its imperative push stack.
+      // Inspect `currentConfiguration` so an active pushed `/account` or debug
+      // screen stays visible when a UID change temporarily clears FarmProfile.
+      var effectiveLocation = state.topRoute?.path ?? state.matchedLocation;
+      if (effectiveLocation != AppRoutes.account &&
+          effectiveLocation != AppRoutes.debugData &&
+          effectiveLocation != AppRoutes.debugAgent &&
+          effectiveLocation != AppRoutes.debugTts) {
+        effectiveLocation = state.matchedLocation;
+      }
+      final infoState = router.routeInformationProvider.value.state;
+      final currentConfig = router.routerDelegate.currentConfiguration;
+      if (infoState is! RouteInformationState && currentConfig.isNotEmpty) {
+        final topMatch = currentConfig.matches.last;
+        if (topMatch is ImperativeRouteMatch) {
+          final pushedPath = topMatch.route.path;
+          if (pushedPath == AppRoutes.account ||
+              pushedPath == AppRoutes.debugData ||
+              pushedPath == AppRoutes.debugAgent ||
+              pushedPath == AppRoutes.debugTts) {
+            effectiveLocation = pushedPath;
+          }
+        }
+      }
+
       return resolveOnboardingRedirect(
-        location: state.matchedLocation,
+        location: effectiveLocation,
         step: ref.read(onboardingStatusProvider),
         splashCompleted: ref.read(splashCompletedProvider),
         cloudAuthBlocked: cloudAuthBlocked,
