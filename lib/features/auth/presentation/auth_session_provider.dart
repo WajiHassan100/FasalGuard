@@ -1,16 +1,54 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/data/firestore_providers.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../data/auth_repository.dart';
+import '../data/firebase_auth_gateway.dart';
+import '../data/google_sign_in_client.dart';
+import '../domain/account_auth.dart';
 import '../domain/auth_session.dart';
+
+/// Platform Google Sign-In client (overridable in tests).
+final googleSignInClientProvider = Provider<GoogleSignInClient>(
+  (ref) => RealGoogleSignInClient(),
+);
+
+/// Thin Firebase Auth wrapper (null when Firebase is not initialized in tests).
+final firebaseAuthGatewayProvider = Provider<FirebaseAuthGateway?>((ref) {
+  final auth = ref.watch(firebaseAuthProvider);
+  if (auth == null) return null;
+  return LiveFirebaseAuthGateway(auth);
+});
 
 /// Provides the active [AuthRepository] implementation.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final prefs = ref.watch(sharedPreferencesProvider);
+  final gateway = ref.watch(firebaseAuthGatewayProvider);
+  if (gateway != null) {
+    return FirebaseAuthRepository(
+      preferences: prefs,
+      authGateway: gateway,
+      googleClient: ref.watch(googleSignInClientProvider),
+    );
+  }
   return SharedPreferencesAuthRepository(prefs);
 });
 
-/// Holds and persists the farmer's demo authentication session.
+/// Live stream of the farmer's account linking status (anonymous vs Google).
+final authAccountStreamProvider = StreamProvider<AuthAccountState>((ref) async* {
+  final repo = ref.watch(authRepositoryProvider);
+  yield repo.currentAccount;
+  yield* repo.accountChanges.distinct();
+});
+
+/// Current privacy-safe [AuthAccountState].
+final authAccountStateProvider = Provider<AuthAccountState>((ref) {
+  final streamed = ref.watch(authAccountStreamProvider);
+  return streamed.asData?.value ??
+      ref.watch(authRepositoryProvider).currentAccount;
+});
+
+/// Holds and persists the farmer's demo phone/OTP onboarding session.
 class AuthSessionNotifier extends Notifier<AuthSession> {
   @override
   AuthSession build() {
