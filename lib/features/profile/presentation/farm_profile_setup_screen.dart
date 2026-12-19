@@ -143,7 +143,8 @@ class _FarmProfileSetupScreenState
                   ),
                 ),
                 const SizedBox(height: AppTokens.spaceLg),
-                AppCard(
+                AppCard.elevated(
+                  elevation: AppElevationLevel.medium,
                   child: FarmProfileFormFields(
                     nameController: _nameController,
                     landController: _landController,

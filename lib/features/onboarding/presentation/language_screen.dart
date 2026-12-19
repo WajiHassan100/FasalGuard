@@ -103,6 +103,7 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
                               border: Border.all(
                                 color: AppColors.primary.withValues(alpha: 0.35),
                               ),
+                              boxShadow: AppTokens.elevationLow,
                             ),
                             child: const Icon(
                               Icons.eco_rounded,
@@ -184,7 +185,10 @@ class _LanguageSelectionCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return AnimatedContainer(
-      duration: AppTokens.transitionFast,
+      duration: AppTokens.isReducedMotion(context)
+          ? Duration.zero
+          : AppTokens.transitionFast,
+      curve: AppTokens.motionCurve,
       decoration: BoxDecoration(
         color: selected ? AppColors.primarySoft : AppColors.card,
         borderRadius: BorderRadius.circular(AppTokens.cardRadius),
@@ -192,7 +196,7 @@ class _LanguageSelectionCard extends StatelessWidget {
           color: selected ? AppColors.primary : AppColors.border,
           width: selected ? 2 : 1,
         ),
-        boxShadow: AppTokens.cardShadow,
+        boxShadow: selected ? AppTokens.elevationMedium : AppTokens.elevationLow,
       ),
       child: Material(
         color: Colors.transparent,

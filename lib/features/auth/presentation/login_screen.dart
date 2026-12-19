@@ -231,7 +231,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: AppTokens.spaceLg),
-                    AppCard(
+                    AppCard.elevated(
+                      elevation: AppElevationLevel.medium,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -343,7 +344,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: AppTokens.spaceSm),
-                    AppCard(
+                    AppCard.elevated(
+                      elevation: AppElevationLevel.medium,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [

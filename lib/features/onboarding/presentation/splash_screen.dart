@@ -10,7 +10,7 @@ import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/services/firebase_startup_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../shared/widgets/primary_button.dart';
+import '../../../shared/widgets/shared_widgets.dart';
 import 'onboarding_providers.dart';
 
 /// Screen 1: Deep emerald startup splash with vector leaf/wheat pattern,
@@ -179,15 +179,21 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                           color: AppColors.card,
                           borderRadius:
                               BorderRadius.circular(AppTokens.cardRadius),
-                          boxShadow: AppTokens.cardShadow,
+                          boxShadow: AppTokens.elevationHigh,
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const Icon(
-                              Icons.wifi_off_rounded,
-                              size: 36,
-                              color: AppColors.soilBrown,
+                            Center(
+                              child: IconBadge(
+                                icon: Icons.wifi_off_rounded,
+                                color: AppColors.soilBrown,
+                                backgroundColor: AppColors.accentSoft,
+                                borderColor: AppColors.accent.withValues(
+                                  alpha: 0.4,
+                                ),
+                                size: IconBadgeSize.lg,
+                              ),
                             ),
                             const SizedBox(height: AppTokens.spaceSm + 4),
                             Text(
