@@ -19,6 +19,7 @@ import '../../features/onboarding/presentation/onboarding_providers.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/orders/presentation/order_tracking_screen.dart';
 import '../../features/orders/presentation/orders_list_screen.dart';
+import '../../features/profile/presentation/about_data_screen.dart';
 import '../../features/profile/presentation/farm_profile_setup_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/scheduler/presentation/spray_scheduler_screen.dart';
@@ -214,6 +215,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.account,
         builder: (context, state) => const AccountScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aboutData,
+        builder: (context, state) => const AboutDataScreen(),
       ),
       GoRoute(
         path: AppRoutes.voice,

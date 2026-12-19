@@ -1647,5 +1647,71 @@
   "profilePlanDemoTurnOn": "Turn on Pro (demo)",
   "profilePlanDemoTurnOff": "Turn off demo Pro",
   "profilePlanCloudProActiveNote": "Your account has an active Cloud Pro plan. No changes are needed here.",
-  "cropDoctorDemoProUnlimited": "Pro (demo, no payment): Unlimited scans"
+  "cropDoctorDemoProUnlimited": "Pro (demo, no payment): Unlimited scans",
+  "aboutDataTitle": "About this app's data",
+  "aboutDataIntro": "FasalGuard keeps live data separate from sample and simulated items so you always know what is real.",
+  "aboutDataWeatherTitle": "Weather forecast",
+  "aboutDataWeatherDesc": "Live 7-day forecast fetched from Open-Meteo using your city coordinates. No personal info is sent.",
+  "aboutDataWeatherLive": "Live from Open-Meteo • Updated {time}",
+  "@aboutDataWeatherLive": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "aboutDataWeatherCached": "Offline copy from Open-Meteo • Last updated {time}",
+  "@aboutDataWeatherCached": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "aboutDataWeatherLoading": "Checking live Open-Meteo forecast...",
+  "aboutDataWeatherUnavailable": "Weather unavailable right now (no recent offline copy within 6 hours).",
+  "aboutDataMandiTitle": "Mandi rates & Sell advisor",
+  "aboutDataMandiDesc": "Prices are entered by an admin or imported with a named source and date. Older background history may include sample data.",
+  "aboutDataMandiRecorded": "Latest ({crop}, {city}): {price} on {date} • Source: {source}",
+  "@aboutDataMandiRecorded": {
+    "placeholders": {
+      "crop": { "type": "String" },
+      "city": { "type": "String" },
+      "price": { "type": "String" },
+      "date": { "type": "String" },
+      "source": { "type": "String" }
+    }
+  },
+  "aboutDataMandiSampleHistoryNote": "Current chart history includes sample archive points.",
+  "aboutDataMandiNoPrice": "No price recorded for {crop} in {city}.",
+  "@aboutDataMandiNoPrice": {
+    "placeholders": {
+      "crop": { "type": "String" },
+      "city": { "type": "String" }
+    }
+  },
+  "aboutDataMandiLoading": "Checking latest mandi records...",
+  "aboutDataSourceSample": "Sample data",
+  "aboutDataCatalogTitle": "Crop & treatment catalogue",
+  "aboutDataCatalogDesc": "Products, diseases, and treatments load from Cloud Firestore, an offline copy, or the bundled sample catalogue.",
+  "aboutDataCatalogVerifiedCount": "Expert-verified treatments: {verified} of {total}",
+  "@aboutDataCatalogVerifiedCount": {
+    "placeholders": {
+      "verified": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "aboutDataCatalogUnverifiedNote": "Dosages not marked expert-verified must be confirmed with an agri expert before use.",
+  "aboutDataStoreTitle": "Agri-store & orders",
+  "aboutDataStoreDesc": "Orders are simulated Cash-on-Delivery previews. No payment is charged and nothing is delivered.",
+  "aboutDataAiTitle": "Voice assistant & Crop Doctor",
+  "aboutDataAiDesc": "Voice questions and leaf photos go to Google AI for analysis. Audio recordings are temporary and deleted right after the turn.",
+  "aboutDataAiBetterVoiceOn": "Better (online) Urdu voice is on: reply text is sent to Google to speak it.",
+  "aboutDataAiBetterVoiceOff": "Phone voice is active: spoken audio runs on your device without sending reply text online.",
+  "aboutDataAccountTitle": "Account, login & plan",
+  "aboutDataAccountDesc": "Phone OTP login is simulated on this device (no SMS is sent). Google sign-in syncs your cloud profile and saved items.",
+  "aboutDataAccountGoogle": "Account backup: Google account linked",
+  "aboutDataAccountAnonymous": "Account backup: Temporary session on this phone only",
+  "aboutDataStatusPlanLine": "Current plan: {planLabel}",
+  "@aboutDataStatusPlanLine": {
+    "placeholders": {
+      "planLabel": { "type": "String" }
+    }
+  }
 }

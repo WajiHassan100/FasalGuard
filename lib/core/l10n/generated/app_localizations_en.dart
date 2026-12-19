@@ -2787,4 +2787,125 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cropDoctorDemoProUnlimited =>
       'Pro (demo, no payment): Unlimited scans';
+
+  @override
+  String get aboutDataTitle => 'About this app\'s data';
+
+  @override
+  String get aboutDataIntro =>
+      'FasalGuard keeps live data separate from sample and simulated items so you always know what is real.';
+
+  @override
+  String get aboutDataWeatherTitle => 'Weather forecast';
+
+  @override
+  String get aboutDataWeatherDesc =>
+      'Live 7-day forecast fetched from Open-Meteo using your city coordinates. No personal info is sent.';
+
+  @override
+  String aboutDataWeatherLive(String time) {
+    return 'Live from Open-Meteo • Updated $time';
+  }
+
+  @override
+  String aboutDataWeatherCached(String time) {
+    return 'Offline copy from Open-Meteo • Last updated $time';
+  }
+
+  @override
+  String get aboutDataWeatherLoading => 'Checking live Open-Meteo forecast...';
+
+  @override
+  String get aboutDataWeatherUnavailable =>
+      'Weather unavailable right now (no recent offline copy within 6 hours).';
+
+  @override
+  String get aboutDataMandiTitle => 'Mandi rates & Sell advisor';
+
+  @override
+  String get aboutDataMandiDesc =>
+      'Prices are entered by an admin or imported with a named source and date. Older background history may include sample data.';
+
+  @override
+  String aboutDataMandiRecorded(
+    String crop,
+    String city,
+    String price,
+    String date,
+    String source,
+  ) {
+    return 'Latest ($crop, $city): $price on $date • Source: $source';
+  }
+
+  @override
+  String get aboutDataMandiSampleHistoryNote =>
+      'Current chart history includes sample archive points.';
+
+  @override
+  String aboutDataMandiNoPrice(String crop, String city) {
+    return 'No price recorded for $crop in $city.';
+  }
+
+  @override
+  String get aboutDataMandiLoading => 'Checking latest mandi records...';
+
+  @override
+  String get aboutDataSourceSample => 'Sample data';
+
+  @override
+  String get aboutDataCatalogTitle => 'Crop & treatment catalogue';
+
+  @override
+  String get aboutDataCatalogDesc =>
+      'Products, diseases, and treatments load from Cloud Firestore, an offline copy, or the bundled sample catalogue.';
+
+  @override
+  String aboutDataCatalogVerifiedCount(int verified, int total) {
+    return 'Expert-verified treatments: $verified of $total';
+  }
+
+  @override
+  String get aboutDataCatalogUnverifiedNote =>
+      'Dosages not marked expert-verified must be confirmed with an agri expert before use.';
+
+  @override
+  String get aboutDataStoreTitle => 'Agri-store & orders';
+
+  @override
+  String get aboutDataStoreDesc =>
+      'Orders are simulated Cash-on-Delivery previews. No payment is charged and nothing is delivered.';
+
+  @override
+  String get aboutDataAiTitle => 'Voice assistant & Crop Doctor';
+
+  @override
+  String get aboutDataAiDesc =>
+      'Voice questions and leaf photos go to Google AI for analysis. Audio recordings are temporary and deleted right after the turn.';
+
+  @override
+  String get aboutDataAiBetterVoiceOn =>
+      'Better (online) Urdu voice is on: reply text is sent to Google to speak it.';
+
+  @override
+  String get aboutDataAiBetterVoiceOff =>
+      'Phone voice is active: spoken audio runs on your device without sending reply text online.';
+
+  @override
+  String get aboutDataAccountTitle => 'Account, login & plan';
+
+  @override
+  String get aboutDataAccountDesc =>
+      'Phone OTP login is simulated on this device (no SMS is sent). Google sign-in syncs your cloud profile and saved items.';
+
+  @override
+  String get aboutDataAccountGoogle => 'Account backup: Google account linked';
+
+  @override
+  String get aboutDataAccountAnonymous =>
+      'Account backup: Temporary session on this phone only';
+
+  @override
+  String aboutDataStatusPlanLine(String planLabel) {
+    return 'Current plan: $planLabel';
+  }
 }

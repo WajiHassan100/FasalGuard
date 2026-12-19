@@ -2791,6 +2791,128 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get cropDoctorDemoProUnlimited =>
       'پرو (ڈیمو، کوئی ادائیگی نہیں): لامحدود اسکین';
+
+  @override
+  String get aboutDataTitle => 'اس ایپ کے ڈیٹا کے بارے میں';
+
+  @override
+  String get aboutDataIntro =>
+      'فصل گارڈ لائیو ڈیٹا کو نمونے اور فرضی معلومات سے الگ دکھاتا ہے تاکہ آپ کو ہمیشہ اصل صورتحال کا علم رہے۔';
+
+  @override
+  String get aboutDataWeatherTitle => 'موسم کی پیش گوئی';
+
+  @override
+  String get aboutDataWeatherDesc =>
+      'آپ کے شہر کے نقاط کے ذریعے اوپن میٹیو سے براہِ راست 7 دن کا موسم لیا جاتا ہے (کوئی ذاتی معلومات نہیں بھیجی جاتیں)۔';
+
+  @override
+  String aboutDataWeatherLive(String time) {
+    return 'اوپن میٹیو سے لائیو • اپڈیٹ $time';
+  }
+
+  @override
+  String aboutDataWeatherCached(String time) {
+    return 'اوپن میٹیو کا آف لائن ریکارڈ • آخری اپڈیٹ $time';
+  }
+
+  @override
+  String get aboutDataWeatherLoading =>
+      'اوپن میٹیو کا لائیو موسم چیک کیا جا رہا ہے...';
+
+  @override
+  String get aboutDataWeatherUnavailable =>
+      'ابھی موسم دستیاب نہیں (پچھلے 6 گھنٹوں کا آف لائن ریکارڈ موجود نہیں)۔';
+
+  @override
+  String get aboutDataMandiTitle => 'منڈی ریٹس اور فروخت کا مشورہ';
+
+  @override
+  String get aboutDataMandiDesc =>
+      'ریٹس ایڈمن کے ذریعے یا نامزد ذریعے اور تاریخ کے ساتھ درج کیے جاتے ہیں۔ پرانے پسِ منظر ریکارڈ میں نمونہ ڈیٹا شامل ہو سکتا ہے۔';
+
+  @override
+  String aboutDataMandiRecorded(
+    String crop,
+    String city,
+    String price,
+    String date,
+    String source,
+  ) {
+    return 'تازہ ریکارڈ ($crop، $city): $price بتاریخ $date • ذریعہ: $source';
+  }
+
+  @override
+  String get aboutDataMandiSampleHistoryNote =>
+      'چارٹ کے ریکارڈ میں نمونہ ڈیٹا بھی شامل ہے۔';
+
+  @override
+  String aboutDataMandiNoPrice(String crop, String city) {
+    return '$city میں $crop کا کوئی ریٹ درج نہیں ہے۔';
+  }
+
+  @override
+  String get aboutDataMandiLoading => 'تازہ منڈی ریٹس چیک کیے جا رہے ہیں...';
+
+  @override
+  String get aboutDataSourceSample => 'نمونہ ڈیٹا';
+
+  @override
+  String get aboutDataCatalogTitle => 'فصل اور علاج کی فہرست';
+
+  @override
+  String get aboutDataCatalogDesc =>
+      'مصنوعات، بیماریاں اور علاج کلاؤڈ فائر اسٹور، آف لائن کاپی یا شامل نمونہ کیٹلاگ سے لوڈ ہوتے ہیں۔';
+
+  @override
+  String aboutDataCatalogVerifiedCount(int verified, int total) {
+    return 'ماہرین کے تصدیق شدہ علاج: $total میں سے $verified';
+  }
+
+  @override
+  String get aboutDataCatalogUnverifiedNote =>
+      'جن خوراکوں پر ماہر کی تصدیق درج نہیں، استعمال سے پہلے زرعی ماہر سے ضرور تصدیق کریں۔';
+
+  @override
+  String get aboutDataStoreTitle => 'ایگری اسٹور اور آرڈرز';
+
+  @override
+  String get aboutDataStoreDesc =>
+      'اسٹور کے آرڈرز کیش آن ڈیلیوری کا فرضی نمونہ ہیں۔ کوئی حقیقی ادائیگی نہیں لی جاتی اور کچھ ڈیلیور نہیں ہوتا۔';
+
+  @override
+  String get aboutDataAiTitle => 'وائس اسسٹنٹ اور فصل ڈاکٹر';
+
+  @override
+  String get aboutDataAiDesc =>
+      'آواز کے سوالات اور پتوں کی تصاویر تجزیے کے لیے گوگل اے آئی کو بھیجی جاتی ہیں۔ آڈیو ریکارڈنگ عارضی ہوتی ہے اور فوراً حذف کر دی جاتی ہے۔';
+
+  @override
+  String get aboutDataAiBetterVoiceOn =>
+      'بہتر (آن لائن) اردو آواز آن ہے: جواب کا متن بولنے کے لیے گوگل کو بھیجا جاتا ہے۔';
+
+  @override
+  String get aboutDataAiBetterVoiceOff =>
+      'فون کی آواز فعال ہے: جواب کا متن آن لائن بھیجے بغیر آپ کے فون پر بولا جاتا ہے۔';
+
+  @override
+  String get aboutDataAccountTitle => 'اکاؤنٹ، لاگ ان اور پلان';
+
+  @override
+  String get aboutDataAccountDesc =>
+      'فون او ٹی پی لاگ ان اس فون پر فرضی کوڈ استعمال کرتا ہے (کوئی ایس ایم ایس نہیں بھیجا جاتا)۔ گوگل سائن اِن آپ کی پروفائل اور ڈیٹا محفوظ رکھتا ہے۔';
+
+  @override
+  String get aboutDataAccountGoogle => 'اکاؤنٹ بیک اپ: گوگل اکاؤنٹ منسلک ہے';
+
+  @override
+  String get aboutDataAccountAnonymous =>
+      'اکاؤنٹ بیک اپ: صرف اس فون پر عارضی سیشن';
+
+  @override
+  String aboutDataStatusPlanLine(String planLabel) {
+    return 'موجودہ پلان: $planLabel';
+  }
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -5598,4 +5720,128 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get cropDoctorDemoProUnlimited =>
       'Pro (demo, koi adaigi nahi): Lamahdood scans';
+
+  @override
+  String get aboutDataTitle => 'Is app ke data ke baare mein';
+
+  @override
+  String get aboutDataIntro =>
+      'FasalGuard live data ko sample aur simulated cheezon se alag dikhata hai taake aapko hamesha asli haalat maloom rahe.';
+
+  @override
+  String get aboutDataWeatherTitle => 'Mausam ki peshgoi';
+
+  @override
+  String get aboutDataWeatherDesc =>
+      'Aapke shehar ke coordinates ke zariye Open-Meteo se seedha 7 din ka mausam liya jata hai (koi zaati maloomat nahi bheji jati).';
+
+  @override
+  String aboutDataWeatherLive(String time) {
+    return 'Open-Meteo se live • Update $time';
+  }
+
+  @override
+  String aboutDataWeatherCached(String time) {
+    return 'Open-Meteo ka offline record • Aakhri update $time';
+  }
+
+  @override
+  String get aboutDataWeatherLoading =>
+      'Open-Meteo se live mausam check ho raha hai...';
+
+  @override
+  String get aboutDataWeatherUnavailable =>
+      'Abhi mausam dastiyab nahi (pichle 6 ghanton ka offline record mojood nahi).';
+
+  @override
+  String get aboutDataMandiTitle => 'Mandi rates aur farokht mashwara';
+
+  @override
+  String get aboutDataMandiDesc =>
+      'Rates admin ke zariye ya naamzad zariye aur tareekh ke sath darj kiye jate hain. Purane record mein sample data shamil ho sakta hai.';
+
+  @override
+  String aboutDataMandiRecorded(
+    String crop,
+    String city,
+    String price,
+    String date,
+    String source,
+  ) {
+    return 'Taza record ($crop, $city): $price batareekh $date • Zariya: $source';
+  }
+
+  @override
+  String get aboutDataMandiSampleHistoryNote =>
+      'Chart ke record mein sample data bhi shamil hai.';
+
+  @override
+  String aboutDataMandiNoPrice(String crop, String city) {
+    return '$city mein $crop ka koi rate darj nahi hai.';
+  }
+
+  @override
+  String get aboutDataMandiLoading =>
+      'Taza mandi records check ho rahe hain...';
+
+  @override
+  String get aboutDataSourceSample => 'Sample data';
+
+  @override
+  String get aboutDataCatalogTitle => 'Fasal aur ilaj ki fehrist';
+
+  @override
+  String get aboutDataCatalogDesc =>
+      'Masnooat, beemariyan aur ilaj Cloud Firestore, offline copy ya shamil sample catalogue se load hote hain.';
+
+  @override
+  String aboutDataCatalogVerifiedCount(int verified, int total) {
+    return 'Mahireen se tasdeeq shuda ilaj: $total mein se $verified';
+  }
+
+  @override
+  String get aboutDataCatalogUnverifiedNote =>
+      'Jin dawaon par mahir ki tasdeeq nahi, istemal se pehle zarai mahir se zaroor tasdeeq karein.';
+
+  @override
+  String get aboutDataStoreTitle => 'Agri-store aur orders';
+
+  @override
+  String get aboutDataStoreDesc =>
+      'Store ke orders Cash-on-Delivery ka simulated namuna hain. Koi asli adaigi nahi hoti aur koi samaan deliver nahi hota.';
+
+  @override
+  String get aboutDataAiTitle => 'Voice assistant aur Crop Doctor';
+
+  @override
+  String get aboutDataAiDesc =>
+      'Awaz ke sawal aur patton ki tasweeren tajziye ke liye Google AI ko bheji jati hain. Audio recording arzi hoti hai aur fauran delete kar di jati hai.';
+
+  @override
+  String get aboutDataAiBetterVoiceOn =>
+      'Behtar (online) Urdu awaz on hai: jawab ka matan bolne ke liye Google ko bheja jata hai.';
+
+  @override
+  String get aboutDataAiBetterVoiceOff =>
+      'Phone ki awaz faal hai: jawab ka matan online bheje baghair aapke phone par bola jata hai.';
+
+  @override
+  String get aboutDataAccountTitle => 'Account, login aur plan';
+
+  @override
+  String get aboutDataAccountDesc =>
+      'Phone OTP login is phone par simulated code istemal karta hai (koi SMS nahi bheja jata). Google sign-in aapki profile aur data mehfooz rakhta hai.';
+
+  @override
+  String get aboutDataAccountGoogle =>
+      'Account backup: Google account munsalik hai';
+
+  @override
+  String get aboutDataAccountAnonymous =>
+      'Account backup: Sirf is phone par arzi session';
+
+  @override
+  String aboutDataStatusPlanLine(String planLabel) {
+    return 'Mojooda plan: $planLabel';
+  }
 }

@@ -4873,6 +4873,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pro (demo, no payment): Unlimited scans'**
   String get cropDoctorDemoProUnlimited;
+
+  /// No description provided for @aboutDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About this app\'s data'**
+  String get aboutDataTitle;
+
+  /// No description provided for @aboutDataIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'FasalGuard keeps live data separate from sample and simulated items so you always know what is real.'**
+  String get aboutDataIntro;
+
+  /// No description provided for @aboutDataWeatherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather forecast'**
+  String get aboutDataWeatherTitle;
+
+  /// No description provided for @aboutDataWeatherDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Live 7-day forecast fetched from Open-Meteo using your city coordinates. No personal info is sent.'**
+  String get aboutDataWeatherDesc;
+
+  /// No description provided for @aboutDataWeatherLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live from Open-Meteo • Updated {time}'**
+  String aboutDataWeatherLive(String time);
+
+  /// No description provided for @aboutDataWeatherCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline copy from Open-Meteo • Last updated {time}'**
+  String aboutDataWeatherCached(String time);
+
+  /// No description provided for @aboutDataWeatherLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking live Open-Meteo forecast...'**
+  String get aboutDataWeatherLoading;
+
+  /// No description provided for @aboutDataWeatherUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather unavailable right now (no recent offline copy within 6 hours).'**
+  String get aboutDataWeatherUnavailable;
+
+  /// No description provided for @aboutDataMandiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi rates & Sell advisor'**
+  String get aboutDataMandiTitle;
+
+  /// No description provided for @aboutDataMandiDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are entered by an admin or imported with a named source and date. Older background history may include sample data.'**
+  String get aboutDataMandiDesc;
+
+  /// No description provided for @aboutDataMandiRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest ({crop}, {city}): {price} on {date} • Source: {source}'**
+  String aboutDataMandiRecorded(
+    String crop,
+    String city,
+    String price,
+    String date,
+    String source,
+  );
+
+  /// No description provided for @aboutDataMandiSampleHistoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Current chart history includes sample archive points.'**
+  String get aboutDataMandiSampleHistoryNote;
+
+  /// No description provided for @aboutDataMandiNoPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'No price recorded for {crop} in {city}.'**
+  String aboutDataMandiNoPrice(String crop, String city);
+
+  /// No description provided for @aboutDataMandiLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking latest mandi records...'**
+  String get aboutDataMandiLoading;
+
+  /// No description provided for @aboutDataSourceSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data'**
+  String get aboutDataSourceSample;
+
+  /// No description provided for @aboutDataCatalogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop & treatment catalogue'**
+  String get aboutDataCatalogTitle;
+
+  /// No description provided for @aboutDataCatalogDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Products, diseases, and treatments load from Cloud Firestore, an offline copy, or the bundled sample catalogue.'**
+  String get aboutDataCatalogDesc;
+
+  /// No description provided for @aboutDataCatalogVerifiedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert-verified treatments: {verified} of {total}'**
+  String aboutDataCatalogVerifiedCount(int verified, int total);
+
+  /// No description provided for @aboutDataCatalogUnverifiedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosages not marked expert-verified must be confirmed with an agri expert before use.'**
+  String get aboutDataCatalogUnverifiedNote;
+
+  /// No description provided for @aboutDataStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Agri-store & orders'**
+  String get aboutDataStoreTitle;
+
+  /// No description provided for @aboutDataStoreDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders are simulated Cash-on-Delivery previews. No payment is charged and nothing is delivered.'**
+  String get aboutDataStoreDesc;
+
+  /// No description provided for @aboutDataAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice assistant & Crop Doctor'**
+  String get aboutDataAiTitle;
+
+  /// No description provided for @aboutDataAiDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice questions and leaf photos go to Google AI for analysis. Audio recordings are temporary and deleted right after the turn.'**
+  String get aboutDataAiDesc;
+
+  /// No description provided for @aboutDataAiBetterVoiceOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Better (online) Urdu voice is on: reply text is sent to Google to speak it.'**
+  String get aboutDataAiBetterVoiceOn;
+
+  /// No description provided for @aboutDataAiBetterVoiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone voice is active: spoken audio runs on your device without sending reply text online.'**
+  String get aboutDataAiBetterVoiceOff;
+
+  /// No description provided for @aboutDataAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account, login & plan'**
+  String get aboutDataAccountTitle;
+
+  /// No description provided for @aboutDataAccountDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone OTP login is simulated on this device (no SMS is sent). Google sign-in syncs your cloud profile and saved items.'**
+  String get aboutDataAccountDesc;
+
+  /// No description provided for @aboutDataAccountGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account backup: Google account linked'**
+  String get aboutDataAccountGoogle;
+
+  /// No description provided for @aboutDataAccountAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Account backup: Temporary session on this phone only'**
+  String get aboutDataAccountAnonymous;
+
+  /// No description provided for @aboutDataStatusPlanLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan: {planLabel}'**
+  String aboutDataStatusPlanLine(String planLabel);
 }
 
 class _AppLocalizationsDelegate
