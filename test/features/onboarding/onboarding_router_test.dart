@@ -5,11 +5,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fasalguard/app.dart';
 import 'package:fasalguard/core/constants/app_constants.dart';
+import 'package:fasalguard/core/data/data_providers.dart';
 import 'package:fasalguard/core/l10n/locale_provider.dart';
 import 'package:fasalguard/core/router/app_router.dart';
 import 'package:fasalguard/core/router/onboarding_redirect.dart';
 import 'package:fasalguard/core/services/firebase_startup_service.dart';
 import 'package:fasalguard/features/auth/presentation/auth_session_provider.dart';
+import 'package:fasalguard/features/home/presentation/home_providers.dart';
 import 'package:fasalguard/features/onboarding/domain/onboarding_step.dart';
 import 'package:fasalguard/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:fasalguard/features/profile/domain/farm_profile.dart';
@@ -137,6 +139,8 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           weatherRepositoryProvider.overrideWithValue(_OfflineStubWeatherRepo()),
+          dataLatencyOverrideProvider.overrideWithValue(Duration.zero),
+          homeNowProvider.overrideWithValue(() => DateTime.utc(2026, 12, 17, 4)),
           firebaseStartupStatusProvider.overrideWithValue(
             const FirebaseStartupStatus(
               isInitialized: false,
@@ -192,7 +196,7 @@ void main() {
       await tester.tap(find.text('Save and Continue'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Assalam o Alaikum, Bilal'), findsOneWidget);
+      expect(find.text('Good morning, Bilal'), findsOneWidget);
       expect(find.textContaining('Multan'), findsWidgets);
     });
 
@@ -208,6 +212,8 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           weatherRepositoryProvider.overrideWithValue(_OfflineStubWeatherRepo()),
+          dataLatencyOverrideProvider.overrideWithValue(Duration.zero),
+          homeNowProvider.overrideWithValue(() => DateTime.utc(2026, 12, 17, 4)),
           splashCompletedProvider.overrideWith(
             () => _TestSplashCompletedNotifier(true),
           ),
@@ -242,7 +248,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Assalam o Alaikum, Zafar'), findsOneWidget);
+      expect(find.text('Good morning, Zafar'), findsOneWidget);
       expect(find.byType(NavigationBar), findsOneWidget);
     });
   });

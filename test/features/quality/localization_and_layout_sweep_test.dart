@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fasalguard/app.dart';
 import 'package:fasalguard/core/constants/app_constants.dart';
 import 'package:fasalguard/core/data/asset_json_loader.dart';
 import 'package:fasalguard/core/data/data_providers.dart';
@@ -19,6 +20,7 @@ import 'package:fasalguard/core/l10n/locale_provider.dart';
 import 'package:fasalguard/core/services/app_version_service.dart';
 import 'package:fasalguard/core/services/firebase_startup_service.dart';
 import 'package:fasalguard/core/theme/app_theme.dart';
+import 'package:fasalguard/core/theme/app_tokens.dart';
 import 'package:fasalguard/features/account/presentation/account_screen.dart';
 import 'package:fasalguard/features/agent/presentation/agent_providers.dart';
 import 'package:fasalguard/features/auth/domain/account_auth.dart';
@@ -33,6 +35,7 @@ import 'package:fasalguard/features/crop_doctor/presentation/crop_doctor_provide
 import 'package:fasalguard/features/crop_doctor/presentation/crop_doctor_screen.dart';
 import 'package:fasalguard/features/crop_doctor/presentation/diagnosis_result_screen.dart';
 import 'package:fasalguard/features/home/presentation/home_dashboard_screen.dart';
+import 'package:fasalguard/features/home/presentation/home_providers.dart';
 import 'package:fasalguard/features/mandi/domain/mandi_market.dart';
 import 'package:fasalguard/features/mandi/domain/mandi_rate.dart';
 import 'package:fasalguard/features/mandi/domain/mandi_repository.dart';
@@ -701,6 +704,129 @@ void main() {
         await tester.pump();
         container.dispose();
       }
+    });
+  });
+
+  group('UI Upgrade Phase 1 — Redesigned Home + Pill Nav at 360x640 & 1.3x scale', () {
+    testWidgets('Home and pill bottom nav render across en, ur RTL & ur_Latn with >= 48dp touch targets and zero overflow', (
+      tester,
+    ) async {
+      final errors = <(String, FlutterErrorDetails)>[];
+      var currentTag = 'setup';
+      final oldHandler = FlutterError.onError;
+      FlutterError.onError = (details) {
+        errors.add((currentTag, details));
+        oldHandler?.call(details);
+      };
+      addTearDown(() => FlutterError.onError = oldHandler);
+
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+
+      final now = DateTime.utc(2026, 12, 18, 4);
+      final forecast = _buildSweepForecast(now);
+      final profile = FarmProfile(
+        fullName: 'Tariq Mahmood',
+        cityId: 'multan',
+        landAcres: 4.5,
+        crops: const ['wheat', 'cotton', 'rice'],
+        createdAt: now,
+      );
+
+      for (final lang in AppLanguage.values) {
+        currentTag = '${lang.storageCode}/HomeShell360x640';
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          AppStorageKeys.preferredLocale: lang.storageCode,
+          AppStorageKeys.languageChosen: true,
+          AppStorageKeys.authSession: jsonEncode(
+            AuthSession(
+              phoneE164: '+923001234567',
+              loggedIn: true,
+              loggedInAt: now,
+            ).toJson(),
+          ),
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final fakeAuth = FakeAuthRepository(
+          preferences: prefs,
+          initialAccount: const AuthAccountState.anonymous(uid: 'home_sweep_uid'),
+        );
+        final container = ProviderContainer(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            firebaseFirestoreProvider.overrideWithValue(null),
+            authRepositoryProvider.overrideWithValue(fakeAuth),
+            currentUidProvider.overrideWithValue('home_sweep_uid'),
+            firebaseStartupStatusProvider.overrideWithValue(
+              const FirebaseStartupStatus(
+                isInitialized: true,
+                isAnonymousSignedIn: true,
+                uid: 'home_sweep_uid',
+              ),
+            ),
+            splashCompletedProvider.overrideWith(_DoneSplashNotifier.new),
+            farmProfileProvider.overrideWith(() => _FixedProfileNotifier(profile)),
+            assetJsonLoaderProvider.overrideWithValue(_DiskAssetJsonLoader(diskAssets)),
+            dataLatencyOverrideProvider.overrideWithValue(Duration.zero),
+            weatherRepositoryProvider.overrideWithValue(_StubWeatherRepo(forecast)),
+            homeNowProvider.overrideWithValue(() => now),
+            notificationServiceProvider.overrideWithValue(FakeNotificationService()),
+          ],
+        );
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const FasalGuardApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(HomeDashboardScreen), findsOneWidget);
+        expect(find.byType(NavigationBar), findsOneWidget);
+        expect(
+          Directionality.of(tester.element(find.byType(HomeDashboardScreen))),
+          lang.isRtl ? TextDirection.rtl : TextDirection.ltr,
+        );
+
+        for (final key in const [
+          ValueKey('home_notification_bell'),
+          ValueKey('home_account_avatar_button'),
+          ValueKey('shell_voice_mic_fab'),
+          ValueKey('home_todays_focus_card'),
+          ValueKey('quick_scan_leaf'),
+          ValueKey('quick_store'),
+        ]) {
+          final size = tester.getSize(find.byKey(key));
+          expect(
+            size.height,
+            greaterThanOrEqualTo(AppTokens.touchTargetMin),
+            reason: '$key height ${size.height} < 48dp in ${lang.storageCode}',
+          );
+          expect(
+            size.width,
+            greaterThanOrEqualTo(AppTokens.touchTargetMin),
+            reason: '$key width ${size.width} < 48dp in ${lang.storageCode}',
+          );
+        }
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+        container.dispose();
+        fakeAuth.dispose();
+      }
+
+      expect(
+        errors,
+        isEmpty,
+        reason: 'Errors at 360x640 1.3x: ${errors.map((e) => '[${e.$1}] ${e.$2.exceptionAsString()}').join('\n')}',
+      );
     });
   });
 }
