@@ -328,11 +328,13 @@ class VoiceControlsDock extends StatelessWidget {
                   color: AppColors.primaryDark,
                 ),
                 const SizedBox(width: AppTokens.spaceSm),
-                Text(
-                  l10n.voicePhaseSpeaking,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: AppColors.primaryDark,
-                    fontWeight: FontWeight.w700,
+                Flexible(
+                  child: Text(
+                    l10n.voicePhaseSpeaking,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: AppColors.primaryDark,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 const SizedBox(width: AppTokens.spaceSm),

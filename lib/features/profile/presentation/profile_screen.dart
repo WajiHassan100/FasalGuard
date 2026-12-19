@@ -210,64 +210,72 @@ class ProfileScreen extends ConsumerWidget {
             // 1. Header Card (Name, City/Acres, Language Chip — never shows phone/email)
             AppCard(
               key: const ValueKey('profile_header_card'),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  CircleAvatar(
-                    radius: 26,
-                    backgroundColor: AppColors.primarySoft,
-                    child: Text(
-                      avatarInitial,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: AppColors.primaryDark,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: AppTokens.spaceMd),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          farmerName,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      CircleAvatar(
+                        radius: 26,
+                        backgroundColor: AppColors.primarySoft,
+                        child: Text(
+                          avatarInitial,
                           style: theme.textTheme.titleLarge?.copyWith(
+                            color: AppColors.primaryDark,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.textPrimary,
                           ),
                         ),
-                        if (subtitleParts.isNotEmpty) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            subtitleParts.join(' • '),
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: AppTokens.spaceSm),
-                  ActionChip(
-                    key: const ValueKey('profile_header_language_chip'),
-                    avatar: const Icon(
-                      Icons.translate_rounded,
-                      size: 16,
-                      color: AppColors.primaryDark,
-                    ),
-                    backgroundColor: AppColors.primarySoft,
-                    side: BorderSide(
-                      color: AppColors.primary.withValues(alpha: 0.35),
-                    ),
-                    label: Text(
-                      _languageDisplayLabel(lang, l10n),
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: AppColors.primaryDark,
-                        fontWeight: FontWeight.w700,
                       ),
+                      const SizedBox(width: AppTokens.spaceMd),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              farmerName,
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                            if (subtitleParts.isNotEmpty) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                subtitleParts.join(' • '),
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppTokens.spaceSm),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ActionChip(
+                      key: const ValueKey('profile_header_language_chip'),
+                      avatar: const Icon(
+                        Icons.translate_rounded,
+                        size: 16,
+                        color: AppColors.primaryDark,
+                      ),
+                      backgroundColor: AppColors.primarySoft,
+                      side: BorderSide(
+                        color: AppColors.primary.withValues(alpha: 0.35),
+                      ),
+                      label: Text(
+                        _languageDisplayLabel(lang, l10n),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: AppColors.primaryDark,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      onPressed: () => _showLanguageSwitcherSheet(context, ref),
                     ),
-                    onPressed: () => _showLanguageSwitcherSheet(context, ref),
                   ),
                 ],
               ),
