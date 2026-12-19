@@ -258,27 +258,38 @@ class _CartScreenState extends ConsumerState<CartScreen> {
         ),
         data: (totals) {
           if (totals.isEmpty) {
-            return Padding(
-              padding: const EdgeInsets.all(AppTokens.spaceMd),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  DemoDataLabel(label: l10n.storeDemoStrip),
-                  Expanded(
-                    child: Center(
-                      child: EmptyStateCard(
-                        icon: Icons.shopping_cart_outlined,
-                        illustration: EmptyIllustrationKind.cart,
-                        title: l10n.cartEmptyTitle,
-                        subtitle: l10n.cartEmptySubtitle,
-                        actionKey: const ValueKey('cart_browse_store_button'),
-                        actionLabel: l10n.cartBrowseStore,
-                        actionIcon: Icons.storefront_rounded,
-                        onAction: () => context.go(AppRoutes.store),
-                      ),
-                    ),
+            return LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                padding: const EdgeInsets.all(AppTokens.spaceMd),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: (constraints.maxHeight - AppTokens.spaceMd * 2)
+                        .clamp(0.0, double.infinity),
                   ),
-                ],
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      DemoDataLabel(label: l10n.storeDemoStrip),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppTokens.spaceMd,
+                        ),
+                        child: EmptyStateCard(
+                          icon: Icons.shopping_cart_outlined,
+                          illustration: EmptyIllustrationKind.cart,
+                          title: l10n.cartEmptyTitle,
+                          subtitle: l10n.cartEmptySubtitle,
+                          actionKey: const ValueKey('cart_browse_store_button'),
+                          actionLabel: l10n.cartBrowseStore,
+                          actionIcon: Icons.storefront_rounded,
+                          onAction: () => context.go(AppRoutes.store),
+                        ),
+                      ),
+                      const SizedBox.shrink(),
+                    ],
+                  ),
+                ),
               ),
             );
           }

@@ -56,14 +56,19 @@ class OrdersListScreen extends ConsumerWidget {
             if (orders.isEmpty)
               Expanded(
                 child: Center(
-                  child: EmptyStateCard(
-                    icon: Icons.receipt_long_outlined,
-                    illustration: EmptyIllustrationKind.orders,
-                    title: l10n.orderEmptyTitle,
-                    subtitle: l10n.orderEmptySubtitle,
-                    actionLabel: l10n.cartBrowseStore,
-                    actionIcon: Icons.storefront_rounded,
-                    onAction: () => context.go(AppRoutes.store),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppTokens.spaceSm,
+                    ),
+                    child: EmptyStateCard(
+                      icon: Icons.receipt_long_outlined,
+                      illustration: EmptyIllustrationKind.orders,
+                      title: l10n.orderEmptyTitle,
+                      subtitle: l10n.orderEmptySubtitle,
+                      actionLabel: l10n.cartBrowseStore,
+                      actionIcon: Icons.storefront_rounded,
+                      onAction: () => context.go(AppRoutes.store),
+                    ),
                   ),
                 ),
               )
