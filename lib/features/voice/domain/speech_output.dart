@@ -45,6 +45,11 @@ abstract final class SpeechTextSanitizer {
     unicode: true,
   );
   static final RegExp _whitespacePattern = RegExp(r'\s+');
+  static final RegExp _urduScriptPattern = RegExp(r'[\u0600-\u06FF]');
+
+  /// Returns true when [input] contains Arabic/Urdu script characters.
+  static bool containsUrduScript(String input) =>
+      _urduScriptPattern.hasMatch(input);
 
   /// Strips markdown, emojis, and URLs so TTS matches spoken wording cleanly.
   static String sanitize(String input) {

@@ -580,6 +580,7 @@ class VoiceController extends Notifier<VoiceControllerState> {
       await _runAgentTurn(
         text: transcription.transcript,
         isVoiceOrigin: true,
+        spokenLanguage: transcription.language,
         transcribeMs: transcribeMs,
         expectedGen: expectedGen,
       );
@@ -663,6 +664,10 @@ class VoiceController extends Notifier<VoiceControllerState> {
     await _runAgentTurn(
       text: trimmed,
       isVoiceOrigin: preserveVoiceOrigin,
+      spokenLanguage: preserveVoiceOrigin &&
+              SpeechTextSanitizer.containsUrduScript(trimmed)
+          ? DetectedSpeechLanguage.ur
+          : null,
       expectedGen: _generation,
     );
     return true;
@@ -671,6 +676,7 @@ class VoiceController extends Notifier<VoiceControllerState> {
   Future<void> _runAgentTurn({
     required String text,
     required bool isVoiceOrigin,
+    DetectedSpeechLanguage? spokenLanguage,
     int? transcribeMs,
     required int expectedGen,
   }) async {
@@ -681,7 +687,10 @@ class VoiceController extends Notifier<VoiceControllerState> {
 
     final uiLanguage = ref.read(localeControllerProvider);
     final replyLocaleCode = isVoiceOrigin
-        ? resolveVoiceReplyLocaleCode(uiLanguage)
+        ? resolveVoiceReplyLocaleCode(
+            uiLanguage,
+            spokenLanguage: spokenLanguage,
+          )
         : uiLanguage.storageCode;
 
     final priorEntryIds =
@@ -698,8 +707,11 @@ class VoiceController extends Notifier<VoiceControllerState> {
     }
 
     final agentStart = ref.read(voiceNowProvider)();
-    final String? systemHints = isVoiceOrigin && uiLanguage == AppLanguage.romanUrdu
-        ? 'The farmer prefers Roman Urdu UI; for spoken voice clarity, write this voice reply in clear simple Urdu (Arabic script).'
+    final String? systemHints = isVoiceOrigin &&
+            (uiLanguage == AppLanguage.romanUrdu ||
+                (uiLanguage == AppLanguage.english &&
+                    spokenLanguage == DetectedSpeechLanguage.ur))
+        ? 'For spoken voice clarity, write this voice reply in clear simple Urdu (Arabic script).'
         : null;
 
     await ref.read(agentSessionProvider.notifier).send(
@@ -803,9 +815,15 @@ class VoiceController extends Notifier<VoiceControllerState> {
     final speechToken = ++_speechToken;
     final speechOutput = ref.read(speechOutputProvider);
     final settings = ref.read(voiceSettingsProvider);
+    final containsUrdu = SpeechTextSanitizer.containsUrduScript(entry.text);
     final replyLangCode = entry.isVoiceOrigin
-        ? resolveVoiceReplyLocaleCode(ref.read(localeControllerProvider))
-        : ref.read(localeControllerProvider).storageCode;
+        ? resolveVoiceReplyLocaleCode(
+            ref.read(localeControllerProvider),
+            spokenLanguage: containsUrdu ? DetectedSpeechLanguage.ur : null,
+          )
+        : (containsUrdu
+            ? 'ur'
+            : ref.read(localeControllerProvider).storageCode);
 
     final ttsCallStart = ref.read(voiceNowProvider)();
     state = state.copyWith(

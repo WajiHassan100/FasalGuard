@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 import '../domain/gemini_tts_client.dart';
 import '../domain/speech_output.dart';
 import '../domain/voice_settings.dart';
@@ -131,11 +133,18 @@ class GeminiTtsOutput implements SpeechOutput {
       return const SpeechPlayResult.failed();
     }
 
-    final isUrdu = languageCode.trim().toLowerCase().startsWith('ur');
-    if (!isUrdu || !_isBetterOnline()) {
+    final isUrdu = languageCode.trim().toLowerCase().startsWith('ur') ||
+        SpeechTextSanitizer.containsUrduScript(cleanText);
+    final useGemini = isUrdu && _isBetterOnline();
+    if (kDebugMode) {
+      debugPrint(
+        '[GeminiTts] route=${useGemini ? 'gemini' : 'system'} lang=$languageCode',
+      );
+    }
+    if (!useGemini) {
       return _speakViaFallback(
         cleanText,
-        languageCode: languageCode,
+        languageCode: isUrdu ? 'ur' : languageCode,
         speed: speed,
         myGen: myGen,
       );
@@ -178,7 +187,7 @@ class GeminiTtsOutput implements SpeechOutput {
     _geminiActive = false;
     return _speakViaFallback(
       cleanText,
-      languageCode: languageCode,
+      languageCode: 'ur',
       speed: speed,
       myGen: myGen,
     );

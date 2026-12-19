@@ -564,5 +564,47 @@ void main() {
       expect(msgs.first.text, 'آج موسم کیسا ہے');
       expect(rig.container.read(voiceControllerProvider).uiError, isNull);
     });
+
+    test('speaks Urdu via Gemini route when farmer speaks Urdu even in English UI', () async {
+      final model = FakeAgentModel(
+        scriptedOutcomes: <Object>[
+          const AgentModelTurn(text: 'کل صبح اسپرے کرنا محفوظ ہے۔'),
+        ],
+      );
+      final rig = await _setupVoiceContainer(
+        seeds,
+        agentModel: model,
+        initialLocale: 'en',
+      );
+      rig.transcriber.nextResult = const TranscriptionResult(
+        transcript: 'کیا کل اسپرے کروں؟',
+        isSpeech: true,
+        language: DetectedSpeechLanguage.ur,
+        unclear: false,
+      );
+      addTearDown(rig.container.dispose);
+      final ctrl = rig.container.read(voiceControllerProvider.notifier);
+
+      await ctrl.onMicPressed();
+      for (var ms = 0; ms <= 400; ms += 100) {
+        rig.recorder.emitAmplitude(-52.0);
+        await Future<void>.delayed(Duration.zero);
+        rig.shiftNow(const Duration(milliseconds: 100));
+      }
+      for (var ms = 500; ms <= 1000; ms += 100) {
+        rig.recorder.emitAmplitude(-20.0);
+        await Future<void>.delayed(Duration.zero);
+        rig.shiftNow(const Duration(milliseconds: 100));
+      }
+      await ctrl.stopListeningManually();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      expect(rig.speechOutput.spokenCalls, hasLength(1));
+      expect(rig.speechOutput.spokenCalls.first.languageCode, 'ur');
+      expect(
+        model.recordedCalls.first.systemInstruction,
+        contains('Urdu (Arabic script)'),
+      );
+    });
   });
 }

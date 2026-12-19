@@ -155,6 +155,19 @@ void main() {
       expect(fallback.spokenCalls.first.languageCode, 'en');
     });
 
+    test('routes Urdu-script text to Gemini even if UI languageCode was en', () async {
+      final result = await output.speak(
+        'آج موسم صاف ہے اور کل صبح اسپرے محفوظ ہے۔',
+        languageCode: 'en',
+        speed: TtsSpeedOption.normal,
+      );
+
+      expect(result.started, isTrue);
+      expect(geminiClient.requestedTexts, hasLength(1));
+      expect(wavPlayer.playCalls, hasLength(1));
+      expect(fallback.spokenCalls, isEmpty);
+    });
+
     test('routes Urdu replies to system TTS when Phone voice setting is active', () async {
       quality = VoiceQualityOption.phoneVoice;
 

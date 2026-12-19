@@ -108,9 +108,17 @@ class TranscriptionResult {
 /// Resolves the agent reply locale for voice-origin turns.
 ///
 /// For Roman Urdu (`ur_Latn`) UI, voice replies MUST be produced in Urdu script
-/// (`ur`) so system text-to-speech can pronounce them accurately while matching
-/// the displayed bubble text verbatim.
-String resolveVoiceReplyLocaleCode(AppLanguage uiLanguage) {
+/// (`ur`) so speech synthesis pronounces them accurately while matching the
+/// displayed bubble text verbatim. When a farmer speaks Urdu (`ur`) even inside
+/// English UI, honor their spoken Urdu language so Urdu replies & Gemini Urdu
+/// voice activate naturally.
+String resolveVoiceReplyLocaleCode(
+  AppLanguage uiLanguage, {
+  DetectedSpeechLanguage? spokenLanguage,
+}) {
+  if (spokenLanguage == DetectedSpeechLanguage.ur) {
+    return 'ur';
+  }
   return switch (uiLanguage) {
     AppLanguage.english => 'en',
     AppLanguage.urdu || AppLanguage.romanUrdu => 'ur',
