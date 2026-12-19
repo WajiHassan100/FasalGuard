@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/l10n/l10n_ext.dart';
@@ -8,6 +9,9 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../agent/domain/agent_events.dart';
 import '../../../agent/presentation/agent_session_provider.dart';
+import '../../../cart/presentation/cart_providers.dart';
+import '../../../store/domain/product.dart';
+import '../../../store/presentation/widgets/product_visual_tile.dart';
 import '../../domain/voice_confirmation_gate.dart';
 import '../voice_controller.dart';
 
@@ -57,7 +61,7 @@ class VoiceUserBubble extends StatelessWidget {
             border: Border.all(
               color: AppColors.primary.withValues(alpha: 0.35),
             ),
-            boxShadow: AppTokens.cardShadow,
+            boxShadow: AppTokens.elevationLow,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,24 +174,19 @@ class _VoiceAssistantCardState extends State<VoiceAssistantCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppCard(
+        AppCard.elevated(
+          elevation: AppElevationLevel.medium,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: AppColors.primarySoft,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Icon(
-                      Icons.auto_awesome_rounded,
-                      size: 18,
-                      color: AppColors.primary,
-                    ),
+                  IconBadge(
+                    icon: Icons.auto_awesome_rounded,
+                    color: AppColors.primary,
+                    backgroundColor: AppColors.primarySoft,
+                    borderColor: AppColors.primary.withValues(alpha: 0.25),
+                    size: IconBadgeSize.sm,
                   ),
                   const SizedBox(width: AppTokens.spaceSm),
                   Expanded(
@@ -329,6 +328,7 @@ class _VoiceAssistantCardState extends State<VoiceAssistantCard> {
           VoiceSideEffectActionCard(
             step: step,
             onNavigateRoute: widget.onNavigateRoute,
+            activeLanguage: widget.activeLanguage,
           ),
         ],
       ],
@@ -480,40 +480,44 @@ class VoiceConfirmationCard extends StatelessWidget {
 }
 
 /// Inline jump card shown below replies whenever an agent action saved state (`cart`, `scheduler`, `mandi`).
-class VoiceSideEffectActionCard extends StatelessWidget {
+class VoiceSideEffectActionCard extends ConsumerWidget {
   const VoiceSideEffectActionCard({
     super.key,
     required this.step,
     required this.onNavigateRoute,
+    this.activeLanguage,
   });
 
   final AgentStep step;
   final ValueChanged<String> onNavigateRoute;
+  final AppLanguage? activeLanguage;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final AppLanguage watchedLang = ref.watch(localeControllerProvider);
+    final lang = activeLanguage ?? watchedLang;
 
     final (icon, title, actionLabel, route) = switch (step.toolName) {
       'add_to_cart' => (
-          Icons.shopping_cart_checkout_rounded,
-          l10n.voiceActionAddedToCart,
-          l10n.voiceActionViewCart,
-          AppRoutes.cart,
-        ),
+        Icons.shopping_cart_checkout_rounded,
+        l10n.voiceActionAddedToCart,
+        l10n.voiceActionViewCart,
+        AppRoutes.cart,
+      ),
       'schedule_spray' => (
-          Icons.event_available_rounded,
-          l10n.voiceActionSprayScheduled,
-          l10n.voiceActionViewScheduler,
-          AppRoutes.scheduler,
-        ),
+        Icons.event_available_rounded,
+        l10n.voiceActionSprayScheduled,
+        l10n.voiceActionViewScheduler,
+        AppRoutes.scheduler,
+      ),
       'create_price_alert' => (
-          Icons.notifications_active_rounded,
-          l10n.voiceActionAlertCreated,
-          l10n.voiceActionViewMandi,
-          AppRoutes.mandiAdvisor,
-        ),
+        Icons.notifications_active_rounded,
+        l10n.voiceActionAlertCreated,
+        l10n.voiceActionViewMandi,
+        AppRoutes.mandiAdvisor,
+      ),
       _ => (null, null, null, null),
     };
 
@@ -521,32 +525,73 @@ class VoiceSideEffectActionCard extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return AppCard(
+    Product? matchedProduct;
+    if (step.toolName == 'add_to_cart') {
+      final productId = step.params['productId']?.trim();
+      if (productId != null && productId.isNotEmpty) {
+        final products = ref.watch(catalogProductsProvider).asData?.value;
+        if (products != null) {
+          for (final product in products) {
+            if (product.id == productId) {
+              matchedProduct = product;
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    return AppCard.tinted(
       padding: const EdgeInsets.symmetric(
         horizontal: AppTokens.spaceMd,
         vertical: AppTokens.spaceSm + 4,
       ),
       backgroundColor: AppColors.primarySoft,
       borderColor: AppColors.primary.withValues(alpha: 0.35),
+      elevation: AppElevationLevel.low,
       child: Row(
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: AppColors.card,
-              borderRadius: BorderRadius.circular(10),
+          if (matchedProduct != null)
+            ProductVisualTile(
+              iconKey: matchedProduct.iconKey,
+              product: matchedProduct,
+              language: lang,
+              width: 44,
+              height: 44,
+              borderRadius: 10,
+            )
+          else
+            IconBadge(
+              icon: icon,
+              color: AppColors.primary,
+              backgroundColor: AppColors.card,
+              borderColor: AppColors.primary.withValues(alpha: 0.25),
+              size: IconBadgeSize.sm,
             ),
-            child: Icon(icon, color: AppColors.primary, size: 20),
-          ),
           const SizedBox(width: AppTokens.spaceSm + 4),
           Expanded(
-            child: Text(
-              title,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: AppColors.primaryDark,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primaryDark,
+                  ),
+                ),
+                if (matchedProduct != null)
+                  Text(
+                    matchedProduct.names.resolve(lang),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+              ],
             ),
           ),
           const SizedBox(width: AppTokens.spaceSm),

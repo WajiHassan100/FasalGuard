@@ -257,7 +257,10 @@ class _VoiceAssistantScreenState extends ConsumerState<VoiceAssistantScreen>
                 ],
                 if (voiceState.phase == VoicePhase.thinking ||
                     sessionState.isRunning) ...[
-                  AppCard(
+                  AppCard.tinted(
+                    backgroundColor: AppColors.primaryTint,
+                    borderColor: AppColors.primary.withValues(alpha: 0.28),
+                    elevation: AppElevationLevel.low,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -288,6 +291,13 @@ class _VoiceAssistantScreenState extends ConsumerState<VoiceAssistantScreen>
                           AgentActivityTimeline(
                             steps: sessionState.activeSteps,
                             showHeader: false,
+                          ),
+                        ] else ...[
+                          const SizedBox(height: AppTokens.spaceSm),
+                          const ShimmerSkeletonBox(
+                            width: double.infinity,
+                            height: 12,
+                            radius: 6,
                           ),
                         ],
                       ],
@@ -372,7 +382,6 @@ class _EmptyVoiceOverview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final suggestions = <String>[
       l10n.voiceSuggestionSpray,
       l10n.voiceSuggestionWheatRate,
@@ -385,6 +394,7 @@ class _EmptyVoiceOverview extends StatelessWidget {
       children: [
         EmptyStateCard(
           icon: Icons.mic_none_rounded,
+          illustration: EmptyIllustrationKind.alerts,
           title: l10n.voiceEmptyTitle,
           subtitle: l10n.voiceEmptySubtitle,
         ),
@@ -396,13 +406,7 @@ class _EmptyVoiceOverview extends StatelessWidget {
           ),
         ],
         const SizedBox(height: AppTokens.spaceMd),
-        Text(
-          l10n.voiceSuggestionsLabel,
-          style: theme.textTheme.titleSmall?.copyWith(
-            fontWeight: FontWeight.w700,
-            color: AppColors.soilBrown,
-          ),
-        ),
+        SectionHeader(title: l10n.voiceSuggestionsLabel),
         const SizedBox(height: AppTokens.spaceSm),
         Wrap(
           spacing: AppTokens.spaceSm,
@@ -418,7 +422,9 @@ class _EmptyVoiceOverview extends StatelessWidget {
                 ),
                 label: Text(suggestions[i]),
                 backgroundColor: AppColors.card,
-                side: const BorderSide(color: AppColors.border),
+                side: BorderSide(
+                  color: AppColors.primary.withValues(alpha: 0.25),
+                ),
                 onPressed: () => onSuggestionTap(suggestions[i]),
               ),
           ],
