@@ -10,6 +10,7 @@ import '../../../shared/widgets/shared_widgets.dart';
 import '../../auth/domain/account_auth.dart';
 import '../../auth/presentation/auth_session_provider.dart';
 import '../../notifications/presentation/notification_inbox_provider.dart';
+import '../../notifications/presentation/reminder_sync_providers.dart';
 import 'account_providers.dart';
 
 /// Account & Cloud Backup screen (`/account`) allowing farmers to link their
@@ -140,6 +141,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
         await ref
             .read(notificationInboxProvider.notifier)
             .clearForUid(outgoingUid);
+        await ref.read(reminderSyncServiceProvider).clearForUid(outgoingUid);
       }
       if (!mounted) return;
       switch (result) {

@@ -708,5 +708,11 @@
   "notificationsTodayLabel": "آج",
   "notificationsYesterdayLabel": "کل",
   "notificationsSimulatedTag": "فرضی",
-  "notificationsSampleTag": "نمونہ ڈیٹا"
+  "notificationsSampleTag": "نمونہ ڈیٹا",
+  "notificationsReminderEveningTitle": "کل: {subject} پر سپرے",
+  "notificationsReminderEveningBody": "طے شدہ وقت: {windowLabel}۔ موسم اور ہدایات دیکھنے کے لیے فصل گارڈ کھولیں۔",
+  "notificationsReminderTodayTitle": "آج {time} پر سپرے کا وقت شروع ہو گا",
+  "notificationsReminderTodayBody": "فصل/دوائی: {subject}۔ ملانے سے پہلے فصل گارڈ میں تفصیل دیکھ لیں۔",
+  "notificationsWindowMorning": "صبح",
+  "notificationsWindowEvening": "شام"
 }

@@ -1438,5 +1438,39 @@
   "notificationsTodayLabel": "Today",
   "notificationsYesterdayLabel": "Yesterday",
   "notificationsSimulatedTag": "Simulated",
-  "notificationsSampleTag": "Sample data"
+  "notificationsSampleTag": "Sample data",
+  "notificationsReminderEveningTitle": "Tomorrow: spray {subject}",
+  "@notificationsReminderEveningTitle": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReminderEveningBody": "Planned for {windowLabel}. Open FasalGuard to check forecast and steps.",
+  "@notificationsReminderEveningBody": {
+    "placeholders": {
+      "windowLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReminderTodayTitle": "Spray window opens at {time} today",
+  "@notificationsReminderTodayTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReminderTodayBody": "Planned for {subject}. Check FasalGuard before mixing.",
+  "@notificationsReminderTodayBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsWindowMorning": "morning",
+  "notificationsWindowEvening": "evening"
 }

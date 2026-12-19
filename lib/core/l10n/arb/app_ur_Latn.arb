@@ -708,5 +708,11 @@
   "notificationsTodayLabel": "Aaj",
   "notificationsYesterdayLabel": "Kal",
   "notificationsSimulatedTag": "Simulated",
-  "notificationsSampleTag": "Sample data"
+  "notificationsSampleTag": "Sample data",
+  "notificationsReminderEveningTitle": "Kal: {subject} par spray",
+  "notificationsReminderEveningBody": "Tay shuda waqt: {windowLabel}. Mausam aur hidayat dekhne ke liye FasalGuard kholein.",
+  "notificationsReminderTodayTitle": "Aaj {time} par spray ka waqt shuru ho ga",
+  "notificationsReminderTodayBody": "Fasal/dawai: {subject}. Milane se pehle FasalGuard mein tafseel dekh lein.",
+  "notificationsWindowMorning": "subah",
+  "notificationsWindowEvening": "shaam"
 }

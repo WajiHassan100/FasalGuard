@@ -2489,4 +2489,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsSampleTag => 'Sample data';
+
+  @override
+  String notificationsReminderEveningTitle(String subject) {
+    return 'Tomorrow: spray $subject';
+  }
+
+  @override
+  String notificationsReminderEveningBody(String windowLabel) {
+    return 'Planned for $windowLabel. Open FasalGuard to check forecast and steps.';
+  }
+
+  @override
+  String notificationsReminderTodayTitle(String time) {
+    return 'Spray window opens at $time today';
+  }
+
+  @override
+  String notificationsReminderTodayBody(String subject) {
+    return 'Planned for $subject. Check FasalGuard before mixing.';
+  }
+
+  @override
+  String get notificationsWindowMorning => 'morning';
+
+  @override
+  String get notificationsWindowEvening => 'evening';
 }

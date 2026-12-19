@@ -2490,6 +2490,32 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notificationsSampleTag => 'نمونہ ڈیٹا';
+
+  @override
+  String notificationsReminderEveningTitle(String subject) {
+    return 'کل: $subject پر سپرے';
+  }
+
+  @override
+  String notificationsReminderEveningBody(String windowLabel) {
+    return 'طے شدہ وقت: $windowLabel۔ موسم اور ہدایات دیکھنے کے لیے فصل گارڈ کھولیں۔';
+  }
+
+  @override
+  String notificationsReminderTodayTitle(String time) {
+    return 'آج $time پر سپرے کا وقت شروع ہو گا';
+  }
+
+  @override
+  String notificationsReminderTodayBody(String subject) {
+    return 'فصل/دوائی: $subject۔ ملانے سے پہلے فصل گارڈ میں تفصیل دیکھ لیں۔';
+  }
+
+  @override
+  String get notificationsWindowMorning => 'صبح';
+
+  @override
+  String get notificationsWindowEvening => 'شام';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -4995,4 +5021,30 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get notificationsSampleTag => 'Sample data';
+
+  @override
+  String notificationsReminderEveningTitle(String subject) {
+    return 'Kal: $subject par spray';
+  }
+
+  @override
+  String notificationsReminderEveningBody(String windowLabel) {
+    return 'Tay shuda waqt: $windowLabel. Mausam aur hidayat dekhne ke liye FasalGuard kholein.';
+  }
+
+  @override
+  String notificationsReminderTodayTitle(String time) {
+    return 'Aaj $time par spray ka waqt shuru ho ga';
+  }
+
+  @override
+  String notificationsReminderTodayBody(String subject) {
+    return 'Fasal/dawai: $subject. Milane se pehle FasalGuard mein tafseel dekh lein.';
+  }
+
+  @override
+  String get notificationsWindowMorning => 'subah';
+
+  @override
+  String get notificationsWindowEvening => 'shaam';
 }

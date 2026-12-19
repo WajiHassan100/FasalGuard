@@ -4398,6 +4398,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sample data'**
   String get notificationsSampleTag;
+
+  /// No description provided for @notificationsReminderEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: spray {subject}'**
+  String notificationsReminderEveningTitle(String subject);
+
+  /// No description provided for @notificationsReminderEveningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for {windowLabel}. Open FasalGuard to check forecast and steps.'**
+  String notificationsReminderEveningBody(String windowLabel);
+
+  /// No description provided for @notificationsReminderTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray window opens at {time} today'**
+  String notificationsReminderTodayTitle(String time);
+
+  /// No description provided for @notificationsReminderTodayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for {subject}. Check FasalGuard before mixing.'**
+  String notificationsReminderTodayBody(String subject);
+
+  /// No description provided for @notificationsWindowMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'morning'**
+  String get notificationsWindowMorning;
+
+  /// No description provided for @notificationsWindowEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'evening'**
+  String get notificationsWindowEvening;
 }
 
 class _AppLocalizationsDelegate
