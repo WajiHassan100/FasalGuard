@@ -448,7 +448,7 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
     });
     try {
       final result = await repo.importPastedMandiPrices(
-        rows: preview.writeableRows,
+        rows: preview.parseResult.validRows,
         source: _pasteSource,
         sourceNote: note,
         overwriteExisting: _pasteOverwriteExisting,
