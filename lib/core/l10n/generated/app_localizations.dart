@@ -5005,6 +5005,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sends one sample notification to test alert sound and in-app inbox delivery on this device.'**
   String get adminDemoNotifBody;
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGreetingAfternoon;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @homeGreetingMorningName.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String homeGreetingMorningName(String name);
+
+  /// No description provided for @homeGreetingAfternoonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String homeGreetingAfternoonName(String name);
+
+  /// No description provided for @homeGreetingEveningName.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String homeGreetingEveningName(String name);
+
+  /// No description provided for @homeTodaysFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s focus'**
+  String get homeTodaysFocusTitle;
+
+  /// No description provided for @homeFocusPriceAlertBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Price alert'**
+  String get homeFocusPriceAlertBadge;
+
+  /// No description provided for @homeFocusNeedsAttentionBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Action needed'**
+  String get homeFocusNeedsAttentionBadge;
+
+  /// No description provided for @homeFocusSprayTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray planned today: {crop}'**
+  String homeFocusSprayTodayTitle(String crop);
+
+  /// No description provided for @homeFocusSprayTomorrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray planned tomorrow: {crop}'**
+  String homeFocusSprayTomorrowTitle(String crop);
+
+  /// No description provided for @homeFocusSpraySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{window} • Tap to open scheduler'**
+  String homeFocusSpraySubtitle(String window);
+
+  /// No description provided for @homeFocusNeedsAttentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray needs attention: {crop}'**
+  String homeFocusNeedsAttentionTitle(String crop);
+
+  /// No description provided for @homeFocusNeedsAttentionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather or schedule changed. Review a safe spray window.'**
+  String get homeFocusNeedsAttentionBody;
+
+  /// No description provided for @homeFocusWeatherWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather advisory'**
+  String get homeFocusWeatherWarningTitle;
+
+  /// No description provided for @homeFocusWeatherWarningCta.
+  ///
+  /// In en, this message translates to:
+  /// **'View schedule'**
+  String get homeFocusWeatherWarningCta;
+
+  /// No description provided for @homeFocusAllClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All clear for today'**
+  String get homeFocusAllClearTitle;
+
+  /// No description provided for @homeFocusAllClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No urgent alerts. Tap Crop Doctor to check a leaf photo.'**
+  String get homeFocusAllClearBody;
+
+  /// No description provided for @homeFocusAllClearCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan crop'**
+  String get homeFocusAllClearCta;
+
+  /// No description provided for @homeQuickStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Agri-Store'**
+  String get homeQuickStore;
+
+  /// No description provided for @homeSeeAllAction.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAllAction;
+
+  /// No description provided for @homeAddCropsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your crops'**
+  String get homeAddCropsTitle;
+
+  /// No description provided for @homeAddCropsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select wheat, cotton, rice, or other crops for tailored crop health and mandi updates.'**
+  String get homeAddCropsSubtitle;
+
+  /// No description provided for @homeAddCropsCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose crops'**
+  String get homeAddCropsCta;
+
+  /// No description provided for @homeCropStatusNextSpray.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray {date}'**
+  String homeCropStatusNextSpray(String date);
+
+  /// No description provided for @homeMandiSnapshotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi snapshot'**
+  String get homeMandiSnapshotTitle;
+
+  /// No description provided for @homeMandiOpenAdvisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Open advisor'**
+  String get homeMandiOpenAdvisor;
+
+  /// No description provided for @homeMandiNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get homeMandiNoChange;
 }
 
 class _AppLocalizationsDelegate

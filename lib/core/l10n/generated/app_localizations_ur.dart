@@ -2888,6 +2888,109 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get adminDemoNotifBody =>
       'اس فون پر آواز اور ان باکس الرٹ چیک کرنے کے لیے ایک نمونہ نوٹیفکیشن بھیجتا ہے۔';
+
+  @override
+  String get homeGreetingMorning => 'صبح بخیر';
+
+  @override
+  String get homeGreetingAfternoon => 'دوپہر بخیر';
+
+  @override
+  String get homeGreetingEvening => 'شام بخیر';
+
+  @override
+  String homeGreetingMorningName(String name) {
+    return 'صبح بخیر، $name';
+  }
+
+  @override
+  String homeGreetingAfternoonName(String name) {
+    return 'دوپہر بخیر، $name';
+  }
+
+  @override
+  String homeGreetingEveningName(String name) {
+    return 'شام بخیر، $name';
+  }
+
+  @override
+  String get homeTodaysFocusTitle => 'آج کی اہم توجہ';
+
+  @override
+  String get homeFocusPriceAlertBadge => 'قیمت الرٹ';
+
+  @override
+  String get homeFocusNeedsAttentionBadge => 'توجہ درکار';
+
+  @override
+  String homeFocusSprayTodayTitle(String crop) {
+    return 'آج اسپرے طے ہے: $crop';
+  }
+
+  @override
+  String homeFocusSprayTomorrowTitle(String crop) {
+    return 'کل اسپرے طے ہے: $crop';
+  }
+
+  @override
+  String homeFocusSpraySubtitle(String window) {
+    return '$window • شیڈولر کھولنے کے لیے ٹیپ کریں';
+  }
+
+  @override
+  String homeFocusNeedsAttentionTitle(String crop) {
+    return 'اسپرے پر توجہ درکار ہے: $crop';
+  }
+
+  @override
+  String get homeFocusNeedsAttentionBody =>
+      'موسم یا شیڈول بدل گیا ہے۔ محفوظ اسپرے وقت دیکھیں۔';
+
+  @override
+  String get homeFocusWeatherWarningTitle => 'موسمی انتباہ';
+
+  @override
+  String get homeFocusWeatherWarningCta => 'شیڈول دیکھیں';
+
+  @override
+  String get homeFocusAllClearTitle => 'آج سب ٹھیک ہے';
+
+  @override
+  String get homeFocusAllClearBody =>
+      'کوئی فوری الرٹ نہیں۔ پتے کی تصویر چیک کرنے کے لیے کراپ ڈاکٹر کھولیں۔';
+
+  @override
+  String get homeFocusAllClearCta => 'فصل اسکین کریں';
+
+  @override
+  String get homeQuickStore => 'زرعی اسٹور';
+
+  @override
+  String get homeSeeAllAction => 'سب دیکھیں';
+
+  @override
+  String get homeAddCropsTitle => 'اپنی فصلیں شامل کریں';
+
+  @override
+  String get homeAddCropsSubtitle =>
+      'موزوں الرٹس کے لیے گندم، کپاس، چاول یا دیگر فصلیں منتخب کریں۔';
+
+  @override
+  String get homeAddCropsCta => 'فصلیں منتخب کریں';
+
+  @override
+  String homeCropStatusNextSpray(String date) {
+    return 'اسپرے $date';
+  }
+
+  @override
+  String get homeMandiSnapshotTitle => 'منڈی کا حال';
+
+  @override
+  String get homeMandiOpenAdvisor => 'ایڈوائزر کھولیں';
+
+  @override
+  String get homeMandiNoChange => 'کوئی تبدیلی نہیں';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -5794,4 +5897,107 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get adminDemoNotifBody =>
       'Is phone par awaz aur inbox alert check karne ke liye ek namuna notification bhejta hai.';
+
+  @override
+  String get homeGreetingMorning => 'Subah bakhair';
+
+  @override
+  String get homeGreetingAfternoon => 'Dopahar bakhair';
+
+  @override
+  String get homeGreetingEvening => 'Sham bakhair';
+
+  @override
+  String homeGreetingMorningName(String name) {
+    return 'Subah bakhair, $name';
+  }
+
+  @override
+  String homeGreetingAfternoonName(String name) {
+    return 'Dopahar bakhair, $name';
+  }
+
+  @override
+  String homeGreetingEveningName(String name) {
+    return 'Sham bakhair, $name';
+  }
+
+  @override
+  String get homeTodaysFocusTitle => 'Aaj ki ahem tawajjuh';
+
+  @override
+  String get homeFocusPriceAlertBadge => 'Qeemat alert';
+
+  @override
+  String get homeFocusNeedsAttentionBadge => 'Tawajjuh darkar';
+
+  @override
+  String homeFocusSprayTodayTitle(String crop) {
+    return 'Aaj spray tay hai: $crop';
+  }
+
+  @override
+  String homeFocusSprayTomorrowTitle(String crop) {
+    return 'Kal spray tay hai: $crop';
+  }
+
+  @override
+  String homeFocusSpraySubtitle(String window) {
+    return '$window • Scheduler kholne ke liye tap karein';
+  }
+
+  @override
+  String homeFocusNeedsAttentionTitle(String crop) {
+    return 'Spray par tawajjuh chahiye: $crop';
+  }
+
+  @override
+  String get homeFocusNeedsAttentionBody =>
+      'Mausam ya schedule badal gaya hai. Mehfooz spray waqt dekhein.';
+
+  @override
+  String get homeFocusWeatherWarningTitle => 'Mausami intibah';
+
+  @override
+  String get homeFocusWeatherWarningCta => 'Schedule dekhein';
+
+  @override
+  String get homeFocusAllClearTitle => 'Aaj sab theek hai';
+
+  @override
+  String get homeFocusAllClearBody =>
+      'Koi fori alert nahi. Pattay ki photo check karne ke liye Crop Doctor kholein.';
+
+  @override
+  String get homeFocusAllClearCta => 'Fasal scan karein';
+
+  @override
+  String get homeQuickStore => 'Zarai Store';
+
+  @override
+  String get homeSeeAllAction => 'Sab dekhein';
+
+  @override
+  String get homeAddCropsTitle => 'Apni faslein shamil karein';
+
+  @override
+  String get homeAddCropsSubtitle =>
+      'Munasib crop health aur mandi updates ke liye gandum, kapas, chawal ya deegar faslein chunein.';
+
+  @override
+  String get homeAddCropsCta => 'Faslein chunein';
+
+  @override
+  String homeCropStatusNextSpray(String date) {
+    return 'Spray $date';
+  }
+
+  @override
+  String get homeMandiSnapshotTitle => 'Mandi ka haal';
+
+  @override
+  String get homeMandiOpenAdvisor => 'Advisor kholein';
+
+  @override
+  String get homeMandiNoChange => 'Koi tabdeeli nahi';
 }

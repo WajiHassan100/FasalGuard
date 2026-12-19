@@ -1842,5 +1842,89 @@
   },
   "adminDemoPriceClearedSnack": "Simulated price spike cleared.",
   "adminDemoNotifTitle": "Test notification",
-  "adminDemoNotifBody": "Sends one sample notification to test alert sound and in-app inbox delivery on this device."
+  "adminDemoNotifBody": "Sends one sample notification to test alert sound and in-app inbox delivery on this device.",
+  "homeGreetingMorning": "Good morning",
+  "homeGreetingAfternoon": "Good afternoon",
+  "homeGreetingEvening": "Good evening",
+  "homeGreetingMorningName": "Good morning, {name}",
+  "@homeGreetingMorningName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingAfternoonName": "Good afternoon, {name}",
+  "@homeGreetingAfternoonName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingEveningName": "Good evening, {name}",
+  "@homeGreetingEveningName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTodaysFocusTitle": "Today's focus",
+  "homeFocusPriceAlertBadge": "Price alert",
+  "homeFocusNeedsAttentionBadge": "Action needed",
+  "homeFocusSprayTodayTitle": "Spray planned today: {crop}",
+  "@homeFocusSprayTodayTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFocusSprayTomorrowTitle": "Spray planned tomorrow: {crop}",
+  "@homeFocusSprayTomorrowTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFocusSpraySubtitle": "{window} • Tap to open scheduler",
+  "@homeFocusSpraySubtitle": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFocusNeedsAttentionTitle": "Spray needs attention: {crop}",
+  "@homeFocusNeedsAttentionTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFocusNeedsAttentionBody": "Weather or schedule changed. Review a safe spray window.",
+  "homeFocusWeatherWarningTitle": "Weather advisory",
+  "homeFocusWeatherWarningCta": "View schedule",
+  "homeFocusAllClearTitle": "All clear for today",
+  "homeFocusAllClearBody": "No urgent alerts. Tap Crop Doctor to check a leaf photo.",
+  "homeFocusAllClearCta": "Scan crop",
+  "homeQuickStore": "Agri-Store",
+  "homeSeeAllAction": "See all",
+  "homeAddCropsTitle": "Add your crops",
+  "homeAddCropsSubtitle": "Select wheat, cotton, rice, or other crops for tailored crop health and mandi updates.",
+  "homeAddCropsCta": "Choose crops",
+  "homeCropStatusNextSpray": "Spray {date}",
+  "@homeCropStatusNextSpray": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMandiSnapshotTitle": "Mandi snapshot",
+  "homeMandiOpenAdvisor": "Open advisor",
+  "homeMandiNoChange": "No change"
 }

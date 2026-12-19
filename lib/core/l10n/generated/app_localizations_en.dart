@@ -2882,4 +2882,107 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adminDemoNotifBody =>
       'Sends one sample notification to test alert sound and in-app inbox delivery on this device.';
+
+  @override
+  String get homeGreetingMorning => 'Good morning';
+
+  @override
+  String get homeGreetingAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGreetingEvening => 'Good evening';
+
+  @override
+  String homeGreetingMorningName(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String homeGreetingAfternoonName(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String homeGreetingEveningName(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get homeTodaysFocusTitle => 'Today\'s focus';
+
+  @override
+  String get homeFocusPriceAlertBadge => 'Price alert';
+
+  @override
+  String get homeFocusNeedsAttentionBadge => 'Action needed';
+
+  @override
+  String homeFocusSprayTodayTitle(String crop) {
+    return 'Spray planned today: $crop';
+  }
+
+  @override
+  String homeFocusSprayTomorrowTitle(String crop) {
+    return 'Spray planned tomorrow: $crop';
+  }
+
+  @override
+  String homeFocusSpraySubtitle(String window) {
+    return '$window • Tap to open scheduler';
+  }
+
+  @override
+  String homeFocusNeedsAttentionTitle(String crop) {
+    return 'Spray needs attention: $crop';
+  }
+
+  @override
+  String get homeFocusNeedsAttentionBody =>
+      'Weather or schedule changed. Review a safe spray window.';
+
+  @override
+  String get homeFocusWeatherWarningTitle => 'Weather advisory';
+
+  @override
+  String get homeFocusWeatherWarningCta => 'View schedule';
+
+  @override
+  String get homeFocusAllClearTitle => 'All clear for today';
+
+  @override
+  String get homeFocusAllClearBody =>
+      'No urgent alerts. Tap Crop Doctor to check a leaf photo.';
+
+  @override
+  String get homeFocusAllClearCta => 'Scan crop';
+
+  @override
+  String get homeQuickStore => 'Agri-Store';
+
+  @override
+  String get homeSeeAllAction => 'See all';
+
+  @override
+  String get homeAddCropsTitle => 'Add your crops';
+
+  @override
+  String get homeAddCropsSubtitle =>
+      'Select wheat, cotton, rice, or other crops for tailored crop health and mandi updates.';
+
+  @override
+  String get homeAddCropsCta => 'Choose crops';
+
+  @override
+  String homeCropStatusNextSpray(String date) {
+    return 'Spray $date';
+  }
+
+  @override
+  String get homeMandiSnapshotTitle => 'Mandi snapshot';
+
+  @override
+  String get homeMandiOpenAdvisor => 'Open advisor';
+
+  @override
+  String get homeMandiNoChange => 'No change';
 }
