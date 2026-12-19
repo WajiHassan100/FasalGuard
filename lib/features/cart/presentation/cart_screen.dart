@@ -268,6 +268,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     child: Center(
                       child: EmptyStateCard(
                         icon: Icons.shopping_cart_outlined,
+                        illustration: EmptyIllustrationKind.cart,
                         title: l10n.cartEmptyTitle,
                         subtitle: l10n.cartEmptySubtitle,
                         actionKey: const ValueKey('cart_browse_store_button'),

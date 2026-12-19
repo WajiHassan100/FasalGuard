@@ -2,6 +2,7 @@ export 'agent_activity_timeline.dart';
 export 'app_card.dart';
 export 'data_origin_badge.dart';
 export 'demo_data_label.dart';
+export 'empty_state_illustration.dart';
 export 'fasal_app_bar.dart';
 export 'icon_badge.dart';
 export 'motion_helpers.dart';

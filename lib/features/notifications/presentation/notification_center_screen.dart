@@ -147,6 +147,7 @@ class NotificationCenterScreen extends ConsumerWidget {
                   EmptyStateCard(
                     key: const ValueKey('notifications_empty_state'),
                     icon: Icons.notifications_none_rounded,
+                    illustration: EmptyIllustrationKind.alerts,
                     title: l10n.notificationsEmptyTitle,
                     subtitle: l10n.notificationsEmptySubtitle,
                   ),

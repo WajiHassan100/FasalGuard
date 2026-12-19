@@ -563,6 +563,7 @@ class _StoreEmptyCard extends StatelessWidget {
     final l10n = context.l10n;
     return EmptyStateCard(
       icon: Icons.search_off_rounded,
+      illustration: EmptyIllustrationKind.store,
       title: l10n.storeEmptyTitle,
       actionLabel: hasActiveFilters ? l10n.storeClearFilters : null,
       onAction: hasActiveFilters ? onClearFilters : null,

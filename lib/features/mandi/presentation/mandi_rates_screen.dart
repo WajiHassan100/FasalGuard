@@ -89,6 +89,7 @@ class _MandiRatesScreenState extends ConsumerState<MandiRatesScreen> {
                   const SizedBox(height: AppTokens.spaceMd),
                   EmptyStateCard(
                     icon: Icons.trending_up_rounded,
+                    illustration: EmptyIllustrationKind.price,
                     title: l10n.mandiEmptyTitle,
                     actionLabel: l10n.retryLabel,
                     onAction: () => ref.invalidate(mandiRatesDataProvider),
@@ -236,6 +237,7 @@ class _MandiLoadedView extends ConsumerWidget {
           EmptyStateCard(
             key: const ValueKey('mandi_no_price_card'),
             icon: Icons.price_change_outlined,
+            illustration: EmptyIllustrationKind.price,
             title: l10n.mandiNoPriceRecordedTitle,
             subtitle: l10n.mandiNoPriceRecordedBody,
           ),

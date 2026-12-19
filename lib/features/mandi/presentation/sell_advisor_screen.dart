@@ -349,6 +349,7 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
                 EmptyStateCard(
                   key: const ValueKey('advisor_no_price_card'),
                   icon: Icons.price_change_outlined,
+                  illustration: EmptyIllustrationKind.price,
                   title: l10n.mandiNoPriceRecordedTitle,
                   subtitle: l10n.mandiNoPriceRecordedBody,
                 ),
@@ -571,6 +572,7 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
               if (alerts.isEmpty)
                 EmptyStateCard(
                   icon: Icons.notifications_none_rounded,
+                  illustration: EmptyIllustrationKind.alerts,
                   title: l10n.sellNoAlertsYet,
                 )
               else

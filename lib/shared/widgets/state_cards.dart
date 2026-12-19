@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_tokens.dart';
 import 'app_card.dart';
+import 'empty_state_illustration.dart';
 import 'primary_button.dart';
 
-/// Restyled friendly empty-state card with soft tinted icon circle and optional CTA.
+/// Restyled friendly empty-state card with code-drawn illustration or icon circle and optional CTA.
 class EmptyStateCard extends StatelessWidget {
   const EmptyStateCard({
     super.key,
@@ -16,6 +17,7 @@ class EmptyStateCard extends StatelessWidget {
     this.onAction,
     this.actionKey,
     this.actionIcon,
+    this.illustration,
   });
 
   final IconData icon;
@@ -25,6 +27,7 @@ class EmptyStateCard extends StatelessWidget {
   final VoidCallback? onAction;
   final Key? actionKey;
   final IconData? actionIcon;
+  final EmptyIllustrationKind? illustration;
 
   @override
   Widget build(BuildContext context) {
@@ -35,15 +38,18 @@ class EmptyStateCard extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 68,
-            height: 68,
-            decoration: const BoxDecoration(
-              color: AppColors.primarySoft,
-              shape: BoxShape.circle,
+          if (illustration != null)
+            EmptyStateIllustration(kind: illustration!)
+          else
+            Container(
+              width: 68,
+              height: 68,
+              decoration: const BoxDecoration(
+                color: AppColors.primarySoft,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 34, color: AppColors.primary),
             ),
-            child: Icon(icon, size: 34, color: AppColors.primary),
-          ),
           const SizedBox(height: AppTokens.spaceMd),
           Text(
             title,

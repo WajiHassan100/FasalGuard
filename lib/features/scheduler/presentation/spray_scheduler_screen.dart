@@ -322,6 +322,7 @@ class _SpraySchedulerScreenState extends ConsumerState<SpraySchedulerScreen> {
                 if (tasks.isEmpty)
                   EmptyStateCard(
                     icon: Icons.calendar_today_rounded,
+                    illustration: EmptyIllustrationKind.tasks,
                     title: l10n.schedulerEmptyTitle,
                     subtitle: l10n.schedulerEmptySubtitle,
                     actionKey: const ValueKey('scheduler_empty_plan_button'),

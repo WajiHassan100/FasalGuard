@@ -7,6 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../shared/widgets/app_card.dart';
 import '../../../../shared/widgets/demo_data_label.dart';
+import '../../../../shared/widgets/empty_state_illustration.dart';
 import '../../../../shared/widgets/icon_badge.dart';
 import '../../../../shared/widgets/motion_helpers.dart';
 import '../../../../shared/widgets/price_line_chart.dart';
@@ -69,6 +70,7 @@ class HomeMandiSnapshot extends ConsumerWidget {
           return EmptyStateCard(
             key: const ValueKey('home_mandi_empty_card'),
             icon: Icons.price_change_outlined,
+            illustration: EmptyIllustrationKind.price,
             title: l10n.mandiNoPriceRecordedTitle,
             subtitle: l10n.mandiNoPriceRecordedBody,
             actionLabel: l10n.homeSeeAllAction,

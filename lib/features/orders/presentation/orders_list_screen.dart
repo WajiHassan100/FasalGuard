@@ -58,6 +58,7 @@ class OrdersListScreen extends ConsumerWidget {
                 child: Center(
                   child: EmptyStateCard(
                     icon: Icons.receipt_long_outlined,
+                    illustration: EmptyIllustrationKind.orders,
                     title: l10n.orderEmptyTitle,
                     subtitle: l10n.orderEmptySubtitle,
                     actionLabel: l10n.cartBrowseStore,

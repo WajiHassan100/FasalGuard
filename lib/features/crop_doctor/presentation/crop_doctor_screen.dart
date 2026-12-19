@@ -318,32 +318,11 @@ class _CropDoctorScreenState extends ConsumerState<CropDoctorScreen> {
                 ),
                 data: (scans) {
                   if (scans.isEmpty) {
-                    return AppCard(
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 44,
-                            height: 44,
-                            decoration: const BoxDecoration(
-                              color: AppColors.primarySoft,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.history_rounded,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          const SizedBox(width: AppTokens.spaceSm + 4),
-                          Expanded(
-                            child: Text(
-                              l10n.cropDoctorRecentEmpty,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    return EmptyStateCard(
+                      key: const ValueKey('crop_doctor_scans_empty'),
+                      illustration: EmptyIllustrationKind.scans,
+                      icon: Icons.history_rounded,
+                      title: l10n.cropDoctorRecentEmpty,
                     );
                   }
 
