@@ -427,9 +427,9 @@ class _SellAdvisorScreenState extends ConsumerState<SellAdvisorScreen> {
                               ],
                               style: Theme.of(context).textTheme.titleLarge
                                   ?.copyWith(fontWeight: FontWeight.w800),
-                              decoration: const InputDecoration(
-                                prefixText: 'Rs. ',
-                                contentPadding: EdgeInsets.symmetric(
+                              decoration: InputDecoration(
+                                prefixText: l10n.pricePkr(''),
+                                contentPadding: const EdgeInsets.symmetric(
                                   horizontal: AppTokens.spaceSm,
                                   vertical: AppTokens.spaceSm,
                                 ),
