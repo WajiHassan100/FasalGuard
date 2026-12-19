@@ -3419,7 +3419,7 @@ abstract class AppLocalizations {
   /// No description provided for @voicePrivacyBody.
   ///
   /// In en, this message translates to:
-  /// **'Your voice is sent to Google\'s AI to understand your question. FasalGuard does not keep recordings.'**
+  /// **'Your voice is sent to Google\'s AI to understand your question. When \"Better (online)\" voice quality is on, reply text is also sent to Google to be spoken. FasalGuard does not keep recordings.'**
   String get voicePrivacyBody;
 
   /// No description provided for @voicePrivacyAccept.

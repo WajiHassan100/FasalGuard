@@ -1908,7 +1908,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get voicePrivacyBody =>
-      'آپ کا سوال سمجھنے کے لیے آپ کی آواز گوگل اے آئی کو بھیجی جاتی ہے۔ فصل گارڈ ریکارڈنگ محفوظ نہیں رکھتا۔';
+      'آپ کا سوال سمجھنے کے لیے آپ کی آواز گوگل اے آئی کو بھیجی جاتی ہے۔ جب \"بہتر (آن لائن)\" آواز کا معیار آن ہو تو جواب کا متن بھی بولنے کے لیے گوگل کو بھیجا جاتا ہے۔ فصل گارڈ ریکارڈنگ محفوظ نہیں رکھتا۔';
 
   @override
   String get voicePrivacyAccept => 'منظور کریں اور جاری رکھیں';
@@ -4077,7 +4077,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get voicePrivacyBody =>
-      'Aap ka sawal samajhne ke liye aap ki awaaz Google AI ko bheji jati hai. FasalGuard recordings mehfooz nahi rakhta.';
+      'Aap ka sawal samajhne ke liye aap ki awaaz Google AI ko bheji jati hai. Jab \"Behtar (online)\" awaaz ka meyar on ho to jawab ka text bhi bolne ke liye Google ko bheja jata hai. FasalGuard recordings mehfooz nahi rakhta.';
 
   @override
   String get voicePrivacyAccept => 'Qabool karein aur jari rakhein';

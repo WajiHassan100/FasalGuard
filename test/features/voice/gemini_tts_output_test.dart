@@ -476,6 +476,45 @@ void main() {
       expect(find.text('آواز کا معیار'), findsOneWidget);
       expect(find.text('بہتر (آن لائن)'), findsOneWidget);
       expect(find.text('فون کی آواز'), findsOneWidget);
+
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('voice_view_privacy_tile')),
+      );
+      await tester.tap(find.byKey(const ValueKey('voice_view_privacy_tile')));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('جواب کا متن بھی بولنے کے لیے گوگل کو بھیجا جاتا ہے'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('voice privacy consent sheet mentions reply text is sent to Google in Better (online) mode', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (ctx) => Center(
+                child: ElevatedButton(
+                  onPressed: () => showVoicePrivacyConsentSheet(ctx),
+                  child: const Text('Consent'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Consent'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.textContaining('reply text is also sent to Google to be spoken'),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     });
   });

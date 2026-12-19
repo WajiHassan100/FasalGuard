@@ -549,7 +549,7 @@
   "voiceClearConfirmBody": "Is screen ki haaliya guftagu hat jayegi. Aap ke mehfooz alerts, spray aur cart mehfooz rahenge.",
   "voiceViewPrivacyNotice": "Privacy notice",
   "voicePrivacyTitle": "Voice Assistant Privacy",
-  "voicePrivacyBody": "Aap ka sawal samajhne ke liye aap ki awaaz Google AI ko bheji jati hai. FasalGuard recordings mehfooz nahi rakhta.",
+  "voicePrivacyBody": "Aap ka sawal samajhne ke liye aap ki awaaz Google AI ko bheji jati hai. Jab \"Behtar (online)\" awaaz ka meyar on ho to jawab ka text bhi bolne ke liye Google ko bheja jata hai. FasalGuard recordings mehfooz nahi rakhta.",
   "voicePrivacyAccept": "Qabool karein aur jari rakhein",
   "voicePrivacyCancel": "Cancel",
   "voiceEmptyTitle": "Apne khet aur mandi ka sawal poochein",

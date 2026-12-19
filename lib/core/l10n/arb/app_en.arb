@@ -1164,7 +1164,7 @@
   "voiceClearConfirmBody": "This removes the current chat from this screen. Saved alerts, sprays, and cart items stay safe.",
   "voiceViewPrivacyNotice": "Privacy notice",
   "voicePrivacyTitle": "Voice Assistant Privacy",
-  "voicePrivacyBody": "Your voice is sent to Google's AI to understand your question. FasalGuard does not keep recordings.",
+  "voicePrivacyBody": "Your voice is sent to Google's AI to understand your question. When \"Better (online)\" voice quality is on, reply text is also sent to Google to be spoken. FasalGuard does not keep recordings.",
   "voicePrivacyAccept": "Accept & continue",
   "voicePrivacyCancel": "Cancel",
   "voiceEmptyTitle": "Ask your crop & mandi assistant",

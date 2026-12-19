@@ -1907,7 +1907,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voicePrivacyBody =>
-      'Your voice is sent to Google\'s AI to understand your question. FasalGuard does not keep recordings.';
+      'Your voice is sent to Google\'s AI to understand your question. When \"Better (online)\" voice quality is on, reply text is also sent to Google to be spoken. FasalGuard does not keep recordings.';
 
   @override
   String get voicePrivacyAccept => 'Accept & continue';
