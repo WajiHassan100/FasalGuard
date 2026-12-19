@@ -2989,4 +2989,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeQuickVoiceSubtitle => 'Ask in Urdu or EN';
+
+  @override
+  String get productPackIllustrationCaption =>
+      'Pack illustration, not an actual photo.';
 }

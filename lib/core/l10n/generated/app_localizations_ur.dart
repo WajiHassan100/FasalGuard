@@ -2995,6 +2995,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get homeQuickVoiceSubtitle => 'اردو یا انگلش میں پوچھیں';
+
+  @override
+  String get productPackIllustrationCaption =>
+      'پیک کی علامتی تصویر، اصل فوٹو نہیں ہے۔';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -6008,4 +6012,8 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get homeQuickVoiceSubtitle => 'Urdu ya EN mein poochein';
+
+  @override
+  String get productPackIllustrationCaption =>
+      'Pack ki alamat-numa tasveer, asal photo nahi hai.';
 }

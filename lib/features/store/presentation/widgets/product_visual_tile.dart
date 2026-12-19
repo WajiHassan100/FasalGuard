@@ -1,31 +1,223 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../../../../core/l10n/locale_provider.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../domain/product.dart';
+import 'product_pack_art.dart';
 
-/// Soft category-colored gradient tile with a crisp Material icon (no image assets yet).
-class ProductVisualTile extends StatelessWidget {
+/// Optional asset extensions checked under `assets/images/products/<productId>`.
+const List<String> kProductOverrideExtensions = <String>[
+  '.webp',
+  '.png',
+  '.jpg',
+];
+
+/// Pure helper locating a bundled image override for [productId] in [assetKeys].
+String? findProductOverrideAssetPath(
+  String productId,
+  Iterable<String> assetKeys,
+) {
+  final set = assetKeys is Set<String> ? assetKeys : assetKeys.toSet();
+  for (final ext in kProductOverrideExtensions) {
+    final candidate = 'assets/images/products/$productId$ext';
+    if (set.contains(candidate)) return candidate;
+  }
+  return null;
+}
+
+/// Lightweight process-wide cache for Flutter's generated [AssetManifest].
+abstract final class ProductAssetManifestCache {
+  static Future<Set<String>>? _cachedAssetsFuture;
+
+  /// Resolves available asset keys once per app run (or empty set if unavailable).
+  static Future<Set<String>> loadAssetKeys(AssetBundle bundle) {
+    return _cachedAssetsFuture ??= _readManifest(bundle);
+  }
+
+  static Future<Set<String>> _readManifest(AssetBundle bundle) async {
+    try {
+      final manifest = await AssetManifest.loadFromAssetBundle(bundle);
+      return manifest.listAssets().toSet();
+    } catch (_) {
+      return const <String>{};
+    }
+  }
+
+  /// Resets the in-memory cache (for deterministic unit/widget tests).
+  @visibleForTesting
+  static void resetForTest() {
+    _cachedAssetsFuture = null;
+  }
+}
+
+/// Single entry point displaying product visuals across Store, Detail, Cart,
+/// Orders, Crop Doctor, and Agent/Voice action cards.
+///
+/// Rendering precedence:
+/// 1. Optional bundled override under `assets/images/products/<id>.(webp|png|jpg)`
+/// 2. Deterministic code-drawn [ProductPackArt] when [product] metadata exists
+/// 3. Soft category gradient + Material [iconKey] fallback (unavailable / forceFallback)
+class ProductVisualTile extends StatefulWidget {
   const ProductVisualTile({
     super.key,
     required this.iconKey,
+    this.product,
+    this.language = AppLanguage.english,
     this.height = 88,
     this.width,
     this.iconSize = 38,
     this.borderRadius = AppTokens.buttonRadius,
     this.dimmed = false,
+    this.largeStudio = false,
+    this.forceIconFallback = false,
+    this.overrideAssetKeys,
+    this.overrideImageBuilder,
   });
 
   final String iconKey;
+  final Product? product;
+  final AppLanguage language;
   final double height;
   final double? width;
   final double iconSize;
   final double borderRadius;
   final bool dimmed;
+  final bool largeStudio;
+  final bool forceIconFallback;
+  final Iterable<String>? overrideAssetKeys;
+  final Widget Function(BuildContext context, String assetPath)?
+      overrideImageBuilder;
+
+  static String formatPackSize(double packSize, String unit) {
+    final formattedNum = packSize == packSize.roundToDouble()
+        ? packSize.round().toString()
+        : packSize.toStringAsFixed(1);
+    return '$formattedNum $unit';
+  }
+
+  @override
+  State<ProductVisualTile> createState() => _ProductVisualTileState();
+}
+
+class _ProductVisualTileState extends State<ProductVisualTile> {
+  String? _resolvedAssetPath;
+  bool _assetFailed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolveAssetPathSyncOrAsync();
+  }
+
+  @override
+  void didUpdateWidget(covariant ProductVisualTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.product?.id != widget.product?.id ||
+        oldWidget.overrideAssetKeys != widget.overrideAssetKeys) {
+      _assetFailed = false;
+      _resolveAssetPathSyncOrAsync();
+    }
+  }
+
+  void _resolveAssetPathSyncOrAsync() {
+    final product = widget.product;
+    if (product == null || widget.forceIconFallback) {
+      _resolvedAssetPath = null;
+      return;
+    }
+    final explicit = widget.overrideAssetKeys;
+    if (explicit != null) {
+      _resolvedAssetPath = findProductOverrideAssetPath(product.id, explicit);
+      return;
+    }
+    _resolvedAssetPath = null;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final product = widget.product;
+    if (product == null ||
+        widget.forceIconFallback ||
+        widget.overrideAssetKeys != null) {
+      return;
+    }
+    final bundle = DefaultAssetBundle.of(context);
+    ProductAssetManifestCache.loadAssetKeys(bundle).then((keys) {
+      if (!mounted || widget.product?.id != product.id) return;
+      final match = findProductOverrideAssetPath(product.id, keys);
+      if (match != _resolvedAssetPath) {
+        setState(() => _resolvedAssetPath = match);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final product = widget.product;
+    final effectiveKey = product?.iconKey ?? widget.iconKey;
+
+    if (!widget.forceIconFallback &&
+        !_assetFailed &&
+        _resolvedAssetPath != null) {
+      final path = _resolvedAssetPath!;
+      return RepaintBoundary(
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(widget.borderRadius),
+          child: SizedBox(
+            width: widget.width ?? double.infinity,
+            height: widget.height,
+            child: widget.overrideImageBuilder != null
+                ? widget.overrideImageBuilder!(context, path)
+                : Image.asset(
+                    path,
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, _, _) {
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (mounted && !_assetFailed) {
+                          setState(() => _assetFailed = true);
+                        }
+                      });
+                      return _buildPackArtOrIcon(product, effectiveKey);
+                    },
+                  ),
+          ),
+        ),
+      );
+    }
+
+    return _buildPackArtOrIcon(product, effectiveKey);
+  }
+
+  Widget _buildPackArtOrIcon(Product? product, String fallbackIconKey) {
+    if (product != null && !widget.forceIconFallback) {
+      return ProductPackArt(
+        productId: product.id,
+        category: product.category,
+        unit: product.unit,
+        packSizeText: ProductVisualTile.formatPackSize(
+          product.packSize,
+          product.unit,
+        ),
+        brandName: product.brandName,
+        productName: product.names.resolve(widget.language),
+        activeIngredient: product.activeIngredient,
+        dimmed: widget.dimmed,
+        largeStudio: widget.largeStudio,
+        width: widget.width,
+        height: widget.height,
+        borderRadius: widget.borderRadius,
+      );
+    }
+
+    return _buildIconFallback(fallbackIconKey);
+  }
+
+  Widget _buildIconFallback(String iconKey) {
     final palette = _paletteForIconKey(iconKey);
-    final colors = dimmed
+    final colors = widget.dimmed
         ? <Color>[
             AppColors.surfaceTint,
             AppColors.border.withValues(alpha: 0.45),
@@ -33,30 +225,24 @@ class ProductVisualTile extends StatelessWidget {
         : palette.colors;
 
     return Container(
-      width: width ?? double.infinity,
-      height: height,
+      key: ValueKey('product_icon_fallback_$iconKey'),
+      width: widget.width ?? double.infinity,
+      height: widget.height,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: colors,
         ),
-        borderRadius: BorderRadius.circular(borderRadius),
+        borderRadius: BorderRadius.circular(widget.borderRadius),
       ),
       alignment: Alignment.center,
       child: Icon(
         palette.icon,
-        size: iconSize,
-        color: dimmed ? AppColors.textSecondary : palette.iconColor,
+        size: widget.iconSize,
+        color: widget.dimmed ? AppColors.textSecondary : palette.iconColor,
       ),
     );
-  }
-
-  static String formatPackSize(double packSize, String unit) {
-    final formattedNum = packSize == packSize.roundToDouble()
-        ? packSize.round().toString()
-        : packSize.toStringAsFixed(1);
-    return '$formattedNum $unit';
   }
 }
 

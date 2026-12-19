@@ -5179,6 +5179,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask in Urdu or EN'**
   String get homeQuickVoiceSubtitle;
+
+  /// No description provided for @productPackIllustrationCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack illustration, not an actual photo.'**
+  String get productPackIllustrationCaption;
 }
 
 class _AppLocalizationsDelegate
