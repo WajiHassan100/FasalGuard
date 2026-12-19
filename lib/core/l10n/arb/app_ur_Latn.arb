@@ -714,5 +714,20 @@
   "notificationsReminderTodayTitle": "Aaj {time} par spray ka waqt shuru ho ga",
   "notificationsReminderTodayBody": "Fasal/dawai: {subject}. Milane se pehle FasalGuard mein tafseel dekh lein.",
   "notificationsWindowMorning": "subah",
-  "notificationsWindowEvening": "shaam"
+  "notificationsWindowEvening": "shaam",
+  "notificationsRescheduleSimTitle": "Simulated rain: spray ki tareekh badal gayi",
+  "notificationsRescheduleRealTitle": "Mausam ki wajah se spray ki tareekh badal gayi",
+  "notificationsRescheduleSingleBody": "{crop} ka spray {oldDate} se {newDate} par muntaqil ho gaya ({reason}).",
+  "notificationsRescheduleBatchSimTitle": "Simulated rain: {count} sprays muntaqil ho gaye",
+  "notificationsRescheduleBatchRealTitle": "{count} sprays ki tareekhein badal gayin",
+  "notificationsRescheduleBatchEntry": "{crop}: {oldDate} -> {newDate}",
+  "notificationsAttentionSimTitle": "Simulated rain: spray par tawajjah darkar hai",
+  "notificationsAttentionRealTitle": "Spray ke liye aap ki tawajjah darkar hai",
+  "notificationsAttentionSingleBody": "{oldDate} ka {crop} spray aap ki tawajjah chahta hai ({reason}).",
+  "notificationsAttentionBatchBody": "{count} tay shuda sprays par aap ki tawajjah darkar hai ({reason}).",
+  "notificationsPriceTitle": "{crop} ka matlooba mandi rate pura ho gaya",
+  "notificationsPriceSimTitle": "Simulated qeemat alert: {crop}",
+  "notificationsPriceBody": "{city} mein {crop} {price} tak pohnch gayi ({source}, {date})",
+  "notificationsPriceSourceSample": "sample data",
+  "notificationsPriceSourceSimulated": "Simulated"
 }

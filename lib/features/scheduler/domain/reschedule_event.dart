@@ -79,3 +79,24 @@ class RescheduleEvent {
         'isSimulated': isSimulated,
       };
 }
+
+/// Emitted when an active spray task can no longer auto-reschedule cleanly
+/// (max auto-reschedules reached or no safe day in the forecast).
+@immutable
+class SprayNeedsAttentionEvent {
+  const SprayNeedsAttentionEvent({
+    required this.taskId,
+    required this.cropId,
+    required this.scheduledDate,
+    required this.reason,
+    required this.at,
+    this.isSimulated = false,
+  });
+
+  final String taskId;
+  final String cropId;
+  final DateTime scheduledDate;
+  final RescheduleReason reason;
+  final DateTime at;
+  final bool isSimulated;
+}

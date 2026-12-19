@@ -180,6 +180,37 @@ final rescheduleEventsStreamProvider = Provider<Stream<List<RescheduleEvent>>>(
   (ref) => ref.watch(rescheduleEventBusProvider).stream,
 );
 
+/// Broadcasts newly recorded [SprayNeedsAttentionEvent] batches (used by M10).
+class SprayNeedsAttentionBus {
+  final StreamController<List<SprayNeedsAttentionEvent>> _controller =
+      StreamController<List<SprayNeedsAttentionEvent>>.broadcast();
+  bool _disposed = false;
+
+  Stream<List<SprayNeedsAttentionEvent>> get stream => _controller.stream;
+
+  void emit(List<SprayNeedsAttentionEvent> events) {
+    if (_disposed || _controller.isClosed || events.isEmpty) return;
+    _controller.add(List<SprayNeedsAttentionEvent>.unmodifiable(events));
+  }
+
+  void dispose() {
+    _disposed = true;
+    _controller.close();
+  }
+}
+
+final sprayNeedsAttentionBusProvider = Provider<SprayNeedsAttentionBus>((ref) {
+  final bus = SprayNeedsAttentionBus();
+  ref.onDispose(bus.dispose);
+  return bus;
+});
+
+/// Stream of sprays that need user attention (max moves or no safe window).
+final sprayNeedsAttentionStreamProvider =
+    Provider<Stream<List<SprayNeedsAttentionEvent>>>(
+      (ref) => ref.watch(sprayNeedsAttentionBusProvider).stream,
+    );
+
 /// Manages bounded persistent log of recent spray reschedule events (max 20).
 class RescheduleEventsNotifier extends Notifier<List<RescheduleEvent>> {
   @override

@@ -59,6 +59,7 @@ class SpraySchedulerService {
     required this.readFarmerAcres,
     this.treatmentRepository,
     this.productRepository,
+    this.onNeedsAttention,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now;
 
@@ -71,6 +72,7 @@ class SpraySchedulerService {
   final double Function() readFarmerAcres;
   final TreatmentRepository? treatmentRepository;
   final ProductRepository? productRepository;
+  final void Function(List<SprayNeedsAttentionEvent> events)? onNeedsAttention;
   final DateTime Function() _now;
 
   int _idSequence = 0;
@@ -361,6 +363,7 @@ class SpraySchedulerService {
     final lastForecastDay = KarachiTime.karachiDay(forecast.daily.last.date);
 
     final events = <RescheduleEvent>[];
+    final attentionEvents = <SprayNeedsAttentionEvent>[];
     var changedAny = false;
 
     final updatedTasks = readTasks()
@@ -384,6 +387,16 @@ class SpraySchedulerService {
 
           if (task.rescheduleCount >= maxAutoReschedules) {
             changedAny = true;
+            attentionEvents.add(
+              SprayNeedsAttentionEvent(
+                taskId: task.id,
+                cropId: task.cropId,
+                scheduledDate: taskDay,
+                reason: avoidReason,
+                at: evalTime.toUtc(),
+                isSimulated: _isDailySimulated(forecast, taskDay),
+              ),
+            );
             return task.copyWith(
               status: SprayTaskStatus.needsAttention,
               lastRescheduleReason: avoidReason,
@@ -404,6 +417,16 @@ class SpraySchedulerService {
 
           if (nextSafe == null) {
             changedAny = true;
+            attentionEvents.add(
+              SprayNeedsAttentionEvent(
+                taskId: task.id,
+                cropId: task.cropId,
+                scheduledDate: taskDay,
+                reason: RescheduleReason.noSafeDayInForecast,
+                at: evalTime.toUtc(),
+                isSimulated: _isDailySimulated(forecast, taskDay),
+              ),
+            );
             return task.copyWith(
               status: SprayTaskStatus.needsAttention,
               lastRescheduleReason: RescheduleReason.noSafeDayInForecast,
@@ -441,6 +464,11 @@ class SpraySchedulerService {
     await saveTasks(List<SprayTask>.unmodifiable(updatedTasks));
     if (events.isNotEmpty) {
       await appendEvents(List<RescheduleEvent>.unmodifiable(events));
+    }
+    if (attentionEvents.isNotEmpty) {
+      onNeedsAttention?.call(
+        List<SprayNeedsAttentionEvent>.unmodifiable(attentionEvents),
+      );
     }
     return List<RescheduleEvent>.unmodifiable(events);
   }
@@ -564,6 +592,10 @@ final spraySchedulerServiceProvider = Provider<SpraySchedulerService>((ref) {
     readFarmerAcres: () => ref.read(farmProfileProvider)?.landAcres ?? 1.0,
     treatmentRepository: ref.read(treatmentRepositoryProvider),
     productRepository: ref.read(productRepositoryProvider),
+    onNeedsAttention: (events) {
+      if (!ref.mounted) return;
+      ref.read(sprayNeedsAttentionBusProvider).emit(events);
+    },
     now: () => ref.read(schedulerNowProvider)(),
   );
 });

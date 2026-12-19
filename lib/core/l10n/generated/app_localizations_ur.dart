@@ -2516,6 +2516,92 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notificationsWindowEvening => 'شام';
+
+  @override
+  String get notificationsRescheduleSimTitle =>
+      'فرضی بارش: سپرے کی تاریخ بدل گئی';
+
+  @override
+  String get notificationsRescheduleRealTitle =>
+      'موسم کی وجہ سے سپرے کی تاریخ بدل گئی';
+
+  @override
+  String notificationsRescheduleSingleBody(
+    String crop,
+    String oldDate,
+    String newDate,
+    String reason,
+  ) {
+    return '$crop کا سپرے $oldDate سے $newDate پر منتقل ہو گیا ($reason)۔';
+  }
+
+  @override
+  String notificationsRescheduleBatchSimTitle(int count) {
+    return 'فرضی بارش: $count سپرے منتقل ہو گئے';
+  }
+
+  @override
+  String notificationsRescheduleBatchRealTitle(int count) {
+    return '$count سپرے کی تاریخیں بدل گئیں';
+  }
+
+  @override
+  String notificationsRescheduleBatchEntry(
+    String crop,
+    String oldDate,
+    String newDate,
+  ) {
+    return '$crop: $oldDate ← $newDate';
+  }
+
+  @override
+  String get notificationsAttentionSimTitle =>
+      'فرضی بارش: سپرے پر توجہ درکار ہے';
+
+  @override
+  String get notificationsAttentionRealTitle =>
+      'سپرے کے لیے آپ کی توجہ درکار ہے';
+
+  @override
+  String notificationsAttentionSingleBody(
+    String crop,
+    String oldDate,
+    String reason,
+  ) {
+    return '$oldDate کا $crop سپرے آپ کی توجہ چاہتا ہے ($reason)۔';
+  }
+
+  @override
+  String notificationsAttentionBatchBody(int count, String reason) {
+    return '$count طے شدہ سپرے پر آپ کی توجہ درکار ہے ($reason)۔';
+  }
+
+  @override
+  String notificationsPriceTitle(String crop) {
+    return '$crop کا مطلوبہ منڈی ریٹ پورا ہو گیا';
+  }
+
+  @override
+  String notificationsPriceSimTitle(String crop) {
+    return 'فرضی قیمت الرٹ: $crop';
+  }
+
+  @override
+  String notificationsPriceBody(
+    String crop,
+    String city,
+    String price,
+    String source,
+    String date,
+  ) {
+    return '$city میں $crop $price تک پہنچ گئی ($source، $date)';
+  }
+
+  @override
+  String get notificationsPriceSourceSample => 'نمونہ ڈیٹا';
+
+  @override
+  String get notificationsPriceSourceSimulated => 'فرضی';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -5047,4 +5133,90 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get notificationsWindowEvening => 'shaam';
+
+  @override
+  String get notificationsRescheduleSimTitle =>
+      'Simulated rain: spray ki tareekh badal gayi';
+
+  @override
+  String get notificationsRescheduleRealTitle =>
+      'Mausam ki wajah se spray ki tareekh badal gayi';
+
+  @override
+  String notificationsRescheduleSingleBody(
+    String crop,
+    String oldDate,
+    String newDate,
+    String reason,
+  ) {
+    return '$crop ka spray $oldDate se $newDate par muntaqil ho gaya ($reason).';
+  }
+
+  @override
+  String notificationsRescheduleBatchSimTitle(int count) {
+    return 'Simulated rain: $count sprays muntaqil ho gaye';
+  }
+
+  @override
+  String notificationsRescheduleBatchRealTitle(int count) {
+    return '$count sprays ki tareekhein badal gayin';
+  }
+
+  @override
+  String notificationsRescheduleBatchEntry(
+    String crop,
+    String oldDate,
+    String newDate,
+  ) {
+    return '$crop: $oldDate -> $newDate';
+  }
+
+  @override
+  String get notificationsAttentionSimTitle =>
+      'Simulated rain: spray par tawajjah darkar hai';
+
+  @override
+  String get notificationsAttentionRealTitle =>
+      'Spray ke liye aap ki tawajjah darkar hai';
+
+  @override
+  String notificationsAttentionSingleBody(
+    String crop,
+    String oldDate,
+    String reason,
+  ) {
+    return '$oldDate ka $crop spray aap ki tawajjah chahta hai ($reason).';
+  }
+
+  @override
+  String notificationsAttentionBatchBody(int count, String reason) {
+    return '$count tay shuda sprays par aap ki tawajjah darkar hai ($reason).';
+  }
+
+  @override
+  String notificationsPriceTitle(String crop) {
+    return '$crop ka matlooba mandi rate pura ho gaya';
+  }
+
+  @override
+  String notificationsPriceSimTitle(String crop) {
+    return 'Simulated qeemat alert: $crop';
+  }
+
+  @override
+  String notificationsPriceBody(
+    String crop,
+    String city,
+    String price,
+    String source,
+    String date,
+  ) {
+    return '$city mein $crop $price tak pohnch gayi ($source, $date)';
+  }
+
+  @override
+  String get notificationsPriceSourceSample => 'sample data';
+
+  @override
+  String get notificationsPriceSourceSimulated => 'Simulated';
 }

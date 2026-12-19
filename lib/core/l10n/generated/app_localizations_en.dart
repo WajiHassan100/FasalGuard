@@ -2515,4 +2515,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsWindowEvening => 'evening';
+
+  @override
+  String get notificationsRescheduleSimTitle => 'Simulated rain: spray moved';
+
+  @override
+  String get notificationsRescheduleRealTitle => 'Weather moved your spray';
+
+  @override
+  String notificationsRescheduleSingleBody(
+    String crop,
+    String oldDate,
+    String newDate,
+    String reason,
+  ) {
+    return '$crop spray moved from $oldDate to $newDate ($reason).';
+  }
+
+  @override
+  String notificationsRescheduleBatchSimTitle(int count) {
+    return 'Simulated rain: $count sprays moved';
+  }
+
+  @override
+  String notificationsRescheduleBatchRealTitle(int count) {
+    return '$count sprays rescheduled';
+  }
+
+  @override
+  String notificationsRescheduleBatchEntry(
+    String crop,
+    String oldDate,
+    String newDate,
+  ) {
+    return '$crop: $oldDate → $newDate';
+  }
+
+  @override
+  String get notificationsAttentionSimTitle =>
+      'Simulated rain: spray needs attention';
+
+  @override
+  String get notificationsAttentionRealTitle => 'Spray needs your attention';
+
+  @override
+  String notificationsAttentionSingleBody(
+    String crop,
+    String oldDate,
+    String reason,
+  ) {
+    return '$crop spray on $oldDate needs your attention ($reason).';
+  }
+
+  @override
+  String notificationsAttentionBatchBody(int count, String reason) {
+    return '$count planned sprays need your attention ($reason).';
+  }
+
+  @override
+  String notificationsPriceTitle(String crop) {
+    return '$crop price target reached';
+  }
+
+  @override
+  String notificationsPriceSimTitle(String crop) {
+    return 'Simulated price alert: $crop';
+  }
+
+  @override
+  String notificationsPriceBody(
+    String crop,
+    String city,
+    String price,
+    String source,
+    String date,
+  ) {
+    return '$crop in $city reached $price ($source, $date)';
+  }
+
+  @override
+  String get notificationsPriceSourceSample => 'sample data';
+
+  @override
+  String get notificationsPriceSourceSimulated => 'Simulated';
 }

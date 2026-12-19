@@ -4434,6 +4434,115 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'evening'**
   String get notificationsWindowEvening;
+
+  /// No description provided for @notificationsRescheduleSimTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated rain: spray moved'**
+  String get notificationsRescheduleSimTitle;
+
+  /// No description provided for @notificationsRescheduleRealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather moved your spray'**
+  String get notificationsRescheduleRealTitle;
+
+  /// No description provided for @notificationsRescheduleSingleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} spray moved from {oldDate} to {newDate} ({reason}).'**
+  String notificationsRescheduleSingleBody(
+    String crop,
+    String oldDate,
+    String newDate,
+    String reason,
+  );
+
+  /// No description provided for @notificationsRescheduleBatchSimTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated rain: {count} sprays moved'**
+  String notificationsRescheduleBatchSimTitle(int count);
+
+  /// No description provided for @notificationsRescheduleBatchRealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sprays rescheduled'**
+  String notificationsRescheduleBatchRealTitle(int count);
+
+  /// No description provided for @notificationsRescheduleBatchEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop}: {oldDate} → {newDate}'**
+  String notificationsRescheduleBatchEntry(
+    String crop,
+    String oldDate,
+    String newDate,
+  );
+
+  /// No description provided for @notificationsAttentionSimTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated rain: spray needs attention'**
+  String get notificationsAttentionSimTitle;
+
+  /// No description provided for @notificationsAttentionRealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray needs your attention'**
+  String get notificationsAttentionRealTitle;
+
+  /// No description provided for @notificationsAttentionSingleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} spray on {oldDate} needs your attention ({reason}).'**
+  String notificationsAttentionSingleBody(
+    String crop,
+    String oldDate,
+    String reason,
+  );
+
+  /// No description provided for @notificationsAttentionBatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} planned sprays need your attention ({reason}).'**
+  String notificationsAttentionBatchBody(int count, String reason);
+
+  /// No description provided for @notificationsPriceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} price target reached'**
+  String notificationsPriceTitle(String crop);
+
+  /// No description provided for @notificationsPriceSimTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated price alert: {crop}'**
+  String notificationsPriceSimTitle(String crop);
+
+  /// No description provided for @notificationsPriceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} in {city} reached {price} ({source}, {date})'**
+  String notificationsPriceBody(
+    String crop,
+    String city,
+    String price,
+    String source,
+    String date,
+  );
+
+  /// No description provided for @notificationsPriceSourceSample.
+  ///
+  /// In en, this message translates to:
+  /// **'sample data'**
+  String get notificationsPriceSourceSample;
+
+  /// No description provided for @notificationsPriceSourceSimulated.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated'**
+  String get notificationsPriceSourceSimulated;
 }
 
 class _AppLocalizationsDelegate

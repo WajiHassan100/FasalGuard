@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/data/data_providers.dart';
@@ -130,6 +131,19 @@ final triggeredAlertsProvider = Provider<List<PriceAlert>>((ref) {
 typedef CurrentRateReader =
     Future<MandiRate> Function(String cropId, String cityId, {DateTime? asOf});
 
+/// Triggered price alert paired with the exact evaluated [MandiRate] that
+/// caused it (used by notifications so source/date/simulated flags stay intact).
+@immutable
+class TriggeredPriceAlertDetail {
+  const TriggeredPriceAlertDetail({
+    required this.alert,
+    required this.rate,
+  });
+
+  final PriceAlert alert;
+  final MandiRate rate;
+}
+
 /// Evaluates active [PriceAlert]s against effective current mandi prices
 /// (including any active simulated price hit) and emits newly triggered batches.
 class PriceAlertEvaluator {
@@ -145,12 +159,19 @@ class PriceAlertEvaluator {
 
   final StreamController<List<PriceAlert>> _newlyTriggeredController =
       StreamController<List<PriceAlert>>.broadcast();
+  final StreamController<List<TriggeredPriceAlertDetail>>
+  _newlyTriggeredDetailsController =
+      StreamController<List<TriggeredPriceAlertDetail>>.broadcast();
   Future<List<PriceAlert>>? _inFlight;
   bool _disposed = false;
 
   /// Emits newly transitioned alerts each time [evaluateAll] triggers one or more.
   Stream<List<PriceAlert>> get newlyTriggeredStream =>
       _newlyTriggeredController.stream;
+
+  /// Emits triggered alerts together with their source/freshness metadata.
+  Stream<List<TriggeredPriceAlertDetail>> get newlyTriggeredDetailsStream =>
+      _newlyTriggeredDetailsController.stream;
 
   Future<List<PriceAlert>> evaluateAll([DateTime? now]) {
     if (_inFlight != null) return _inFlight!;
@@ -172,7 +193,7 @@ class PriceAlertEvaluator {
     if (activeAlerts.isEmpty) return const [];
 
     final evalTime = now ?? DateTime.now();
-    final rateCache = <(String, String), int>{};
+    final rateCache = <(String, String), MandiRate>{};
 
     for (final alert in activeAlerts) {
       final key = (alert.cropId, alert.cityId);
@@ -184,7 +205,7 @@ class PriceAlertEvaluator {
           asOf: evalTime,
         );
         if (rate.isStale) continue;
-        rateCache[key] = rate.pricePerMaund;
+        rateCache[key] = rate;
       } on DataUnavailable {
         continue;
       }
@@ -194,17 +215,22 @@ class PriceAlertEvaluator {
 
     final latestAlerts = readAlerts();
     final newlyTriggered = <PriceAlert>[];
+    final newlyTriggeredDetails = <TriggeredPriceAlertDetail>[];
     final updated = latestAlerts
         .map((alert) {
           if (alert.status != PriceAlertStatus.active) return alert;
-          final currentPrice = rateCache[(alert.cropId, alert.cityId)];
-          if (currentPrice != null && currentPrice >= alert.targetPrice) {
+          final currentRate = rateCache[(alert.cropId, alert.cityId)];
+          if (currentRate != null &&
+              currentRate.pricePerMaund >= alert.targetPrice) {
             final triggered = alert.copyWith(
               status: PriceAlertStatus.triggered,
               triggeredAt: evalTime,
-              triggeredPrice: currentPrice,
+              triggeredPrice: currentRate.pricePerMaund,
             );
             newlyTriggered.add(triggered);
+            newlyTriggeredDetails.add(
+              TriggeredPriceAlertDetail(alert: triggered, rate: currentRate),
+            );
             return triggered;
           }
           return alert;
@@ -217,12 +243,18 @@ class PriceAlertEvaluator {
     if (!_disposed && !_newlyTriggeredController.isClosed) {
       _newlyTriggeredController.add(List<PriceAlert>.unmodifiable(newlyTriggered));
     }
+    if (!_disposed && !_newlyTriggeredDetailsController.isClosed) {
+      _newlyTriggeredDetailsController.add(
+        List<TriggeredPriceAlertDetail>.unmodifiable(newlyTriggeredDetails),
+      );
+    }
     return List<PriceAlert>.unmodifiable(newlyTriggered);
   }
 
   void dispose() {
     _disposed = true;
     _newlyTriggeredController.close();
+    _newlyTriggeredDetailsController.close();
   }
 }
 

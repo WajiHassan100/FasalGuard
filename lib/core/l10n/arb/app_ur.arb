@@ -714,5 +714,20 @@
   "notificationsReminderTodayTitle": "آج {time} پر سپرے کا وقت شروع ہو گا",
   "notificationsReminderTodayBody": "فصل/دوائی: {subject}۔ ملانے سے پہلے فصل گارڈ میں تفصیل دیکھ لیں۔",
   "notificationsWindowMorning": "صبح",
-  "notificationsWindowEvening": "شام"
+  "notificationsWindowEvening": "شام",
+  "notificationsRescheduleSimTitle": "فرضی بارش: سپرے کی تاریخ بدل گئی",
+  "notificationsRescheduleRealTitle": "موسم کی وجہ سے سپرے کی تاریخ بدل گئی",
+  "notificationsRescheduleSingleBody": "{crop} کا سپرے {oldDate} سے {newDate} پر منتقل ہو گیا ({reason})۔",
+  "notificationsRescheduleBatchSimTitle": "فرضی بارش: {count} سپرے منتقل ہو گئے",
+  "notificationsRescheduleBatchRealTitle": "{count} سپرے کی تاریخیں بدل گئیں",
+  "notificationsRescheduleBatchEntry": "{crop}: {oldDate} ← {newDate}",
+  "notificationsAttentionSimTitle": "فرضی بارش: سپرے پر توجہ درکار ہے",
+  "notificationsAttentionRealTitle": "سپرے کے لیے آپ کی توجہ درکار ہے",
+  "notificationsAttentionSingleBody": "{oldDate} کا {crop} سپرے آپ کی توجہ چاہتا ہے ({reason})۔",
+  "notificationsAttentionBatchBody": "{count} طے شدہ سپرے پر آپ کی توجہ درکار ہے ({reason})۔",
+  "notificationsPriceTitle": "{crop} کا مطلوبہ منڈی ریٹ پورا ہو گیا",
+  "notificationsPriceSimTitle": "فرضی قیمت الرٹ: {crop}",
+  "notificationsPriceBody": "{city} میں {crop} {price} تک پہنچ گئی ({source}، {date})",
+  "notificationsPriceSourceSample": "نمونہ ڈیٹا",
+  "notificationsPriceSourceSimulated": "فرضی"
 }

@@ -1472,5 +1472,77 @@
     }
   },
   "notificationsWindowMorning": "morning",
-  "notificationsWindowEvening": "evening"
+  "notificationsWindowEvening": "evening",
+  "notificationsRescheduleSimTitle": "Simulated rain: spray moved",
+  "notificationsRescheduleRealTitle": "Weather moved your spray",
+  "notificationsRescheduleSingleBody": "{crop} spray moved from {oldDate} to {newDate} ({reason}).",
+  "@notificationsRescheduleSingleBody": {
+    "placeholders": {
+      "crop": { "type": "String" },
+      "oldDate": { "type": "String" },
+      "newDate": { "type": "String" },
+      "reason": { "type": "String" }
+    }
+  },
+  "notificationsRescheduleBatchSimTitle": "Simulated rain: {count} sprays moved",
+  "@notificationsRescheduleBatchSimTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "notificationsRescheduleBatchRealTitle": "{count} sprays rescheduled",
+  "@notificationsRescheduleBatchRealTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "notificationsRescheduleBatchEntry": "{crop}: {oldDate} → {newDate}",
+  "@notificationsRescheduleBatchEntry": {
+    "placeholders": {
+      "crop": { "type": "String" },
+      "oldDate": { "type": "String" },
+      "newDate": { "type": "String" }
+    }
+  },
+  "notificationsAttentionSimTitle": "Simulated rain: spray needs attention",
+  "notificationsAttentionRealTitle": "Spray needs your attention",
+  "notificationsAttentionSingleBody": "{crop} spray on {oldDate} needs your attention ({reason}).",
+  "@notificationsAttentionSingleBody": {
+    "placeholders": {
+      "crop": { "type": "String" },
+      "oldDate": { "type": "String" },
+      "reason": { "type": "String" }
+    }
+  },
+  "notificationsAttentionBatchBody": "{count} planned sprays need your attention ({reason}).",
+  "@notificationsAttentionBatchBody": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "reason": { "type": "String" }
+    }
+  },
+  "notificationsPriceTitle": "{crop} price target reached",
+  "@notificationsPriceTitle": {
+    "placeholders": {
+      "crop": { "type": "String" }
+    }
+  },
+  "notificationsPriceSimTitle": "Simulated price alert: {crop}",
+  "@notificationsPriceSimTitle": {
+    "placeholders": {
+      "crop": { "type": "String" }
+    }
+  },
+  "notificationsPriceBody": "{crop} in {city} reached {price} ({source}, {date})",
+  "@notificationsPriceBody": {
+    "placeholders": {
+      "crop": { "type": "String" },
+      "city": { "type": "String" },
+      "price": { "type": "String" },
+      "source": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
+  "notificationsPriceSourceSample": "sample data",
+  "notificationsPriceSourceSimulated": "Simulated"
 }
