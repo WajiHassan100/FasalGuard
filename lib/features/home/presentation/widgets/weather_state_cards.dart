@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_ext.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../shared/widgets/shimmer_skeleton.dart';
 import '../../../../shared/widgets/state_cards.dart';
 import '../../../weather/domain/weather_unavailable.dart';
 
-/// Simple skeleton placeholders shown while live weather loads.
+/// Shimmer skeleton placeholders matching the illustrated WeatherHero + 5-day strip.
 class WeatherLoadingSkeleton extends StatelessWidget {
   const WeatherLoadingSkeleton({super.key});
 
@@ -16,35 +17,50 @@ class WeatherLoadingSkeleton extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          height: 196,
+          height: 214,
           decoration: BoxDecoration(
             color: AppColors.surfaceTint,
-            borderRadius: BorderRadius.circular(AppTokens.cardRadius),
+            borderRadius: BorderRadius.circular(AppTokens.cardRadiusLg),
+            border: Border.all(color: AppColors.border.withValues(alpha: 0.7)),
           ),
           padding: const EdgeInsets.all(AppTokens.spaceLg),
-          child: Column(
+          child: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _SkeletonBox(width: 120, height: 26),
-              const SizedBox(height: 16),
-              _SkeletonBox(width: 140, height: 48),
-              const Spacer(),
-              _SkeletonBox(width: double.infinity, height: 38),
+              ShimmerSkeletonBox(width: 132, height: 28, radius: 999),
+              SizedBox(height: 16),
+              ShimmerSkeletonBox(width: 148, height: 50, radius: 14),
+              Spacer(),
+              Row(
+                children: [
+                  Expanded(
+                    child: ShimmerSkeletonBox(height: 36, radius: 999),
+                  ),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: ShimmerSkeletonBox(height: 36, radius: 999),
+                  ),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: ShimmerSkeletonBox(height: 36, radius: 999),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
-        const SizedBox(height: AppTokens.spaceSm + 4),
-        _SkeletonBox(width: double.infinity, height: 52, radius: 16),
+        const SizedBox(height: AppTokens.spaceSmMd),
+        const ShimmerSkeletonBox(width: double.infinity, height: 56, radius: 16),
         const SizedBox(height: AppTokens.spaceLg),
-        Row(
+        const Row(
           children: [
-            Expanded(child: _SkeletonBox(width: 84, height: 120, radius: 18)),
-            const SizedBox(width: 10),
-            Expanded(child: _SkeletonBox(width: 84, height: 120, radius: 18)),
-            const SizedBox(width: 10),
-            Expanded(child: _SkeletonBox(width: 84, height: 120, radius: 18)),
-            const SizedBox(width: 10),
-            Expanded(child: _SkeletonBox(width: 84, height: 120, radius: 18)),
+            Expanded(child: ShimmerSkeletonBox(height: 122, radius: 18)),
+            SizedBox(width: 10),
+            Expanded(child: ShimmerSkeletonBox(height: 122, radius: 18)),
+            SizedBox(width: 10),
+            Expanded(child: ShimmerSkeletonBox(height: 122, radius: 18)),
+            SizedBox(width: 10),
+            Expanded(child: ShimmerSkeletonBox(height: 122, radius: 18)),
           ],
         ),
       ],
@@ -52,31 +68,7 @@ class WeatherLoadingSkeleton extends StatelessWidget {
   }
 }
 
-class _SkeletonBox extends StatelessWidget {
-  const _SkeletonBox({
-    required this.width,
-    required this.height,
-    this.radius = 12,
-  });
-
-  final double width;
-  final double height;
-  final double radius;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        color: AppColors.border.withValues(alpha: 0.45),
-        borderRadius: BorderRadius.circular(radius),
-      ),
-    );
-  }
-}
-
-/// Honest error state shown when weather is unreachable and no fresh cache exists.
+/// Calm neutral gradient error card shown when weather is unreachable without fresh cache.
 class WeatherErrorCard extends StatelessWidget {
   const WeatherErrorCard({
     super.key,
@@ -94,13 +86,19 @@ class WeatherErrorCard extends StatelessWidget {
         error is WeatherUnavailable &&
         (error as WeatherUnavailable).reason == WeatherErrorReason.timeout;
 
-    return ErrorStateCard(
-      icon: Icons.cloud_off_rounded,
-      message: isTimeout
-          ? l10n.weatherTimeoutTitle
-          : l10n.weatherUnavailableTitle,
-      retryLabel: l10n.retryLabel,
-      onRetry: onRetry,
+    return Container(
+      decoration: BoxDecoration(
+        gradient: AppColors.warmCreamGradient,
+        borderRadius: BorderRadius.circular(AppTokens.cardRadiusLg),
+      ),
+      child: ErrorStateCard(
+        icon: Icons.cloud_off_rounded,
+        message: isTimeout
+            ? l10n.weatherTimeoutTitle
+            : l10n.weatherUnavailableTitle,
+        retryLabel: l10n.retryLabel,
+        onRetry: onRetry,
+      ),
     );
   }
 }

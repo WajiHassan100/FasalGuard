@@ -5,42 +5,31 @@ import '../../../../core/l10n/l10n_ext.dart';
 import '../../../../core/l10n/locale_provider.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../shared/widgets/motion_helpers.dart';
 import '../../../../shared/widgets/status_banner.dart';
 import '../../../weather/domain/karachi_time.dart';
 import '../../../weather/domain/spray_advisor.dart';
-import '../../../weather/domain/weather_condition.dart';
 import '../../../weather/domain/weather_forecast.dart';
 import '../../../weather/presentation/weather_date_formatter.dart';
+import 'weather_scene_painter.dart';
 
-/// High-craft weather hero card showing live conditions, metrics, and spray banner.
+/// Illustrated live weather hero card with code-drawn sky/crop scene, frosted
+/// metric pills, and status-colored spray suitability banner.
 class WeatherHeroCard extends StatelessWidget {
   const WeatherHeroCard({
     super.key,
     required this.forecast,
     required this.spraySuitability,
     required this.activeLanguage,
+    this.currentTime,
   });
 
   final WeatherForecast forecast;
   final SpraySuitability? spraySuitability;
   final AppLanguage activeLanguage;
 
-  List<Color> _gradientFor(WeatherCategory category) {
-    return switch (category) {
-      WeatherCategory.clear ||
-      WeatherCategory.partlyCloudy =>
-        AppColors.weatherSunnySkyGradient,
-      WeatherCategory.thunderstorm => AppColors.weatherStormGradient,
-      WeatherCategory.rain ||
-      WeatherCategory.heavyRain ||
-      WeatherCategory.drizzle ||
-      WeatherCategory.cloudy ||
-      WeatherCategory.fog ||
-      WeatherCategory.snow =>
-        AppColors.weatherRainGradient,
-      WeatherCategory.unknown => AppColors.weatherClearGradient,
-    };
-  }
+  /// Real or injected clock in UTC/local to determine Karachi day vs. night.
+  final DateTime? currentTime;
 
   @override
   Widget build(BuildContext context) {
@@ -52,169 +41,210 @@ class WeatherHeroCard extends StatelessWidget {
     final rainProbToday = todayDaily?.precipitationProbabilityMax ?? 0;
     final isTodaySimulated = todayDaily?.isSimulated == true;
 
+    final scene = resolveWeatherScene(
+      condition.category,
+      currentTime ?? current.time,
+      sunrise: todayDaily?.sunrise,
+      sunset: todayDaily?.sunset,
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: _gradientFor(condition.category),
-              begin: AlignmentDirectional.topStart,
-              end: AlignmentDirectional.bottomEnd,
+        WeatherSceneBackdrop(
+          sceneType: scene,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.spaceLg,
+              AppTokens.spaceLg,
+              AppTokens.spaceLg,
+              AppTokens.spaceMd + 4,
             ),
-            borderRadius: BorderRadius.circular(AppTokens.cardRadius),
-            boxShadow: AppTokens.cardShadow,
-          ),
-          padding: const EdgeInsets.all(AppTokens.spaceLg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Wrap(
-                          spacing: AppTokens.spaceSm,
-                          runSpacing: AppTokens.spaceXs,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Wrap(
+                  spacing: AppTokens.spaceSm,
+                  runSpacing: AppTokens.spaceXs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.28),
+                        borderRadius: BorderRadius.circular(AppTokens.pillRadius),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.22),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            condition.icon,
+                            size: 16,
+                            color: Colors.white,
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              WeatherDateFormatter.conditionLabel(
+                                condition.category,
+                                l10n,
                               ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.18),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Text(
-                                WeatherDateFormatter.conditionLabel(
-                                  condition.category,
-                                  l10n,
-                                ),
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
-                            if (isTodaySimulated)
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.accentSoft,
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Text(
-                                  l10n.schedulerSimulatedTag,
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: AppColors.soilBrown,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                          ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (isTodaySimulated)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
                         ),
-                        const SizedBox(height: AppTokens.spaceSm),
-                        Directionality(
+                        decoration: BoxDecoration(
+                          color: AppColors.accentSoft,
+                          borderRadius:
+                              BorderRadius.circular(AppTokens.pillRadius),
+                          border: Border.all(color: AppColors.accent),
+                        ),
+                        child: Text(
+                          l10n.schedulerSimulatedTag,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: AppColors.soilBrown,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppTokens.spaceSmMd),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: CountUpNumber(
+                        value: current.temperatureC.round(),
+                        builder: (context, val) => Text(
+                          '${val.round()}°C',
+                          style: theme.textTheme.displayLarge?.copyWith(
+                            fontSize: 52,
+                            height: 1.05,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            shadows: [
+                              Shadow(
+                                color: Colors.black.withValues(alpha: 0.28),
+                                blurRadius: 8,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (todayDaily != null) ...[
+                      const SizedBox(width: AppTokens.spaceSmMd),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Directionality(
                           textDirection: TextDirection.ltr,
-                          child: Text(
-                            '${current.temperatureC.round()}°C',
-                            style: theme.textTheme.headlineLarge?.copyWith(
-                              fontSize: 52,
-                              height: 1.05,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withValues(alpha: 0.28),
+                              borderRadius:
+                                  BorderRadius.circular(AppTokens.pillRadius),
+                            ),
+                            child: Text(
+                              '${todayDaily.tempMaxC.round()}° / ${todayDaily.tempMinC.round()}°',
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    width: 68,
-                    height: 68,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.18),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      condition.icon,
-                      size: 42,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppTokens.spaceMd),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppTokens.spaceMd,
-                  vertical: 12,
+                      ),
+                    ],
+                  ],
                 ),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Wrap(
-                  spacing: AppTokens.spaceMd,
+                const SizedBox(height: AppTokens.spaceMd),
+                Wrap(
+                  spacing: AppTokens.spaceSm,
                   runSpacing: AppTokens.spaceSm,
-                  alignment: WrapAlignment.spaceBetween,
                   children: [
-                    _HeroMetric(
+                    _GlassMetricPill(
                       icon: Icons.water_drop_rounded,
                       label: l10n.weatherRainChanceLabel,
                       value: '$rainProbToday%',
                     ),
-                    _HeroMetric(
+                    _GlassMetricPill(
                       icon: Icons.air_rounded,
                       label: l10n.weatherWindLabel,
                       value: '${current.windSpeedKmh.round()} km/h',
                     ),
-                    _HeroMetric(
+                    _GlassMetricPill(
                       icon: Icons.opacity_rounded,
                       label: l10n.weatherHumidityLabel,
                       value: '${current.relativeHumidity}%',
                     ),
                   ],
                 ),
-              ),
-              if (forecast.isFromCache) ...[
-                const SizedBox(height: AppTokens.spaceSm + 4),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.cloud_off_rounded,
-                      size: 16,
-                      color: Colors.white.withValues(alpha: 0.9),
+                if (forecast.isFromCache) ...[
+                  const SizedBox(height: AppTokens.spaceSmMd),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppTokens.spaceSmMd,
+                      vertical: AppTokens.spaceXs + 2,
                     ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        l10n.weatherLastUpdatedOffline(
-                          KarachiTime.formatWallClock12h(forecast.fetchedAt),
-                        ),
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: Colors.white.withValues(alpha: 0.92),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.36),
+                      borderRadius: BorderRadius.circular(AppTokens.chipRadius),
                     ),
-                  ],
-                ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.cloud_off_rounded,
+                          size: 16,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            l10n.weatherLastUpdatedOffline(
+                              KarachiTime.formatWallClock12h(
+                                forecast.fetchedAt,
+                              ),
+                            ),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
         if (spraySuitability != null) ...[
-          const SizedBox(height: AppTokens.spaceSm + 4),
+          const SizedBox(height: AppTokens.spaceSmMd),
           _SprayStatusBanner(
             suitability: spraySuitability!,
             forecast: forecast,
@@ -226,8 +256,8 @@ class WeatherHeroCard extends StatelessWidget {
   }
 }
 
-class _HeroMetric extends StatelessWidget {
-  const _HeroMetric({
+class _GlassMetricPill extends StatelessWidget {
+  const _GlassMetricPill({
     required this.icon,
     required this.label,
     required this.value,
@@ -240,22 +270,34 @@ class _HeroMetric extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 18, color: Colors.white.withValues(alpha: 0.9)),
-        const SizedBox(width: 6),
-        Flexible(
-          child: Text(
-            '$label: $value',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppTokens.spaceSmMd,
+        vertical: AppTokens.spaceSm,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.34),
+        borderRadius: BorderRadius.circular(AppTokens.pillRadius),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.2),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 17, color: AppColors.primarySoft),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              '$label: $value',
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -330,6 +372,7 @@ class _SprayStatusBanner extends StatelessWidget {
         forecast.daily.isNotEmpty && forecast.daily.first.isSimulated;
 
     return StatusBanner(
+      key: const ValueKey('home_hero_spray_banner'),
       tone: tone,
       icon: icon,
       message: _buildMessage(l10n),
