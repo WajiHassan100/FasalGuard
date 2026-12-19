@@ -165,14 +165,22 @@ class HomeDashboardScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(width: AppTokens.spaceXs),
-                      CircleAvatar(
-                        radius: 22,
-                        backgroundColor: AppColors.primarySoft,
-                        child: Text(
-                          avatarInitial,
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            color: AppColors.primaryDark,
-                            fontWeight: FontWeight.w800,
+                      Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          key: const ValueKey('home_account_avatar_button'),
+                          customBorder: const CircleBorder(),
+                          onTap: () => context.push(AppRoutes.account),
+                          child: CircleAvatar(
+                            radius: 22,
+                            backgroundColor: AppColors.primarySoft,
+                            child: Text(
+                              avatarInitial,
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                color: AppColors.primaryDark,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
                           ),
                         ),
                       ),
