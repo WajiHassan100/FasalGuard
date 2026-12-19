@@ -16,13 +16,28 @@ class FirestorePriceAlertRepository implements PriceAlertRepository {
 
   final FirebaseFirestore firestore;
   final String? Function() readUid;
+  final UidScopeTracker _uidScope = UidScopeTracker();
 
   List<PriceAlert> _cachedAlerts = const <PriceAlert>[];
   final Set<String> _knownIds = <String>{};
   int _epoch = 0;
   int _inFlightWrites = 0;
 
+  void resetCache() {
+    _epoch += 1;
+    _inFlightWrites = 0;
+    _cachedAlerts = const <PriceAlert>[];
+    _knownIds.clear();
+  }
+
+  void _syncScope() {
+    if (_uidScope.didChange(readUid())) {
+      resetCache();
+    }
+  }
+
   String _requireUid(String operation) {
+    _syncScope();
     final uid = readUid();
     if (uid == null || uid.trim().isEmpty) {
       throw NotSignedIn(operation);
@@ -32,6 +47,7 @@ class FirestorePriceAlertRepository implements PriceAlertRepository {
 
   @override
   Future<List<PriceAlert>> getAll() async {
+    _syncScope();
     final uid = _requireUid('mandi.getPriceAlerts');
     if (_inFlightWrites > 0) {
       return _cachedAlerts;

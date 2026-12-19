@@ -16,6 +16,7 @@ abstract final class AppRoutes {
   static const String orders = '/orders';
   static const String orderDetail = '/orders/:id';
   static const String profile = '/profile';
+  static const String account = '/account';
   static const String voice = '/voice';
   static const String foundation = home;
   static const String debugData = '/debug/data';
@@ -59,6 +60,10 @@ abstract final class AppStorageKeys {
   static const String scanMonthlyQuota = 'crop_doctor_monthly_quota';
   static const String aiPhotoConsentAccepted = 'crop_doctor_ai_consent';
   static const String migratedToCloudV1Prefix = 'migrated_to_cloud_v1_';
+  static const String legacyLocalMigrationDisabled =
+      'legacy_local_migration_disabled';
+  static const String accountLinkBannerDismissedAt =
+      'account_link_banner_dismissed_at';
   static const String catalogProductsFetchAt = 'catalog_products_fetch_at';
   static const String catalogDiseasesFetchAt = 'catalog_diseases_fetch_at';
   static const String catalogTreatmentsFetchAt = 'catalog_treatments_fetch_at';

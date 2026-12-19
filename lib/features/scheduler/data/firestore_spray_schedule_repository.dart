@@ -22,6 +22,7 @@ class FirestoreSprayScheduleRepository implements SprayScheduleRepository {
 
   final FirebaseFirestore firestore;
   final String? Function() readUid;
+  final UidScopeTracker _uidScope = UidScopeTracker();
 
   List<SprayTask> _cachedTasks = const <SprayTask>[];
   List<RescheduleEvent> _cachedEvents = const <RescheduleEvent>[];
@@ -32,6 +33,23 @@ class FirestoreSprayScheduleRepository implements SprayScheduleRepository {
   int _inFlightTaskWrites = 0;
   int _inFlightEventWrites = 0;
 
+  void resetCache() {
+    _tasksEpoch += 1;
+    _eventsEpoch += 1;
+    _inFlightTaskWrites = 0;
+    _inFlightEventWrites = 0;
+    _cachedTasks = const <SprayTask>[];
+    _cachedEvents = const <RescheduleEvent>[];
+    _knownTaskIds.clear();
+    _knownEventIds.clear();
+  }
+
+  void _syncScope() {
+    if (_uidScope.didChange(readUid())) {
+      resetCache();
+    }
+  }
+
   static int compareTasks(SprayTask a, SprayTask b) {
     final dateCmp = a.scheduledDate.compareTo(b.scheduledDate);
     if (dateCmp != 0) return dateCmp;
@@ -41,6 +59,7 @@ class FirestoreSprayScheduleRepository implements SprayScheduleRepository {
   }
 
   String _requireUid(String operation) {
+    _syncScope();
     final uid = readUid();
     if (uid == null || uid.trim().isEmpty) {
       throw NotSignedIn(operation);
@@ -50,6 +69,7 @@ class FirestoreSprayScheduleRepository implements SprayScheduleRepository {
 
   @override
   Future<List<SprayTask>> getTasks() async {
+    _syncScope();
     final uid = _requireUid('scheduler.getTasks');
     if (_inFlightTaskWrites > 0) {
       return _cachedTasks;
@@ -147,6 +167,7 @@ class FirestoreSprayScheduleRepository implements SprayScheduleRepository {
 
   @override
   Future<List<RescheduleEvent>> getRescheduleEvents() async {
+    _syncScope();
     final uid = _requireUid('scheduler.getRescheduleEvents');
     if (_inFlightEventWrites > 0) {
       return _cachedEvents;

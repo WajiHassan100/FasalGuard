@@ -22,6 +22,7 @@ class FirestoreProfileRepository implements ProfileRepository {
   final FirebaseFirestore firestore;
   final String? Function() readUid;
   final DateTime Function() _now;
+  final UidScopeTracker _uidScope = UidScopeTracker();
 
   FarmProfile? _cachedProfile;
   SubscriptionPlan _cachedPlan = SubscriptionPlan.free;
@@ -29,7 +30,20 @@ class FirestoreProfileRepository implements ProfileRepository {
 
   SubscriptionPlan get cachedPlan => _cachedPlan;
 
+  void resetCache() {
+    _localMutationEpoch += 1;
+    _cachedProfile = null;
+    _cachedPlan = SubscriptionPlan.free;
+  }
+
+  void _syncScope() {
+    if (_uidScope.didChange(readUid())) {
+      resetCache();
+    }
+  }
+
   String _requireUid(String operation) {
+    _syncScope();
     final uid = readUid();
     if (uid == null || uid.trim().isEmpty) {
       throw NotSignedIn(operation);
@@ -39,6 +53,7 @@ class FirestoreProfileRepository implements ProfileRepository {
 
   /// Hydrates profile and server-controlled subscription plan from Firestore (or cache).
   Future<CloudUserDocument?> hydrate() async {
+    _syncScope();
     final uid = readUid();
     if (uid == null || uid.trim().isEmpty) {
       return null;
@@ -51,16 +66,33 @@ class FirestoreProfileRepository implements ProfileRepository {
     if (doc == null) {
       return null;
     }
+    if (!doc.exists) {
+      if (startEpoch == _localMutationEpoch) {
+        _cachedProfile = null;
+        _cachedPlan = SubscriptionPlan.free;
+      }
+      return const CloudUserDocument(
+        profile: null,
+        plan: SubscriptionPlan.free,
+      );
+    }
     final parsed = ProfileFirestoreMapper.fromFirestore(doc.data());
     if (startEpoch == _localMutationEpoch) {
       _cachedProfile = parsed?.profile;
       _cachedPlan = parsed?.plan ?? SubscriptionPlan.free;
     }
-    return parsed;
+    return parsed ??
+        const CloudUserDocument(
+          profile: null,
+          plan: SubscriptionPlan.free,
+        );
   }
 
   @override
-  FarmProfile? loadProfile() => _cachedProfile;
+  FarmProfile? loadProfile() {
+    _syncScope();
+    return _cachedProfile;
+  }
 
   @override
   Future<void> saveProfile(FarmProfile profile) async {

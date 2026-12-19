@@ -23,6 +23,7 @@ class FirestoreOrderRepository implements OrderRepository {
   final FirebaseFirestore firestore;
   final String? Function() readUid;
   final SharedPreferences? _prefs;
+  final UidScopeTracker _uidScope = UidScopeTracker();
 
   List<Order> _cachedOrders = const <Order>[];
   final Set<String> _knownIds = <String>{};
@@ -30,7 +31,30 @@ class FirestoreOrderRepository implements OrderRepository {
   int _epoch = 0;
   int _inFlightWrites = 0;
 
+  void resetCache() {
+    _epoch += 1;
+    _inFlightWrites = 0;
+    _cachedOrders = const <Order>[];
+    _knownIds.clear();
+    _cachedAddress = null;
+  }
+
+  void _syncScope() {
+    if (_uidScope.didChange(readUid())) {
+      resetCache();
+    }
+  }
+
+  String _addressPrefsKey() {
+    final uid = readUid()?.trim();
+    if (uid != null && uid.isNotEmpty) {
+      return '${AppStorageKeys.lastDeliveryAddress}_$uid';
+    }
+    return AppStorageKeys.lastDeliveryAddress;
+  }
+
   String _requireUid(String operation) {
+    _syncScope();
     final uid = readUid();
     if (uid == null || uid.trim().isEmpty) {
       throw NotSignedIn(operation);
@@ -46,6 +70,7 @@ class FirestoreOrderRepository implements OrderRepository {
 
   /// Hydrates order history from Firestore (or offline cache) and derives fallback address.
   Future<List<Order>> hydrate() async {
+    _syncScope();
     final uid = readUid();
     if (uid == null || uid.trim().isEmpty) {
       return const <Order>[];
@@ -87,7 +112,10 @@ class FirestoreOrderRepository implements OrderRepository {
   }
 
   @override
-  List<Order> loadOrders() => _cachedOrders;
+  List<Order> loadOrders() {
+    _syncScope();
+    return _cachedOrders;
+  }
 
   @override
   Future<void> saveOrder(Order order) async {
@@ -145,21 +173,31 @@ class FirestoreOrderRepository implements OrderRepository {
 
   @override
   String? loadLastDeliveryAddress() {
+    _syncScope();
     if (_cachedAddress != null && _cachedAddress!.isNotEmpty) {
       return _cachedAddress;
     }
-    final local = _prefs?.getString(AppStorageKeys.lastDeliveryAddress);
-    if (local != null && local.trim().isNotEmpty) {
-      return local.trim();
+    final scopedLocal = _prefs?.getString(_addressPrefsKey());
+    if (scopedLocal != null && scopedLocal.trim().isNotEmpty) {
+      return scopedLocal.trim();
+    }
+    final allowLegacy =
+        !(_prefs?.getBool(AppStorageKeys.legacyLocalMigrationDisabled) ?? false);
+    if (allowLegacy) {
+      final legacyLocal = _prefs?.getString(AppStorageKeys.lastDeliveryAddress);
+      if (legacyLocal != null && legacyLocal.trim().isNotEmpty) {
+        return legacyLocal.trim();
+      }
     }
     return _cachedOrders.isNotEmpty ? _cachedOrders.first.deliveryAddress : null;
   }
 
   @override
   Future<void> saveLastDeliveryAddress(String address) async {
+    _syncScope();
     final trimmed = address.trim();
     _cachedAddress = trimmed;
-    await _prefs?.setString(AppStorageKeys.lastDeliveryAddress, trimmed);
+    await _prefs?.setString(_addressPrefsKey(), trimmed);
   }
 
   @override

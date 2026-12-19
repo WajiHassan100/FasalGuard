@@ -29,12 +29,26 @@ class FirestoreScanRepository implements ScanRepository {
   final String? Function() readUid;
   final Future<Directory> Function() _documentsDirectoryProvider;
   final int maxStoredScans;
+  final UidScopeTracker _uidScope = UidScopeTracker();
 
   List<ScanRecord> _cachedScans = const <ScanRecord>[];
   int _epoch = 0;
   int _inFlightWrites = 0;
 
+  void resetCache() {
+    _epoch += 1;
+    _inFlightWrites = 0;
+    _cachedScans = const <ScanRecord>[];
+  }
+
+  void _syncScope() {
+    if (_uidScope.didChange(readUid())) {
+      resetCache();
+    }
+  }
+
   String _requireUid(String operation) {
+    _syncScope();
     final uid = readUid();
     if (uid == null || uid.trim().isEmpty) {
       throw NotSignedIn(operation);
@@ -83,6 +97,7 @@ class FirestoreScanRepository implements ScanRepository {
 
   @override
   Future<List<ScanRecord>> getAll() async {
+    _syncScope();
     final uid = _requireUid('crop_doctor.getScans');
     if (_inFlightWrites > 0) {
       return _cachedScans;
@@ -119,6 +134,7 @@ class FirestoreScanRepository implements ScanRepository {
 
   @override
   Future<ScanRecord?> getById(String id) async {
+    _syncScope();
     final uid = _requireUid('crop_doctor.getScanById');
     for (final cached in _cachedScans) {
       if (cached.id == id) return cached;

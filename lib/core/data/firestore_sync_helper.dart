@@ -5,6 +5,23 @@ import 'package:flutter/foundation.dart';
 
 import 'firestore_paths.dart';
 
+/// Tracks the active Firebase UID backing an in-memory repository cache.
+class UidScopeTracker {
+  String? _activeUid;
+
+  /// Returns `true` when [uid] differs from the previously tracked UID.
+  bool didChange(String? uid) {
+    final normalized = (uid != null && uid.trim().isEmpty) ? null : uid;
+    if (_activeUid == normalized) return false;
+    _activeUid = normalized;
+    return true;
+  }
+
+  void reset() {
+    _activeUid = null;
+  }
+}
+
 /// Defensive helpers for Firestore timestamps, schema validation, and non-blocking writes.
 abstract final class FirestoreSyncHelper {
   FirestoreSyncHelper._();

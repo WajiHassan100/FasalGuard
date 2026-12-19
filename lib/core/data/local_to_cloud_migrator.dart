@@ -64,12 +64,43 @@ class LocalToCloudMigrator {
     return prefs.getBool(storageKeyForUid(uid)) ?? false;
   }
 
+  static bool isLegacyLocalMigrationDisabled(SharedPreferences? prefs) {
+    return prefs?.getBool(AppStorageKeys.legacyLocalMigrationDisabled) ?? false;
+  }
+
+  /// Disables one-time legacy SharedPreferences migration permanently after any
+  /// account switch or sign-out so an abandoned session's local cache can
+  /// never copy into another account.
+  static Future<void> disableLegacyLocalMigration(
+    SharedPreferences? prefs,
+  ) async {
+    await prefs?.setBool(AppStorageKeys.legacyLocalMigrationDisabled, true);
+  }
+
+  /// Clears un-scoped legacy per-user keys from SharedPreferences on UID change.
+  static Future<void> clearPerUserLocalCaches(SharedPreferences? prefs) async {
+    if (prefs == null) return;
+    await prefs.remove(AppStorageKeys.farmProfile);
+    await prefs.remove(AppStorageKeys.sprayTasks);
+    await prefs.remove(AppStorageKeys.sprayRescheduleLog);
+    await prefs.remove(AppStorageKeys.priceAlerts);
+    await prefs.remove(AppStorageKeys.cartItems);
+    await prefs.remove(AppStorageKeys.demoOrders);
+    await prefs.remove(AppStorageKeys.lastDeliveryAddress);
+    await prefs.remove(AppStorageKeys.scanRecords);
+    await prefs.remove(AppStorageKeys.scanMonthlyQuota);
+  }
+
   Future<CloudMigrationOutcome> migrateIfNeeded() async {
     if (uid.trim().isEmpty) return CloudMigrationOutcome.deferredError;
 
     final flagKey = storageKeyForUid(uid);
     if (preferences.getBool(flagKey) == true) {
       return CloudMigrationOutcome.alreadyMigrated;
+    }
+    if (isLegacyLocalMigrationDisabled(preferences)) {
+      await preferences.setBool(flagKey, true);
+      return CloudMigrationOutcome.nothingToMigrate;
     }
 
     final currentTime = _now();

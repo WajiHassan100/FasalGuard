@@ -62,13 +62,18 @@ class FarmProfileNotifier extends Notifier<FarmProfile?> {
     final startEpoch = _mutationEpoch;
     if (repo is FirestoreProfileRepository) {
       final doc = await repo.hydrate();
-      if (!ref.mounted || doc == null) return;
+      if (!ref.mounted) return;
+      if (doc == null) {
+        // Offline cache miss: sync state to whatever cache remains for current UID.
+        if (startEpoch == _mutationEpoch) {
+          state = repo.loadProfile();
+        }
+        return;
+      }
       if (startEpoch == _mutationEpoch) {
         state = doc.profile;
       }
-      ref
-          .read(cloudUserPlanProvider.notifier)
-          .setPlan(doc.plan);
+      ref.read(cloudUserPlanProvider.notifier).setPlan(doc.plan);
       return;
     }
     state = repo.loadProfile();

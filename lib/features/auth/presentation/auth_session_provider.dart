@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/data/firestore_providers.dart';
+import '../../../core/data/firebase_instances.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../data/auth_repository.dart';
 import '../data/firebase_auth_gateway.dart';

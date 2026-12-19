@@ -16,13 +16,28 @@ class FirestoreCartRepository implements CartRepository {
 
   final FirebaseFirestore firestore;
   final String? Function() readUid;
+  final UidScopeTracker _uidScope = UidScopeTracker();
 
   List<CartItem> _cachedItems = const <CartItem>[];
   final Set<String> _knownIds = <String>{};
   int _epoch = 0;
   int _inFlightWrites = 0;
 
+  void resetCache() {
+    _epoch += 1;
+    _inFlightWrites = 0;
+    _cachedItems = const <CartItem>[];
+    _knownIds.clear();
+  }
+
+  void _syncScope() {
+    if (_uidScope.didChange(readUid())) {
+      resetCache();
+    }
+  }
+
   String _requireUid(String operation) {
+    _syncScope();
     final uid = readUid();
     if (uid == null || uid.trim().isEmpty) {
       throw NotSignedIn(operation);
@@ -32,6 +47,7 @@ class FirestoreCartRepository implements CartRepository {
 
   /// Hydrates cart items from Firestore (or offline cache) and updates local cache.
   Future<List<CartItem>> hydrate() async {
+    _syncScope();
     final uid = readUid();
     if (uid == null || uid.trim().isEmpty) {
       return const <CartItem>[];
@@ -70,7 +86,10 @@ class FirestoreCartRepository implements CartRepository {
   }
 
   @override
-  List<CartItem> loadItems() => _cachedItems;
+  List<CartItem> loadItems() {
+    _syncScope();
+    return _cachedItems;
+  }
 
   @override
   Future<void> saveItems(List<CartItem> items) async {

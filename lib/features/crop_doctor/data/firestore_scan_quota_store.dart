@@ -22,6 +22,7 @@ class FirestoreScanQuotaStore implements ScanQuotaStore {
 
   final FirebaseFirestore firestore;
   final String? Function() readUid;
+  final UidScopeTracker _uidScope = UidScopeTracker();
 
   @override
   final int monthlyLimit;
@@ -31,12 +32,26 @@ class FirestoreScanQuotaStore implements ScanQuotaStore {
   int _epoch = 0;
   int _inFlightWrites = 0;
 
+  void resetCache() {
+    _epoch += 1;
+    _inFlightWrites = 0;
+    _cachedMonthKey = null;
+    _cachedUsed = 0;
+  }
+
+  void _syncScope() {
+    if (_uidScope.didChange(readUid())) {
+      resetCache();
+    }
+  }
+
   @override
   Never get preferences => throw UnsupportedError(
     'FirestoreScanQuotaStore does not expose SharedPreferences.',
   );
 
   String _requireUid(String operation) {
+    _syncScope();
     final uid = readUid();
     if (uid == null || uid.trim().isEmpty) {
       throw NotSignedIn(operation);
@@ -51,6 +66,7 @@ class FirestoreScanQuotaStore implements ScanQuotaStore {
     required SubscriptionPlan plan,
     required DateTime now,
   }) async {
+    _syncScope();
     final uid = readUid();
     final currentMonthKey = ScanQuotaStore.monthKeyFor(now);
     if (uid == null || uid.trim().isEmpty) {
@@ -106,6 +122,7 @@ class FirestoreScanQuotaStore implements ScanQuotaStore {
     required SubscriptionPlan plan,
     required DateTime now,
   }) {
+    _syncScope();
     final currentMonthKey = ScanQuotaStore.monthKeyFor(now);
     final used = (_cachedMonthKey == currentMonthKey) ? _cachedUsed : 0;
     return ScanQuotaStatus(
