@@ -13,6 +13,7 @@ import 'package:fasalguard/features/store/domain/product.dart';
 import 'package:fasalguard/features/store/presentation/product_detail_screen.dart';
 import 'package:fasalguard/features/store/presentation/widgets/product_pack_art.dart';
 import 'package:fasalguard/features/store/presentation/widgets/product_visual_tile.dart';
+import 'package:fasalguard/features/store/presentation/widgets/store_product_card.dart';
 import 'package:fasalguard/shared/widgets/shared_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -145,37 +146,59 @@ void main() {
     });
 
     test(
-      'resolveProductPhotoAssetPath maps all 24 seed products to existing bundled WebP studio photos with exact-match priority',
+      'resolveProductPhotoAssetPath matches only exact product id across all 24 seed products and never substitutes another product photo',
       () {
+        const expectedMissingIds = <String>{
+          'prod_mancozeb_80wp',
+          'prod_spinosad_24sc',
+          'prod_lambda_cyhalothrin_25ec',
+          'prod_pendimethalin_33ec',
+          'prod_nitrogen_urea_46',
+          'prod_phosphate_dap_46',
+          'prod_potash_sop_50',
+          'prod_rice_basmati_demo_seed',
+          'prod_cotton_clcuv_tolerant_seed',
+          'prod_maize_hybrid_demo_seed',
+        };
+
         final bundledAssets = Directory('assets/images/products')
             .listSync()
             .whereType<File>()
             .map((f) => f.path.replaceAll('\\', '/'))
             .where((p) => p.endsWith('.webp'))
             .toSet();
-        expect(bundledAssets.length, greaterThanOrEqualTo(14));
+        expect(bundledAssets.length, 14);
+        expect(seedProducts.length, 24);
 
+        final foundMissingIds = <String>{};
         for (final product in seedProducts) {
           final resolved = resolveProductPhotoAssetPath(product, bundledAssets);
-          expect(
-            resolved,
-            isNotNull,
-            reason: '${product.id} must resolve to a bundled studio photo',
-          );
-          expect(File(resolved!).existsSync(), isTrue);
+          if (resolved != null) {
+            expect(
+              resolved,
+              contains(product.id),
+              reason:
+                  '${product.id} must only resolve to a file matching its own id, got $resolved',
+            );
+            expect(File(resolved).existsSync(), isTrue);
+          } else {
+            foundMissingIds.add(product.id);
+          }
 
-          final withFakeExact = <String>{
+          final withOwnPng = <String>{
             ...bundledAssets,
             'assets/images/products/${product.id}.png',
           };
-          final exactOrWebp =
-              resolveProductPhotoAssetPath(product, withFakeExact);
+          final exactOrWebp = resolveProductPhotoAssetPath(product, withOwnPng);
+          expect(exactOrWebp, isNotNull);
           expect(exactOrWebp, contains(product.id));
           expect(
             resolveProductPhotoAssetPath(product, const <String>{}),
             isNull,
           );
         }
+
+        expect(foundMissingIds, equals(expectedMissingIds));
       },
     );
   });
@@ -368,9 +391,175 @@ void main() {
     );
 
     testWidgets(
-      'ProductDetailScreen displays pack art and localized illustration caption across all locales',
+      'ProductVisualTile uses exact photo when bundled and falls back to ProductPackArt when absent',
       (tester) async {
-        final target = seedProducts.first;
+        final withPhoto = seedProducts.firstWhere(
+          (p) => p.id == 'prod_propiconazole_25ec',
+        );
+        final withoutPhoto = seedProducts.firstWhere(
+          (p) => p.id == 'prod_mancozeb_80wp',
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: Scaffold(
+              body: Column(
+                children: [
+                  SizedBox(
+                    width: 140,
+                    child: ProductVisualTile(
+                      iconKey: withPhoto.iconKey,
+                      product: withPhoto,
+                    ),
+                  ),
+                  SizedBox(
+                    width: 140,
+                    child: ProductVisualTile(
+                      iconKey: withoutPhoto.iconKey,
+                      product: withoutPhoto,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(ValueKey('product_photo_${withPhoto.id}')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(ValueKey('product_pack_art_${withoutPhoto.id}')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(ValueKey('product_photo_${withoutPhoto.id}')),
+          findsNothing,
+        );
+      },
+    );
+
+    testWidgets(
+      'all 10 products without photos render cleanly in Store grid and Detail studio across en, ur RTL & ur_Latn at 1.3x',
+      (tester) async {
+        final errors = <FlutterErrorDetails>[];
+        final prev = FlutterError.onError;
+        FlutterError.onError = (details) {
+          errors.add(details);
+          prev?.call(details);
+        };
+        addTearDown(() => FlutterError.onError = prev);
+
+        const missingIds = <String>{
+          'prod_mancozeb_80wp',
+          'prod_spinosad_24sc',
+          'prod_lambda_cyhalothrin_25ec',
+          'prod_pendimethalin_33ec',
+          'prod_nitrogen_urea_46',
+          'prod_phosphate_dap_46',
+          'prod_potash_sop_50',
+          'prod_rice_basmati_demo_seed',
+          'prod_cotton_clcuv_tolerant_seed',
+          'prod_maize_hybrid_demo_seed',
+        };
+        final missingProducts = seedProducts
+            .where((p) => missingIds.contains(p.id))
+            .toList(growable: false);
+        expect(missingProducts.length, 10);
+
+        for (final lang in AppLanguage.values) {
+          await tester.pumpWidget(
+            MediaQuery(
+              data: const MediaQueryData(
+                size: Size(360, 800),
+                textScaler: TextScaler.linear(1.3),
+              ),
+              child: MaterialApp(
+                theme: AppTheme.light(useUrduArabicFont: lang.isUrduArabic),
+                locale: lang.locale,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                builder: (_, child) => Directionality(
+                  textDirection: lang.isRtl ? TextDirection.rtl : TextDirection.ltr,
+                  child: child!,
+                ),
+                home: Scaffold(
+                  body: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var i = 0; i < missingProducts.length; i += 2) ...[
+                          IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(
+                                  child: StoreProductCard(
+                                    product: missingProducts[i],
+                                    language: lang,
+                                    quantityInCart: 0,
+                                    onTap: () {},
+                                    onAdd: () {},
+                                    onDecrement: () {},
+                                    onIncrement: () {},
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: StoreProductCard(
+                                    product: missingProducts[i + 1],
+                                    language: lang,
+                                    quantityInCart: 1,
+                                    onTap: () {},
+                                    onAdd: () {},
+                                    onDecrement: () {},
+                                    onIncrement: () {},
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        for (final product in missingProducts) ...[
+                          ProductVisualTile(
+                            iconKey: product.iconKey,
+                            product: product,
+                            language: lang,
+                            height: 204,
+                            largeStudio: true,
+                            dimmed: !product.inStock,
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          for (final product in missingProducts) {
+            expect(
+              find.byKey(ValueKey('product_pack_art_${product.id}')),
+              findsNWidgets(2),
+            );
+          }
+        }
+
+        expect(errors, isEmpty);
+      },
+    );
+
+    testWidgets(
+      'ProductDetailScreen omits caption for exact photo products and shows pack illustration caption when falling back to ProductPackArt',
+      (tester) async {
         for (final lang in AppLanguage.values) {
           SharedPreferences.setMockInitialValues(<String, Object>{
             AppStorageKeys.preferredLocale: lang.storageCode,
@@ -387,6 +576,7 @@ void main() {
             ],
           );
 
+          // Case 1: Product WITH exact photo -> NO caption
           await tester.pumpWidget(
             UncontrolledProviderScope(
               container: container,
@@ -399,29 +589,61 @@ void main() {
                   textDirection: lang.isRtl ? TextDirection.rtl : TextDirection.ltr,
                   child: child!,
                 ),
-                home: ProductDetailScreen(productId: target.id),
+                home: const ProductDetailScreen(
+                  productId: 'prod_propiconazole_25ec',
+                ),
               ),
             ),
           );
           await tester.pumpAndSettle();
 
           expect(
-            find.byKey(ValueKey('product_photo_${target.id}')),
+            find.byKey(const ValueKey('product_photo_prod_propiconazole_25ec')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(const ValueKey('product_detail_pack_caption')),
+            findsNothing,
+          );
+          expect(find.textContaining('Representative image'), findsNothing);
+
+          // Case 2: Product WITHOUT photo -> ProductPackArt + honest pack caption
+          await tester.pumpWidget(
+            UncontrolledProviderScope(
+              container: container,
+              child: MaterialApp(
+                theme: AppTheme.light(useUrduArabicFont: lang.isUrduArabic),
+                locale: lang.locale,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                builder: (_, child) => Directionality(
+                  textDirection: lang.isRtl ? TextDirection.rtl : TextDirection.ltr,
+                  child: child!,
+                ),
+                home: const ProductDetailScreen(
+                  productId: 'prod_mancozeb_80wp',
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          expect(
+            find.byKey(const ValueKey('product_pack_art_prod_mancozeb_80wp')),
             findsOneWidget,
           );
           expect(
             find.byKey(const ValueKey('product_detail_pack_caption')),
             findsOneWidget,
           );
-          final expectedSnippet = switch (lang) {
-            AppLanguage.english => 'Representative image',
-            AppLanguage.urdu => 'نمائندہ تصویر',
-            AppLanguage.romanUrdu => 'Numainda tasveer',
+          final expectedCaption = switch (lang) {
+            AppLanguage.english => 'Pack illustration, not an actual photo.',
+            AppLanguage.urdu => 'پیک کی علامتی تصویر، اصل فوٹو نہیں ہے۔',
+            AppLanguage.romanUrdu =>
+              'Pack ki alamat-numa tasveer, asal photo nahi.',
           };
-          expect(
-            find.textContaining(expectedSnippet),
-            findsOneWidget,
-          );
+          expect(find.text(expectedCaption), findsOneWidget);
+          expect(find.textContaining('Representative image'), findsNothing);
 
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pump();
