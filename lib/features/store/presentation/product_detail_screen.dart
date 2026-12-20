@@ -155,14 +155,33 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                   dimmed: !product.inStock,
                   largeStudio: true,
                 ),
-                const SizedBox(height: AppTokens.spaceXs + 2),
-                Text(
-                  l10n.productPackIllustrationCaption,
-                  key: const ValueKey('product_detail_pack_caption'),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: AppColors.textMuted,
+                FutureBuilder<Set<String>>(
+                  initialData: ProductAssetManifestCache.peekCachedKeys(),
+                  future: ProductAssetManifestCache.loadAssetKeys(
+                    DefaultAssetBundle.of(context),
                   ),
+                  builder: (context, snapshot) {
+                    final keys = snapshot.data;
+                    final showPackCaption =
+                        keys != null &&
+                        findProductOverrideAssetPath(product.id, keys) == null;
+                    if (!showPackCaption) {
+                      return const SizedBox.shrink();
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.only(
+                        top: AppTokens.spaceXs + 2,
+                      ),
+                      child: Text(
+                        l10n.productPackIllustrationCaption,
+                        key: const ValueKey('product_detail_pack_caption'),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                    );
+                  },
                 ),
                 const SizedBox(height: AppTokens.spaceMd),
                 if (product.sponsored) ...[

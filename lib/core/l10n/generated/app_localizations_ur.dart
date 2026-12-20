@@ -2998,7 +2998,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get productPackIllustrationCaption =>
-      'نمائندہ تصویر، اصل پروڈکٹ کی تصویر نہیں۔';
+      'پیک کی علامتی تصویر، اصل فوٹو نہیں ہے۔';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -6015,5 +6015,5 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get productPackIllustrationCaption =>
-      'Numainda tasveer, asal product ki tasveer nahi.';
+      'Pack ki alamat-numa tasveer, asal photo nahi.';
 }

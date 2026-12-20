@@ -2992,5 +2992,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get productPackIllustrationCaption =>
-      'Representative image, not the actual product.';
+      'Pack illustration, not an actual photo.';
 }

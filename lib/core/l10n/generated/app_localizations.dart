@@ -5183,7 +5183,7 @@ abstract class AppLocalizations {
   /// No description provided for @productPackIllustrationCaption.
   ///
   /// In en, this message translates to:
-  /// **'Representative image, not the actual product.'**
+  /// **'Pack illustration, not an actual photo.'**
   String get productPackIllustrationCaption;
 }
 
