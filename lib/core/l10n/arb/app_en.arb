@@ -1692,10 +1692,10 @@
       }
     }
   },
-  "profilePlanUpgradeCta": "Try Pro (demo)",
+  "profilePlanUpgradeCta": "Upgrade to Pro / Try Free",
   "profilePlanManageCta": "Manage plan",
-  "profilePlanDemoSheetTitle": "Try FasalGuard Pro (Demo)",
-  "profilePlanDemoSheetNotice": "Payments are not enabled in this MVP. Turn on Pro for this phone to try the unlimited scans.",
+  "profilePlanDemoSheetTitle": "FasalGuard Pro",
+  "profilePlanDemoSheetNotice": "Or enable local Pro trial on this phone without payment (Cloud Pro unlocks only after WhatsApp verification).",
   "profilePlanDemoTurnOn": "Turn on Pro (demo)",
   "profilePlanDemoTurnOff": "Turn off demo Pro",
   "profilePlanCloudProActiveNote": "Your account has an active Cloud Pro plan. No changes are needed here.",
@@ -1979,6 +1979,8 @@
   "adminPaymentsEmpty": "No JazzCash or EasyPaisa orders awaiting verification yet.",
   "adminPaymentsNoteLabel": "Update message for farmer (optional)",
   "adminPaymentsApprovePackButton": "Approve & Pack",
+  "adminPaymentsApproveProButton": "Approve Pro Plan",
+  "adminPaymentsProTag": "Pro Plan Subscription",
   "adminPaymentsRejectButton": "Reject",
   "adminPaymentsAdvanceButton": "Advance Step",
   "adminPaymentsUpdatedSnack": "Updated payment status for {orderId}.",
@@ -1988,5 +1990,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "proPaymentSectionTitle": "Pay via JazzCash or EasyPaisa",
+  "proPaymentSectionSubtitle": "Choose a wallet to unlock Cloud Pro after sending your screenshot on WhatsApp.",
+  "proRequestWhatsAppCta": "Request Pro & Send Screenshot on WhatsApp",
+  "proResendWhatsAppShort": "Send WhatsApp",
+  "proPaymentSubmitError": "Could not submit Pro payment request right now. Check your connection and try again."
 }

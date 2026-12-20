@@ -2657,17 +2657,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get profilePlanUpgradeCta => 'Try Pro (demo)';
+  String get profilePlanUpgradeCta => 'Upgrade to Pro / Try Free';
 
   @override
   String get profilePlanManageCta => 'Manage plan';
 
   @override
-  String get profilePlanDemoSheetTitle => 'Try FasalGuard Pro (Demo)';
+  String get profilePlanDemoSheetTitle => 'FasalGuard Pro';
 
   @override
   String get profilePlanDemoSheetNotice =>
-      'Payments are not enabled in this MVP. Turn on Pro for this phone to try the unlimited scans.';
+      'Or enable local Pro trial on this phone without payment (Cloud Pro unlocks only after WhatsApp verification).';
 
   @override
   String get profilePlanDemoTurnOn => 'Turn on Pro (demo)';
@@ -3066,6 +3066,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminPaymentsApprovePackButton => 'Approve & Pack';
 
   @override
+  String get adminPaymentsApproveProButton => 'Approve Pro Plan';
+
+  @override
+  String get adminPaymentsProTag => 'Pro Plan Subscription';
+
+  @override
   String get adminPaymentsRejectButton => 'Reject';
 
   @override
@@ -3075,4 +3081,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String adminPaymentsUpdatedSnack(String orderId) {
     return 'Updated payment status for $orderId.';
   }
+
+  @override
+  String get proPaymentSectionTitle => 'Pay via JazzCash or EasyPaisa';
+
+  @override
+  String get proPaymentSectionSubtitle =>
+      'Choose a wallet to unlock Cloud Pro after sending your screenshot on WhatsApp.';
+
+  @override
+  String get proRequestWhatsAppCta =>
+      'Request Pro & Send Screenshot on WhatsApp';
+
+  @override
+  String get proResendWhatsAppShort => 'Send WhatsApp';
+
+  @override
+  String get proPaymentSubmitError =>
+      'Could not submit Pro payment request right now. Check your connection and try again.';
 }

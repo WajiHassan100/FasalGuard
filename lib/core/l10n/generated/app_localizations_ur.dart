@@ -2662,17 +2662,17 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get profilePlanUpgradeCta => 'پرو آزمائیں (ڈیمو)';
+  String get profilePlanUpgradeCta => 'پرو لیں یا مفت آزمائیں';
 
   @override
   String get profilePlanManageCta => 'پلان دیکھیں';
 
   @override
-  String get profilePlanDemoSheetTitle => 'فصل گارڈ پرو آزمائیں (ڈیمو)';
+  String get profilePlanDemoSheetTitle => 'فصل گارڈ پرو';
 
   @override
   String get profilePlanDemoSheetNotice =>
-      'اس ورژن میں ادائیگی شامل نہیں ہے۔ لامحدود اسکین آزمانے کے لیے اس فون پر پرو آن کریں۔';
+      'یا ادائیگی کے بغیر اس فون پر ڈیمو پرو آزمائیں (کلاؤڈ پرو واٹس ایپ تصدیق کے بعد فعال ہوتا ہے)۔';
 
   @override
   String get profilePlanDemoTurnOn => 'پرو آن کریں (ڈیمو)';
@@ -3072,6 +3072,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get adminPaymentsApprovePackButton => 'منظور کریں اور پیک کریں';
 
   @override
+  String get adminPaymentsApproveProButton => 'پرو پلان منظور کریں';
+
+  @override
+  String get adminPaymentsProTag => 'پرو پلان سبسکرپشن';
+
+  @override
   String get adminPaymentsRejectButton => 'مسترد کریں';
 
   @override
@@ -3081,6 +3087,24 @@ class AppLocalizationsUr extends AppLocalizations {
   String adminPaymentsUpdatedSnack(String orderId) {
     return 'آرڈر $orderId کا اسٹیٹس اپڈیٹ کر دیا گیا۔';
   }
+
+  @override
+  String get proPaymentSectionTitle => 'جاز کیش یا ایزی پیسہ سے ادائیگی کریں';
+
+  @override
+  String get proPaymentSectionSubtitle =>
+      'والٹ منتخب کریں، رقم بھیجیں اور واٹس ایپ پر اسکرین شاٹ ارسال کر کے کلاؤڈ پرو حاصل کریں۔';
+
+  @override
+  String get proRequestWhatsAppCta =>
+      'پرو درخواست دیں اور واٹس ایپ پر اسکرین شاٹ بھیجیں';
+
+  @override
+  String get proResendWhatsAppShort => 'واٹس ایپ بھیجیں';
+
+  @override
+  String get proPaymentSubmitError =>
+      'اس وقت پرو درخواست جمع نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔';
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -5760,17 +5784,17 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   }
 
   @override
-  String get profilePlanUpgradeCta => 'Pro azmayein (demo)';
+  String get profilePlanUpgradeCta => 'Pro Lein ya Muft Azmayein';
 
   @override
   String get profilePlanManageCta => 'Plan dekhein';
 
   @override
-  String get profilePlanDemoSheetTitle => 'FasalGuard Pro azmayein (Demo)';
+  String get profilePlanDemoSheetTitle => 'FasalGuard Pro';
 
   @override
   String get profilePlanDemoSheetNotice =>
-      'Is MVP mein adaigi shamil nahi hai. Lamahdood scans azmane ke liye is phone par Pro on karein.';
+      'Ya adaigi ke baghair is phone par demo Pro azmayein (Cloud Pro WhatsApp tasdeeq ke baad on hota hai).';
 
   @override
   String get profilePlanDemoTurnOn => 'Pro on karein (demo)';
@@ -6176,6 +6200,12 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get adminPaymentsApprovePackButton => 'Approve aur Pack Karein';
 
   @override
+  String get adminPaymentsApproveProButton => 'Pro Plan Approve Karein';
+
+  @override
+  String get adminPaymentsProTag => 'Pro Plan Subscription';
+
+  @override
   String get adminPaymentsRejectButton => 'Reject Karein';
 
   @override
@@ -6185,4 +6215,22 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String adminPaymentsUpdatedSnack(String orderId) {
     return 'Order $orderId ka status update kar diya gaya.';
   }
+
+  @override
+  String get proPaymentSectionTitle => 'JazzCash ya EasyPaisa se Adaigi Karein';
+
+  @override
+  String get proPaymentSectionSubtitle =>
+      'Wallet chunein, raqam bhejein aur WhatsApp par screenshot bhej kar Cloud Pro hasil karein.';
+
+  @override
+  String get proRequestWhatsAppCta =>
+      'Pro Request aur WhatsApp par Screenshot Bhejein';
+
+  @override
+  String get proResendWhatsAppShort => 'WhatsApp Bhejein';
+
+  @override
+  String get proPaymentSubmitError =>
+      'Is waqt Pro request jama nahi ho saki. Internet check kar ke dobara koshish karein.';
 }

@@ -4643,7 +4643,7 @@ abstract class AppLocalizations {
   /// No description provided for @profilePlanUpgradeCta.
   ///
   /// In en, this message translates to:
-  /// **'Try Pro (demo)'**
+  /// **'Upgrade to Pro / Try Free'**
   String get profilePlanUpgradeCta;
 
   /// No description provided for @profilePlanManageCta.
@@ -4655,13 +4655,13 @@ abstract class AppLocalizations {
   /// No description provided for @profilePlanDemoSheetTitle.
   ///
   /// In en, this message translates to:
-  /// **'Try FasalGuard Pro (Demo)'**
+  /// **'FasalGuard Pro'**
   String get profilePlanDemoSheetTitle;
 
   /// No description provided for @profilePlanDemoSheetNotice.
   ///
   /// In en, this message translates to:
-  /// **'Payments are not enabled in this MVP. Turn on Pro for this phone to try the unlimited scans.'**
+  /// **'Or enable local Pro trial on this phone without payment (Cloud Pro unlocks only after WhatsApp verification).'**
   String get profilePlanDemoSheetNotice;
 
   /// No description provided for @profilePlanDemoTurnOn.
@@ -5306,6 +5306,18 @@ abstract class AppLocalizations {
   /// **'Approve & Pack'**
   String get adminPaymentsApprovePackButton;
 
+  /// No description provided for @adminPaymentsApproveProButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve Pro Plan'**
+  String get adminPaymentsApproveProButton;
+
+  /// No description provided for @adminPaymentsProTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro Plan Subscription'**
+  String get adminPaymentsProTag;
+
   /// No description provided for @adminPaymentsRejectButton.
   ///
   /// In en, this message translates to:
@@ -5323,6 +5335,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updated payment status for {orderId}.'**
   String adminPaymentsUpdatedSnack(String orderId);
+
+  /// No description provided for @proPaymentSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay via JazzCash or EasyPaisa'**
+  String get proPaymentSectionTitle;
+
+  /// No description provided for @proPaymentSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a wallet to unlock Cloud Pro after sending your screenshot on WhatsApp.'**
+  String get proPaymentSectionSubtitle;
+
+  /// No description provided for @proRequestWhatsAppCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Pro & Send Screenshot on WhatsApp'**
+  String get proRequestWhatsAppCta;
+
+  /// No description provided for @proResendWhatsAppShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Send WhatsApp'**
+  String get proResendWhatsAppShort;
+
+  /// No description provided for @proPaymentSubmitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not submit Pro payment request right now. Check your connection and try again.'**
+  String get proPaymentSubmitError;
 }
 
 class _AppLocalizationsDelegate

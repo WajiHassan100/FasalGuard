@@ -78,4 +78,5 @@ abstract final class AppStorageKeys {
   static const String scheduledRemindersPrefix = 'scheduled_reminders_v1_';
   static const String demoProPrefix = 'demo_pro_enabled_v1_';
   static const String scanDemoProQuotaPrefix = 'scan_demo_pro_quota_v1_';
+  static const String proUpgradeRequestPrefix = 'pro_upgrade_request_v1_';
 }

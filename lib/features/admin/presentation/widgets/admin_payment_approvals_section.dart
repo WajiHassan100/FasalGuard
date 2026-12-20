@@ -13,6 +13,8 @@ import '../../../orders/domain/payment_verification.dart';
 import '../../../orders/presentation/orders_providers.dart';
 import '../../../orders/presentation/widgets/payment_widgets.dart';
 import '../../../profile/domain/pakistan_cities.dart';
+import '../../../profile/presentation/farm_profile_provider.dart';
+import '../../../profile/presentation/plan_providers.dart';
 import '../../../store/domain/store_rules.dart';
 import '../admin_providers.dart';
 
@@ -107,7 +109,12 @@ class _AdminPaymentApprovalsSectionState
         adminNote: note,
         nextOrderSteps: nextOrderSteps,
       );
-      await ref.read(ordersProvider.notifier).reload();
+      if (record.isProPlan) {
+        await ref.read(farmProfileProvider.notifier).reload();
+        await ref.read(proUpgradeRequestProvider.notifier).refreshFromCloud();
+      } else {
+        await ref.read(ordersProvider.notifier).reload();
+      }
       await _loadVerifications();
       if (!mounted) return;
       widget.onFeedback(l10n.adminPaymentsUpdatedSnack(record.orderId));
@@ -149,6 +156,21 @@ class _AdminPaymentApprovalsSectionState
       OrderStatus.outForDelivery => l10n.orderStatusOutForDelivery,
       OrderStatus.delivered => l10n.orderStatusDelivered,
     };
+  }
+
+  String _typeLine(
+    AppLocalizations l10n,
+    PaymentVerificationRecord record,
+    String dateLabel,
+    String countText,
+  ) {
+    if (record.isProPlan) {
+      return '$dateLabel • ${l10n.adminPaymentsProTag}';
+    }
+    final stepLabel = _orderStepLabel(l10n, record.orderStatusSteps);
+    return record.contactPhoneMasked.isEmpty
+        ? '$dateLabel • $countText • $stepLabel'
+        : '$dateLabel • $countText • ${record.contactPhoneMasked} • $stepLabel';
   }
 
   @override
@@ -210,11 +232,16 @@ class _AdminPaymentApprovalsSectionState
                               language,
                             ) ??
                             _records[i].city,
-                    dateLabel: _dateFmt.format(_records[i].placedAt),
                     statusLabel: _statusLabel(l10n, _records[i].paymentStatus),
                     statusLevel: _statusLevel(_records[i].paymentStatus),
-                    stepLabel:
-                        _orderStepLabel(l10n, _records[i].orderStatusSteps),
+                    metaLine: _typeLine(
+                      l10n,
+                      _records[i],
+                      _dateFmt.format(_records[i].placedAt),
+                      _records[i].itemCount == 1
+                          ? l10n.orderSingleItemCount
+                          : l10n.orderMultipleItemsCount(_records[i].itemCount),
+                    ),
                     busy: _activeOrderId == _records[i].orderId,
                     onApproveAndPack: () => _review(
                       _records[i],
@@ -251,10 +278,9 @@ class _PaymentApprovalTile extends StatelessWidget {
     required this.record,
     required this.noteController,
     required this.cityName,
-    required this.dateLabel,
     required this.statusLabel,
     required this.statusLevel,
-    required this.stepLabel,
+    required this.metaLine,
     required this.busy,
     required this.onApproveAndPack,
     required this.onReject,
@@ -264,10 +290,9 @@ class _PaymentApprovalTile extends StatelessWidget {
   final PaymentVerificationRecord record;
   final TextEditingController noteController;
   final String cityName;
-  final String dateLabel;
   final String statusLabel;
   final StatusLevel statusLevel;
-  final String stepLabel;
+  final String metaLine;
   final bool busy;
   final VoidCallback onApproveAndPack;
   final VoidCallback onReject;
@@ -279,12 +304,10 @@ class _PaymentApprovalTile extends StatelessWidget {
     final theme = Theme.of(context);
     final totalFormatted =
         l10n.pricePkr(StoreRules.formatNumber(record.total));
-    final countText = record.itemCount == 1
-        ? l10n.orderSingleItemCount
-        : l10n.orderMultipleItemsCount(record.itemCount);
     final isApproved = record.paymentStatus == PaymentVerificationStatus.approved;
-    final canAdvance =
-        isApproved && record.orderStatusSteps < OrderStatus.values.length - 1;
+    final canAdvance = !record.isProPlan &&
+        isApproved &&
+        record.orderStatusSteps < OrderStatus.values.length - 1;
 
     return Container(
       key: ValueKey('admin_payment_card_${record.orderId}'),
@@ -330,9 +353,7 @@ class _PaymentApprovalTile extends StatelessWidget {
           ),
           const SizedBox(height: AppTokens.spaceXs),
           Text(
-            record.contactPhoneMasked.isEmpty
-                ? '$dateLabel • $countText • $stepLabel'
-                : '$dateLabel • $countText • ${record.contactPhoneMasked} • $stepLabel',
+            metaLine,
             style: theme.textTheme.bodySmall?.copyWith(
               color: AppColors.textSecondary,
             ),
@@ -358,7 +379,11 @@ class _PaymentApprovalTile extends StatelessWidget {
                   key: ValueKey('admin_approve_payment_${record.orderId}'),
                   onPressed: busy ? null : onApproveAndPack,
                   icon: const Icon(Icons.verified_rounded, size: 18),
-                  label: Text(l10n.adminPaymentsApprovePackButton),
+                  label: Text(
+                    record.isProPlan
+                        ? l10n.adminPaymentsApproveProButton
+                        : l10n.adminPaymentsApprovePackButton,
+                  ),
                 ),
                 OutlinedButton.icon(
                   key: ValueKey('admin_reject_payment_${record.orderId}'),

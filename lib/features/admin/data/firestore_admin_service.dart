@@ -839,29 +839,43 @@ class FirestoreAdminService implements AdminRepository {
     final verificationRef = firestore.doc(
       FirestorePaths.paymentVerificationDoc(record.orderId),
     );
-    final orderRef = firestore.doc(
-      FirestorePaths.orderDoc(record.userUid, record.orderId),
-    );
-
     final batch = firestore.batch();
     batch.update(verificationRef, <String, dynamic>{
       'paymentStatus': status.id,
-      'orderStatusSteps': clampedSteps,
+      'orderStatusSteps': record.isProPlan ? 0 : clampedSteps,
       if (trimmedNote.isNotEmpty)
         'adminNote': trimmedNote
       else
         'adminNote': FieldValue.delete(),
       'updatedAt': FieldValue.serverTimestamp(),
     });
-    batch.update(orderRef, <String, dynamic>{
-      'paymentStatus': status.id,
-      'manualAdvanceSteps': clampedSteps,
-      if (trimmedNote.isNotEmpty)
-        'paymentAdminNote': trimmedNote
-      else
-        'paymentAdminNote': FieldValue.delete(),
-      'paymentReviewedAt': FieldValue.serverTimestamp(),
-    });
+
+    if (record.isProPlan) {
+      final userRef = firestore.doc(FirestorePaths.userDoc(record.userUid));
+      final nextPlan =
+          status == PaymentVerificationStatus.approved ? 'pro' : 'free';
+      batch.set(
+        userRef,
+        <String, dynamic>{
+          'plan': nextPlan,
+          'schemaVersion': FirestorePaths.schemaVersion,
+        },
+        SetOptions(merge: true),
+      );
+    } else {
+      final orderRef = firestore.doc(
+        FirestorePaths.orderDoc(record.userUid, record.orderId),
+      );
+      batch.update(orderRef, <String, dynamic>{
+        'paymentStatus': status.id,
+        'manualAdvanceSteps': clampedSteps,
+        if (trimmedNote.isNotEmpty)
+          'paymentAdminNote': trimmedNote
+        else
+          'paymentAdminNote': FieldValue.delete(),
+        'paymentReviewedAt': FieldValue.serverTimestamp(),
+      });
+    }
     await _commitWithAck(batch);
   }
 
