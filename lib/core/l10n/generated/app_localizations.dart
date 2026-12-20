@@ -204,38 +204,50 @@ abstract class AppLocalizations {
   /// No description provided for @loginTitle.
   ///
   /// In en, this message translates to:
-  /// **'Phone Login'**
+  /// **'Sign In to FasalGuard'**
   String get loginTitle;
 
   /// No description provided for @loginSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter your Pakistani mobile number to get started'**
+  /// **'Sign in with Google to keep your farm profile, scans, spray plan, and alerts backed up.'**
   String get loginSubtitle;
 
-  /// No description provided for @demoLoginNoSms.
+  /// No description provided for @loginBenefitBackup.
   ///
   /// In en, this message translates to:
-  /// **'Quick OTP login: no SMS required'**
-  String get demoLoginNoSms;
+  /// **'Cloud backup across phones and reinstalls'**
+  String get loginBenefitBackup;
 
-  /// No description provided for @phoneNumberLabel.
+  /// No description provided for @loginBenefitRestore.
   ///
   /// In en, this message translates to:
-  /// **'Mobile Number'**
-  String get phoneNumberLabel;
+  /// **'Restore your existing account in one tap'**
+  String get loginBenefitRestore;
+
+  /// No description provided for @loginPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email stays private and is never shown publicly.'**
+  String get loginPrivacyNote;
+
+  /// No description provided for @loginContinueGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue as guest'**
+  String get loginContinueGuest;
+
+  /// No description provided for @loginGuestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest data stays only on this phone until you link Google in Profile.'**
+  String get loginGuestHint;
 
   /// No description provided for @phoneNumberHint.
   ///
   /// In en, this message translates to:
   /// **'3001234567'**
   String get phoneNumberHint;
-
-  /// No description provided for @phoneErrorEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter your mobile number'**
-  String get phoneErrorEmpty;
 
   /// No description provided for @phoneErrorInvalidPrefix.
   ///
@@ -255,65 +267,11 @@ abstract class AppLocalizations {
   /// **'Mobile number is too long'**
   String get phoneErrorTooLong;
 
-  /// No description provided for @sendOtpLabel.
+  /// No description provided for @cartPhoneOptionalHint.
   ///
   /// In en, this message translates to:
-  /// **'Send OTP'**
-  String get sendOtpLabel;
-
-  /// No description provided for @otpTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter 6-Digit Code'**
-  String get otpTitle;
-
-  /// No description provided for @otpSentTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Code ready for {phone}'**
-  String otpSentTo(String phone);
-
-  /// No description provided for @otpDemoHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Verification code: 123456'**
-  String get otpDemoHint;
-
-  /// No description provided for @otpWrongCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Wrong code. {remaining} attempts left'**
-  String otpWrongCode(int remaining);
-
-  /// No description provided for @otpTooManyAttempts.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many wrong attempts. Tap Send OTP again'**
-  String get otpTooManyAttempts;
-
-  /// No description provided for @otpResendCountdown.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend OTP in {seconds}s'**
-  String otpResendCountdown(int seconds);
-
-  /// No description provided for @otpResendAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend OTP'**
-  String get otpResendAction;
-
-  /// No description provided for @changeNumberLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Change number'**
-  String get changeNumberLabel;
-
-  /// No description provided for @otpVerifying.
-  ///
-  /// In en, this message translates to:
-  /// **'Verifying code...'**
-  String get otpVerifying;
+  /// **'Optional for delivery updates'**
+  String get cartPhoneOptionalHint;
 
   /// No description provided for @farmSetupTitle.
   ///
@@ -4895,7 +4853,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutDataAccountDesc.
   ///
   /// In en, this message translates to:
-  /// **'Phone OTP login is simulated on this device (no SMS is sent). Google sign-in syncs your cloud profile and saved items.'**
+  /// **'Sign in with Google during setup or later in Account to back up and sync your cloud profile and saved items, or continue as a guest on this device.'**
   String get aboutDataAccountDesc;
 
   /// No description provided for @aboutDataAccountGoogle.

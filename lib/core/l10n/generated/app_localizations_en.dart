@@ -62,23 +62,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get langRomanUrduHint => 'Urdu written in English letters';
 
   @override
-  String get loginTitle => 'Phone Login';
+  String get loginTitle => 'Sign In to FasalGuard';
 
   @override
   String get loginSubtitle =>
-      'Enter your Pakistani mobile number to get started';
+      'Sign in with Google to keep your farm profile, scans, spray plan, and alerts backed up.';
 
   @override
-  String get demoLoginNoSms => 'Quick OTP login: no SMS required';
+  String get loginBenefitBackup => 'Cloud backup across phones and reinstalls';
 
   @override
-  String get phoneNumberLabel => 'Mobile Number';
+  String get loginBenefitRestore => 'Restore your existing account in one tap';
+
+  @override
+  String get loginPrivacyNote =>
+      'Your email stays private and is never shown publicly.';
+
+  @override
+  String get loginContinueGuest => 'Continue as guest';
+
+  @override
+  String get loginGuestHint =>
+      'Guest data stays only on this phone until you link Google in Profile.';
 
   @override
   String get phoneNumberHint => '3001234567';
-
-  @override
-  String get phoneErrorEmpty => 'Please enter your mobile number';
 
   @override
   String get phoneErrorInvalidPrefix => 'Number must start with 3 or 03';
@@ -91,41 +99,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneErrorTooLong => 'Mobile number is too long';
 
   @override
-  String get sendOtpLabel => 'Send OTP';
-
-  @override
-  String get otpTitle => 'Enter 6-Digit Code';
-
-  @override
-  String otpSentTo(String phone) {
-    return 'Code ready for $phone';
-  }
-
-  @override
-  String get otpDemoHint => 'Verification code: 123456';
-
-  @override
-  String otpWrongCode(int remaining) {
-    return 'Wrong code. $remaining attempts left';
-  }
-
-  @override
-  String get otpTooManyAttempts =>
-      'Too many wrong attempts. Tap Send OTP again';
-
-  @override
-  String otpResendCountdown(int seconds) {
-    return 'Resend OTP in ${seconds}s';
-  }
-
-  @override
-  String get otpResendAction => 'Resend OTP';
-
-  @override
-  String get changeNumberLabel => 'Change number';
-
-  @override
-  String get otpVerifying => 'Verifying code...';
+  String get cartPhoneOptionalHint => 'Optional for delivery updates';
 
   @override
   String get farmSetupTitle => 'Farm Profile';
@@ -2816,7 +2790,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutDataAccountDesc =>
-      'Phone OTP login is simulated on this device (no SMS is sent). Google sign-in syncs your cloud profile and saved items.';
+      'Sign in with Google during setup or later in Account to back up and sync your cloud profile and saved items, or continue as a guest on this device.';
 
   @override
   String get aboutDataAccountGoogle => 'Account backup: Google account linked';

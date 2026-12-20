@@ -1,26 +1,21 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
-import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/data/cloud_sync_service.dart';
+import '../../../core/data/firestore_providers.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
-import '../domain/mock_auth_config.dart';
-import '../domain/mock_otp_service.dart';
-import '../domain/phone_validator.dart';
+import '../../account/presentation/account_providers.dart';
+import '../../profile/presentation/farm_profile_provider.dart';
+import '../domain/account_auth.dart';
 import 'auth_session_provider.dart';
-import 'widgets/otp_input_boxes.dart';
+import 'google_account_flow.dart';
 
-/// Optional latency override used by automated tests.
-final mockAuthLatencyOverrideProvider = Provider<Duration?>((ref) => null);
-
-/// Screen 3: Mocked Pakistani phone number entry and 6-digit OTP verification.
+/// Screen 3: Google Sign-In onboarding with an honest local guest option.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -29,393 +24,271 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final TextEditingController _phoneController = TextEditingController();
-  late final MockOtpService _otpService;
+  bool _busyGoogle = false;
+  bool _busyGuest = false;
+  String? _statusMessage;
+  StatusBannerTone _statusTone = StatusBannerTone.info;
 
-  bool _isOtpStep = false;
-  bool _isSendingOtp = false;
-  bool _isVerifyingOtp = false;
-  String _normalizedPhone = '';
-  PhoneValidationError? _phoneError;
-  String? _otpErrorText;
-  int _otpShakeCounter = 0;
-  int _resendSecondsLeft = 0;
-  Timer? _resendTimer;
-
-  @override
-  void initState() {
-    super.initState();
-    _otpService = MockOtpService(
-      latencyOverride: ref.read(mockAuthLatencyOverrideProvider),
-    );
-  }
-
-  @override
-  void dispose() {
-    _resendTimer?.cancel();
-    _phoneController.dispose();
-    super.dispose();
-  }
-
-  void _startResendCooldown() {
-    _resendTimer?.cancel();
+  void _setStatus(String message, StatusBannerTone tone) {
+    if (!mounted) return;
     setState(() {
-      _resendSecondsLeft = MockAuthConfig.resendCooldownSeconds;
+      _statusMessage = message;
+      _statusTone = tone;
     });
-    _resendTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (!mounted) {
-        timer.cancel();
+  }
+
+  String _nextRouteForCurrentProfile() {
+    final profile = ref.read(farmProfileProvider);
+    return (profile != null && profile.isComplete)
+        ? AppRoutes.home
+        : AppRoutes.farmSetup;
+  }
+
+  Future<void> _finishGoogleOnboarding() async {
+    await ref.read(authSessionProvider.notifier).completeGoogleSignIn();
+    if (!mounted) return;
+    context.go(_nextRouteForCurrentProfile());
+  }
+
+  Future<void> _handleContinueWithGoogle() async {
+    if (_busyGoogle || _busyGuest) return;
+    final l10n = context.l10n;
+    setState(() {
+      _busyGoogle = true;
+      _statusMessage = null;
+    });
+
+    try {
+      // Reuse an already-linked Google session (for instance after onboarding reset).
+      if (ref.read(authAccountStateProvider).isGoogleLinked) {
+        if (ref.read(firebaseFirestoreProvider) != null) {
+          await ref
+              .read(cloudSyncControllerProvider.notifier)
+              .waitForSwitchAndSync();
+          if (!mounted) return;
+        }
+        await _finishGoogleOnboarding();
         return;
       }
-      if (_resendSecondsLeft <= 1) {
-        timer.cancel();
-        setState(() => _resendSecondsLeft = 0);
-      } else {
-        setState(() => _resendSecondsLeft -= 1);
+
+      final result = await ref.read(authRepositoryProvider).linkWithGoogle();
+      if (!mounted) return;
+
+      switch (result) {
+        case GoogleLinkSuccess():
+          await _finishGoogleOnboarding();
+        case GoogleLinkAlreadyInUse(:final pendingCredential):
+          await _handleExistingGoogleAccount(pendingCredential);
+        case GoogleLinkCancelled():
+        case GoogleLinkNetworkError():
+        case GoogleLinkPlayServicesUnavailable():
+        case GoogleLinkUnknownError():
+          final feedback = googleLinkFeedback(l10n, result);
+          if (feedback != null) {
+            _setStatus(feedback.$1, feedback.$2);
+          }
       }
-    });
-  }
-
-  Future<void> _onSendOtp() async {
-    final result = PakistanPhoneValidator.validateAndNormalize(
-      _phoneController.text,
-    );
-    if (!result.isValid) {
-      setState(() => _phoneError = result.error);
-      return;
+    } finally {
+      if (mounted) {
+        setState(() => _busyGoogle = false);
+      }
     }
-
-    setState(() {
-      _phoneError = null;
-      _isSendingOtp = true;
-    });
-
-    await _otpService.sendOtp();
-    if (!mounted) return;
-
-    setState(() {
-      _isSendingOtp = false;
-      _isOtpStep = true;
-      _normalizedPhone = result.normalizedE164!;
-      _otpErrorText = null;
-      _otpShakeCounter += 1;
-    });
-    _startResendCooldown();
   }
 
-  Future<void> _onResendOtp() async {
-    if ((_resendSecondsLeft > 0 && !_otpService.isLocked) ||
-        _isSendingOtp ||
-        _isVerifyingOtp) {
-      return;
-    }
-
-    setState(() {
-      _isSendingOtp = true;
-      _otpErrorText = null;
-    });
-    await _otpService.sendOtp();
-    if (!mounted) return;
-
-    setState(() {
-      _isSendingOtp = false;
-      _otpShakeCounter += 1;
-    });
-    _startResendCooldown();
-  }
-
-  Future<void> _onOtpCompleted(String code) async {
-    if (_isVerifyingOtp || _otpService.isLocked) return;
-
-    setState(() {
-      _isVerifyingOtp = true;
-      _otpErrorText = null;
-    });
-
-    final result = await _otpService.verifyOtp(code);
-    if (!mounted) return;
-
+  Future<void> _handleExistingGoogleAccount(
+    PendingGoogleCredential pendingCredential,
+  ) async {
     final l10n = context.l10n;
-    switch (result.status) {
-      case OtpVerifyStatus.success:
-        _resendTimer?.cancel();
-        await ref
-            .read(authSessionProvider.notifier)
-            .loginWithPhone(_normalizedPhone);
-        if (!mounted) return;
-        context.go(AppRoutes.farmSetup);
-      case OtpVerifyStatus.wrongCode:
-        setState(() {
-          _isVerifyingOtp = false;
-          _otpErrorText = l10n.otpWrongCode(result.remainingAttempts);
-          _otpShakeCounter += 1;
-        });
-      case OtpVerifyStatus.attemptsExceeded:
-        setState(() {
-          _isVerifyingOtp = false;
-          _otpErrorText = l10n.otpTooManyAttempts;
-          _otpShakeCounter += 1;
-        });
+    final summary = ref.read(anonymousSessionDataSummaryProvider);
+    final currentProfile = ref.read(farmProfileProvider);
+    final hasSessionData =
+        summary.hasAnyData ||
+        (currentProfile != null && currentProfile.isComplete);
+
+    if (hasSessionData) {
+      setState(() => _busyGoogle = false);
+      final confirmed = await showGoogleSwitchConfirmDialog(context, summary);
+      if (confirmed != true || !mounted) {
+        _setStatus(l10n.accountCancelledMessage, StatusBannerTone.info);
+        return;
+      }
+      setState(() => _busyGoogle = true);
     }
+
+    final switchResult = await performGoogleAccountSwitch(
+      ref,
+      pendingCredential,
+    );
+    if (!mounted) return;
+
+    if (switchResult is! GoogleSwitchSuccess) {
+      final feedback = googleSwitchFeedback(l10n, switchResult);
+      _setStatus(feedback.$1, feedback.$2);
+      return;
+    }
+
+    // Yield one microtask so authUidStreamProvider delivers the restored UID
+    // before waiting for CloudSyncController to reload profile & user data.
+    await Future<void>.delayed(Duration.zero);
+    if (!mounted) return;
+    if (ref.read(firebaseFirestoreProvider) != null) {
+      await ref
+          .read(cloudSyncControllerProvider.notifier)
+          .waitForSwitchAndSync();
+      if (!mounted) return;
+    }
+
+    await _finishGoogleOnboarding();
   }
 
-  void _backToPhoneEntry() {
-    _resendTimer?.cancel();
-    _otpService.resetAttempts();
+  Future<void> _handleContinueAsGuest() async {
+    if (_busyGoogle || _busyGuest) return;
     setState(() {
-      _isOtpStep = false;
-      _isVerifyingOtp = false;
-      _otpErrorText = null;
-      _resendSecondsLeft = 0;
+      _busyGuest = true;
+      _statusMessage = null;
     });
-  }
-
-  String? _resolvePhoneError(AppLocalizations l10n) {
-    return switch (_phoneError) {
-      null => null,
-      PhoneValidationError.empty => l10n.phoneErrorEmpty,
-      PhoneValidationError.invalidPrefix => l10n.phoneErrorInvalidPrefix,
-      PhoneValidationError.tooShort => l10n.phoneErrorTooShort,
-      PhoneValidationError.tooLong => l10n.phoneErrorTooLong,
-    };
+    try {
+      await ref.read(authSessionProvider.notifier).continueAsGuest();
+      if (!mounted) return;
+      context.go(_nextRouteForCurrentProfile());
+    } finally {
+      if (mounted) {
+        setState(() => _busyGuest = false);
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final account = ref.watch(authAccountStateProvider);
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
-        if (_isOtpStep) {
-          _backToPhoneEntry();
-        } else {
-          context.go(AppRoutes.language);
-        }
+        context.go(AppRoutes.language);
       },
       child: Scaffold(
+        backgroundColor: AppColors.background,
         appBar: FasalAppBar.light(
-          title: _isOtpStep ? l10n.otpTitle : l10n.loginTitle,
-          onBack: _isOtpStep
-              ? _backToPhoneEntry
-              : () => context.go(AppRoutes.language),
+          title: l10n.loginTitle,
+          onBack: () => context.go(AppRoutes.language),
         ),
         body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppTokens.spaceLg),
-            child: AnimatedSwitcher(
-              duration: AppTokens.transitionMedium,
-              child: Column(
-                key: ValueKey(_isOtpStep ? 'otp_step' : 'phone_step'),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: DemoDataLabel(label: l10n.demoLoginNoSms),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppCard(
+                  variant: AppCardVariant.gradient,
+                  elevation: AppElevationLevel.medium,
+                  borderColor: AppColors.primary.withValues(alpha: 0.28),
+                  gradient: const LinearGradient(
+                    begin: AlignmentDirectional.topStart,
+                    end: AlignmentDirectional.bottomEnd,
+                    colors: [AppColors.primaryTint, AppColors.card],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          IconBadge(
+                            icon: Icons.verified_user_rounded,
+                            color: AppColors.primary,
+                            backgroundColor: AppColors.card,
+                            borderColor:
+                                AppColors.primary.withValues(alpha: 0.25),
+                            size: IconBadgeSize.md,
+                          ),
+                          const SizedBox(width: AppTokens.spaceMd),
+                          Expanded(
+                            child: Text(
+                              l10n.loginTitle,
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                color: AppColors.textPrimary,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppTokens.spaceSm + 4),
+                      Text(
+                        l10n.loginSubtitle,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: AppTokens.spaceMd),
+                      _BenefitRow(
+                        icon: Icons.cloud_done_outlined,
+                        text: l10n.loginBenefitBackup,
+                      ),
+                      const SizedBox(height: AppTokens.spaceSm),
+                      _BenefitRow(
+                        icon: Icons.restore_rounded,
+                        text: l10n.loginBenefitRestore,
+                      ),
+                      const SizedBox(height: AppTokens.spaceSm),
+                      _BenefitRow(
+                        icon: Icons.lock_outline_rounded,
+                        text: l10n.loginPrivacyNote,
+                        subtle: true,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppTokens.spaceMd),
+                if (account.isGoogleLinked) ...[
+                  StatusBanner(
+                    key: const ValueKey('login_already_linked_banner'),
+                    tone: StatusBannerTone.good,
+                    icon: Icons.check_circle_outline_rounded,
+                    message: account.maskedEmail != null
+                        ? '${l10n.accountLinkedTitle} (${account.maskedEmail!})'
+                        : l10n.accountLinkedTitle,
                   ),
                   const SizedBox(height: AppTokens.spaceMd),
-                  if (!_isOtpStep) ...[
-                    Text(
-                      l10n.loginTitle,
-                      style: theme.textTheme.headlineMedium?.copyWith(
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: AppTokens.spaceSm),
-                    Text(
-                      l10n.loginSubtitle,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: AppTokens.spaceLg),
-                    AppCard.elevated(
-                      elevation: AppElevationLevel.medium,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            l10n.phoneNumberLabel,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              color: AppColors.soilBrown,
-                            ),
-                          ),
-                          const SizedBox(height: AppTokens.spaceSm),
-                          Directionality(
-                            textDirection: TextDirection.ltr,
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  height: AppTokens.buttonMinHeight,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: AppTokens.spaceSm + 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.primarySoft,
-                                    borderRadius: BorderRadius.circular(
-                                      AppTokens.inputRadius,
-                                    ),
-                                    border: Border.all(
-                                      color: AppColors.primary.withValues(
-                                        alpha: 0.55,
-                                      ),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const _VectorPkBadge(),
-                                      const SizedBox(width: AppTokens.spaceSm),
-                                      Text(
-                                        '+92',
-                                        style:
-                                            theme.textTheme.titleMedium?.copyWith(
-                                          color: AppColors.primaryDark,
-                                          fontWeight: FontWeight.w800,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(width: AppTokens.spaceSm),
-                                Expanded(
-                                  child: TextField(
-                                    key: const ValueKey('phone_input_field'),
-                                    controller: _phoneController,
-                                    enabled: !_isSendingOtp,
-                                    keyboardType: TextInputType.number,
-                                    textDirection: TextDirection.ltr,
-                                    maxLength: 11,
-                                    inputFormatters: [
-                                      FilteringTextInputFormatter.digitsOnly,
-                                    ],
-                                    decoration: InputDecoration(
-                                      prefixIcon: const Icon(
-                                        Icons.phone_android_rounded,
-                                      ),
-                                      hintText: l10n.phoneNumberHint,
-                                      counterText: '',
-                                      errorText: _resolvePhoneError(l10n),
-                                    ),
-                                    onChanged: (_) {
-                                      if (_phoneError != null) {
-                                        setState(() => _phoneError = null);
-                                      }
-                                    },
-                                    onSubmitted: (_) => _onSendOtp(),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: AppTokens.spaceLg),
-                          PrimaryButton(
-                            label: l10n.sendOtpLabel,
-                            icon: Icons.sms_outlined,
-                            isLoading: _isSendingOtp,
-                            onPressed: _onSendOtp,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ] else ...[
-                    Text(
-                      l10n.otpTitle,
-                      style: theme.textTheme.headlineMedium?.copyWith(
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: AppTokens.spaceSm),
-                    Text(
-                      l10n.otpSentTo(_normalizedPhone),
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: TextButton.icon(
-                        onPressed: _isVerifyingOtp ? null : _backToPhoneEntry,
-                        icon: const Icon(Icons.edit_outlined, size: 18),
-                        label: Text(l10n.changeNumberLabel),
-                      ),
-                    ),
-                    const SizedBox(height: AppTokens.spaceSm),
-                    AppCard.elevated(
-                      elevation: AppElevationLevel.medium,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          OtpInputBoxes(
-                            onCompleted: _onOtpCompleted,
-                            onChanged: (_) {
-                              setState(() {
-                                if (_otpErrorText != null &&
-                                    !_otpService.isLocked) {
-                                  _otpErrorText = null;
-                                }
-                              });
-                            },
-                            hasError: _otpErrorText != null,
-                            enabled: !_isVerifyingOtp && !_otpService.isLocked,
-                            resetAndShakeCounter: _otpShakeCounter,
-                          ),
-                          if (_otpErrorText != null) ...[
-                            const SizedBox(height: AppTokens.spaceMd),
-                            StatusBanner(
-                              tone: StatusBannerTone.warning,
-                              message: _otpErrorText!,
-                            ),
-                          ],
-                          if (_isVerifyingOtp) ...[
-                            const SizedBox(height: AppTokens.spaceMd),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const SizedBox(
-                                  width: 18,
-                                  height: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                ),
-                                const SizedBox(width: AppTokens.spaceSm),
-                                Text(l10n.otpVerifying),
-                              ],
-                            ),
-                          ],
-                          const SizedBox(height: AppTokens.spaceMd),
-                          DemoDataLabel(label: l10n.otpDemoHint),
-                          const SizedBox(height: AppTokens.spaceMd),
-                          if (_resendSecondsLeft > 0 && !_otpService.isLocked)
-                            Center(
-                              child: Text(
-                                l10n.otpResendCountdown(_resendSecondsLeft),
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: AppColors.textSecondary,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            )
-                          else
-                            SecondaryButton(
-                              label: _otpService.isLocked
-                                  ? l10n.sendOtpLabel
-                                  : l10n.otpResendAction,
-                              icon: Icons.refresh_rounded,
-                              onPressed: _isSendingOtp || _isVerifyingOtp
-                                  ? null
-                                  : _onResendOtp,
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
                 ],
-              ),
+                if (_statusMessage != null) ...[
+                  StatusBanner(
+                    key: const ValueKey('login_feedback_banner'),
+                    tone: _statusTone,
+                    message: _statusMessage!,
+                  ),
+                  const SizedBox(height: AppTokens.spaceMd),
+                ],
+                PrimaryButton(
+                  key: const ValueKey('login_continue_google_button'),
+                  label: l10n.accountContinueWithGoogle,
+                  icon: Icons.login_rounded,
+                  isLoading: _busyGoogle,
+                  onPressed: (_busyGoogle || _busyGuest)
+                      ? null
+                      : _handleContinueWithGoogle,
+                ),
+                const SizedBox(height: AppTokens.spaceSm + 4),
+                SecondaryButton(
+                  key: const ValueKey('login_continue_guest_button'),
+                  label: l10n.loginContinueGuest,
+                  icon: Icons.person_outline_rounded,
+                  onPressed: (_busyGoogle || _busyGuest)
+                      ? null
+                      : _handleContinueAsGuest,
+                ),
+                const SizedBox(height: AppTokens.spaceSm),
+                Text(
+                  l10n.loginGuestHint,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -424,41 +297,42 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 }
 
-/// Simple pure-Flutter vector "PK" country badge (no flag image asset).
-class _VectorPkBadge extends StatelessWidget {
-  const _VectorPkBadge();
+class _BenefitRow extends StatelessWidget {
+  const _BenefitRow({
+    required this.icon,
+    required this.text,
+    this.subtle = false,
+  });
+
+  final IconData icon;
+  final String text;
+  final bool subtle;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-      decoration: BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 4,
-            height: 12,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(2),
+    final theme = Theme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(
+            icon,
+            size: 20,
+            color: subtle ? AppColors.textSecondary : AppColors.primary,
+          ),
+        ),
+        const SizedBox(width: AppTokens.spaceSm + 2),
+        Expanded(
+          child: Text(
+            text,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: subtle ? AppColors.textSecondary : AppColors.textPrimary,
+              fontWeight: subtle ? FontWeight.w400 : FontWeight.w600,
             ),
           ),
-          const SizedBox(width: 4),
-          const Text(
-            'PK',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.4,
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

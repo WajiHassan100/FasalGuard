@@ -17,46 +17,18 @@
   "langEnglishHint": "English interface",
   "langUrduHint": "Urdu script (Right-to-Left)",
   "langRomanUrduHint": "Urdu written in English letters",
-  "loginTitle": "Phone Login",
-  "loginSubtitle": "Enter your Pakistani mobile number to get started",
-  "demoLoginNoSms": "Quick OTP login: no SMS required",
-  "phoneNumberLabel": "Mobile Number",
+  "loginTitle": "Sign In to FasalGuard",
+  "loginSubtitle": "Sign in with Google to keep your farm profile, scans, spray plan, and alerts backed up.",
+  "loginBenefitBackup": "Cloud backup across phones and reinstalls",
+  "loginBenefitRestore": "Restore your existing account in one tap",
+  "loginPrivacyNote": "Your email stays private and is never shown publicly.",
+  "loginContinueGuest": "Continue as guest",
+  "loginGuestHint": "Guest data stays only on this phone until you link Google in Profile.",
   "phoneNumberHint": "3001234567",
-  "phoneErrorEmpty": "Please enter your mobile number",
   "phoneErrorInvalidPrefix": "Number must start with 3 or 03",
   "phoneErrorTooShort": "Mobile number is too short (enter 10 digits)",
   "phoneErrorTooLong": "Mobile number is too long",
-  "sendOtpLabel": "Send OTP",
-  "otpTitle": "Enter 6-Digit Code",
-  "otpSentTo": "Code ready for {phone}",
-  "@otpSentTo": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
-  "otpDemoHint": "Verification code: 123456",
-  "otpWrongCode": "Wrong code. {remaining} attempts left",
-  "@otpWrongCode": {
-    "placeholders": {
-      "remaining": {
-        "type": "int"
-      }
-    }
-  },
-  "otpTooManyAttempts": "Too many wrong attempts. Tap Send OTP again",
-  "otpResendCountdown": "Resend OTP in {seconds}s",
-  "@otpResendCountdown": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "otpResendAction": "Resend OTP",
-  "changeNumberLabel": "Change number",
-  "otpVerifying": "Verifying code...",
+  "cartPhoneOptionalHint": "Optional for delivery updates",
   "farmSetupTitle": "Farm Profile",
   "farmSetupSubtitle": "Tell us about your farm for personalized advice",
   "fullNameLabel": "Farmer Name",
@@ -1807,7 +1779,7 @@
   "aboutDataAiBetterVoiceOn": "Better (online) Urdu voice is on: reply text is sent to Google to speak it.",
   "aboutDataAiBetterVoiceOff": "Phone voice is active: spoken audio runs on your device without sending reply text online.",
   "aboutDataAccountTitle": "Account, login & plan",
-  "aboutDataAccountDesc": "Phone OTP login is simulated on this device (no SMS is sent). Google sign-in syncs your cloud profile and saved items.",
+  "aboutDataAccountDesc": "Sign in with Google during setup or later in Account to back up and sync your cloud profile and saved items, or continue as a guest on this device.",
   "aboutDataAccountGoogle": "Account backup: Google account linked",
   "aboutDataAccountAnonymous": "Account backup: Temporary session on this phone only",
   "aboutDataStatusPlanLine": "Current plan: {planLabel}",

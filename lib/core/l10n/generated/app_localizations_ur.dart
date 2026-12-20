@@ -62,24 +62,32 @@ class AppLocalizationsUr extends AppLocalizations {
   String get langRomanUrduHint => 'رومن حروف میں اردو';
 
   @override
-  String get loginTitle => 'فون نمبر سے لاگ ان';
+  String get loginTitle => 'فصل گارڈ میں سائن ان کریں';
 
   @override
   String get loginSubtitle =>
-      'شروع کرنے کے لیے اپنا پاکستانی موبائل نمبر درج کریں';
+      'اپنے کھیت کی تفصیل، فصل اسکین، اسپرے پلان اور الرٹس محفوظ رکھنے کے لیے گوگل سے سائن ان کریں۔';
 
   @override
-  String get demoLoginNoSms =>
-      'فوری او ٹی پی لاگ ان: ایس ایم ایس کی ضرورت نہیں';
+  String get loginBenefitBackup =>
+      'نیا فون یا ایپ دوبارہ انسٹال کرنے پر ڈیٹا محفوظ';
 
   @override
-  String get phoneNumberLabel => 'موبائل نمبر';
+  String get loginBenefitRestore => 'اپنا پرانا اکاؤنٹ ایک ٹیپ میں واپس پائیں';
+
+  @override
+  String get loginPrivacyNote =>
+      'آپ کا ای میل نجی رہتا ہے اور کسی اور کو نہیں دکھایا جاتا۔';
+
+  @override
+  String get loginContinueGuest => 'بطور مہمان جاری رکھیں';
+
+  @override
+  String get loginGuestHint =>
+      'مہمان کا ڈیٹا صرف اس فون پر رہے گا جب تک آپ پروفائل میں گوگل لنک نہ کریں۔';
 
   @override
   String get phoneNumberHint => '3001234567';
-
-  @override
-  String get phoneErrorEmpty => 'براہ کرم اپنا موبائل نمبر درج کریں';
 
   @override
   String get phoneErrorInvalidPrefix =>
@@ -92,41 +100,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get phoneErrorTooLong => 'موبائل نمبر بہت لمبا ہے';
 
   @override
-  String get sendOtpLabel => 'او ٹی پی بھیجیں';
-
-  @override
-  String get otpTitle => '6 ہندسوں کا کوڈ درج کریں';
-
-  @override
-  String otpSentTo(String phone) {
-    return '$phone کے لیے کوڈ تیار ہے';
-  }
-
-  @override
-  String get otpDemoHint => 'تصدیقی کوڈ: 123456';
-
-  @override
-  String otpWrongCode(int remaining) {
-    return 'غلط کوڈ۔ $remaining کوششیں باقی ہیں';
-  }
-
-  @override
-  String get otpTooManyAttempts =>
-      'بہت زیادہ غلط کوششیں ہو گئیں۔ دوبارہ او ٹی پی بھیجیں';
-
-  @override
-  String otpResendCountdown(int seconds) {
-    return '$seconds سیکنڈ میں دوبارہ بھیجیں';
-  }
-
-  @override
-  String get otpResendAction => 'دوبارہ او ٹی پی بھیجیں';
-
-  @override
-  String get changeNumberLabel => 'نمبر تبدیل کریں';
-
-  @override
-  String get otpVerifying => 'کوڈ کی تصدیق ہو رہی ہے...';
+  String get cartPhoneOptionalHint => 'ڈلیوری رابطے کے لیے (اختیاری)';
 
   @override
   String get farmSetupTitle => 'کھیت کی تفصیلات';
@@ -2822,7 +2796,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aboutDataAccountDesc =>
-      'فون او ٹی پی لاگ ان اس فون پر فرضی کوڈ استعمال کرتا ہے (کوئی ایس ایم ایس نہیں بھیجا جاتا)۔ گوگل سائن اِن آپ کی پروفائل اور ڈیٹا محفوظ رکھتا ہے۔';
+      'اپنی پروفائل اور ڈیٹا محفوظ و ہم آہنگ رکھنے کے لیے شروع میں یا اکاؤنٹ اسکرین سے گوگل سائن اِن کریں، یا بطور مہمان اسی فون پر جاری رکھیں۔';
 
   @override
   String get aboutDataAccountGoogle => 'اکاؤنٹ بیک اپ: گوگل اکاؤنٹ منسلک ہے';
@@ -3058,23 +3032,33 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get langRomanUrduHint => 'English huroof mein aasan Urdu';
 
   @override
-  String get loginTitle => 'Phone Number se Login';
+  String get loginTitle => 'FasalGuard mein Sign In Karein';
 
   @override
   String get loginSubtitle =>
-      'Shuru karne ke liye apna Pakistani mobile number likhein';
+      'Apni zameen ki tafseel, fasal scan, spray plan aur alerts mehfooz rakhne ke liye Google se sign in karein.';
 
   @override
-  String get demoLoginNoSms => 'Fauri OTP login: SMS ki zaroorat nahi';
+  String get loginBenefitBackup =>
+      'Naya phone ya reinstall par farm data mehfooz';
 
   @override
-  String get phoneNumberLabel => 'Mobile Number';
+  String get loginBenefitRestore =>
+      'Apna purana account ek tap mein wapas paayein';
+
+  @override
+  String get loginPrivacyNote =>
+      'Aap ka email private rehta hai aur kisi ko nahi dikhaya jata.';
+
+  @override
+  String get loginContinueGuest => 'Mehman ke taur par jari rakhein';
+
+  @override
+  String get loginGuestHint =>
+      'Mehman ka data sirf is phone par rahega jab tak aap Profile mein Google link na karein.';
 
   @override
   String get phoneNumberHint => '3001234567';
-
-  @override
-  String get phoneErrorEmpty => 'Meherbani apna mobile number likhein';
 
   @override
   String get phoneErrorInvalidPrefix => 'Number 3 ya 03 se shuru hona chahiye';
@@ -3087,41 +3071,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   String get phoneErrorTooLong => 'Mobile number zyada lamba hai';
 
   @override
-  String get sendOtpLabel => 'OTP Bhejein';
-
-  @override
-  String get otpTitle => '6 Hindson ka Code Likhein';
-
-  @override
-  String otpSentTo(String phone) {
-    return '$phone ke liye code tayyar hai';
-  }
-
-  @override
-  String get otpDemoHint => 'Tasdeeqi code: 123456';
-
-  @override
-  String otpWrongCode(int remaining) {
-    return 'Ghalat code. $remaining koshishein baqi hain';
-  }
-
-  @override
-  String get otpTooManyAttempts =>
-      'Zyada ghalat koshishein ho gayin. Dobara OTP bhejein';
-
-  @override
-  String otpResendCountdown(int seconds) {
-    return '$seconds second mein dobara bhejein';
-  }
-
-  @override
-  String get otpResendAction => 'Dobara OTP Bhejein';
-
-  @override
-  String get changeNumberLabel => 'Number Tabdeel Karein';
-
-  @override
-  String get otpVerifying => 'Code check ho raha hai...';
+  String get cartPhoneOptionalHint => 'Delivery rabte ke liye (ikhtiyari)';
 
   @override
   String get farmSetupTitle => 'Zameen aur Fasal ki Tafseel';
@@ -5837,7 +5787,7 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
 
   @override
   String get aboutDataAccountDesc =>
-      'Phone OTP login is phone par simulated code istemal karta hai (koi SMS nahi bheja jata). Google sign-in aapki profile aur data mehfooz rakhta hai.';
+      'Apni profile aur data mehfooz rakhne ke liye shuru mein ya Account screen se Google sign in karein, ya mehman ke taur par isi phone par jari rakhein.';
 
   @override
   String get aboutDataAccountGoogle =>

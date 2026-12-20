@@ -9,6 +9,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
 import '../../auth/domain/account_auth.dart';
 import '../../auth/presentation/auth_session_provider.dart';
+import '../../auth/presentation/google_account_flow.dart';
 import '../../notifications/presentation/notification_inbox_provider.dart';
 import '../../notifications/presentation/reminder_sync_providers.dart';
 import '../../profile/presentation/plan_providers.dart';
@@ -53,24 +54,21 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       case GoogleLinkSuccess():
         setState(() => _busy = false);
         _setStatus(l10n.accountLinkSuccessMessage, StatusBannerTone.good);
-      case GoogleLinkCancelled():
-        setState(() => _busy = false);
-        _setStatus(l10n.accountCancelledMessage, StatusBannerTone.info);
-      case GoogleLinkNetworkError():
-        setState(() => _busy = false);
-        _setStatus(l10n.accountOfflineError, StatusBannerTone.warning);
-      case GoogleLinkPlayServicesUnavailable():
-        setState(() => _busy = false);
-        _setStatus(l10n.accountPlayServicesError, StatusBannerTone.warning);
-      case GoogleLinkUnknownError():
-        setState(() => _busy = false);
-        _setStatus(l10n.accountUnknownError, StatusBannerTone.warning);
       case GoogleLinkAlreadyInUse(:final pendingCredential):
         setState(() => _busy = false);
         final summary = ref.read(anonymousSessionDataSummaryProvider);
-        final confirmed = await _showSwitchConfirmDialog(summary);
+        final confirmed = await showGoogleSwitchConfirmDialog(context, summary);
         if (confirmed != true || !mounted) return;
         await _executeAccountSwitch(pendingCredential);
+      case GoogleLinkCancelled():
+      case GoogleLinkNetworkError():
+      case GoogleLinkPlayServicesUnavailable():
+      case GoogleLinkUnknownError():
+        setState(() => _busy = false);
+        final feedback = googleLinkFeedback(l10n, result);
+        if (feedback != null) {
+          _setStatus(feedback.$1, feedback.$2);
+        }
     }
   }
 
@@ -80,25 +78,10 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     final l10n = context.l10n;
     setState(() => _busy = true);
     try {
-      await ref.read(cloudSyncControllerProvider.notifier).prepareForUidChange();
-      final result = await ref
-          .read(authRepositoryProvider)
-          .signInWithGoogleReplacingSession(
-            pendingCredential: pendingCredential,
-          );
+      final result = await performGoogleAccountSwitch(ref, pendingCredential);
       if (!mounted) return;
-      switch (result) {
-        case GoogleSwitchSuccess():
-          _setStatus(l10n.accountSwitchSuccessMessage, StatusBannerTone.good);
-        case GoogleSwitchCancelled():
-          _setStatus(l10n.accountCancelledMessage, StatusBannerTone.info);
-        case GoogleSwitchNetworkError():
-          _setStatus(l10n.accountOfflineError, StatusBannerTone.warning);
-        case GoogleSwitchPlayServicesUnavailable():
-          _setStatus(l10n.accountPlayServicesError, StatusBannerTone.warning);
-        case GoogleSwitchUnknownError():
-          _setStatus(l10n.accountUnknownError, StatusBannerTone.warning);
-      }
+      final feedback = googleSwitchFeedback(l10n, result);
+      _setStatus(feedback.$1, feedback.$2);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -157,45 +140,6 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
-  }
-
-  Future<bool?> _showSwitchConfirmDialog(AnonymousSessionDataSummary summary) {
-    final l10n = context.l10n;
-    return showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        key: const ValueKey('account_switch_dialog'),
-        title: Text(l10n.accountSwitchDialogTitle),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.accountSwitchDialogBody),
-            if (summary.hasAnyData) ...[
-              const SizedBox(height: AppTokens.spaceSm),
-              StatusBanner(
-                key: const ValueKey('account_switch_data_warning'),
-                tone: StatusBannerTone.caution,
-                message: l10n.accountSwitchDialogDataWarning(
-                  summary.totalItems,
-                ),
-              ),
-            ],
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(l10n.cropDoctorConsentCancel),
-          ),
-          FilledButton(
-            key: const ValueKey('account_confirm_switch'),
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(l10n.accountSwitchConfirmButton),
-          ),
-        ],
-      ),
-    );
   }
 
   @override
