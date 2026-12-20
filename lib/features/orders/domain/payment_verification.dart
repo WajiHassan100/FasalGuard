@@ -5,13 +5,33 @@ import '../../../core/data/firestore_paths.dart';
 import '../../../core/data/firestore_sync_helper.dart';
 import 'order.dart';
 
+/// Distinguishes store order transfers from Pro subscription upgrades in the
+/// unified `payment_verifications` admin approval queue.
+enum PaymentRequestType {
+  order('order'),
+  proPlan('proPlan');
+
+  const PaymentRequestType(this.id);
+
+  final String id;
+
+  static PaymentRequestType fromId(String? raw) {
+    final normalized = raw?.trim();
+    for (final value in values) {
+      if (value.id == normalized) return value;
+    }
+    return PaymentRequestType.order;
+  }
+}
+
 /// Root Firestore record allowing admins to review and approve manual
-/// JazzCash and EasyPaisa order payments without cross-user collectionGroup indexes.
+/// JazzCash and EasyPaisa payments (both store orders and Pro subscriptions).
 @immutable
 class PaymentVerificationRecord {
   const PaymentVerificationRecord({
     required this.orderId,
     required this.userUid,
+    this.requestType = PaymentRequestType.order,
     required this.paymentMethod,
     required this.total,
     required this.subtotal,
@@ -34,6 +54,7 @@ class PaymentVerificationRecord {
     return PaymentVerificationRecord(
       orderId: order.id,
       userUid: userUid,
+      requestType: PaymentRequestType.order,
       paymentMethod: order.paymentMethod,
       total: order.total,
       subtotal: order.subtotal,
@@ -49,8 +70,73 @@ class PaymentVerificationRecord {
     );
   }
 
+  factory PaymentVerificationRecord.forProPlan({
+    required String requestId,
+    required String userUid,
+    required PaymentMethod paymentMethod,
+    required int amountPkr,
+    required String city,
+    required DateTime createdAt,
+    PaymentVerificationStatus status =
+        PaymentVerificationStatus.pendingVerification,
+    String? adminNote,
+  }) {
+    final trimmedCity = city.trim().isEmpty ? 'pakistan' : city.trim();
+    return PaymentVerificationRecord(
+      orderId: requestId,
+      userUid: userUid,
+      requestType: PaymentRequestType.proPlan,
+      paymentMethod: paymentMethod,
+      total: amountPkr,
+      subtotal: amountPkr,
+      deliveryFee: 0,
+      city: trimmedCity,
+      itemCount: 1,
+      contactPhoneMasked: '',
+      paymentStatus: status,
+      orderStatusSteps: 0,
+      placedAt: createdAt,
+      updatedAt: createdAt,
+      adminNote: adminNote,
+    );
+  }
+
+  factory PaymentVerificationRecord.fromJson(Map<String, dynamic> json) {
+    final method = PaymentMethod.fromId(json['paymentMethod'] as String?);
+    final placedAtRaw = json['placedAt'] as String?;
+    final updatedAtRaw = json['updatedAt'] as String?;
+    final placedAt =
+        (placedAtRaw != null ? DateTime.tryParse(placedAtRaw) : null) ??
+            DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
+    final updatedAt =
+        (updatedAtRaw != null ? DateTime.tryParse(updatedAtRaw) : null) ??
+            placedAt;
+    final note = (json['adminNote'] as String?)?.trim();
+    return PaymentVerificationRecord(
+      orderId: (json['orderId'] as String? ?? '').trim(),
+      userUid: (json['userUid'] as String? ?? '').trim(),
+      requestType: PaymentRequestType.fromId(json['requestType'] as String?),
+      paymentMethod: method,
+      total: (json['total'] as num?)?.toInt() ?? 0,
+      subtotal: (json['subtotal'] as num?)?.toInt() ?? 0,
+      deliveryFee: (json['deliveryFee'] as num?)?.toInt() ?? 0,
+      city: (json['city'] as String? ?? '').trim(),
+      itemCount: (json['itemCount'] as num?)?.toInt() ?? 1,
+      contactPhoneMasked: (json['contactPhoneMasked'] as String? ?? '').trim(),
+      paymentStatus: PaymentVerificationStatus.fromId(
+        json['paymentStatus'] as String?,
+        method: method,
+      ),
+      orderStatusSteps: (json['orderStatusSteps'] as num?)?.toInt() ?? 0,
+      placedAt: placedAt,
+      updatedAt: updatedAt,
+      adminNote: (note != null && note.isNotEmpty) ? note : null,
+    );
+  }
+
   final String orderId;
   final String userUid;
+  final PaymentRequestType requestType;
   final PaymentMethod paymentMethod;
   final int total;
   final int subtotal;
@@ -64,11 +150,62 @@ class PaymentVerificationRecord {
   final DateTime updatedAt;
   final String? adminNote;
 
+  bool get isProPlan => requestType == PaymentRequestType.proPlan;
+
+  PaymentVerificationRecord copyWith({
+    PaymentVerificationStatus? paymentStatus,
+    String? adminNote,
+    bool clearAdminNote = false,
+    int? orderStatusSteps,
+    DateTime? updatedAt,
+  }) {
+    return PaymentVerificationRecord(
+      orderId: orderId,
+      userUid: userUid,
+      requestType: requestType,
+      paymentMethod: paymentMethod,
+      total: total,
+      subtotal: subtotal,
+      deliveryFee: deliveryFee,
+      city: city,
+      itemCount: itemCount,
+      contactPhoneMasked: contactPhoneMasked,
+      paymentStatus: paymentStatus ?? this.paymentStatus,
+      orderStatusSteps: orderStatusSteps ?? this.orderStatusSteps,
+      placedAt: placedAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      adminNote: clearAdminNote ? null : (adminNote ?? this.adminNote),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final trimmedNote = adminNote?.trim();
+    return <String, dynamic>{
+      'orderId': orderId,
+      'userUid': userUid,
+      'requestType': requestType.id,
+      'paymentMethod': paymentMethod.id,
+      'total': total,
+      'subtotal': subtotal,
+      'deliveryFee': deliveryFee,
+      'city': city,
+      'itemCount': itemCount,
+      'contactPhoneMasked': contactPhoneMasked,
+      'paymentStatus': paymentStatus.id,
+      'orderStatusSteps': orderStatusSteps,
+      if (trimmedNote != null && trimmedNote.isNotEmpty)
+        'adminNote': trimmedNote,
+      'placedAt': placedAt.toUtc().toIso8601String(),
+      'updatedAt': updatedAt.toUtc().toIso8601String(),
+    };
+  }
+
   Map<String, dynamic> toFirestore() {
     final trimmedNote = adminNote?.trim();
     return <String, dynamic>{
       'orderId': orderId,
       'userUid': userUid,
+      'requestType': requestType.id,
       'paymentMethod': paymentMethod.id,
       'total': total,
       'subtotal': subtotal,
@@ -121,6 +258,7 @@ class PaymentVerificationRecord {
       return PaymentVerificationRecord(
         orderId: orderId,
         userUid: userUid,
+        requestType: PaymentRequestType.fromId(raw['requestType'] as String?),
         paymentMethod: method,
         total: total.toInt(),
         subtotal: subtotal.toInt(),

@@ -478,7 +478,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
               const SizedBox(height: AppTokens.spaceMd),
               SectionHeader(title: l10n.cartPaymentMethodTitle),
               const SizedBox(height: AppTokens.spaceSm),
-              _PaymentOptionCard(
+              PaymentOptionCard(
                 key: const ValueKey('payment_option_cod'),
                 method: PaymentMethod.cashOnDelivery,
                 title: l10n.cartCashOnDelivery,
@@ -489,7 +489,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                 ),
               ),
               const SizedBox(height: AppTokens.spaceSm),
-              _PaymentOptionCard(
+              PaymentOptionCard(
                 key: const ValueKey('payment_option_jazzcash'),
                 method: PaymentMethod.jazzCash,
                 title: l10n.paymentJazzCashTitle,
@@ -500,7 +500,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                 ),
               ),
               const SizedBox(height: AppTokens.spaceSm),
-              _PaymentOptionCard(
+              PaymentOptionCard(
                 key: const ValueKey('payment_option_easypaisa'),
                 method: PaymentMethod.easyPaisa,
                 title: l10n.paymentEasyPaisaTitle,
@@ -973,70 +973,6 @@ class _SummaryRow extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _PaymentOptionCard extends StatelessWidget {
-  const _PaymentOptionCard({
-    super.key,
-    required this.method,
-    required this.title,
-    required this.subtitle,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final PaymentMethod method;
-  final String title;
-  final String subtitle;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return AppCard(
-      onTap: onTap,
-      borderColor: selected ? AppColors.primary : AppColors.border,
-      backgroundColor: selected
-          ? AppColors.primarySoft.withValues(alpha: 0.45)
-          : AppColors.card,
-      child: Row(
-        children: [
-          Icon(
-            selected
-                ? Icons.radio_button_checked_rounded
-                : Icons.radio_button_off_rounded,
-            color: selected ? AppColors.primaryDark : AppColors.textSecondary,
-            size: 24,
-          ),
-          const SizedBox(width: AppTokens.spaceSm + 4),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: AppTokens.spaceSm),
-          PaymentMethodLogo(method: method, size: 42),
-        ],
-      ),
     );
   }
 }

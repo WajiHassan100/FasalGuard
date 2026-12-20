@@ -11,6 +11,7 @@ class PaymentAccountInfo {
     required this.accountTitle,
     required this.accountNumber,
     required this.assetBaseName,
+    required this.bundledAssetPath,
   });
 
   final PaymentMethod method;
@@ -18,6 +19,7 @@ class PaymentAccountInfo {
   final String accountTitle;
   final String accountNumber;
   final String assetBaseName;
+  final String bundledAssetPath;
 }
 
 /// Official FasalGuard payment accounts and WhatsApp verification destination.
@@ -34,6 +36,7 @@ abstract final class PaymentAccounts {
     accountTitle: 'Waji ul Hassan',
     accountNumber: '03325361032',
     assetBaseName: 'jazzcash',
+    bundledAssetPath: 'assets/images/payments/jazzcash.png',
   );
 
   static const PaymentAccountInfo easyPaisa = PaymentAccountInfo(
@@ -42,6 +45,7 @@ abstract final class PaymentAccounts {
     accountTitle: 'Ijaz Hussain',
     accountNumber: '03494758708',
     assetBaseName: 'easypaisa',
+    bundledAssetPath: 'assets/images/payments/easypaisa.jpg',
   );
 
   static PaymentAccountInfo? forMethod(PaymentMethod method) {
@@ -67,6 +71,33 @@ abstract final class PaymentAccounts {
         'Account: ${account.accountTitle} (${account.accountNumber})',
       ],
       if (cityName.trim().isNotEmpty) 'City: ${cityName.trim()}',
+    ];
+    return Uri.https(
+      'wa.me',
+      '/$whatsAppWaMeDigits',
+      <String, String>{'text': lines.join('\n')},
+    );
+  }
+
+  /// Builds a WhatsApp deep-link for Pro subscription payment screenshot review.
+  static Uri buildProWhatsAppUri({
+    required String requestId,
+    required PaymentMethod method,
+    required int amountPkr,
+    String? cityName,
+  }) {
+    final account = forMethod(method);
+    final lines = <String>[
+      'Assalam o Alaikum! Sending payment screenshot for FasalGuard Pro Plan.',
+      'Request ID: $requestId',
+      'Plan: FasalGuard Pro (1 Month)',
+      'Amount: Rs. $amountPkr',
+      if (account != null) ...[
+        'Method: ${account.providerLabel}',
+        'Account: ${account.accountTitle} (${account.accountNumber})',
+      ],
+      if (cityName != null && cityName.trim().isNotEmpty)
+        'City: ${cityName.trim()}',
     ];
     return Uri.https(
       'wa.me',

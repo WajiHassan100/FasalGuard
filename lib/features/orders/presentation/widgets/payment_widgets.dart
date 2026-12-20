@@ -5,7 +5,6 @@ import '../../../../core/l10n/l10n_ext.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
-import '../../../store/presentation/widgets/product_visual_tile.dart';
 import '../../domain/order.dart';
 import '../../domain/payment_accounts.dart';
 
@@ -30,9 +29,9 @@ String? resolvePaymentLogoAssetPath(
   return null;
 }
 
-/// Displays a real bundled EasyPaisa / JazzCash image asset when placed under
-/// `assets/images/payments/`, falling back cleanly to crisp brand emblems.
-class PaymentMethodLogo extends StatefulWidget {
+/// Displays the bundled official EasyPaisa / JazzCash image asset directly,
+/// falling back cleanly to a crisp vector emblem if the asset cannot be decoded.
+class PaymentMethodLogo extends StatelessWidget {
   const PaymentMethodLogo({
     super.key,
     required this.method,
@@ -45,39 +44,10 @@ class PaymentMethodLogo extends StatefulWidget {
   final Set<String>? overrideAssetKeys;
 
   @override
-  State<PaymentMethodLogo> createState() => _PaymentMethodLogoState();
-}
-
-class _PaymentMethodLogoState extends State<PaymentMethodLogo> {
-  Set<String>? _assetKeys;
-
-  @override
-  void initState() {
-    super.initState();
-    _assetKeys =
-        widget.overrideAssetKeys ?? ProductAssetManifestCache.peekCachedKeys();
-    if (_assetKeys == null && widget.method.requiresManualVerification) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _loadManifest();
-      });
-    }
-  }
-
-  Future<void> _loadManifest() async {
-    if (!mounted) return;
-    final keys = await ProductAssetManifestCache.loadAssetKeys(
-      DefaultAssetBundle.of(context),
-    );
-    if (!mounted) return;
-    setState(() => _assetKeys = keys);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final size = widget.size;
     final radius = BorderRadius.circular(12);
 
-    if (widget.method == PaymentMethod.cashOnDelivery) {
+    if (method == PaymentMethod.cashOnDelivery) {
       return Container(
         width: size,
         height: size,
@@ -94,28 +64,28 @@ class _PaymentMethodLogoState extends State<PaymentMethodLogo> {
       );
     }
 
-    final assetKeys = widget.overrideAssetKeys ?? _assetKeys;
-    final assetPath = assetKeys == null
-        ? null
-        : resolvePaymentLogoAssetPath(widget.method, assetKeys);
+    final account = PaymentAccounts.forMethod(method);
+    final assetPath = overrideAssetKeys != null
+        ? resolvePaymentLogoAssetPath(method, overrideAssetKeys!)
+        : account?.bundledAssetPath;
 
     if (assetPath != null) {
       return Container(
         width: size,
         height: size,
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsets.all(3),
         decoration: BoxDecoration(
-          color: AppColors.card,
+          color: Colors.white,
           borderRadius: radius,
           border: Border.all(color: AppColors.border),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(9),
           child: Image.asset(
             assetPath,
             fit: BoxFit.contain,
             errorBuilder: (_, _, _) => _FallbackBrandEmblem(
-              method: widget.method,
+              method: method,
               size: size,
             ),
           ),
@@ -123,7 +93,7 @@ class _PaymentMethodLogoState extends State<PaymentMethodLogo> {
       );
     }
 
-    return _FallbackBrandEmblem(method: widget.method, size: size);
+    return _FallbackBrandEmblem(method: method, size: size);
   }
 }
 
@@ -165,6 +135,71 @@ class _FallbackBrandEmblem extends StatelessWidget {
   }
 }
 
+/// Shared selectable card with brand logo for Cash on Delivery, JazzCash, or EasyPaisa.
+class PaymentOptionCard extends StatelessWidget {
+  const PaymentOptionCard({
+    super.key,
+    required this.method,
+    required this.title,
+    required this.subtitle,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final PaymentMethod method;
+  final String title;
+  final String subtitle;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AppCard(
+      onTap: onTap,
+      borderColor: selected ? AppColors.primary : AppColors.border,
+      backgroundColor: selected
+          ? AppColors.primarySoft.withValues(alpha: 0.45)
+          : AppColors.card,
+      child: Row(
+        children: [
+          Icon(
+            selected
+                ? Icons.radio_button_checked_rounded
+                : Icons.radio_button_off_rounded,
+            color: selected ? AppColors.primaryDark : AppColors.textSecondary,
+            size: 24,
+          ),
+          const SizedBox(width: AppTokens.spaceSm + 4),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppTokens.spaceSm),
+          PaymentMethodLogo(method: method, size: 44),
+        ],
+      ),
+    );
+  }
+}
+
 /// Renders the selected mobile-wallet merchant title, copyable account number,
 /// and WhatsApp screenshot verification instructions.
 class PaymentAccountInstructionsCard extends StatelessWidget {
@@ -173,11 +208,13 @@ class PaymentAccountInstructionsCard extends StatelessWidget {
     required this.account,
     this.amountPkr,
     this.copyButtonKey,
+    this.amountLabel,
   });
 
   final PaymentAccountInfo account;
   final int? amountPkr;
   final Key? copyButtonKey;
+  final String? amountLabel;
 
   Future<void> _copyAccountNumber(BuildContext context) async {
     await Clipboard.setData(ClipboardData(text: account.accountNumber));
@@ -262,7 +299,7 @@ class PaymentAccountInstructionsCard extends StatelessWidget {
           if (amountPkr != null) ...[
             const SizedBox(height: AppTokens.spaceXs + 2),
             _DetailRow(
-              label: l10n.cartTotal,
+              label: amountLabel ?? l10n.cartTotal,
               value: 'Rs. $amountPkr',
               forceLtr: true,
             ),
