@@ -67,9 +67,7 @@ class _FixedOrderTickerNotifier extends OrderTickerNotifier {
 }
 
 class _FakeExternalUrlLauncher implements ExternalUrlLauncher {
-  _FakeExternalUrlLauncher({this.resultToReturn = true});
-
-  bool resultToReturn;
+  bool resultToReturn = true;
   final List<Uri> openedUris = <Uri>[];
 
   @override
@@ -436,6 +434,12 @@ void main() {
         fakeLauncher.openedUris.single.queryParameters['text'],
         contains('03494758708'),
       );
+
+      // Verify calm SnackBar fallback when WhatsApp cannot open
+      fakeLauncher.resultToReturn = false;
+      await tester.tap(whatsAppBtn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('0316-9000344'), findsWidgets);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
