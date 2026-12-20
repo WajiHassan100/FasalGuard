@@ -50,6 +50,7 @@ class PlaceOrderUseCase {
     required String deliveryAddress,
     required String city,
     required String phoneE164,
+    PaymentMethod paymentMethod = PaymentMethod.cashOnDelivery,
   }) async {
     if (cartItems.isEmpty) {
       throw const PlaceOrderFailure(PlaceOrderErrorReason.emptyCart);
@@ -103,7 +104,10 @@ class PlaceOrderUseCase {
       subtotal: totals.subtotal,
       deliveryFee: totals.deliveryFee,
       total: totals.total,
-      paymentMethod: PaymentMethod.cashOnDelivery,
+      paymentMethod: paymentMethod,
+      paymentStatus: paymentMethod.requiresManualVerification
+          ? PaymentVerificationStatus.pendingVerification
+          : PaymentVerificationStatus.notRequired,
       deliveryAddress: trimmedAddress,
       city: trimmedCity,
       contactPhoneMasked: maskPakistaniPhone(phoneE164),

@@ -124,8 +124,39 @@ class MainActivity : FlutterActivity() {
           }
         }
 
+        "openExternalUrl" -> {
+          val rawUrl = call.argument<String>("url")
+          val uri = rawUrl?.let { Uri.tryParseCompat(it) }
+          val host = uri?.host?.lowercase()
+          val allowed =
+            uri != null &&
+              uri.scheme?.lowercase() == "https" &&
+              (host == "wa.me" || host == "api.whatsapp.com")
+          if (!allowed) {
+            result.success(false)
+            return@setMethodCallHandler
+          }
+          try {
+            val viewIntent = Intent(Intent.ACTION_VIEW, uri).apply {
+              addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(viewIntent)
+            result.success(true)
+          } catch (_: Exception) {
+            result.success(false)
+          }
+        }
+
         else -> result.notImplemented()
       }
     }
+  }
+}
+
+private fun Uri.Companion.tryParseCompat(value: String): Uri? {
+  return try {
+    Uri.parse(value)
+  } catch (_: Exception) {
+    null
   }
 }

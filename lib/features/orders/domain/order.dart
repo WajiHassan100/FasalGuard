@@ -24,16 +24,48 @@ enum OrderStatus {
   }
 }
 
-/// Supported payment methods (MVP supports Cash on Delivery only).
+/// Supported payment methods across checkout and order tracking.
 enum PaymentMethod {
-  cashOnDelivery('cashOnDelivery');
+  cashOnDelivery('cashOnDelivery'),
+  jazzCash('jazzcash'),
+  easyPaisa('easypaisa');
 
   const PaymentMethod(this.id);
 
   final String id;
 
+  bool get requiresManualVerification => this != PaymentMethod.cashOnDelivery;
+
   static PaymentMethod fromId(String? raw) {
+    final normalized = raw?.trim().toLowerCase();
+    for (final value in values) {
+      if (value.id.toLowerCase() == normalized) return value;
+    }
     return PaymentMethod.cashOnDelivery;
+  }
+}
+
+/// Verification state for manual mobile-wallet transfers before dispatch.
+enum PaymentVerificationStatus {
+  notRequired('notRequired'),
+  pendingVerification('pendingVerification'),
+  approved('approved'),
+  rejected('rejected');
+
+  const PaymentVerificationStatus(this.id);
+
+  final String id;
+
+  static PaymentVerificationStatus fromId(
+    String? raw, {
+    required PaymentMethod method,
+  }) {
+    for (final value in values) {
+      if (value.id == raw) return value;
+    }
+    return method.requiresManualVerification
+        ? PaymentVerificationStatus.pendingVerification
+        : PaymentVerificationStatus.notRequired;
   }
 }
 
@@ -86,10 +118,10 @@ class OrderLineSnapshot {
   }
 }
 
-/// Local demo Cash-on-Delivery order with price snapshot and simulated tracking.
+/// Persisted order with price snapshot, payment status, and tracking timeline.
 @immutable
 class Order {
-  const Order({
+  Order({
     required this.id,
     required this.placedAt,
     required this.items,
@@ -97,12 +129,18 @@ class Order {
     required this.deliveryFee,
     required this.total,
     this.paymentMethod = PaymentMethod.cashOnDelivery,
+    PaymentVerificationStatus? paymentStatus,
+    this.paymentAdminNote,
+    this.paymentReviewedAt,
     required this.deliveryAddress,
     required this.city,
     required this.contactPhoneMasked,
     this.isDemo = true,
     this.manualAdvanceSteps = 0,
-  });
+  }) : paymentStatus = paymentStatus ??
+            (paymentMethod.requiresManualVerification
+                ? PaymentVerificationStatus.pendingVerification
+                : PaymentVerificationStatus.notRequired);
 
   factory Order.fromJson(Map<String, dynamic> json) {
     final rawItems = json['items'] as List? ?? const <dynamic>[];
@@ -113,6 +151,9 @@ class Order {
       }
     }
     final placedAtRaw = json['placedAt'] as String?;
+    final reviewedAtRaw = json['paymentReviewedAt'] as String?;
+    final method = PaymentMethod.fromId(json['paymentMethod'] as String?);
+    final rawNote = (json['paymentAdminNote'] as String?)?.trim();
 
     return Order(
       id: (json['id'] as String? ?? '').trim(),
@@ -122,7 +163,15 @@ class Order {
       subtotal: (json['subtotal'] as num?)?.toInt() ?? 0,
       deliveryFee: (json['deliveryFee'] as num?)?.toInt() ?? 0,
       total: (json['total'] as num?)?.toInt() ?? 0,
-      paymentMethod: PaymentMethod.fromId(json['paymentMethod'] as String?),
+      paymentMethod: method,
+      paymentStatus: PaymentVerificationStatus.fromId(
+        json['paymentStatus'] as String?,
+        method: method,
+      ),
+      paymentAdminNote:
+          (rawNote != null && rawNote.isNotEmpty) ? rawNote : null,
+      paymentReviewedAt:
+          reviewedAtRaw == null ? null : DateTime.tryParse(reviewedAtRaw),
       deliveryAddress: (json['deliveryAddress'] as String? ?? '').trim(),
       city: (json['city'] as String? ?? '').trim(),
       contactPhoneMasked: (json['contactPhoneMasked'] as String? ?? '').trim(),
@@ -142,6 +191,9 @@ class Order {
   final int deliveryFee;
   final int total;
   final PaymentMethod paymentMethod;
+  final PaymentVerificationStatus paymentStatus;
+  final String? paymentAdminNote;
+  final DateTime? paymentReviewedAt;
   final String deliveryAddress;
   final String city;
   final String contactPhoneMasked;
@@ -157,6 +209,10 @@ class Order {
   }
 
   Order copyWith({
+    PaymentVerificationStatus? paymentStatus,
+    String? paymentAdminNote,
+    bool clearAdminNote = false,
+    DateTime? paymentReviewedAt,
     int? manualAdvanceSteps,
   }) {
     return Order(
@@ -167,6 +223,10 @@ class Order {
       deliveryFee: deliveryFee,
       total: total,
       paymentMethod: paymentMethod,
+      paymentStatus: paymentStatus ?? this.paymentStatus,
+      paymentAdminNote:
+          clearAdminNote ? null : (paymentAdminNote ?? this.paymentAdminNote),
+      paymentReviewedAt: paymentReviewedAt ?? this.paymentReviewedAt,
       deliveryAddress: deliveryAddress,
       city: city,
       contactPhoneMasked: contactPhoneMasked,
@@ -184,6 +244,11 @@ class Order {
       'deliveryFee': deliveryFee,
       'total': total,
       'paymentMethod': paymentMethod.id,
+      'paymentStatus': paymentStatus.id,
+      if (paymentAdminNote != null && paymentAdminNote!.trim().isNotEmpty)
+        'paymentAdminNote': paymentAdminNote!.trim(),
+      if (paymentReviewedAt != null)
+        'paymentReviewedAt': paymentReviewedAt!.toIso8601String(),
       'deliveryAddress': deliveryAddress,
       'city': city,
       'contactPhoneMasked': contactPhoneMasked,
@@ -193,11 +258,19 @@ class Order {
   }
 }
 
-/// Derives the simulated tracking status from [order.placedAt], [now],
-/// and any demo [order.manualAdvanceSteps] overrides.
+/// Derives tracking status from [order.placedAt] (or [order.paymentReviewedAt]
+/// once manual payment is approved), [now], and [order.manualAdvanceSteps].
 OrderStatus deriveOrderStatus(Order order, DateTime now) {
+  if (order.paymentMethod.requiresManualVerification &&
+      order.paymentStatus != PaymentVerificationStatus.approved) {
+    return OrderStatus.placed;
+  }
+
+  final anchor = order.paymentMethod.requiresManualVerification
+      ? (order.paymentReviewedAt ?? order.placedAt)
+      : order.placedAt;
   final elapsed =
-      now.isBefore(order.placedAt) ? Duration.zero : now.difference(order.placedAt);
+      now.isBefore(anchor) ? Duration.zero : now.difference(anchor);
 
   final timeIndex = switch (elapsed) {
     final d when d >= Order.deliveredAfter => 3,
@@ -214,13 +287,23 @@ OrderStatus deriveOrderStatus(Order order, DateTime now) {
 /// Returns the natural elapsed timestamp for [step] when reached by time alone,
 /// or null if the step has not yet occurred naturally (either upcoming or skipped).
 DateTime? naturalOrderStepTime(Order order, OrderStatus step, DateTime now) {
+  if (order.paymentMethod.requiresManualVerification &&
+      order.paymentStatus != PaymentVerificationStatus.approved &&
+      step != OrderStatus.placed) {
+    return null;
+  }
+
+  final anchor = (order.paymentMethod.requiresManualVerification &&
+          step != OrderStatus.placed)
+      ? (order.paymentReviewedAt ?? order.placedAt)
+      : order.placedAt;
   final requiredOffset = switch (step) {
     OrderStatus.placed => Duration.zero,
     OrderStatus.packed => Order.packedAfter,
     OrderStatus.outForDelivery => Order.outForDeliveryAfter,
     OrderStatus.delivered => Order.deliveredAfter,
   };
-  final reachedAt = order.placedAt.add(requiredOffset);
+  final reachedAt = anchor.add(requiredOffset);
   return now.isBefore(reachedAt) ? null : reachedAt;
 }
 

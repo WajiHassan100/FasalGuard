@@ -6,6 +6,7 @@ import '../../../core/data/data_providers.dart';
 import '../../../core/data/firestore_providers.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../cart/presentation/cart_providers.dart';
+import '../data/external_url_launcher.dart';
 import '../data/firestore_order_repository.dart';
 import '../data/order_repository.dart';
 import '../domain/order.dart';
@@ -13,6 +14,11 @@ import '../domain/place_order.dart';
 
 /// Injectable clock used for order timestamps and status derivation tests.
 final orderClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Launches WhatsApp screenshot links from Order Tracking.
+final externalUrlLauncherProvider = Provider<ExternalUrlLauncher>(
+  (ref) => MethodChannelExternalUrlLauncher(),
+);
 
 /// Auto-refresh interval for simulated order tracking progress.
 final orderRefreshIntervalProvider = Provider<Duration>(

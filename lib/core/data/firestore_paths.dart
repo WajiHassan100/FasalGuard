@@ -27,6 +27,7 @@ abstract final class FirestorePaths {
   static const String catalogTreatmentsCollection = 'catalog_treatments';
   static const String mandiPricesCollection = 'mandi_prices';
   static const String adminsCollection = 'admins';
+  static const String paymentVerificationsCollection = 'payment_verifications';
 
   static String userDoc(String uid) => '$usersCollection/$uid';
 
@@ -90,4 +91,7 @@ abstract final class FirestorePaths {
   ) => '$mandiPricesCollection/${mandiPriceDocId(cropId, cityId, yyyyMmDd)}';
 
   static String adminDoc(String uid) => '$adminsCollection/$uid';
+
+  static String paymentVerificationDoc(String orderId) =>
+      '$paymentVerificationsCollection/$orderId';
 }

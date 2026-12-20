@@ -21,6 +21,16 @@ abstract final class OrderFirestoreMapper {
       'deliveryFee': order.deliveryFee,
       'total': order.total,
       'paymentMethod': order.paymentMethod.id,
+      'paymentStatus': order.paymentStatus.id,
+      if (order.paymentAdminNote != null &&
+          order.paymentAdminNote!.trim().isNotEmpty)
+        'paymentAdminNote': FirestoreSyncHelper.boundedString(
+          order.paymentAdminNote!.trim(),
+          200,
+        ),
+      if (order.paymentReviewedAt != null)
+        'paymentReviewedAt':
+            Timestamp.fromDate(order.paymentReviewedAt!.toUtc()),
       'deliveryAddress': FirestoreSyncHelper.boundedString(
         order.deliveryAddress,
         300,
@@ -66,10 +76,15 @@ abstract final class OrderFirestoreMapper {
         return null;
       }
 
+      final reviewedAt = FirestoreSyncHelper.parseDateTime(
+        raw['paymentReviewedAt'],
+      );
       final normalized = <String, dynamic>{
         ...raw,
         'id': id.trim(),
         'placedAt': placedAt.toUtc().toIso8601String(),
+        if (reviewedAt != null)
+          'paymentReviewedAt': reviewedAt.toUtc().toIso8601String(),
       };
       final order = Order.fromJson(normalized);
       return order.id.isEmpty || order.items.isEmpty ? null : order;

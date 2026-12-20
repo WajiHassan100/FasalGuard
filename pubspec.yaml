@@ -83,6 +83,7 @@ flutter:
   assets:
     - assets/data/
     - assets/images/products/
+    - assets/images/payments/
 
   fonts:
     - family: NotoSans

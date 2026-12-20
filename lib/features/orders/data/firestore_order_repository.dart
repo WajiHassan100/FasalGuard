@@ -6,6 +6,7 @@ import '../../../core/data/firestore_paths.dart';
 import '../../../core/data/firestore_sync_helper.dart';
 import '../../../core/data/not_signed_in.dart';
 import '../domain/order.dart';
+import '../domain/payment_verification.dart';
 import 'order_firestore_mapper.dart';
 import 'order_repository.dart';
 
@@ -135,9 +136,22 @@ class FirestoreOrderRepository implements OrderRepository {
     FirestoreSyncHelper.dispatchNonBlockingWrite(
       () async {
         try {
-          await firestore
-              .doc(FirestorePaths.orderDoc(uid, order.id))
-              .set(OrderFirestoreMapper.toFirestore(order));
+          final orderRef = firestore.doc(FirestorePaths.orderDoc(uid, order.id));
+          if (order.paymentMethod.requiresManualVerification) {
+            final batch = firestore.batch();
+            batch.set(orderRef, OrderFirestoreMapper.toFirestore(order));
+            final verification = PaymentVerificationRecord.fromOrder(
+              order: order,
+              userUid: uid,
+            );
+            batch.set(
+              firestore.doc(FirestorePaths.paymentVerificationDoc(order.id)),
+              verification.toFirestore(),
+            );
+            await batch.commit();
+          } else {
+            await orderRef.set(OrderFirestoreMapper.toFirestore(order));
+          }
         } finally {
           _inFlightWrites = _inFlightWrites > 0 ? _inFlightWrites - 1 : 0;
         }
