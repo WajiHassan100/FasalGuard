@@ -227,10 +227,10 @@ DateTime? naturalOrderStepTime(Order order, OrderStatus step, DateTime now) {
 /// Masks a Pakistani phone number so full digits are never stored or displayed.
 String maskPakistaniPhone(String rawPhone) {
   final trimmed = rawPhone.trim();
-  if (trimmed.isEmpty) return '+92 3** *** **--';
+  if (trimmed.isEmpty) return '';
 
   final digits = trimmed.replaceAll(RegExp(r'\D'), '');
-  if (digits.length < 4) return '+92 3** *** **--';
+  if (digits.length < 4) return '';
 
   final lastTwo = digits.substring(digits.length - 2);
   if (digits.startsWith('923') && digits.length >= 12) {

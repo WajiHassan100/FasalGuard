@@ -283,13 +283,15 @@ class _OrderTrackingBody extends ConsumerWidget {
                 label: l10n.cartAddressLabel,
                 value: order.deliveryAddress,
               ),
-              const SizedBox(height: AppTokens.spaceSm),
-              _DetailLine(
-                icon: Icons.phone_outlined,
-                label: l10n.cartPhoneLabel,
-                value: order.contactPhoneMasked,
-                forceLtr: true,
-              ),
+              if (order.contactPhoneMasked.isNotEmpty) ...[
+                const SizedBox(height: AppTokens.spaceSm),
+                _DetailLine(
+                  icon: Icons.phone_outlined,
+                  label: l10n.cartPhoneLabel,
+                  value: order.contactPhoneMasked,
+                  forceLtr: true,
+                ),
+              ],
               const SizedBox(height: AppTokens.spaceSm),
               _DetailLine(
                 icon: Icons.payments_outlined,

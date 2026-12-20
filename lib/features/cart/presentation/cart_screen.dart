@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/widgets/shared_widgets.dart';
+import '../../auth/domain/auth_session.dart';
+import '../../auth/domain/phone_validator.dart';
 import '../../auth/presentation/auth_session_provider.dart';
 import '../../orders/domain/order.dart';
 import '../../orders/domain/place_order.dart';
@@ -31,7 +35,9 @@ class CartScreen extends ConsumerStatefulWidget {
 
 class _CartScreenState extends ConsumerState<CartScreen> {
   late final TextEditingController _addressController;
+  late final TextEditingController _phoneController;
   bool _addressTouched = false;
+  bool _phoneTouched = false;
   bool _isPlacingOrder = false;
 
   @override
@@ -39,11 +45,13 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     super.initState();
     final savedAddress = ref.read(lastDeliveryAddressProvider);
     _addressController = TextEditingController(text: savedAddress);
+    _phoneController = TextEditingController();
   }
 
   @override
   void dispose() {
     _addressController.dispose();
+    _phoneController.dispose();
     super.dispose();
   }
 
@@ -81,7 +89,32 @@ class _CartScreenState extends ConsumerState<CartScreen> {
       );
   }
 
-  String? _validationError(CartTotals totals, String cityId) {
+  String? _resolveOptionalPhoneError(AppLocalizations l10n) {
+    final raw = _phoneController.text.trim();
+    if (raw.isEmpty) return null;
+    final result = PakistanPhoneValidator.validateAndNormalize(raw);
+    if (result.isValid) return null;
+    return switch (result.error) {
+      null => null,
+      PhoneValidationError.empty => null,
+      PhoneValidationError.invalidPrefix => l10n.phoneErrorInvalidPrefix,
+      PhoneValidationError.tooShort => l10n.phoneErrorTooShort,
+      PhoneValidationError.tooLong => l10n.phoneErrorTooLong,
+    };
+  }
+
+  String _effectivePhoneE164(AuthSession session) {
+    if (session.phoneE164.isNotEmpty) return session.phoneE164;
+    final raw = _phoneController.text.trim();
+    if (raw.isEmpty) return '';
+    return PakistanPhoneValidator.validateAndNormalize(raw).normalizedE164 ?? '';
+  }
+
+  String? _validationError(
+    CartTotals totals,
+    String cityId,
+    AuthSession authSession,
+  ) {
     final l10n = context.l10n;
     if (totals.isEmpty) return '';
     if (totals.hasUnavailableItems) return l10n.cartInvalidRemoveUnavailable;
@@ -89,6 +122,10 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     if (cityId.trim().isEmpty) return l10n.cartInvalidCity;
     if (_addressController.text.trim().length < StoreRules.minAddressLength) {
       return l10n.cartAddressError;
+    }
+    if (authSession.phoneE164.isEmpty) {
+      final phoneError = _resolveOptionalPhoneError(l10n);
+      if (phoneError != null) return phoneError;
     }
     return null;
   }
@@ -176,7 +213,8 @@ class _CartScreenState extends ConsumerState<CartScreen> {
 
     try {
       final cartItems = ref.read(cartProvider);
-      final phoneE164 = ref.read(authSessionProvider).phoneE164;
+      final authSession = ref.read(authSessionProvider);
+      final phoneE164 = _effectivePhoneE164(authSession);
 
       final order = await ref.read(placeOrderProvider).execute(
             cartItems: cartItems,
@@ -184,6 +222,12 @@ class _CartScreenState extends ConsumerState<CartScreen> {
             city: cityId,
             phoneE164: phoneE164,
           );
+
+      if (authSession.phoneE164.isEmpty && phoneE164.isNotEmpty) {
+        await ref
+            .read(authSessionProvider.notifier)
+            .updateContactPhone(phoneE164);
+      }
 
       if (!mounted) return;
       context.pushReplacement(AppRoutes.orderDetailPath(order.id));
@@ -357,12 +401,41 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                       value: cityDisplay.isEmpty ? '-' : cityDisplay,
                     ),
                     const Divider(height: 20),
-                    _InfoRow(
-                      icon: Icons.phone_outlined,
-                      label: l10n.cartPhoneLabel,
-                      value: maskedPhone,
-                      forceLtrValue: true,
-                    ),
+                    if (maskedPhone.isNotEmpty)
+                      _InfoRow(
+                        icon: Icons.phone_outlined,
+                        label: l10n.cartPhoneLabel,
+                        value: maskedPhone,
+                        forceLtrValue: true,
+                      )
+                    else
+                      TextField(
+                        key: const ValueKey('cart_phone_field'),
+                        controller: _phoneController,
+                        keyboardType: TextInputType.phone,
+                        textDirection: TextDirection.ltr,
+                        maxLength: 11,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(11),
+                        ],
+                        onChanged: (_) {
+                          setState(() {
+                            _phoneTouched = true;
+                          });
+                        },
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(Icons.phone_outlined),
+                          prefixText: '+92 ',
+                          labelText: l10n.cartPhoneLabel,
+                          hintText: l10n.phoneNumberHint,
+                          helperText: l10n.cartPhoneOptionalHint,
+                          counterText: '',
+                          errorText: _phoneTouched
+                              ? _resolveOptionalPhoneError(l10n)
+                              : null,
+                        ),
+                      ),
                     const Divider(height: 20),
                     TextField(
                       key: const ValueKey('cart_address_field'),
@@ -440,7 +513,8 @@ class _CartScreenState extends ConsumerState<CartScreen> {
       bottomNavigationBar: totalsAsync.whenOrNull(
         data: (totals) {
           if (totals.isEmpty) return null;
-          final validationMessage = _validationError(totals, cityId);
+          final validationMessage =
+              _validationError(totals, cityId, authSession);
           final canPlaceOrder = validationMessage == null && !_isPlacingOrder;
 
           return Material(

@@ -44,12 +44,13 @@ class CloudSyncStatus {
 class CloudSyncController extends Notifier<CloudSyncStatus> {
   String? _inFlightUid;
   Future<void>? _inFlightFuture;
+  Future<void>? _pendingSwitchFuture;
 
   @override
   CloudSyncStatus build() {
     ref.listen<String?>(currentUidProvider, (prev, next) {
       if (prev != null && prev.trim().isNotEmpty && prev != next) {
-        unawaited(handleAccountSwitchOrSignOut(nextUid: next));
+        _pendingSwitchFuture = handleAccountSwitchOrSignOut(nextUid: next);
       } else if (next != null && next.trim().isNotEmpty && prev != next) {
         unawaited(syncForCurrentUser());
       }
@@ -65,6 +66,22 @@ class CloudSyncController extends Notifier<CloudSyncStatus> {
     );
   }
 
+  /// Waits for any triggered account-switch reload/sync to finish, or runs a
+  /// non-migrating cloud sync for the active user if none has started yet.
+  Future<void> waitForSwitchAndSync() async {
+    final pendingSwitch = _pendingSwitchFuture;
+    if (pendingSwitch != null) {
+      await pendingSwitch;
+      return;
+    }
+    final inFlight = _inFlightFuture;
+    if (inFlight != null) {
+      await inFlight;
+      return;
+    }
+    await syncForCurrentUser(allowLocalMigration: false);
+  }
+
   /// Disables legacy local migration and clears local/in-memory per-user caches
   /// BEFORE switching to another account or signing out.
   Future<void> prepareForUidChange() async {
@@ -77,13 +94,17 @@ class CloudSyncController extends Notifier<CloudSyncStatus> {
   }
 
   Future<void> handleAccountSwitchOrSignOut({required String? nextUid}) async {
-    await prepareForUidChange();
-    if (!ref.mounted) return;
-    if (nextUid == null || nextUid.trim().isEmpty) {
-      state = const CloudSyncStatus(isSignedIn: false, isMigrated: false);
-      return;
+    try {
+      await prepareForUidChange();
+      if (!ref.mounted) return;
+      if (nextUid == null || nextUid.trim().isNotEmpty == false) {
+        state = const CloudSyncStatus(isSignedIn: false, isMigrated: false);
+        return;
+      }
+      await syncForCurrentUser(allowLocalMigration: false);
+    } finally {
+      _pendingSwitchFuture = null;
     }
-    await syncForCurrentUser(allowLocalMigration: false);
   }
 
   void _resetInMemoryPerUserCaches() {

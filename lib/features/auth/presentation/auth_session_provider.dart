@@ -57,11 +57,45 @@ class AuthSessionNotifier extends Notifier<AuthSession> {
     return ref.watch(authRepositoryProvider).loadSession();
   }
 
+  Future<void> completeGoogleSignIn({String phoneE164 = ''}) async {
+    final session = AuthSession(
+      phoneE164: phoneE164.isNotEmpty ? phoneE164 : state.phoneE164,
+      loggedIn: true,
+      loggedInAt: state.loggedInAt ?? DateTime.now(),
+      method: AuthSessionMethod.google,
+    );
+    state = session;
+    await ref.read(authRepositoryProvider).saveSession(session);
+  }
+
+  Future<void> continueAsGuest() async {
+    final session = AuthSession(
+      phoneE164: state.phoneE164,
+      loggedIn: true,
+      loggedInAt: state.loggedInAt ?? DateTime.now(),
+      method: AuthSessionMethod.guest,
+    );
+    state = session;
+    await ref.read(authRepositoryProvider).saveSession(session);
+  }
+
   Future<void> loginWithPhone(String phoneE164) async {
     final session = AuthSession(
       phoneE164: phoneE164,
       loggedIn: true,
       loggedInAt: DateTime.now(),
+      method: AuthSessionMethod.phone,
+    );
+    state = session;
+    await ref.read(authRepositoryProvider).saveSession(session);
+  }
+
+  Future<void> updateContactPhone(String phoneE164) async {
+    final session = AuthSession(
+      phoneE164: phoneE164,
+      loggedIn: state.loggedIn,
+      loggedInAt: state.loggedInAt,
+      method: state.method,
     );
     state = session;
     await ref.read(authRepositoryProvider).saveSession(session);

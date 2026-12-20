@@ -85,8 +85,8 @@ class SharedPreferencesAuthRepository implements AuthRepository {
       const SignOutNetworkError();
 }
 
-/// Production [AuthRepository] keeping mock OTP session local while linking or
-/// switching the underlying Firebase Auth identity via Google Sign-In.
+/// Production [AuthRepository] keeping onboarding/delivery session state local
+/// while linking or switching the underlying Firebase Auth identity via Google.
 class FirebaseAuthRepository implements AuthRepository {
   FirebaseAuthRepository({
     required SharedPreferences? preferences,
