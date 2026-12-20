@@ -6,7 +6,7 @@ An Android-first Flutter application built for smallholder farmers in Pakistan (
 
 ## Features by Screen
 
-- **Splash, Language & Farm Onboarding (Screens 1–4):** Language selection (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR), local mock phone + 6-digit OTP verification, city & crop setup, and a first-launch anonymous Firebase Auth connectivity gate.
+- **Splash, Language & Farm Onboarding (Screens 1–4):** Language selection (`en`, `ur` RTL, `ur_Latn` Roman Urdu LTR), real Google Sign-In onboarding (saving and restoring cloud farm data) with a local guest option, city & crop setup, and a first-launch anonymous Firebase Auth connectivity gate.
 - **Home Dashboard (Screen 5, `/`):** Live Open-Meteo current weather scene hero card, rule-based spray suitability banner, prioritized gradient **Today's focus** card, 2 featured + 3 compact quick actions, 5-day forecast strip, crop summary cards, mandi sparkline snapshot, deduplicated Alerts (capped at 2 + **View all**), unread notifications badge (`/notifications`), and top-right avatar (with a subtle dot while anonymous) opening **My Profile**.
 - **Crop Doctor & Diagnosis Plan (Screens 6–7, `/crop-doctor`, `/crop-doctor/result/:scanId`):** Closed-set leaf photo diagnosis, confidence & photo quality gating, local image storage, and an autonomous agent pipeline (`get_treatment` → `schedule_spray` → `add_to_cart`) with a live expandable step trail and `"Approve & Order"` handoff.
 - **Smart Spray Scheduler (Screen 8, `/scheduler`):** 7-day weather-integrated spray calendar, farm-acre dosage calculation, automatic rule-based rescheduling (`morning` / `evening` safe windows) when rain/wind/heat strikes, and a 20-entry reschedule event log.
@@ -84,7 +84,7 @@ Every screen reports its source truthfully in-app and under **Profile → About 
    flutter gen-l10n
    flutter run
    ```
-   - **Mock Phone OTP Login:** Enter any Pakistani mobile format (`03XXXXXXXXX` / `3XXXXXXXXX`) and verification code `123456` (no SMS is sent; phone numbers are never uploaded to Firestore).
+   - **Google Sign-In Onboarding:** Farmers can sign in with Google during onboarding to back up or restore their farm profile and data, or continue as a guest and link Google later from **Profile → Account**. Delivery phone contact in Cart is optional.
 
 ### 2. Firebase Console, Security Rules & Indexes
 - **Firestore Rules:** Publish [`firestore.rules`](firestore.rules) in **Firebase Console → Firestore Database → Rules** (or via `firebase deploy --only firestore`). All queries sort in Dart so [`firestore.indexes.json`](firestore.indexes.json) stays empty without composite indexes.
@@ -141,7 +141,7 @@ flutter build apk --release --no-pub
 ## Module Roadmap
 
 - [x] **M0 — Foundation:** Project structure, Firebase Auth, Riverpod, GoRouter, Material 3 base theme, offline fonts, 3-language l10n (`en` / `ur` / `ur_Latn`).
-- [x] **M1 — Onboarding & Auth:** Splash, language switcher, mocked OTP login, farm profile setup, router guards.
+- [x] **M1 — Onboarding & Auth:** Splash, language switcher, Google Sign-In onboarding (plus optional guest start), farm profile setup, router guards.
 - [x] **M2 — Data Layer & Seed Data:** Curated JSON seeds, `SeedValidator`, `DemoDataPolicy`, repositories, deterministic generator.
 - [x] **M3 — Weather & Home:** `INTERNET` manifest fix, live Open-Meteo 7-day forecast + 6h cache, `SprayAdvisor`, shell & Home Dashboard.
 - [x] **M4 — Agri-Store & Cart:** Store catalog browsing, filters, cart rules, `CartService`, COD checkout & order tracking.
