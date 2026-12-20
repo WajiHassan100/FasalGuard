@@ -143,6 +143,41 @@ void main() {
         isNull,
       );
     });
+
+    test(
+      'resolveProductPhotoAssetPath maps all 24 seed products to existing bundled WebP studio photos with exact-match priority',
+      () {
+        final bundledAssets = Directory('assets/images/products')
+            .listSync()
+            .whereType<File>()
+            .map((f) => f.path.replaceAll('\\', '/'))
+            .where((p) => p.endsWith('.webp'))
+            .toSet();
+        expect(bundledAssets.length, greaterThanOrEqualTo(14));
+
+        for (final product in seedProducts) {
+          final resolved = resolveProductPhotoAssetPath(product, bundledAssets);
+          expect(
+            resolved,
+            isNotNull,
+            reason: '${product.id} must resolve to a bundled studio photo',
+          );
+          expect(File(resolved!).existsSync(), isTrue);
+
+          final withFakeExact = <String>{
+            ...bundledAssets,
+            'assets/images/products/${product.id}.png',
+          };
+          final exactOrWebp =
+              resolveProductPhotoAssetPath(product, withFakeExact);
+          expect(exactOrWebp, contains(product.id));
+          expect(
+            resolveProductPhotoAssetPath(product, const <String>{}),
+            isNull,
+          );
+        }
+      },
+    );
   });
 
   group('ProductVisualTile override, fallback & multi-locale layout', () {
@@ -371,11 +406,20 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(
-            find.byKey(ValueKey('product_pack_art_${target.id}')),
+            find.byKey(ValueKey('product_photo_${target.id}')),
             findsOneWidget,
           );
           expect(
             find.byKey(const ValueKey('product_detail_pack_caption')),
+            findsOneWidget,
+          );
+          final expectedSnippet = switch (lang) {
+            AppLanguage.english => 'Representative image',
+            AppLanguage.urdu => 'نمائندہ تصویر',
+            AppLanguage.romanUrdu => 'Numainda tasveer',
+          };
+          expect(
+            find.textContaining(expectedSnippet),
             findsOneWidget,
           );
 
