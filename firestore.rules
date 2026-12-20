@@ -247,6 +247,9 @@ service cloud.firestore {
             'deliveryFee',
             'total',
             'paymentMethod',
+            'paymentStatus',
+            'paymentAdminNote',
+            'paymentReviewedAt',
             'deliveryAddress',
             'city',
             'contactPhoneMasked',
@@ -260,12 +263,80 @@ service cloud.firestore {
           && d.subtotal is int && d.subtotal >= 0
           && d.deliveryFee is int && d.deliveryFee >= 0
           && d.total is int && d.total == d.subtotal + d.deliveryFee
-          && d.paymentMethod == 'cashOnDelivery'
+          && d.paymentMethod in ['cashOnDelivery', 'jazzcash', 'easypaisa']
+          && (!('paymentStatus' in d)
+              || d.paymentStatus in [
+                'notRequired',
+                'pendingVerification',
+                'approved',
+                'rejected'
+              ])
+          && (!('paymentAdminNote' in d)
+              || d.paymentAdminNote == null
+              || isNonEmptyString(d.paymentAdminNote, 1, 200))
+          && (!('paymentReviewedAt' in d)
+              || d.paymentReviewedAt == null
+              || d.paymentReviewedAt is timestamp)
           && isNonEmptyString(d.deliveryAddress, 5, 300)
           && isNonEmptyString(d.city, 1, 80)
           && d.contactPhoneMasked is string && d.contactPhoneMasked.size() <= 40
           && d.isDemo is bool
           && d.manualAdvanceSteps is int && d.manualAdvanceSteps >= 0 && d.manualAdvanceSteps <= 10
+          && d.schemaVersion == 1;
+    }
+
+    function validPaymentVerification(d, orderId) {
+      return d.keys().hasAll([
+            'orderId',
+            'userUid',
+            'paymentMethod',
+            'total',
+            'subtotal',
+            'deliveryFee',
+            'city',
+            'itemCount',
+            'contactPhoneMasked',
+            'paymentStatus',
+            'orderStatusSteps',
+            'placedAt',
+            'updatedAt',
+            'schemaVersion'
+          ])
+          && d.keys().hasOnly([
+            'orderId',
+            'userUid',
+            'paymentMethod',
+            'total',
+            'subtotal',
+            'deliveryFee',
+            'city',
+            'itemCount',
+            'contactPhoneMasked',
+            'paymentStatus',
+            'orderStatusSteps',
+            'adminNote',
+            'placedAt',
+            'updatedAt',
+            'schemaVersion'
+          ])
+          && isNonEmptyString(d.orderId, 1, 80) && d.orderId == orderId
+          && isNonEmptyString(d.userUid, 1, 128)
+          && d.paymentMethod in ['jazzcash', 'easypaisa']
+          && d.total is int && d.total == d.subtotal + d.deliveryFee
+          && d.subtotal is int && d.subtotal >= 0
+          && d.deliveryFee is int && d.deliveryFee >= 0
+          && isNonEmptyString(d.city, 1, 80)
+          && d.itemCount is int && d.itemCount >= 1 && d.itemCount <= 500
+          && d.contactPhoneMasked is string && d.contactPhoneMasked.size() <= 40
+          && d.paymentStatus in ['pendingVerification', 'approved', 'rejected']
+          && d.orderStatusSteps is int
+          && d.orderStatusSteps >= 0
+          && d.orderStatusSteps <= 10
+          && (!('adminNote' in d)
+              || d.adminNote == null
+              || isNonEmptyString(d.adminNote, 1, 200))
+          && d.placedAt is timestamp
+          && d.updatedAt is timestamp
           && d.schemaVersion == 1;
     }
 
@@ -573,6 +644,21 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    match /payment_verifications/{orderId} {
+      allow read: if isAdmin()
+          || (isSignedIn() && resource.data.userUid == request.auth.uid);
+      allow create: if isSignedIn()
+          && request.resource.data.userUid == request.auth.uid
+          && request.resource.data.paymentStatus == 'pendingVerification'
+          && request.resource.data.orderStatusSteps == 0
+          && validPaymentVerification(request.resource.data, orderId);
+      allow update: if isAdmin()
+          && validPaymentVerification(request.resource.data, orderId)
+          && request.resource.data.orderId == resource.data.orderId
+          && request.resource.data.userUid == resource.data.userUid;
+      allow delete: if isAdmin();
+    }
+
     match /users/{uid} {
       allow read: if isOwner(uid);
       allow create: if isOwner(uid)
@@ -608,9 +694,27 @@ service cloud.firestore {
       }
 
       match /orders/{orderId} {
-        allow read, delete: if isOwner(uid);
-        allow create, update: if isOwner(uid)
-            && validOrder(request.resource.data, orderId);
+        allow read: if isOwner(uid) || isAdmin();
+        allow delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+            && validOrder(request.resource.data, orderId)
+            && (
+              !('paymentStatus' in request.resource.data)
+              || (request.resource.data.paymentMethod == 'cashOnDelivery'
+                  && request.resource.data.paymentStatus == 'notRequired')
+              || (request.resource.data.paymentMethod in ['jazzcash', 'easypaisa']
+                  && request.resource.data.paymentStatus == 'pendingVerification')
+            );
+        allow update: if validOrder(request.resource.data, orderId)
+            && (
+              isAdmin()
+              || (isOwner(uid)
+                  && request.resource.data.paymentMethod == resource.data.paymentMethod
+                  && (!('paymentStatus' in request.resource.data)
+                      ? !('paymentStatus' in resource.data)
+                      : (('paymentStatus' in resource.data)
+                          && request.resource.data.paymentStatus == resource.data.paymentStatus)))
+            );
       }
 
       match /scans/{scanId} {
