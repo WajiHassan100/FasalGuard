@@ -215,6 +215,8 @@ void main() {
         ),
         isNull,
       );
+      expect(File('assets/images/payments/jazzcash.png').existsSync(), isTrue);
+      expect(File('assets/images/payments/easypaisa.jpg').existsSync(), isTrue);
     });
 
     test('FirestoreOrderRepository & FirestoreAdminService sync and review payment_verifications', () async {
