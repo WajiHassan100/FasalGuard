@@ -265,23 +265,27 @@ class ProductPackArt extends StatelessWidget {
     );
     final textDirection = Directionality.of(context);
 
+    final radius = BorderRadius.circular(borderRadius);
     return RepaintBoundary(
       key: ValueKey('product_pack_art_$productId'),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(borderRadius),
-        child: SizedBox(
-          width: width ?? double.infinity,
-          height: height,
-          child: CustomPaint(
-            painter: _ProductPackArtPainter(
-              spec: spec,
-              brandName: brandName,
-              productName: productName,
-              activeIngredient: activeIngredient,
-              packSizeText: packSizeText,
-              largeStudio: largeStudio,
-              textDirection: textDirection,
-            ),
+      child: Container(
+        width: width ?? double.infinity,
+        height: height,
+        decoration: BoxDecoration(
+          color: AppColors.studioBackdrop,
+          borderRadius: radius,
+          border: Border.all(color: AppColors.border.withValues(alpha: 0.45)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: CustomPaint(
+          painter: _ProductPackArtPainter(
+            spec: spec,
+            brandName: brandName,
+            productName: productName,
+            activeIngredient: activeIngredient,
+            packSizeText: packSizeText,
+            largeStudio: largeStudio,
+            textDirection: textDirection,
           ),
         ),
       ),
@@ -314,41 +318,55 @@ class _ProductPackArtPainter extends CustomPainter {
     final h = size.height;
     if (w <= 2 || h <= 2) return;
 
-    // 1. Studio / tile backdrop gradient
-    final bgShader = LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [
-        Color.lerp(Colors.white, spec.tintBgColor, 0.55)!,
-        spec.tintBgColor,
-      ],
-    ).createShader(Rect.fromLTWH(0, 0, w, h));
-    canvas.drawRect(Rect.fromLTWH(0, 0, w, h), Paint()..shader = bgShader);
+    // 1. Neutral studio backdrop matching bundled product photos + soft lighting
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, w, h),
+      Paint()..color = AppColors.studioBackdrop,
+    );
+    canvas.drawCircle(
+      Offset(w * 0.5, h * 0.44),
+      h * 0.38,
+      Paint()
+        ..color = Colors.white.withValues(alpha: largeStudio ? 0.52 : 0.36)
+        ..maskFilter = MaskFilter.blur(
+          BlurStyle.normal,
+          largeStudio ? 16.0 : 8.0,
+        ),
+    );
 
-    if (largeStudio) {
-      canvas.drawCircle(
-        Offset(w * 0.5, h * 0.44),
-        h * 0.40,
-        Paint()..color = Colors.white.withValues(alpha: 0.45),
-      );
-    }
-
-    // 2. Ground shadow ellipse
+    // 2. Soft studio contact ground shadow
     final shadowWidth = switch (spec.shape) {
-      PackShape.bottle => w * 0.44,
-      PackShape.pouch => w * 0.52,
-      PackShape.sack => w * 0.56,
-      PackShape.seedPacket => w * 0.48,
+      PackShape.bottle => w * 0.46,
+      PackShape.pouch => w * 0.54,
+      PackShape.sack => w * 0.58,
+      PackShape.seedPacket => w * 0.50,
     };
+    final clampedShadowW = shadowWidth.clamp(18.0, w * 0.74);
+    final shadowHeight = (h * 0.08).clamp(4.0, 14.0);
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(w * 0.5, h * 0.90),
-        width: shadowWidth.clamp(18.0, w * 0.72),
-        height: (h * 0.08).clamp(4.0, 14.0),
+        width: clampedShadowW,
+        height: shadowHeight,
       ),
       Paint()
-        ..color = AppColors.shadowEmerald.withValues(
-          alpha: largeStudio ? 0.16 : 0.11,
+        ..color = AppColors.textPrimary.withValues(
+          alpha: largeStudio ? 0.14 : 0.11,
+        )
+        ..maskFilter = MaskFilter.blur(
+          BlurStyle.normal,
+          largeStudio ? 5.5 : 3.0,
+        ),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(w * 0.5, h * 0.89),
+        width: clampedShadowW * 0.76,
+        height: shadowHeight * 0.55,
+      ),
+      Paint()
+        ..color = AppColors.textPrimary.withValues(
+          alpha: largeStudio ? 0.09 : 0.07,
         ),
     );
 
@@ -514,6 +532,19 @@ class _ProductPackArtPainter extends CustomPainter {
       ..close();
 
     canvas.drawPath(sackPath, Paint()..color = spec.primaryColor);
+    // Subtle woven sheen highlight
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          left + sackW * 0.08,
+          cuffBottom + 4,
+          sackW * 0.09,
+          (bottomY - cuffBottom) * 0.74,
+        ),
+        const Radius.circular(4),
+      ),
+      Paint()..color = spec.highlightColor,
+    );
     canvas.drawPath(
       sackPath,
       Paint()
@@ -565,6 +596,19 @@ class _ProductPackArtPainter extends CustomPainter {
       const Radius.circular(6),
     );
     canvas.drawRRect(pktRect, Paint()..color = spec.primaryColor);
+    // Subtle glossy paper highlight
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          left + pktW * 0.07,
+          topY + bodyH * 0.17,
+          pktW * 0.08,
+          bodyH * 0.72,
+        ),
+        const Radius.circular(4),
+      ),
+      Paint()..color = spec.highlightColor,
+    );
     canvas.drawRRect(
       pktRect,
       Paint()

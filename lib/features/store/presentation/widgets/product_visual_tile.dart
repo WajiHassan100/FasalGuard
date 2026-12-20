@@ -27,68 +27,24 @@ String? findProductOverrideAssetPath(
   return null;
 }
 
-/// Resolves a product photo from [assetKeys], preferring the exact [product.id]
-/// asset and falling back to a representative same-category/shape studio photo.
+/// Resolves a bundled product photo from [assetKeys] strictly matching [product.id].
+///
+/// Returns `null` when no exact `<productId>.(webp|png|jpg)` asset exists;
+/// another product's photo is never substituted.
 String? resolveProductPhotoAssetPath(
   Product product,
   Iterable<String> assetKeys,
 ) {
-  final set = assetKeys is Set<String> ? assetKeys : assetKeys.toSet();
-  final exact = findProductOverrideAssetPath(product.id, set);
-  if (exact != null) return exact;
-
-  final shape = resolvePackShape(product.category, product.unit);
-  final candidates = switch ((product.category, shape)) {
-    (ProductCategory.fungicide, PackShape.bottle) => const <String>[
-      'prod_propiconazole_25ec',
-      'prod_tebuconazole_25ew',
-      'prod_azoxy_difen_sc',
-    ],
-    (ProductCategory.fungicide, _) => const <String>[
-      'prod_sulfur_80wg',
-      'prod_tricyclazole_75wp',
-    ],
-    (ProductCategory.insecticide, PackShape.bottle) => const <String>[
-      'prod_pyriproxyfen_10ec',
-      'prod_emamectin_19ec',
-    ],
-    (ProductCategory.insecticide, _) => const <String>[
-      'prod_acetamiprid_20sp',
-    ],
-    (ProductCategory.pesticide, PackShape.bottle) => const <String>[
-      'prod_atrazine_38sc',
-    ],
-    (ProductCategory.pesticide, _) => const <String>[
-      'prod_clodinafop_15wp',
-      'prod_fipronil_03g',
-    ],
-    (ProductCategory.fertilizer, _) => const <String>[
-      'prod_zinc_sulfate_33',
-      'prod_npk_20_20_20',
-      'prod_fipronil_03g',
-    ],
-    (ProductCategory.seed, _) => const <String>[
-      'prod_wheat_rust_tolerant_seed',
-    ],
-  };
-
-  var hash = 0x811c9dc5;
-  for (final code in product.id.codeUnits) {
-    hash ^= code;
-    hash = (hash * 0x01000193) & 0x7fffffff;
-  }
-  final start = hash % candidates.length;
-  for (var i = 0; i < candidates.length; i++) {
-    final fallbackId = candidates[(start + i) % candidates.length];
-    final match = findProductOverrideAssetPath(fallbackId, set);
-    if (match != null) return match;
-  }
-  return null;
+  return findProductOverrideAssetPath(product.id, assetKeys);
 }
 
 /// Lightweight process-wide cache for Flutter's generated [AssetManifest].
 abstract final class ProductAssetManifestCache {
   static Future<Set<String>>? _cachedAssetsFuture;
+  static Set<String>? _cachedKeys;
+
+  /// Returns previously loaded manifest keys synchronously, or `null` if not yet loaded.
+  static Set<String>? peekCachedKeys() => _cachedKeys;
 
   /// Resolves available asset keys once per app run (or empty set if unavailable).
   static Future<Set<String>> loadAssetKeys(AssetBundle bundle) {
@@ -98,9 +54,13 @@ abstract final class ProductAssetManifestCache {
   static Future<Set<String>> _readManifest(AssetBundle bundle) async {
     try {
       final manifest = await AssetManifest.loadFromAssetBundle(bundle);
-      return manifest.listAssets().toSet();
+      final keys = manifest.listAssets().toSet();
+      _cachedKeys = keys;
+      return keys;
     } catch (_) {
-      return const <String>{};
+      const empty = <String>{};
+      _cachedKeys = empty;
+      return empty;
     }
   }
 
@@ -108,6 +68,7 @@ abstract final class ProductAssetManifestCache {
   @visibleForTesting
   static void resetForTest() {
     _cachedAssetsFuture = null;
+    _cachedKeys = null;
   }
 }
 
@@ -174,9 +135,15 @@ class _ProductVisualTileState extends State<ProductVisualTile> {
   void didUpdateWidget(covariant ProductVisualTile oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.product?.id != widget.product?.id ||
+        oldWidget.forceIconFallback != widget.forceIconFallback ||
         oldWidget.overrideAssetKeys != widget.overrideAssetKeys) {
       _assetFailed = false;
       _resolveAssetPathSyncOrAsync();
+      if (widget.overrideAssetKeys == null &&
+          !widget.forceIconFallback &&
+          widget.product != null) {
+        _loadManifestForProduct(widget.product!);
+      }
     }
   }
 
@@ -191,7 +158,20 @@ class _ProductVisualTileState extends State<ProductVisualTile> {
       _resolvedAssetPath = resolveProductPhotoAssetPath(product, explicit);
       return;
     }
-    _resolvedAssetPath = null;
+    final cached = ProductAssetManifestCache.peekCachedKeys();
+    _resolvedAssetPath =
+        cached == null ? null : resolveProductPhotoAssetPath(product, cached);
+  }
+
+  void _loadManifestForProduct(Product product) {
+    final bundle = DefaultAssetBundle.of(context);
+    ProductAssetManifestCache.loadAssetKeys(bundle).then((keys) {
+      if (!mounted || widget.product?.id != product.id) return;
+      final match = resolveProductPhotoAssetPath(product, keys);
+      if (match != _resolvedAssetPath) {
+        setState(() => _resolvedAssetPath = match);
+      }
+    });
   }
 
   @override
@@ -203,14 +183,7 @@ class _ProductVisualTileState extends State<ProductVisualTile> {
         widget.overrideAssetKeys != null) {
       return;
     }
-    final bundle = DefaultAssetBundle.of(context);
-    ProductAssetManifestCache.loadAssetKeys(bundle).then((keys) {
-      if (!mounted || widget.product?.id != product.id) return;
-      final match = resolveProductPhotoAssetPath(product, keys);
-      if (match != _resolvedAssetPath) {
-        setState(() => _resolvedAssetPath = match);
-      }
-    });
+    _loadManifestForProduct(product);
   }
 
   @override
