@@ -1,8 +1,7 @@
 Only add images you have the right to use.
 
-Bundled product studio photos (`<productId>.webp`, `<productId>.png`, or `<productId>.jpg`) automatically override the code-drawn `ProductPackArt` fallback via `AssetManifest` lookup in `ProductVisualTile`.
+Product images placed here automatically replace the code-drawn `ProductPackArt` illustration when added as `.webp`, `.png`, or `.jpg`.
 
-Resolution order:
-1. Exact asset matching `assets/images/products/<productId>.(webp|png|jpg)`
-2. Category & pack-shape representative photo from bundled `assets/images/products/` assets (when available in `AssetManifest`)
-3. Safe deterministic `ProductPackArt` or icon fallback if no matching assets exist or decoding fails.
+Rule: the file name must be exactly the product id (`<productId>.webp`, `<productId>.png`, or `<productId>.jpg`); photos of other products must not be used as stand-ins.
+
+For example: `assets/images/products/prod_mancozeb_80wp.webp`. Any product without an exact matching file falls back to its code-drawn `ProductPackArt` illustration (zero code changes needed when adding new exact-id photos).
