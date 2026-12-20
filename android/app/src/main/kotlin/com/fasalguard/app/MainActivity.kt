@@ -126,7 +126,7 @@ class MainActivity : FlutterActivity() {
 
         "openExternalUrl" -> {
           val rawUrl = call.argument<String>("url")
-          val uri = rawUrl?.let { Uri.tryParseCompat(it) }
+          val uri = rawUrl?.let(::parseUriSafe)
           val host = uri?.host?.lowercase()
           val allowed =
             uri != null &&
@@ -153,7 +153,7 @@ class MainActivity : FlutterActivity() {
   }
 }
 
-private fun Uri.Companion.tryParseCompat(value: String): Uri? {
+private fun parseUriSafe(value: String): Uri? {
   return try {
     Uri.parse(value)
   } catch (_: Exception) {
