@@ -149,8 +149,15 @@ void main() {
             freshContainer.read(appRouterProvider).go(AppRoutes.login);
             await tester.pumpAndSettle();
 
-            // Phone login screen
-            expect(find.byKey(const ValueKey('phone_input_field')), findsOneWidget);
+            // Google sign-in onboarding screen
+            expect(
+              find.byKey(const ValueKey('login_continue_google_button')),
+              findsOneWidget,
+            );
+            expect(
+              find.byKey(const ValueKey('login_continue_guest_button')),
+              findsOneWidget,
+            );
             expect(errors, isEmpty, reason: 'Login overflow in $localeCode');
 
             await tester.pumpWidget(const SizedBox.shrink());

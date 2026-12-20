@@ -15,6 +15,7 @@ import 'package:fasalguard/core/router/app_router.dart';
 import 'package:fasalguard/core/services/firebase_startup_service.dart';
 import 'package:fasalguard/features/auth/presentation/auth_session_provider.dart';
 import 'package:fasalguard/features/cart/presentation/cart_providers.dart';
+import 'package:fasalguard/features/cart/presentation/cart_screen.dart';
 import 'package:fasalguard/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:fasalguard/features/orders/presentation/orders_providers.dart';
 import 'package:fasalguard/features/profile/domain/farm_profile.dart';
@@ -281,5 +282,120 @@ void main() {
     } finally {
       FlutterError.onError = previousHandler;
     }
+  });
+
+  testWidgets('Google/guest session shows optional phone field in Cart and places order with or without phone', (
+    tester,
+  ) async {
+    final container = await _createCompletedContainer(
+      sampleForecast: sampleForecast,
+      assetLoader: assetLoader,
+    );
+    addTearDown(container.dispose);
+
+    await container.read(authSessionProvider.notifier).updateContactPhone('');
+    await container.read(authSessionProvider.notifier).completeGoogleSignIn();
+    await container.read(cartProvider.notifier).add('prod_propiconazole_25ec');
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const FasalGuardApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    container.read(appRouterProvider).go(AppRoutes.cart);
+    await tester.pumpAndSettle();
+
+    final cartScrollable = find
+        .descendant(
+          of: find.descendant(
+            of: find.byType(CartScreen),
+            matching: find.byType(ListView),
+          ),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('cart_phone_field')),
+      200,
+      scrollable: cartScrollable,
+    );
+    expect(find.byKey(const ValueKey('cart_phone_field')), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('cart_address_field')),
+      200,
+      scrollable: cartScrollable,
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('cart_address_field')),
+      'Chak 45 NB, Tehsil Multan',
+    );
+    await tester.pumpAndSettle();
+
+    // Invalid phone blocks checkout cleanly with localized feedback.
+    await tester.ensureVisible(find.byKey(const ValueKey('cart_phone_field')));
+    await tester.enterText(
+      find.byKey(const ValueKey('cart_phone_field')),
+      '0211234567',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Number must start with 3 or 03'), findsWidgets);
+
+    // Clearing optional phone allows placing the COD order cleanly.
+    await tester.enterText(
+      find.byKey(const ValueKey('cart_phone_field')),
+      '',
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('cart_place_order_button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('cart_confirm_order_button')));
+    await tester.pumpAndSettle();
+
+    final orders = container.read(ordersProvider);
+    expect(orders, hasLength(1));
+    expect(orders.first.contactPhoneMasked, isEmpty);
+
+    // Also entering a valid optional phone persists masked contact on next order.
+    await container.read(cartProvider.notifier).add('prod_propiconazole_25ec');
+    container.read(appRouterProvider).go(AppRoutes.cart);
+    await tester.pumpAndSettle();
+
+    final cartScrollable2 = find
+        .descendant(
+          of: find.descendant(
+            of: find.byType(CartScreen),
+            matching: find.byType(ListView),
+          ),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('cart_phone_field')),
+      200,
+      scrollable: cartScrollable2,
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('cart_phone_field')),
+      '03001234567',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('cart_place_order_button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('cart_confirm_order_button')));
+    await tester.pumpAndSettle();
+
+    final ordersAfter = container.read(ordersProvider);
+    expect(ordersAfter, hasLength(2));
+    expect(ordersAfter.first.contactPhoneMasked, '+92 3** *** **67');
+    expect(container.read(authSessionProvider).phoneE164, '+923001234567');
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    container.dispose();
   });
 }

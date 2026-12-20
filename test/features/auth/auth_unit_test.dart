@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:fasalguard/features/auth/domain/mock_auth_config.dart';
-import 'package:fasalguard/features/auth/domain/mock_otp_service.dart';
+import 'package:fasalguard/features/auth/data/auth_repository.dart';
+import 'package:fasalguard/features/auth/domain/auth_session.dart';
 import 'package:fasalguard/features/auth/domain/phone_validator.dart';
 
 void main() {
@@ -44,46 +45,45 @@ void main() {
     });
   });
 
-  group('MockOtpService', () {
-    test('accepts test OTP 123456', () async {
-      final service = MockOtpService(latencyOverride: Duration.zero);
-      await service.sendOtp();
-      final result = await service.verifyOtp(MockAuthConfig.testOtp);
+  group('AuthSession serialization & repository persistence', () {
+    test('persists Google and guest onboarding sessions cleanly', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final repo = SharedPreferencesAuthRepository(prefs);
 
-      expect(result.status, OtpVerifyStatus.success);
-      expect(result.wrongAttempts, 0);
-      expect(service.isLocked, isFalse);
+      expect(repo.loadSession().loggedIn, isFalse);
+
+      final googleSession = AuthSession(
+        phoneE164: '',
+        loggedIn: true,
+        loggedInAt: DateTime.utc(2026, 12, 20, 8),
+        method: AuthSessionMethod.google,
+      );
+      await repo.saveSession(googleSession);
+
+      final loaded = repo.loadSession();
+      expect(loaded.loggedIn, isTrue);
+      expect(loaded.phoneE164, isEmpty);
+      expect(loaded.method, AuthSessionMethod.google);
+
+      await repo.clearSession();
+      expect(repo.loadSession().loggedIn, isFalse);
     });
 
-    test('tracks wrong attempts and enforces max limit', () async {
-      final service = MockOtpService(latencyOverride: Duration.zero);
-      await service.sendOtp();
+    test('decodes legacy JSON payloads without method field safely', () {
+      final legacyPhone = AuthSession.fromJson(<String, dynamic>{
+        'phoneE164': '+923001234567',
+        'loggedIn': true,
+        'loggedInAt': '2026-12-01T10:00:00.000Z',
+      });
+      expect(legacyPhone.method, AuthSessionMethod.phone);
+      expect(legacyPhone.loggedIn, isTrue);
 
-      for (var i = 1; i < MockAuthConfig.maxWrongAttempts; i++) {
-        final result = await service.verifyOtp('000000');
-        expect(result.status, OtpVerifyStatus.wrongCode);
-        expect(result.wrongAttempts, i);
-        expect(
-          result.remainingAttempts,
-          MockAuthConfig.maxWrongAttempts - i,
-        );
-        expect(service.isLocked, isFalse);
-      }
-
-      final finalAttempt = await service.verifyOtp('000000');
-      expect(finalAttempt.status, OtpVerifyStatus.attemptsExceeded);
-      expect(finalAttempt.remainingAttempts, 0);
-      expect(service.isLocked, isTrue);
-
-      // Even the valid code is rejected until user requests Send OTP again.
-      final lockedAttempt = await service.verifyOtp(MockAuthConfig.testOtp);
-      expect(lockedAttempt.status, OtpVerifyStatus.attemptsExceeded);
-
-      // Sending OTP again resets the counter.
-      await service.sendOtp();
-      expect(service.isLocked, isFalse);
-      final afterResend = await service.verifyOtp(MockAuthConfig.testOtp);
-      expect(afterResend.status, OtpVerifyStatus.success);
+      final legacyGuest = AuthSession.fromJson(<String, dynamic>{
+        'phoneE164': '',
+        'loggedIn': true,
+      });
+      expect(legacyGuest.method, AuthSessionMethod.guest);
     });
   });
 }
