@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 import '../../mandi/domain/mandi_rate.dart';
+import '../../orders/domain/order.dart';
+import '../../orders/domain/payment_verification.dart';
 import '../../weather/domain/karachi_time.dart';
 import 'mandi_bulk_paste_parser.dart';
 
@@ -215,5 +217,18 @@ abstract interface class AdminRepository {
   /// Reverts a treatment back to unverified demo status.
   Future<void> unverifyTreatment({
     required String diseaseId,
+  });
+
+  /// Loads JazzCash and EasyPaisa payment verification requests sorted with
+  /// pending items first, then newest orders first.
+  Future<List<PaymentVerificationRecord>> fetchPaymentVerifications();
+
+  /// Approves or rejects a manual payment verification and syncs both the
+  /// admin queue record and the customer's order document atomically.
+  Future<void> reviewPaymentVerification({
+    required PaymentVerificationRecord record,
+    required PaymentVerificationStatus status,
+    String? adminNote,
+    required int nextOrderSteps,
   });
 }

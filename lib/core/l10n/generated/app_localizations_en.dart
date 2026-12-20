@@ -2967,4 +2967,112 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get productPackIllustrationCaption =>
       'Pack illustration, not an actual photo.';
+
+  @override
+  String get paymentJazzCashTitle => 'JazzCash';
+
+  @override
+  String get paymentJazzCashDesc =>
+      'Transfer to merchant account & send screenshot on WhatsApp';
+
+  @override
+  String get paymentEasyPaisaTitle => 'EasyPaisa';
+
+  @override
+  String get paymentEasyPaisaDesc =>
+      'Transfer to merchant account & send screenshot on WhatsApp';
+
+  @override
+  String get paymentSendToAccountHint => 'Send order total to this account';
+
+  @override
+  String get paymentAccountTitleLabel => 'Account Title';
+
+  @override
+  String get paymentAccountNumberLabel => 'Account Number';
+
+  @override
+  String get paymentCopyNumberButton => 'Copy';
+
+  @override
+  String paymentAccountCopied(String number) {
+    return 'Account number copied: $number';
+  }
+
+  @override
+  String paymentWhatsAppInstruction(String whatsapp) {
+    return 'After payment, send your screenshot on WhatsApp ($whatsapp) for approval.';
+  }
+
+  @override
+  String get paymentSendWhatsAppButton => 'Send Screenshot on WhatsApp';
+
+  @override
+  String paymentWhatsAppOpenError(String whatsapp) {
+    return 'WhatsApp could not open. Send screenshot to $whatsapp.';
+  }
+
+  @override
+  String cartPlaceOrderWalletCta(String method) {
+    return 'Place Order ($method)';
+  }
+
+  @override
+  String paymentConfirmWalletLine(String amount, String method, String number) {
+    return 'Transfer $amount to $method ($number) and send the screenshot on WhatsApp after placing this order.';
+  }
+
+  @override
+  String get paymentStatusPendingTitle => 'Payment Pending Verification';
+
+  @override
+  String get paymentStatusPendingBody =>
+      'Send your payment screenshot on WhatsApp. Your order will pack as soon as an admin approves it.';
+
+  @override
+  String get paymentStatusApprovedTitle => 'Payment Verified & Approved';
+
+  @override
+  String get paymentStatusRejectedTitle => 'Payment Verification Issue';
+
+  @override
+  String get paymentStatusRejectedBody =>
+      'Please check the admin note below and resend a clear screenshot on WhatsApp.';
+
+  @override
+  String get orderAdminNoteLabel => 'Update from Admin';
+
+  @override
+  String get orderRefreshStatusTooltip => 'Refresh status';
+
+  @override
+  String get adminPaymentsTitle => 'Order Payment Approvals';
+
+  @override
+  String get adminPaymentsSubtitle =>
+      'Verify JazzCash and EasyPaisa screenshots sent via WhatsApp, add an update note, and approve or advance delivery.';
+
+  @override
+  String get adminPaymentsRefreshButton => 'Refresh Orders';
+
+  @override
+  String get adminPaymentsEmpty =>
+      'No JazzCash or EasyPaisa orders awaiting verification yet.';
+
+  @override
+  String get adminPaymentsNoteLabel => 'Update message for farmer (optional)';
+
+  @override
+  String get adminPaymentsApprovePackButton => 'Approve & Pack';
+
+  @override
+  String get adminPaymentsRejectButton => 'Reject';
+
+  @override
+  String get adminPaymentsAdvanceButton => 'Advance Step';
+
+  @override
+  String adminPaymentsUpdatedSnack(String orderId) {
+    return 'Updated payment status for $orderId.';
+  }
 }

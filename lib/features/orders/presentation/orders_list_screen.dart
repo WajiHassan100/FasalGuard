@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
@@ -11,6 +12,7 @@ import '../../../shared/widgets/shared_widgets.dart';
 import '../../store/domain/store_rules.dart';
 import '../domain/order.dart';
 import 'orders_providers.dart';
+import 'widgets/payment_widgets.dart';
 
 /// Persisted demo order history screen (`/orders`), sorted newest-first.
 class OrdersListScreen extends ConsumerWidget {
@@ -26,6 +28,25 @@ class OrdersListScreen extends ConsumerWidget {
       OrderStatus.outForDelivery => l10n.orderStatusOutForDelivery,
       OrderStatus.delivered => l10n.orderStatusDelivered,
     };
+  }
+
+  String _paymentChipLabel(AppLocalizations l10n, Order order) {
+    final methodLabel = switch (order.paymentMethod) {
+      PaymentMethod.cashOnDelivery => l10n.cartCashOnDelivery,
+      PaymentMethod.jazzCash => l10n.paymentJazzCashTitle,
+      PaymentMethod.easyPaisa => l10n.paymentEasyPaisaTitle,
+    };
+    if (!order.paymentMethod.requiresManualVerification) {
+      return methodLabel;
+    }
+    final statusLabel = switch (order.paymentStatus) {
+      PaymentVerificationStatus.pendingVerification =>
+        l10n.paymentStatusPendingTitle,
+      PaymentVerificationStatus.approved => l10n.paymentStatusApprovedTitle,
+      PaymentVerificationStatus.rejected => l10n.paymentStatusRejectedTitle,
+      PaymentVerificationStatus.notRequired => methodLabel,
+    };
+    return '$methodLabel • $statusLabel';
   }
 
   @override
@@ -45,6 +66,15 @@ class OrdersListScreen extends ConsumerWidget {
             context.go(AppRoutes.store);
           }
         },
+        actions: [
+          IconButton(
+            key: const ValueKey('orders_refresh_button'),
+            tooltip: l10n.orderRefreshStatusTooltip,
+            onPressed: () => ref.read(ordersProvider.notifier).reload(),
+            icon: const Icon(Icons.refresh_rounded),
+          ),
+          const SizedBox(width: AppTokens.spaceXs),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(AppTokens.spaceMd),
@@ -125,6 +155,28 @@ class OrdersListScreen extends ConsumerWidget {
                               fontSize: 13,
                               color: AppColors.textSecondary,
                             ),
+                          ),
+                          const SizedBox(height: AppTokens.spaceXs),
+                          Row(
+                            children: [
+                              PaymentMethodLogo(
+                                method: order.paymentMethod,
+                                size: 28,
+                              ),
+                              const SizedBox(width: AppTokens.spaceXs + 2),
+                              Expanded(
+                                child: Text(
+                                  _paymentChipLabel(l10n, order),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: order.paymentStatus ==
+                                            PaymentVerificationStatus.rejected
+                                        ? AppColors.warningText
+                                        : AppColors.textSecondary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                           const SizedBox(height: AppTokens.spaceSm),
                           Row(

@@ -15,6 +15,8 @@ import '../../mandi/data/mandi_price_query.dart';
 import '../../mandi/domain/mandi_price_generator.dart';
 import '../../mandi/domain/mandi_rate.dart';
 import '../../mandi/domain/sell_rules.dart';
+import '../../orders/domain/order.dart';
+import '../../orders/domain/payment_verification.dart';
 import '../../profile/domain/crop_type.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../store/data/product_firestore_mapper.dart';
@@ -786,6 +788,81 @@ class FirestoreAdminService implements AdminRepository {
         'isDemo': true,
       }),
     );
+  }
+
+  @override
+  Future<List<PaymentVerificationRecord>> fetchPaymentVerifications() async {
+    final snap = await _serverOrDefaultQuery(
+      firestore.collection(FirestorePaths.paymentVerificationsCollection),
+    );
+    final items = <PaymentVerificationRecord>[];
+    for (final doc in snap.docs) {
+      final parsed = PaymentVerificationRecord.fromFirestore(
+        doc.data(),
+        documentId: doc.id,
+      );
+      if (parsed != null) {
+        items.add(parsed);
+      }
+    }
+    items.sort((a, b) {
+      final aPending =
+          a.paymentStatus == PaymentVerificationStatus.pendingVerification
+              ? 0
+              : 1;
+      final bPending =
+          b.paymentStatus == PaymentVerificationStatus.pendingVerification
+              ? 0
+              : 1;
+      if (aPending != bPending) return aPending.compareTo(bPending);
+      return b.placedAt.compareTo(a.placedAt);
+    });
+    return List<PaymentVerificationRecord>.unmodifiable(items);
+  }
+
+  @override
+  Future<void> reviewPaymentVerification({
+    required PaymentVerificationRecord record,
+    required PaymentVerificationStatus status,
+    String? adminNote,
+    required int nextOrderSteps,
+  }) async {
+    final trimmedNote = adminNote?.trim() ?? '';
+    if (trimmedNote.length > 200) {
+      throw const AdminOperationException(
+        'Update note must be at most 200 characters.',
+        code: 'invalid-argument',
+      );
+    }
+    final clampedSteps = nextOrderSteps.clamp(0, 10);
+
+    final verificationRef = firestore.doc(
+      FirestorePaths.paymentVerificationDoc(record.orderId),
+    );
+    final orderRef = firestore.doc(
+      FirestorePaths.orderDoc(record.userUid, record.orderId),
+    );
+
+    final batch = firestore.batch();
+    batch.update(verificationRef, <String, dynamic>{
+      'paymentStatus': status.id,
+      'orderStatusSteps': clampedSteps,
+      if (trimmedNote.isNotEmpty)
+        'adminNote': trimmedNote
+      else
+        'adminNote': FieldValue.delete(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+    batch.update(orderRef, <String, dynamic>{
+      'paymentStatus': status.id,
+      'manualAdvanceSteps': clampedSteps,
+      if (trimmedNote.isNotEmpty)
+        'paymentAdminNote': trimmedNote
+      else
+        'paymentAdminNote': FieldValue.delete(),
+      'paymentReviewedAt': FieldValue.serverTimestamp(),
+    });
+    await _commitWithAck(batch);
   }
 
   Future<Set<String>> _existingDocIds(String collectionPath) async {

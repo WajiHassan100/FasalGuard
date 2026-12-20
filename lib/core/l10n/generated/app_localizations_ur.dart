@@ -2973,6 +2973,114 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get productPackIllustrationCaption =>
       'پیک کی علامتی تصویر، اصل فوٹو نہیں ہے۔';
+
+  @override
+  String get paymentJazzCashTitle => 'JazzCash';
+
+  @override
+  String get paymentJazzCashDesc =>
+      'جاز کیش اکاؤنٹ میں رقم بھیج کر واٹس ایپ پر اسکرین شاٹ بھیجیں';
+
+  @override
+  String get paymentEasyPaisaTitle => 'EasyPaisa';
+
+  @override
+  String get paymentEasyPaisaDesc =>
+      'ایزی پیسہ اکاؤنٹ میں رقم بھیج کر واٹس ایپ پر اسکرین شاٹ بھیجیں';
+
+  @override
+  String get paymentSendToAccountHint => 'آرڈر کی کل رقم اس اکاؤنٹ پر بھیجیں';
+
+  @override
+  String get paymentAccountTitleLabel => 'اکاؤنٹ ٹائٹل (نام)';
+
+  @override
+  String get paymentAccountNumberLabel => 'اکاؤنٹ نمبر';
+
+  @override
+  String get paymentCopyNumberButton => 'کاپی کریں';
+
+  @override
+  String paymentAccountCopied(String number) {
+    return 'اکاؤنٹ نمبر کاپی ہو گیا: $number';
+  }
+
+  @override
+  String paymentWhatsAppInstruction(String whatsapp) {
+    return 'ادائیگی کے بعد تصدیق کے لیے اسکرین شاٹ واٹس ایپ ($whatsapp) پر بھیجیں۔';
+  }
+
+  @override
+  String get paymentSendWhatsAppButton => 'واٹس ایپ پر اسکرین شاٹ بھیجیں';
+
+  @override
+  String paymentWhatsAppOpenError(String whatsapp) {
+    return 'واٹس ایپ نہیں کھل سکا۔ براہ کرم $whatsapp پر اسکرین شاٹ بھیجیں۔';
+  }
+
+  @override
+  String cartPlaceOrderWalletCta(String method) {
+    return 'آرڈر درج کریں ($method)';
+  }
+
+  @override
+  String paymentConfirmWalletLine(String amount, String method, String number) {
+    return 'یہ آرڈر کرنے کے بعد $amount بذریعہ $method ($number) بھیجیں اور اسکرین شاٹ واٹس ایپ پر ارسال کریں۔';
+  }
+
+  @override
+  String get paymentStatusPendingTitle => 'ادائیگی کی تصدیق جاری ہے';
+
+  @override
+  String get paymentStatusPendingBody =>
+      'اپنی ادائیگی کا اسکرین شاٹ واٹس ایپ پر بھیجیں۔ ایڈمن کی منظوری کے بعد آپ کا آرڈر پیک ہو گا۔';
+
+  @override
+  String get paymentStatusApprovedTitle => 'ادائیگی کی تصدیق مکمل ہو گئی';
+
+  @override
+  String get paymentStatusRejectedTitle => 'ادائیگی کی تصدیق میں مسئلہ';
+
+  @override
+  String get paymentStatusRejectedBody =>
+      'براہ کرم نیچے ایڈمن کا پیغام دیکھیں اور واضح اسکرین شاٹ دوبارہ واٹس ایپ کریں۔';
+
+  @override
+  String get orderAdminNoteLabel => 'ایڈمن کی جانب سے اپڈیٹ';
+
+  @override
+  String get orderRefreshStatusTooltip => 'اسٹیٹس ریفریش کریں';
+
+  @override
+  String get adminPaymentsTitle => 'آرڈر پیمنٹ منظوری';
+
+  @override
+  String get adminPaymentsSubtitle =>
+      'واٹس ایپ پر موصول جاز کیش اور ایزی پیسہ اسکرین شاٹس کی تصدیق کریں، اپڈیٹ پیغام لکھیں اور آرڈر منظور یا اپڈیٹ کریں۔';
+
+  @override
+  String get adminPaymentsRefreshButton => 'آرڈرز ریفریش کریں';
+
+  @override
+  String get adminPaymentsEmpty =>
+      'فی الحال تصدیق کے لیے کوئی جاز کیش یا ایزی پیسہ آرڈر موجود نہیں۔';
+
+  @override
+  String get adminPaymentsNoteLabel => 'کسان کے لیے اپڈیٹ پیغام (اختیاری)';
+
+  @override
+  String get adminPaymentsApprovePackButton => 'منظور کریں اور پیک کریں';
+
+  @override
+  String get adminPaymentsRejectButton => 'مسترد کریں';
+
+  @override
+  String get adminPaymentsAdvanceButton => 'اگلا مرحلہ';
+
+  @override
+  String adminPaymentsUpdatedSnack(String orderId) {
+    return 'آرڈر $orderId کا اسٹیٹس اپڈیٹ کر دیا گیا۔';
+  }
 }
 
 /// The translations for Urdu, using the Latin script (`ur_Latn`).
@@ -5966,4 +6074,115 @@ class AppLocalizationsUrLatn extends AppLocalizationsUr {
   @override
   String get productPackIllustrationCaption =>
       'Pack ki alamat-numa tasveer, asal photo nahi.';
+
+  @override
+  String get paymentJazzCashTitle => 'JazzCash';
+
+  @override
+  String get paymentJazzCashDesc =>
+      'JazzCash account mein raqam bhej kar WhatsApp par screenshot bhejein';
+
+  @override
+  String get paymentEasyPaisaTitle => 'EasyPaisa';
+
+  @override
+  String get paymentEasyPaisaDesc =>
+      'EasyPaisa account mein raqam bhej kar WhatsApp par screenshot bhejein';
+
+  @override
+  String get paymentSendToAccountHint =>
+      'Order ki kul raqam is account par bhejein';
+
+  @override
+  String get paymentAccountTitleLabel => 'Account Title (Naam)';
+
+  @override
+  String get paymentAccountNumberLabel => 'Account Number';
+
+  @override
+  String get paymentCopyNumberButton => 'Copy Karein';
+
+  @override
+  String paymentAccountCopied(String number) {
+    return 'Account number copy ho gaya: $number';
+  }
+
+  @override
+  String paymentWhatsAppInstruction(String whatsapp) {
+    return 'Adaigi ke baad tasdeeq ke liye screenshot WhatsApp ($whatsapp) par bhejein.';
+  }
+
+  @override
+  String get paymentSendWhatsAppButton => 'WhatsApp par Screenshot Bhejein';
+
+  @override
+  String paymentWhatsAppOpenError(String whatsapp) {
+    return 'WhatsApp nahi khul saka. $whatsapp par screenshot bhejein.';
+  }
+
+  @override
+  String cartPlaceOrderWalletCta(String method) {
+    return 'Order Karein ($method)';
+  }
+
+  @override
+  String paymentConfirmWalletLine(String amount, String method, String number) {
+    return 'Ye order karne ke baad $amount ba-zariya $method ($number) bhejein aur screenshot WhatsApp par bhejein.';
+  }
+
+  @override
+  String get paymentStatusPendingTitle => 'Adaigi ki Tasdeeq Baaqi Hai';
+
+  @override
+  String get paymentStatusPendingBody =>
+      'Payment screenshot WhatsApp par bhejein. Admin approve karte hi order pack ho jayega.';
+
+  @override
+  String get paymentStatusApprovedTitle =>
+      'Payment Tasdeeq aur Approve Ho Gayi';
+
+  @override
+  String get paymentStatusRejectedTitle => 'Payment Tasdeeq Mein Masla';
+
+  @override
+  String get paymentStatusRejectedBody =>
+      'Meherbani neeche admin ka paigham dekhein aur saaf screenshot dobara WhatsApp karein.';
+
+  @override
+  String get orderAdminNoteLabel => 'Admin ki Taraf se Update';
+
+  @override
+  String get orderRefreshStatusTooltip => 'Status Refresh Karein';
+
+  @override
+  String get adminPaymentsTitle => 'Order Payment Approvals';
+
+  @override
+  String get adminPaymentsSubtitle =>
+      'WhatsApp par aaye JazzCash aur EasyPaisa screenshots check karein, update note likhein aur order approve karein.';
+
+  @override
+  String get adminPaymentsRefreshButton => 'Orders Refresh Karein';
+
+  @override
+  String get adminPaymentsEmpty =>
+      'Abhi tasdeeq ke liye koi JazzCash ya EasyPaisa order mojood nahi.';
+
+  @override
+  String get adminPaymentsNoteLabel =>
+      'Kisan ke liye update paigham (ikhtiyari)';
+
+  @override
+  String get adminPaymentsApprovePackButton => 'Approve aur Pack Karein';
+
+  @override
+  String get adminPaymentsRejectButton => 'Reject Karein';
+
+  @override
+  String get adminPaymentsAdvanceButton => 'Agla Marhala';
+
+  @override
+  String adminPaymentsUpdatedSnack(String orderId) {
+    return 'Order $orderId ka status update kar diya gaya.';
+  }
 }

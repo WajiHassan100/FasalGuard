@@ -5143,6 +5143,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pack illustration, not an actual photo.'**
   String get productPackIllustrationCaption;
+
+  /// No description provided for @paymentJazzCashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'JazzCash'**
+  String get paymentJazzCashTitle;
+
+  /// No description provided for @paymentJazzCashDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer to merchant account & send screenshot on WhatsApp'**
+  String get paymentJazzCashDesc;
+
+  /// No description provided for @paymentEasyPaisaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EasyPaisa'**
+  String get paymentEasyPaisaTitle;
+
+  /// No description provided for @paymentEasyPaisaDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer to merchant account & send screenshot on WhatsApp'**
+  String get paymentEasyPaisaDesc;
+
+  /// No description provided for @paymentSendToAccountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send order total to this account'**
+  String get paymentSendToAccountHint;
+
+  /// No description provided for @paymentAccountTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Title'**
+  String get paymentAccountTitleLabel;
+
+  /// No description provided for @paymentAccountNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Number'**
+  String get paymentAccountNumberLabel;
+
+  /// No description provided for @paymentCopyNumberButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get paymentCopyNumberButton;
+
+  /// No description provided for @paymentAccountCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number copied: {number}'**
+  String paymentAccountCopied(String number);
+
+  /// No description provided for @paymentWhatsAppInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'After payment, send your screenshot on WhatsApp ({whatsapp}) for approval.'**
+  String paymentWhatsAppInstruction(String whatsapp);
+
+  /// No description provided for @paymentSendWhatsAppButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Screenshot on WhatsApp'**
+  String get paymentSendWhatsAppButton;
+
+  /// No description provided for @paymentWhatsAppOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp could not open. Send screenshot to {whatsapp}.'**
+  String paymentWhatsAppOpenError(String whatsapp);
+
+  /// No description provided for @cartPlaceOrderWalletCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Place Order ({method})'**
+  String cartPlaceOrderWalletCta(String method);
+
+  /// No description provided for @paymentConfirmWalletLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer {amount} to {method} ({number}) and send the screenshot on WhatsApp after placing this order.'**
+  String paymentConfirmWalletLine(String amount, String method, String number);
+
+  /// No description provided for @paymentStatusPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Pending Verification'**
+  String get paymentStatusPendingTitle;
+
+  /// No description provided for @paymentStatusPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your payment screenshot on WhatsApp. Your order will pack as soon as an admin approves it.'**
+  String get paymentStatusPendingBody;
+
+  /// No description provided for @paymentStatusApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Verified & Approved'**
+  String get paymentStatusApprovedTitle;
+
+  /// No description provided for @paymentStatusRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Verification Issue'**
+  String get paymentStatusRejectedTitle;
+
+  /// No description provided for @paymentStatusRejectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the admin note below and resend a clear screenshot on WhatsApp.'**
+  String get paymentStatusRejectedBody;
+
+  /// No description provided for @orderAdminNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Update from Admin'**
+  String get orderAdminNoteLabel;
+
+  /// No description provided for @orderRefreshStatusTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh status'**
+  String get orderRefreshStatusTooltip;
+
+  /// No description provided for @adminPaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Payment Approvals'**
+  String get adminPaymentsTitle;
+
+  /// No description provided for @adminPaymentsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify JazzCash and EasyPaisa screenshots sent via WhatsApp, add an update note, and approve or advance delivery.'**
+  String get adminPaymentsSubtitle;
+
+  /// No description provided for @adminPaymentsRefreshButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Orders'**
+  String get adminPaymentsRefreshButton;
+
+  /// No description provided for @adminPaymentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No JazzCash or EasyPaisa orders awaiting verification yet.'**
+  String get adminPaymentsEmpty;
+
+  /// No description provided for @adminPaymentsNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Update message for farmer (optional)'**
+  String get adminPaymentsNoteLabel;
+
+  /// No description provided for @adminPaymentsApprovePackButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve & Pack'**
+  String get adminPaymentsApprovePackButton;
+
+  /// No description provided for @adminPaymentsRejectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get adminPaymentsRejectButton;
+
+  /// No description provided for @adminPaymentsAdvanceButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance Step'**
+  String get adminPaymentsAdvanceButton;
+
+  /// No description provided for @adminPaymentsUpdatedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated payment status for {orderId}.'**
+  String adminPaymentsUpdatedSnack(String orderId);
 }
 
 class _AppLocalizationsDelegate

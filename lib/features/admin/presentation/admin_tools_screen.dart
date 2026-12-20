@@ -21,6 +21,7 @@ import '../domain/admin_repository.dart';
 import '../domain/mandi_bulk_paste_parser.dart';
 import 'admin_providers.dart';
 import 'widgets/admin_demo_controls_section.dart';
+import 'widgets/admin_payment_approvals_section.dart';
 
 /// Owner-only management console for live mandi prices, demo history backfill,
 /// Firestore catalog seeding, and expert treatment verification.
@@ -699,7 +700,13 @@ class _AdminToolsScreenState extends ConsumerState<AdminToolsScreen> {
               ],
               const SizedBox(height: AppTokens.spaceLg),
 
-              // Section 1: Daily Mandi Prices
+              // Section 1: Order Payment Approvals (JazzCash / EasyPaisa)
+              AdminPaymentApprovalsSection(
+                onFeedback: _setFeedback,
+              ),
+              const SizedBox(height: AppTokens.spaceLg),
+
+              // Section 2: Daily Mandi Prices
               SectionHeader(title: l10n.adminMandiSectionTitle),
               const SizedBox(height: AppTokens.spaceXs),
               Text(

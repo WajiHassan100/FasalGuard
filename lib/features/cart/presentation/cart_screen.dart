@@ -14,8 +14,10 @@ import '../../auth/domain/auth_session.dart';
 import '../../auth/domain/phone_validator.dart';
 import '../../auth/presentation/auth_session_provider.dart';
 import '../../orders/domain/order.dart';
+import '../../orders/domain/payment_accounts.dart';
 import '../../orders/domain/place_order.dart';
 import '../../orders/presentation/orders_providers.dart';
+import '../../orders/presentation/widgets/payment_widgets.dart';
 import '../../profile/domain/pakistan_cities.dart';
 import '../../profile/presentation/farm_profile_provider.dart';
 import '../../store/domain/store_rules.dart';
@@ -36,6 +38,7 @@ class CartScreen extends ConsumerStatefulWidget {
 class _CartScreenState extends ConsumerState<CartScreen> {
   late final TextEditingController _addressController;
   late final TextEditingController _phoneController;
+  PaymentMethod _selectedPayment = PaymentMethod.cashOnDelivery;
   bool _addressTouched = false;
   bool _phoneTouched = false;
   bool _isPlacingOrder = false;
@@ -134,6 +137,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     final l10n = context.l10n;
     final totalFormatted =
         l10n.pricePkr(StoreRules.formatNumber(totals.total));
+    final selectedAccount = PaymentAccounts.forMethod(_selectedPayment);
 
     final confirmed = await showModalBottomSheet<bool>(
       context: context,
@@ -152,12 +156,18 @@ class _CartScreenState extends ConsumerState<CartScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  l10n.cartConfirmTitle,
-                  style: theme.textTheme.headlineSmall,
+                Row(
+                  children: [
+                    PaymentMethodLogo(method: _selectedPayment, size: 38),
+                    const SizedBox(width: AppTokens.spaceSm + 4),
+                    Expanded(
+                      child: Text(
+                        l10n.cartConfirmTitle,
+                        style: theme.textTheme.headlineSmall,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: AppTokens.spaceSm),
-                DemoDataLabel(label: l10n.storeDemoStrip),
                 const SizedBox(height: AppTokens.spaceMd),
                 AppCard(
                   backgroundColor: AppColors.primarySoft,
@@ -174,7 +184,13 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                       ),
                       const SizedBox(height: AppTokens.spaceXs),
                       Text(
-                        l10n.cartConfirmPayLine(totalFormatted),
+                        selectedAccount == null
+                            ? l10n.cartConfirmPayLine(totalFormatted)
+                            : l10n.paymentConfirmWalletLine(
+                                totalFormatted,
+                                selectedAccount.providerLabel,
+                                selectedAccount.accountNumber,
+                              ),
                         style: theme.textTheme.bodyLarge?.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
@@ -221,6 +237,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
             deliveryAddress: _addressController.text.trim(),
             city: cityId,
             phoneE164: phoneE164,
+            paymentMethod: _selectedPayment,
           );
 
       if (authSession.phoneE164.isEmpty && phoneE164.isNotEmpty) {
@@ -461,47 +478,47 @@ class _CartScreenState extends ConsumerState<CartScreen> {
               const SizedBox(height: AppTokens.spaceMd),
               SectionHeader(title: l10n.cartPaymentMethodTitle),
               const SizedBox(height: AppTokens.spaceSm),
-              AppCard(
-                borderColor: AppColors.primary,
-                backgroundColor: AppColors.primarySoft.withValues(alpha: 0.5),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.radio_button_checked_rounded,
-                      color: AppColors.primaryDark,
-                      size: 24,
-                    ),
-                    const SizedBox(width: AppTokens.spaceSm + 4),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.cartCashOnDelivery,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(fontWeight: FontWeight.w700),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            l10n.cartCashOnDeliveryDesc,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(color: AppColors.textSecondary),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Icon(
-                      Icons.payments_outlined,
-                      color: AppColors.primaryDark,
-                      size: 26,
-                    ),
-                  ],
+              _PaymentOptionCard(
+                key: const ValueKey('payment_option_cod'),
+                method: PaymentMethod.cashOnDelivery,
+                title: l10n.cartCashOnDelivery,
+                subtitle: l10n.cartCashOnDeliveryDesc,
+                selected: _selectedPayment == PaymentMethod.cashOnDelivery,
+                onTap: () => setState(
+                  () => _selectedPayment = PaymentMethod.cashOnDelivery,
                 ),
               ),
+              const SizedBox(height: AppTokens.spaceSm),
+              _PaymentOptionCard(
+                key: const ValueKey('payment_option_jazzcash'),
+                method: PaymentMethod.jazzCash,
+                title: l10n.paymentJazzCashTitle,
+                subtitle: l10n.paymentJazzCashDesc,
+                selected: _selectedPayment == PaymentMethod.jazzCash,
+                onTap: () => setState(
+                  () => _selectedPayment = PaymentMethod.jazzCash,
+                ),
+              ),
+              const SizedBox(height: AppTokens.spaceSm),
+              _PaymentOptionCard(
+                key: const ValueKey('payment_option_easypaisa'),
+                method: PaymentMethod.easyPaisa,
+                title: l10n.paymentEasyPaisaTitle,
+                subtitle: l10n.paymentEasyPaisaDesc,
+                selected: _selectedPayment == PaymentMethod.easyPaisa,
+                onTap: () => setState(
+                  () => _selectedPayment = PaymentMethod.easyPaisa,
+                ),
+              ),
+              if (PaymentAccounts.forMethod(_selectedPayment) != null) ...[
+                const SizedBox(height: AppTokens.spaceSm + 2),
+                PaymentAccountInstructionsCard(
+                  key: const ValueKey('cart_wallet_instructions_card'),
+                  account: PaymentAccounts.forMethod(_selectedPayment)!,
+                  amountPkr: totals.total,
+                  copyButtonKey: const ValueKey('cart_copy_payment_number'),
+                ),
+              ],
               const SizedBox(height: AppTokens.spaceMd),
               SectionHeader(title: l10n.cartSummaryTitle),
               const SizedBox(height: AppTokens.spaceSm),
@@ -555,7 +572,12 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     ],
                     PrimaryButton(
                       key: const ValueKey('cart_place_order_button'),
-                      label: l10n.cartPlaceOrderCta,
+                      label: _selectedPayment == PaymentMethod.cashOnDelivery
+                          ? l10n.cartPlaceOrderCta
+                          : l10n.cartPlaceOrderWalletCta(
+                              PaymentAccounts.forMethod(_selectedPayment)!
+                                  .providerLabel,
+                            ),
                       isLoading: _isPlacingOrder,
                       onPressed: canPlaceOrder
                           ? () => _showConfirmSheet(totals, cityId)
@@ -951,6 +973,70 @@ class _SummaryRow extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _PaymentOptionCard extends StatelessWidget {
+  const _PaymentOptionCard({
+    super.key,
+    required this.method,
+    required this.title,
+    required this.subtitle,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final PaymentMethod method;
+  final String title;
+  final String subtitle;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AppCard(
+      onTap: onTap,
+      borderColor: selected ? AppColors.primary : AppColors.border,
+      backgroundColor: selected
+          ? AppColors.primarySoft.withValues(alpha: 0.45)
+          : AppColors.card,
+      child: Row(
+        children: [
+          Icon(
+            selected
+                ? Icons.radio_button_checked_rounded
+                : Icons.radio_button_off_rounded,
+            color: selected ? AppColors.primaryDark : AppColors.textSecondary,
+            size: 24,
+          ),
+          const SizedBox(width: AppTokens.spaceSm + 4),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppTokens.spaceSm),
+          PaymentMethodLogo(method: method, size: 42),
+        ],
+      ),
     );
   }
 }

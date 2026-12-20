@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/l10n_ext.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
@@ -17,7 +18,9 @@ import '../../store/domain/product.dart';
 import '../../store/domain/store_rules.dart';
 import '../../store/presentation/widgets/product_visual_tile.dart';
 import '../domain/order.dart';
+import '../domain/payment_accounts.dart';
 import 'orders_providers.dart';
+import 'widgets/payment_widgets.dart';
 
 /// Simulated Cash-on-Delivery order tracking screen (`/orders/:id`, Screen 13 Part 2).
 class OrderTrackingScreen extends ConsumerWidget {
@@ -52,6 +55,12 @@ class OrderTrackingScreen extends ConsumerWidget {
           }
         },
         actions: [
+          IconButton(
+            key: const ValueKey('order_refresh_status_button'),
+            tooltip: l10n.orderRefreshStatusTooltip,
+            onPressed: () => ref.read(ordersProvider.notifier).reload(),
+            icon: const Icon(Icons.refresh_rounded),
+          ),
           IconButton(
             tooltip: l10n.myOrdersTitle,
             onPressed: () => context.push(AppRoutes.orders),
@@ -111,6 +120,14 @@ class _OrderTrackingBody extends ConsumerWidget {
       OrderStatus.packed => l10n.orderStatusPacked,
       OrderStatus.outForDelivery => l10n.orderStatusOutForDelivery,
       OrderStatus.delivered => l10n.orderStatusDelivered,
+    };
+  }
+
+  String _paymentMethodLabel(AppLocalizations l10n, PaymentMethod method) {
+    return switch (method) {
+      PaymentMethod.cashOnDelivery => l10n.cartCashOnDelivery,
+      PaymentMethod.jazzCash => l10n.paymentJazzCashTitle,
+      PaymentMethod.easyPaisa => l10n.paymentEasyPaisaTitle,
     };
   }
 
@@ -186,9 +203,16 @@ class _OrderTrackingBody extends ConsumerWidget {
                   ],
                 ),
               ),
-            ],
+              ],
+            ),
           ),
-        ),
+        if (order.paymentMethod.requiresManualVerification) ...[
+          const SizedBox(height: AppTokens.spaceMd),
+          _ManualPaymentVerificationCard(
+            order: order,
+            cityName: cityName,
+          ),
+        ],
         const SizedBox(height: AppTokens.spaceMd),
         AppCard(
           child: Column(
@@ -296,11 +320,18 @@ class _OrderTrackingBody extends ConsumerWidget {
               _DetailLine(
                 icon: Icons.payments_outlined,
                 label: l10n.cartPaymentMethodTitle,
-                value: l10n.cartCashOnDelivery,
+                value: _paymentMethodLabel(l10n, order.paymentMethod),
               ),
-            ],
+              ],
+            ),
           ),
-        ),
+        if (order.paymentMethod.requiresManualVerification) ...[
+          const SizedBox(height: AppTokens.spaceMd),
+          _ManualPaymentVerificationCard(
+            order: order,
+            cityName: cityName,
+          ),
+        ],
         const SizedBox(height: AppTokens.spaceMd),
         AppCard(
           child: Column(
@@ -599,6 +630,142 @@ class _TotalRow extends StatelessWidget {
             color: emphasize ? AppColors.primaryDark : AppColors.textPrimary,
           ),
         ),
+      ],
+    );
+  }
+}
+
+class _ManualPaymentVerificationCard extends ConsumerWidget {
+  const _ManualPaymentVerificationCard({
+    required this.order,
+    required this.cityName,
+  });
+
+  final Order order;
+  final String cityName;
+
+  Future<void> _sendScreenshotOnWhatsApp(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final l10n = context.l10n;
+    final uri = PaymentAccounts.buildWhatsAppPaymentUri(
+      order: order,
+      cityName: cityName,
+    );
+    final opened = await ref.read(externalUrlLauncherProvider).openUrl(uri);
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              l10n.paymentWhatsAppOpenError(PaymentAccounts.whatsAppDisplay),
+            ),
+          ),
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final account = PaymentAccounts.forMethod(order.paymentMethod);
+
+    final (StatusBannerTone tone, IconData icon, String title, String? body) =
+        switch (order.paymentStatus) {
+      PaymentVerificationStatus.approved => (
+        StatusBannerTone.good,
+        Icons.verified_rounded,
+        l10n.paymentStatusApprovedTitle,
+        null,
+      ),
+      PaymentVerificationStatus.rejected => (
+        StatusBannerTone.warning,
+        Icons.error_outline_rounded,
+        l10n.paymentStatusRejectedTitle,
+        l10n.paymentStatusRejectedBody,
+      ),
+      PaymentVerificationStatus.pendingVerification ||
+      PaymentVerificationStatus.notRequired => (
+        StatusBannerTone.caution,
+        Icons.schedule_rounded,
+        l10n.paymentStatusPendingTitle,
+        l10n.paymentStatusPendingBody,
+      ),
+    };
+
+    return Column(
+      key: const ValueKey('order_payment_verification_section'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        StatusBanner(
+          key: ValueKey('order_payment_status_${order.paymentStatus.id}'),
+          tone: tone,
+          icon: icon,
+          message: body == null ? title : '$title — $body',
+        ),
+        if (order.paymentAdminNote != null &&
+            order.paymentAdminNote!.trim().isNotEmpty) ...[
+          const SizedBox(height: AppTokens.spaceSm),
+          AppCard(
+            key: const ValueKey('order_admin_note_card'),
+            variant: AppCardVariant.tinted,
+            backgroundColor: AppColors.primarySoft.withValues(alpha: 0.45),
+            borderColor: AppColors.primary.withValues(alpha: 0.35),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.admin_panel_settings_outlined,
+                  size: 20,
+                  color: AppColors.primaryDark,
+                ),
+                const SizedBox(width: AppTokens.spaceSm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.orderAdminNoteLabel,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: AppColors.primaryDark,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        order.paymentAdminNote!,
+                        key: const ValueKey('order_admin_note_text'),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: AppColors.textPrimary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+        if (account != null &&
+            order.paymentStatus != PaymentVerificationStatus.approved) ...[
+          const SizedBox(height: AppTokens.spaceSm + 2),
+          PaymentAccountInstructionsCard(
+            account: account,
+            amountPkr: order.total,
+            copyButtonKey: const ValueKey('order_copy_payment_number'),
+          ),
+          const SizedBox(height: AppTokens.spaceSm + 2),
+          PrimaryButton(
+            key: const ValueKey('order_send_whatsapp_button'),
+            label: l10n.paymentSendWhatsAppButton,
+            icon: Icons.chat_rounded,
+            onPressed: () => _sendScreenshotOnWhatsApp(context, ref),
+          ),
+        ],
       ],
     );
   }

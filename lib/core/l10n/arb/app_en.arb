@@ -1910,5 +1910,83 @@
   "homeAlertsViewAll": "View all",
   "homeQuickScanSubtitle": "Leaf photo care",
   "homeQuickVoiceSubtitle": "Ask in Urdu or EN",
-  "productPackIllustrationCaption": "Pack illustration, not an actual photo."
+  "productPackIllustrationCaption": "Pack illustration, not an actual photo.",
+  "paymentJazzCashTitle": "JazzCash",
+  "paymentJazzCashDesc": "Transfer to merchant account & send screenshot on WhatsApp",
+  "paymentEasyPaisaTitle": "EasyPaisa",
+  "paymentEasyPaisaDesc": "Transfer to merchant account & send screenshot on WhatsApp",
+  "paymentSendToAccountHint": "Send order total to this account",
+  "paymentAccountTitleLabel": "Account Title",
+  "paymentAccountNumberLabel": "Account Number",
+  "paymentCopyNumberButton": "Copy",
+  "paymentAccountCopied": "Account number copied: {number}",
+  "@paymentAccountCopied": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentWhatsAppInstruction": "After payment, send your screenshot on WhatsApp ({whatsapp}) for approval.",
+  "@paymentWhatsAppInstruction": {
+    "placeholders": {
+      "whatsapp": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentSendWhatsAppButton": "Send Screenshot on WhatsApp",
+  "paymentWhatsAppOpenError": "WhatsApp could not open. Send screenshot to {whatsapp}.",
+  "@paymentWhatsAppOpenError": {
+    "placeholders": {
+      "whatsapp": {
+        "type": "String"
+      }
+    }
+  },
+  "cartPlaceOrderWalletCta": "Place Order ({method})",
+  "@cartPlaceOrderWalletCta": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentConfirmWalletLine": "Transfer {amount} to {method} ({number}) and send the screenshot on WhatsApp after placing this order.",
+  "@paymentConfirmWalletLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentStatusPendingTitle": "Payment Pending Verification",
+  "paymentStatusPendingBody": "Send your payment screenshot on WhatsApp. Your order will pack as soon as an admin approves it.",
+  "paymentStatusApprovedTitle": "Payment Verified & Approved",
+  "paymentStatusRejectedTitle": "Payment Verification Issue",
+  "paymentStatusRejectedBody": "Please check the admin note below and resend a clear screenshot on WhatsApp.",
+  "orderAdminNoteLabel": "Update from Admin",
+  "orderRefreshStatusTooltip": "Refresh status",
+  "adminPaymentsTitle": "Order Payment Approvals",
+  "adminPaymentsSubtitle": "Verify JazzCash and EasyPaisa screenshots sent via WhatsApp, add an update note, and approve or advance delivery.",
+  "adminPaymentsRefreshButton": "Refresh Orders",
+  "adminPaymentsEmpty": "No JazzCash or EasyPaisa orders awaiting verification yet.",
+  "adminPaymentsNoteLabel": "Update message for farmer (optional)",
+  "adminPaymentsApprovePackButton": "Approve & Pack",
+  "adminPaymentsRejectButton": "Reject",
+  "adminPaymentsAdvanceButton": "Advance Step",
+  "adminPaymentsUpdatedSnack": "Updated payment status for {orderId}.",
+  "@adminPaymentsUpdatedSnack": {
+    "placeholders": {
+      "orderId": {
+        "type": "String"
+      }
+    }
+  }
 }
