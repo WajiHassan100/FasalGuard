@@ -426,7 +426,7 @@ void main() {
       expect(find.text('5 of 5 scans used'), findsOneWidget);
       expect(find.text('Rs 299 per month (planned)'), findsOneWidget);
 
-      // Open Demo Pro sheet and turn Demo Pro ON.
+      // Open Pro sheet: shows JazzCash/EasyPaisa upgrade options + local Demo Pro toggle.
       final manageBtn = find.byKey(const ValueKey('profile_plan_manage_button'));
       await tester.scrollUntilVisible(
         manageBtn,
@@ -437,12 +437,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(manageBtn);
       await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('pro_payment_option_jazzcash')), findsOneWidget);
+      expect(find.byKey(const ValueKey('pro_payment_option_easypaisa')), findsOneWidget);
       expect(find.byKey(const ValueKey('demo_pro_honesty_banner')), findsOneWidget);
-      expect(
-        find.textContaining('Payments are not enabled in this MVP'),
-        findsOneWidget,
-      );
-      await tester.tap(find.byKey(const ValueKey('demo_pro_turn_on_button')));
+      final demoTurnOnBtn = find.byKey(const ValueKey('demo_pro_turn_on_button'));
+      await tester.ensureVisible(demoTurnOnBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(demoTurnOnBtn);
       await tester.pumpAndSettle();
 
       expect(find.text('Pro (demo, no payment)'), findsWidgets);

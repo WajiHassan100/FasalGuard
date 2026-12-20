@@ -39,6 +39,8 @@ import 'package:fasalguard/features/orders/presentation/widgets/payment_widgets.
 import 'package:fasalguard/features/profile/domain/farm_profile.dart';
 import 'package:fasalguard/features/profile/domain/pakistan_cities.dart';
 import 'package:fasalguard/features/profile/presentation/farm_profile_provider.dart';
+import 'package:fasalguard/features/profile/presentation/plan_providers.dart';
+import 'package:fasalguard/features/profile/presentation/widgets/plan_comparison_card.dart';
 import 'package:fasalguard/features/weather/domain/weather_forecast.dart';
 import 'package:fasalguard/features/weather/domain/weather_repository.dart';
 import 'package:fasalguard/features/weather/domain/weather_unavailable.dart';
@@ -753,6 +755,158 @@ void main() {
           .where((e) => e.exceptionAsString().contains('RenderFlex overflowed'))
           .toList();
       expect(overflows, isEmpty);
+    });
+
+    testWidgets('Pro upgrade sheet lets farmer pay via JazzCash/EasyPaisa, send WhatsApp, and Admin activates Cloud Pro', (
+      tester,
+    ) async {
+      final firestore = FakeFirebaseFirestore();
+      const farmerUid = 'farmer_pro_1';
+      const adminUid = 'admin_pro_1';
+      final now = DateTime.utc(2026, 12, 20, 10, 0);
+
+      await firestore.doc(FirestorePaths.adminDoc(adminUid)).set({'role': 'admin'});
+      await firestore.doc(FirestorePaths.userDoc(farmerUid)).set(<String, dynamic>{
+        'schemaVersion': FirestorePaths.schemaVersion,
+        'plan': 'free',
+        'profile': <String, dynamic>{
+          'fullName': 'Tariq Farmer',
+          'cityId': 'multan',
+          'landAcres': 5.0,
+          'crops': const ['wheat'],
+          'createdAt': now,
+          'updatedAt': now,
+          'schemaVersion': FirestorePaths.schemaVersion,
+        },
+      });
+
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final fakeLauncher = _FakeExternalUrlLauncher();
+
+      final farmerContainer = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          firebaseFirestoreProvider.overrideWithValue(firestore),
+          currentUidProvider.overrideWithValue(farmerUid),
+          externalUrlLauncherProvider.overrideWithValue(fakeLauncher),
+          assetJsonLoaderProvider.overrideWithValue(
+            _DiskAssetJsonLoader(seedAssets),
+          ),
+        ],
+      );
+      await farmerContainer.read(farmProfileProvider.notifier).reload();
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: farmerContainer,
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('en'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: const Scaffold(
+              body: DemoProSheet(),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Official bundled images render synchronously on frame 1 (Image widgets present).
+      expect(find.byType(Image), findsWidgets);
+
+      // Default JazzCash + switch to EasyPaisa shows official merchant details.
+      expect(find.text('Waji ul Hassan'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('pro_payment_option_easypaisa')));
+      await tester.pumpAndSettle();
+      expect(find.text('Ijaz Hussain'), findsOneWidget);
+      expect(find.text('03494758708'), findsOneWidget);
+
+      final submitBtn = find.byKey(const ValueKey('pro_submit_whatsapp_button'));
+      await tester.ensureVisible(submitBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(submitBtn);
+      await tester.pumpAndSettle();
+
+      expect(fakeLauncher.openedUris, hasLength(1));
+      expect(fakeLauncher.openedUris.single.path, '/923169000344');
+      expect(
+        fakeLauncher.openedUris.single.queryParameters['text'],
+        contains('FasalGuard Pro'),
+      );
+      expect(
+        find.byKey(const ValueKey('pro_request_status_banner')),
+        findsOneWidget,
+      );
+
+      final submittedRecord = farmerContainer.read(proUpgradeRequestProvider);
+      expect(submittedRecord, isNotNull);
+      expect(submittedRecord!.isProPlan, isTrue);
+      expect(submittedRecord.orderId, startsWith('PRO-'));
+
+      // Admin opens AdminToolsScreen, sees Pro request, adds note, and approves Cloud Pro.
+      final adminContainer = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          firebaseFirestoreProvider.overrideWithValue(firestore),
+          currentUidProvider.overrideWithValue(adminUid),
+          assetJsonLoaderProvider.overrideWithValue(
+            _DiskAssetJsonLoader(seedAssets),
+          ),
+          adminRepositoryProvider.overrideWith(
+            (ref) => FirestoreAdminService(
+              firestore: firestore,
+              assetLoader: _DiskAssetJsonLoader(seedAssets),
+            ),
+          ),
+          orderRefreshIntervalProvider.overrideWithValue(
+            const Duration(minutes: 10),
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: adminContainer,
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('en'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: const AdminToolsScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(ValueKey('admin_payment_card_${submittedRecord.orderId}')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Pro Plan Subscription'), findsOneWidget);
+
+      await tester.enterText(
+        find.byKey(ValueKey('admin_payment_note_${submittedRecord.orderId}')),
+        'Pro plan verified and activated.',
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(
+        find.byKey(ValueKey('admin_approve_payment_${submittedRecord.orderId}')),
+      );
+      await tester.tap(
+        find.byKey(ValueKey('admin_approve_payment_${submittedRecord.orderId}')),
+      );
+      await tester.pumpAndSettle();
+
+      // Reload farmer cloud plan and verify Cloud Pro is active!
+      await farmerContainer.read(proUpgradeRequestProvider.notifier).refreshFromCloud();
+      expect(farmerContainer.read(effectiveUserPlanProvider).isCloudPro, isTrue);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      farmerContainer.dispose();
+      adminContainer.dispose();
     });
   });
 }
