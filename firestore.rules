@@ -289,6 +289,7 @@ service cloud.firestore {
       return d.keys().hasAll([
             'orderId',
             'userUid',
+            'requestType',
             'paymentMethod',
             'total',
             'subtotal',
@@ -305,6 +306,7 @@ service cloud.firestore {
           && d.keys().hasOnly([
             'orderId',
             'userUid',
+            'requestType',
             'paymentMethod',
             'total',
             'subtotal',
@@ -321,6 +323,7 @@ service cloud.firestore {
           ])
           && isNonEmptyString(d.orderId, 1, 80) && d.orderId == orderId
           && isNonEmptyString(d.userUid, 1, 128)
+          && (!('requestType' in d) || d.requestType in ['order', 'proPlan'])
           && d.paymentMethod in ['jazzcash', 'easypaisa']
           && d.total is int && d.total == d.subtotal + d.deliveryFee
           && d.subtotal is int && d.subtotal >= 0
@@ -660,13 +663,22 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
-      allow read: if isOwner(uid);
-      allow create: if isOwner(uid)
-          && validUserDoc(request.resource.data)
-          && !('plan' in request.resource.data);
-      allow update: if isOwner(uid)
-          && validUserDoc(request.resource.data)
-          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['plan']);
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if (isOwner(uid)
+              && validUserDoc(request.resource.data)
+              && !('plan' in request.resource.data))
+          || (isAdmin()
+              && validUserDoc(request.resource.data)
+              && (!('plan' in request.resource.data)
+                  || request.resource.data.plan in ['free', 'pro']));
+      allow update: if (isOwner(uid)
+              && validUserDoc(request.resource.data)
+              && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['plan']))
+          || (isAdmin()
+              && validUserDoc(request.resource.data)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plan', 'schemaVersion'])
+              && (!('plan' in request.resource.data)
+                  || request.resource.data.plan in ['free', 'pro']));
       allow delete: if false;
 
       match /sprayTasks/{taskId} {
