@@ -30,6 +30,7 @@ abstract final class AppColors {
   static const Color card = Color(0xFFFFFFFF);
   static const Color surfaceTint = Color(0xFFF2EDE0);
   static const Color surfaceWarm = Color(0xFFF6F1E4);
+  static const Color studioBackdrop = Color(0xFFF1F0EC);
   static const Color shadowEmerald = Color(0xFF13462B);
 
   static const Color textPrimary = Color(0xFF2B2118); // Dark brown body text

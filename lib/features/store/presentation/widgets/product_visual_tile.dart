@@ -27,6 +27,65 @@ String? findProductOverrideAssetPath(
   return null;
 }
 
+/// Resolves a product photo from [assetKeys], preferring the exact [product.id]
+/// asset and falling back to a representative same-category/shape studio photo.
+String? resolveProductPhotoAssetPath(
+  Product product,
+  Iterable<String> assetKeys,
+) {
+  final set = assetKeys is Set<String> ? assetKeys : assetKeys.toSet();
+  final exact = findProductOverrideAssetPath(product.id, set);
+  if (exact != null) return exact;
+
+  final shape = resolvePackShape(product.category, product.unit);
+  final candidates = switch ((product.category, shape)) {
+    (ProductCategory.fungicide, PackShape.bottle) => const <String>[
+      'prod_propiconazole_25ec',
+      'prod_tebuconazole_25ew',
+      'prod_azoxy_difen_sc',
+    ],
+    (ProductCategory.fungicide, _) => const <String>[
+      'prod_sulfur_80wg',
+      'prod_tricyclazole_75wp',
+    ],
+    (ProductCategory.insecticide, PackShape.bottle) => const <String>[
+      'prod_pyriproxyfen_10ec',
+      'prod_emamectin_19ec',
+    ],
+    (ProductCategory.insecticide, _) => const <String>[
+      'prod_acetamiprid_20sp',
+    ],
+    (ProductCategory.pesticide, PackShape.bottle) => const <String>[
+      'prod_atrazine_38sc',
+    ],
+    (ProductCategory.pesticide, _) => const <String>[
+      'prod_clodinafop_15wp',
+      'prod_fipronil_03g',
+    ],
+    (ProductCategory.fertilizer, _) => const <String>[
+      'prod_zinc_sulfate_33',
+      'prod_npk_20_20_20',
+      'prod_fipronil_03g',
+    ],
+    (ProductCategory.seed, _) => const <String>[
+      'prod_wheat_rust_tolerant_seed',
+    ],
+  };
+
+  var hash = 0x811c9dc5;
+  for (final code in product.id.codeUnits) {
+    hash ^= code;
+    hash = (hash * 0x01000193) & 0x7fffffff;
+  }
+  final start = hash % candidates.length;
+  for (var i = 0; i < candidates.length; i++) {
+    final fallbackId = candidates[(start + i) % candidates.length];
+    final match = findProductOverrideAssetPath(fallbackId, set);
+    if (match != null) return match;
+  }
+  return null;
+}
+
 /// Lightweight process-wide cache for Flutter's generated [AssetManifest].
 abstract final class ProductAssetManifestCache {
   static Future<Set<String>>? _cachedAssetsFuture;
@@ -129,7 +188,7 @@ class _ProductVisualTileState extends State<ProductVisualTile> {
     }
     final explicit = widget.overrideAssetKeys;
     if (explicit != null) {
-      _resolvedAssetPath = findProductOverrideAssetPath(product.id, explicit);
+      _resolvedAssetPath = resolveProductPhotoAssetPath(product, explicit);
       return;
     }
     _resolvedAssetPath = null;
@@ -147,7 +206,7 @@ class _ProductVisualTileState extends State<ProductVisualTile> {
     final bundle = DefaultAssetBundle.of(context);
     ProductAssetManifestCache.loadAssetKeys(bundle).then((keys) {
       if (!mounted || widget.product?.id != product.id) return;
-      final match = findProductOverrideAssetPath(product.id, keys);
+      final match = resolveProductPhotoAssetPath(product, keys);
       if (match != _resolvedAssetPath) {
         setState(() => _resolvedAssetPath = match);
       }
@@ -163,28 +222,50 @@ class _ProductVisualTileState extends State<ProductVisualTile> {
         !_assetFailed &&
         _resolvedAssetPath != null) {
       final path = _resolvedAssetPath!;
-      return RepaintBoundary(
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(widget.borderRadius),
-          child: SizedBox(
-            width: widget.width ?? double.infinity,
-            height: widget.height,
-            child: widget.overrideImageBuilder != null
-                ? widget.overrideImageBuilder!(context, path)
-                : Image.asset(
-                    path,
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) {
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (mounted && !_assetFailed) {
-                          setState(() => _assetFailed = true);
-                        }
-                      });
-                      return _buildPackArtOrIcon(product, effectiveKey);
-                    },
-                  ),
-          ),
+      final Widget image = widget.overrideImageBuilder != null
+          ? widget.overrideImageBuilder!(context, path)
+          : Image.asset(
+              path,
+              key: ValueKey('product_photo_${product?.id ?? path}'),
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.medium,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted && !_assetFailed) {
+                    setState(() => _assetFailed = true);
+                  }
+                });
+                return _buildPackArtOrIcon(product, effectiveKey);
+              },
+            );
+      final radius = BorderRadius.circular(widget.borderRadius);
+      final Widget framedPhoto = Container(
+        width: widget.width ?? double.infinity,
+        height: widget.height,
+        decoration: BoxDecoration(
+          color: AppColors.studioBackdrop,
+          borderRadius: radius,
+          border: Border.all(color: AppColors.border.withValues(alpha: 0.45)),
         ),
+        clipBehavior: Clip.antiAlias,
+        child: image,
+      );
+      return RepaintBoundary(
+        child: widget.dimmed
+            ? Opacity(
+                opacity: 0.55,
+                child: ColorFiltered(
+                  colorFilter: const ColorFilter.matrix(<double>[
+                    0.2126, 0.7152, 0.0722, 0, 0, //
+                    0.2126, 0.7152, 0.0722, 0, 0, //
+                    0.2126, 0.7152, 0.0722, 0, 0, //
+                    0, 0, 0, 1, 0, //
+                  ]),
+                  child: framedPhoto,
+                ),
+              )
+            : framedPhoto,
       );
     }
 

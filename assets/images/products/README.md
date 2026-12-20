@@ -1,10 +1,8 @@
 Only add images you have the right to use.
 
-Optional product images placed here automatically override the code-drawn `ProductPackArt` illustration when named by `<productId>` with one of these extensions:
+Bundled product studio photos (`<productId>.webp`, `<productId>.png`, or `<productId>.jpg`) automatically override the code-drawn `ProductPackArt` fallback via `AssetManifest` lookup in `ProductVisualTile`.
 
-- `<productId>.webp`
-- `<productId>.png`
-- `<productId>.jpg`
-
-For example: `assets/images/products/prod_propiconazole_25ec.webp`.
-If no matching file exists (or if decoding fails), `ProductVisualTile` safely falls back to `ProductPackArt`.
+Resolution order:
+1. Exact asset matching `assets/images/products/<productId>.(webp|png|jpg)`
+2. Category & pack-shape representative photo from bundled `assets/images/products/` assets (when available in `AssetManifest`)
+3. Safe deterministic `ProductPackArt` or icon fallback if no matching assets exist or decoding fails.
