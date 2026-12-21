@@ -78,7 +78,10 @@ STRICT RULES:
       generationConfig: GenerationConfig(
         responseMimeType: 'application/json',
         responseSchema: responseSchema,
-        maxOutputTokens: 512,
+        maxOutputTokens: 256,
+        thinkingConfig: ThinkingConfig.withThinkingLevel(
+          ThinkingLevel.minimal,
+        ),
       ),
       safetySettings: defaultFirebaseSafetySettings,
       systemInstruction: Content.system(_systemPrompt),
