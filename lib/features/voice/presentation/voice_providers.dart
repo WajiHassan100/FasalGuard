@@ -100,7 +100,9 @@ final speechTranscriberProvider = Provider<SpeechTranscriber>((ref) {
 
 /// Online Gemini TTS synthesizer (`gemini-3.8-flash-tts`, `Puck`, `ur-PK`).
 final geminiTtsClientProvider = Provider<GeminiTtsClient>((ref) {
-  return FirebaseGeminiTtsClient();
+  return FirebaseGeminiTtsClient(
+    httpClient: ref.watch(agentHttpClientProvider),
+  );
 });
 
 /// Shared WAV playback adapter (in-memory BytesSource + auto-deleted temp cache fallback).

@@ -37,6 +37,8 @@ class _FakeGeminiTtsClient implements GeminiTtsClient {
     ),
   );
   Completer<GeminiTtsSynthesisResult>? pendingCompleter;
+  final Map<String, Completer<GeminiTtsSynthesisResult>> perTextCompleters =
+      <String, Completer<GeminiTtsSynthesisResult>>{};
   bool lastObservedCancelled = false;
 
   @override
@@ -46,7 +48,7 @@ class _FakeGeminiTtsClient implements GeminiTtsClient {
     bool Function()? isCancelled,
   }) async {
     requests.add((text: text, languageCode: languageCode));
-    final pending = pendingCompleter;
+    final pending = perTextCompleters.remove(text) ?? pendingCompleter;
     if (pending != null) {
       final result = await pending.future;
       lastObservedCancelled = isCancelled?.call() ?? false;
@@ -361,6 +363,116 @@ void main() {
         await output.checkUrduAvailability(),
         TtsLanguageAvailability.missing,
       );
+    });
+
+    test('pipelines multi-sentence replies: plays sentence 1 while prefetching sentence 2', () async {
+      const s1 =
+          'گندم کی فصل میں زنگ کی علامات کے لیے کل صبح چھ سے دس بجے اسپرے محفوظ ہے۔';
+      const s2 =
+          'تجویز کردہ دوا منظوری کے لیے آپ کے کارٹ میں شامل کر دی گئی ہے۔';
+      const fullReply = '$s1 $s2';
+
+      final c1 = Completer<GeminiTtsSynthesisResult>();
+      final c2 = Completer<GeminiTtsSynthesisResult>();
+      geminiClient.perTextCompleters[s1] = c1;
+      geminiClient.perTextCompleters[s2] = c2;
+
+      final speakFuture = output.speak(
+        fullReply,
+        languageCode: 'ur',
+        speed: TtsSpeedOption.normal,
+      );
+      await pumpEventQueue();
+
+      // Only sentence 1 is requested initially so playback starts ASAP.
+      expect(geminiClient.requestedTexts, <String>[s1]);
+      expect(wavPlayer.playCalls, isEmpty);
+
+      c1.complete(
+        GeminiTtsSynthesisResult.success(
+          GeminiTtsAudioData(
+            wavBytes: WavEncoder.wrapPcm16Mono(Uint8List(480)),
+            mimeType: 'audio/wav',
+            durationMs: 10,
+          ),
+        ),
+      );
+
+      final result = await speakFuture;
+      expect(result.started, isTrue);
+      // Chunk 1 starts playing immediately while chunk 2 is already prefetched!
+      expect(wavPlayer.playCalls, hasLength(1));
+      expect(geminiClient.requestedTexts, <String>[s1, s2]);
+      expect(output.currentState, SpeechOutputState.speaking);
+
+      // Complete chunk 2 synthesis, then finish chunk 1 playback -> chunk 2 plays seamlessly.
+      c2.complete(
+        GeminiTtsSynthesisResult.success(
+          GeminiTtsAudioData(
+            wavBytes: WavEncoder.wrapPcm16Mono(Uint8List(640)),
+            mimeType: 'audio/wav',
+            durationMs: 13,
+          ),
+        ),
+      );
+      wavPlayer.completePlayback();
+      await pumpEventQueue();
+
+      expect(wavPlayer.playCalls, hasLength(2));
+      expect(output.currentState, SpeechOutputState.speaking);
+
+      // Only after final chunk finishes does state return to idle.
+      wavPlayer.completePlayback();
+      await pumpEventQueue();
+      expect(output.currentState, SpeechOutputState.idle);
+    });
+
+    test('stop() mid-playback cancels remaining pipelined sentences cleanly', () async {
+      const s1 =
+          'Bahawalpur weather tomorrow stays clear with low wind speed in morning.';
+      const s2 =
+          'Please confirm the spray schedule card shown on your screen right now.';
+      geminiClient.perTextCompleters[s2] = Completer<GeminiTtsSynthesisResult>();
+
+      final result = await output.speak(
+        '$s1 $s2',
+        languageCode: 'en',
+        speed: TtsSpeedOption.normal,
+      );
+      expect(result.started, isTrue);
+      expect(wavPlayer.playCalls, hasLength(1));
+      expect(geminiClient.requestedTexts, <String>[s1, s2]);
+
+      await output.stop();
+      await pumpEventQueue();
+
+      expect(output.currentState, SpeechOutputState.idle);
+      expect(wavPlayer.playCalls, hasLength(1));
+    });
+  });
+
+  group('SpeechSentenceSplitter', () {
+    test('preserves abbreviations/decimals and merges tiny fragments into max 3 chunks', () {
+      expect(
+        SpeechSentenceSplitter.split('Wheat rate is Rs. 3,200 today.'),
+        <String>['Wheat rate is Rs. 3,200 today.'],
+      );
+
+      final english = SpeechSentenceSplitter.split(
+        'Wheat rate in Multan is Rs. 3,200 per maund at 20.7 degrees today. '
+        'Tomorrow morning from six to ten is safe for spraying across fields. '
+        'Please review the cart before placing your order.',
+      );
+      expect(english, hasLength(3));
+      expect(english[0], contains('Rs. 3,200'));
+      expect(english[0], contains('20.7 degrees'));
+
+      final urdu = SpeechSentenceSplitter.split(
+        'ملتان میں آج گندم کا ریٹ تین ہزار دو سو روپے فی من ہے۔ '
+        'کل صبح چھ سے دس بجے کے درمیان اسپرے کرنا محفوظ رہے گا۔ '
+        'تصدیق کے لیے کارڈ پر کنفرم دبائیں۔',
+      );
+      expect(urdu, hasLength(3));
     });
   });
 

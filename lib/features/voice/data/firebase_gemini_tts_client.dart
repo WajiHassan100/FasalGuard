@@ -4,8 +4,9 @@ import 'dart:typed_data';
 
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:flutter/foundation.dart';
-import 'package:http/http.dart' show ClientException;
+import 'package:http/http.dart' as http;
 
+import '../../agent/data/firebase_ai_helpers.dart';
 import '../domain/gemini_tts_client.dart';
 import '../domain/wav_encoder.dart';
 
@@ -16,10 +17,13 @@ import '../domain/wav_encoder.dart';
 class FirebaseGeminiTtsClient implements GeminiTtsClient {
   FirebaseGeminiTtsClient({
     FirebaseAI? firebaseAI,
+    http.Client? httpClient,
     this.requestTimeout = GeminiTtsConfig.requestTimeout,
-  }) : _injectedFirebaseAI = firebaseAI;
+  }) : _injectedFirebaseAI = firebaseAI,
+       _httpClient = wrapDebugHttpTimingClient(httpClient);
 
   final FirebaseAI? _injectedFirebaseAI;
+  final http.Client? _httpClient;
   FirebaseAI? _cachedFirebaseAI;
   final Duration requestTimeout;
 
@@ -39,6 +43,8 @@ class FirebaseGeminiTtsClient implements GeminiTtsClient {
     final pcmBuffer = BytesBuilder(copy: false);
     String? detectedMimeType;
     var blockedBySafety = false;
+    int? ttfaMs;
+    var chunkCount = 0;
 
     try {
       final firebaseAI =
@@ -54,6 +60,7 @@ class FirebaseGeminiTtsClient implements GeminiTtsClient {
             languageCode: languageCode,
           ),
         ),
+        httpClient: _httpClient,
       );
 
       final stream = model.generateContentStream(
@@ -80,6 +87,8 @@ class FirebaseGeminiTtsClient implements GeminiTtsClient {
             if (part is InlineDataPart &&
                 part.mimeType.toLowerCase().startsWith('audio/') &&
                 part.bytes.isNotEmpty) {
+              ttfaMs ??= stopwatch.elapsedMilliseconds;
+              chunkCount += 1;
               detectedMimeType ??= part.mimeType;
               pcmBuffer.add(part.bytes);
             }
@@ -123,7 +132,7 @@ class FirebaseGeminiTtsClient implements GeminiTtsClient {
       stopwatch.stop();
       if (kDebugMode) {
         debugPrint(
-          '[GeminiTts] ok model=${GeminiTtsConfig.modelId} lang=$languageCode ms=${stopwatch.elapsedMilliseconds} audio=${durationMs}ms bytes=${wavBytes.lengthInBytes}',
+          '[GeminiTts] ok model=${GeminiTtsConfig.modelId} lang=$languageCode ms=${stopwatch.elapsedMilliseconds} ttfa=${ttfaMs ?? -1}ms chunks=$chunkCount audio=${durationMs}ms bytes=${wavBytes.lengthInBytes}',
         );
       }
 
@@ -158,7 +167,7 @@ class FirebaseGeminiTtsClient implements GeminiTtsClient {
   }
 
   static GeminiTtsFailureReason _classifyError(Object error) {
-    if (error is SocketException || error is ClientException) {
+    if (error is SocketException || error is http.ClientException) {
       return GeminiTtsFailureReason.offline;
     }
     if (error is TimeoutException) {
