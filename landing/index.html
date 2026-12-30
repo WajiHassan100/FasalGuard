@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FasalGuard — Smart Farmer Crop Advisor for Pakistan</title>
+  <title>FasalGuard — Smart Urdu Voice &amp; AI Crop Advisor</title>
   <meta
     name="description"
-    content="FasalGuard combines offline-first Android crop disease diagnosis, multilingual Urdu voice assistance, Open-Meteo spray scheduling, transparent Pakistani mandi rates, and Agri-Store delivery."
+    content="FasalGuard helps Pakistani farmers scan crop leaves, schedule sprays with live Open-Meteo weather, talk to a guarded Urdu/English voice agent, and track mandi prices."
   />
   <link rel="icon" type="image/png" href="assets/ic_launcher.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top Sticky Navigation -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Full-Width Sticky Editorial Header -->
   <header class="site-header">
-    <div class="container nav-inner">
+    <div class="container nav-bar">
       <a href="#top" class="brand" aria-label="FasalGuard Home">
-        <img src="assets/ic_launcher.png" alt="FasalGuard Icon" class="brand-icon" width="42" height="42" />
+        <img src="assets/ic_launcher.png" alt="FasalGuard Icon" class="brand-icon" width="38" height="38" />
         <div>
           <div class="brand-title">FasalGuard</div>
           <div class="brand-sub">Farmer Crop Advisor</div>
@@ -25,153 +27,103 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#loop" data-i18n="navLoop">How It Works</a></li>
-          <li><a href="#showcase" data-i18n="navScreens">App Screens</a></li>
-          <li><a href="#safety" data-i18n="navSafety">AI Guardrails</a></li>
+          <li><a href="#simulator" data-i18n="navSim">AI Simulator</a></li>
+          <li><a href="#cycle" data-i18n="navCycle">Farmer Loop</a></li>
+          <li><a href="#gallery" data-i18n="navGallery">Screen Explorer</a></li>
+          <li><a href="#store" data-i18n="navStore">Agri-Store</a></li>
           <li><a href="#pricing" data-i18n="navPricing">Plans</a></li>
-          <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
         </ul>
       </nav>
 
-      <div class="nav-actions">
+      <div class="nav-controls">
         <div class="lang-switch" role="group" aria-label="Language preview switcher">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="ur">اردو</button>
           <button type="button" class="lang-btn" data-lang="ur_Latn">Roman</button>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" data-open-apk-modal data-i18n="navCta">
-          Get Android APK
-        </button>
-        <button
-          type="button"
-          class="mobile-menu-btn"
-          id="mobileMenuBtn"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-        >
-          ☰
-        </button>
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Switch theme">🌙</button>
+        <button type="button" class="btn btn-emerald btn-sm" data-open-apk-modal data-i18n="navCta">Download APK</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
       </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="lang-switch" style="justify-self:start;margin-bottom:0.35rem;" role="group" aria-label="Mobile language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ur">اردو</button>
+        <button type="button" class="lang-btn" data-lang="ur_Latn">Roman</button>
+      </div>
+      <a href="#simulator" data-i18n="navSim">AI Simulator</a>
+      <a href="#cycle" data-i18n="navCycle">Farmer Loop</a>
+      <a href="#gallery" data-i18n="navGallery">Screen Explorer</a>
+      <a href="#store" data-i18n="navStore">Agri-Store</a>
+      <a href="#pricing" data-i18n="navPricing">Plans</a>
+      <button type="button" class="btn btn-emerald" style="margin-top:0.35rem;" data-open-apk-modal data-i18n="ctaPrimary">Download Android APK (v1.0)</button>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- Sunlit Warm Cream Editorial Hero -->
+    <section class="hero-sunlit">
+      <div class="hero-motes" id="heroMotes" aria-hidden="true"></div>
+
       <div class="container hero-grid">
         <div id="heroCopyCol">
-          <div class="eyebrow-pill">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-i18n="eyebrow">Built for Pakistani Farmers · Offline-First Android App</span>
+          <div class="badge-harvest hero-anim">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Offline-First Android App · EN / اردو / Roman Urdu</span>
           </div>
-          <h1 data-i18n-html="heroTitle">
-            Scan crop disease, check <span class="accent">mandi rates</span>, and speak in Urdu.
+
+          <h1 class="hero-anim" style="animation-delay:0.06s;" data-i18n-html="heroTitle">
+            AI Crop Advice Backed by <span class="em-span">Real Farm Rules.</span>
           </h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            FasalGuard pairs Gemini multimodal vision and trilingual voice with strict rule-based agricultural safeguards—so farmers get verified dosage plans, spray timing from live Open-Meteo forecasts, and honest mandi market guidance even on 3G or offline fields.
+
+          <p class="hero-lead hero-anim" style="animation-delay:0.12s;" data-i18n="heroLead">
+            FasalGuard helps Pakistani smallholders scan leaf diseases, hear guidance in natural Urdu voice, time safe sprays around Open-Meteo weather, check 10-city mandi rates, and confirm inputs before spending a rupee.
           </p>
 
-          <div class="hero-cta-row">
-            <button type="button" class="btn btn-primary" data-open-apk-modal data-i18n="ctaPrimary">
+          <div class="hero-cta-row hero-anim" style="animation-delay:0.18s;">
+            <button type="button" class="btn btn-emerald" data-open-apk-modal data-i18n="ctaPrimary">
               Download Android APK (v1.0)
             </button>
-            <a href="#showcase" class="btn btn-secondary" data-i18n="ctaSecondary">
-              Explore Interactive Screens
+            <a href="#simulator" class="btn btn-outline" data-i18n="ctaSecondary">
+              Try Guardrail Simulator
             </a>
           </div>
 
-          <div class="hero-metrics">
-            <div class="metric-card">
-              <div class="metric-num">10</div>
-              <div class="metric-label" data-i18n="m1Label">Guarded Agent Tools</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-num">13</div>
-              <div class="metric-label" data-i18n="m2Label">Catalogued Crop Diseases</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-num">10</div>
-              <div class="metric-label" data-i18n="m3Label">Pakistani Grain Markets</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-num">3</div>
-              <div class="metric-label" data-i18n="m4Label">Languages incl. RTL Urdu</div>
-            </div>
+          <div class="hero-pill-stats hero-anim" style="animation-delay:0.24s;">
+            <div class="stat-chip"><strong>10</strong> Guarded Tools</div>
+            <div class="stat-chip"><strong>13</strong> Crop Diseases</div>
+            <div class="stat-chip"><strong>10</strong> Grain Markets</div>
+            <div class="stat-chip"><strong>24</strong> Store Inputs</div>
           </div>
         </div>
 
-        <!-- Realistic Hero Android Phone Preview -->
-        <div class="hero-phone-wrap">
-          <div class="phone-glow" aria-hidden="true"></div>
-          <div class="phone-frame" aria-label="FasalGuard Home Dashboard interactive mockup">
-            <div class="phone-screen" id="heroPhoneScreen">
-              <div class="phone-status">
-                <span>9:41 PM</span>
-                <span>FasalGuard · Asia/Karachi</span>
+        <!-- Interactive Live Agri-Stage Widget -->
+        <div class="agri-stage-card hero-anim" style="animation-delay:0.15s;">
+          <div class="stage-top-tabs" role="tablist" aria-label="Hero live preview switcher">
+            <button type="button" class="stage-tab active" data-stage="weather">Weather Hero</button>
+            <button type="button" class="stage-tab" data-stage="urdu">Urdu RTL</button>
+            <button type="button" class="stage-tab" data-stage="doctor">Crop Doctor</button>
+            <button type="button" class="stage-tab" data-stage="mandi">Sell Advisor</button>
+          </div>
+
+          <div class="stage-body-grid">
+            <div class="hero-device-frame">
+              <img id="heroStageImg" src="assets/screens/home_en.webp" alt="FasalGuard Interactive App Screen" />
+            </div>
+
+            <div class="stage-telemetry">
+              <div class="tele-box">
+                <div class="tele-kicker" id="tele1K">Open-Meteo · Multan</div>
+                <div class="tele-title" id="tele1T">Safe Spray: 6:00 AM – 10:00 AM</div>
+                <div class="tele-sub" id="tele1S">Wind 7 km/h · Temp 24°C · Rain 5% (6h offline cache ready).</div>
               </div>
 
-              <div class="phone-home-header">
-                <div class="phone-greeting-row">
-                  <div class="phone-greeting" data-i18n="phoneGreeting">Assalam-o-Alaikum, Kisan</div>
-                  <div class="phone-avatar" aria-hidden="true">K</div>
-                </div>
-                <div class="phone-meta-row">
-                  <span class="city-pill" data-i18n="phoneCity">Multan · 26 Dec</span>
-                  <span>🔔 2 alerts</span>
-                </div>
-              </div>
-
-              <div class="weather-hero-card">
-                <div class="weather-top">
-                  <span class="glass-pill" data-i18n="phoneCond">Clear Night · Dry Air</span>
-                  <div class="moon-badge" aria-hidden="true">🌙</div>
-                </div>
-                <div class="temp-row">
-                  <div class="temp-big">14°C</div>
-                  <div style="font-size:0.74rem;opacity:0.86;">Feels 13°C · Open-Meteo</div>
-                </div>
-                <div class="weather-pills">
-                  <span class="glass-pill" data-i18n="phoneHum">Humidity 38%</span>
-                  <span class="glass-pill" data-i18n="phoneWind">Wind 7 km/h</span>
-                  <span class="glass-pill" data-i18n="phoneRain">Rain 0%</span>
-                </div>
-                <div class="weather-field-lines" aria-hidden="true"></div>
-              </div>
-
-              <div class="spray-pill">
-                <span aria-hidden="true">✓</span>
-                <span data-i18n="phoneSpray">Safe to spray window: 6:00 AM – 10:00 AM</span>
-              </div>
-
-              <div class="focus-card-mini">
-                <span class="focus-chip" data-i18n="phoneFocusChip">TODAY'S FOCUS</span>
-                <div class="focus-title" data-i18n="phoneFocusTitle">Wheat Leaf Rust watch</div>
-                <div class="focus-desc" data-i18n="phoneFocusDesc">
-                  Next preventive fungicide spray due tomorrow 6:30 AM. Tap to review dosage plan.
-                </div>
-                <div class="focus-cta" data-i18n="phoneFocusBtn">Open Spray Schedule</div>
-              </div>
-
-              <div class="phone-actions-mini">
-                <div class="mini-tile">
-                  🔬 <span data-i18n="qa1Title">Crop Doctor</span>
-                  <small data-i18n="qa1Sub">Leaf scan & dosage</small>
-                </div>
-                <div class="mini-tile">
-                  🎙️ <span data-i18n="qa2Title">Ask in Urdu</span>
-                  <small data-i18n="qa2Sub">2.0s pause tolerant</small>
-                </div>
-              </div>
-
-              <div class="phone-bottom-bar">
-                <div class="phone-mic-fab" aria-hidden="true">🎙️</div>
-                <div class="phone-nav-pill">
-                  <span class="active" data-i18n="navHome">Home</span>
-                  <span data-i18n="navMandi">Mandi</span>
-                  <span data-i18n="navScan">Voice</span>
-                  <span data-i18n="navStore">Store</span>
-                  <span data-i18n="navProfile">Profile</span>
-                </div>
+              <div class="tele-box">
+                <div class="tele-kicker" id="tele2K">Today's Focus Rule</div>
+                <div class="tele-title" id="tele2T">Tuesday Rain Watch (80%)</div>
+                <div class="tele-sub" id="tele2S">Advisory card surfaces the #1 priority before anything else.</div>
               </div>
             </div>
           </div>
@@ -179,399 +131,297 @@
       </div>
     </section>
 
-    <!-- 4-Stage Farmer Workflow -->
-    <section class="section" id="loop">
+    <!-- Unique Interactive AI Guardrail & Tool-Trace Simulator -->
+    <section class="section" id="simulator">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="loopKicker">4-Stage Farmer Loop</span>
-          <h2 data-i18n="loopHeading">From leaf symptom to safe spray &amp; profitable harvest</h2>
+          <span class="kicker-pill">Interactive Safety Lab</span>
+          <h2>See how FasalGuard prevents AI hallucinations live</h2>
           <p>
-            Every screen inside FasalGuard connects directly into the next step—eliminating guesswork across diagnosis, dosage, weather timing, and market selling.
+            Select a real field scenario below to inspect how Gemini perception connects to deterministic Dart rule guards and renders inside the app.
           </p>
         </div>
 
-        <div class="loop-grid">
-          <article class="loop-card reveal">
-            <div class="loop-step">1</div>
-            <h3>Scan Crop Leaf</h3>
-            <p>
-              Take a leaf photo for Wheat, Rice, Cotton, Sugarcane, or Maize. Gemini Vision identifies symptoms while DiagnosisRules guards confidence.
-            </p>
-            <span class="loop-tag">13 Diseases Catalogued</span>
-          </article>
+        <div class="sim-box reveal">
+          <div>
+            <div class="sim-scenarios">
+              <button type="button" class="sim-btn active" data-sim="rain">
+                <strong>1. Rain Hits Scheduled Spray</strong>
+                <span>Auto-reschedule + 3-move guard</span>
+              </button>
+              <button type="button" class="sim-btn" data-sim="rust">
+                <strong>2. Wheat Rust Leaf Scan</strong>
+                <span>Closed CV + ml/acre calculation</span>
+              </button>
+              <button type="button" class="sim-btn" data-sim="voice">
+                <strong>3. Urdu Voice Price Alert</strong>
+                <span>2.0s pause VAD + Confirmation Gate</span>
+              </button>
+              <button type="button" class="sim-btn" data-sim="stale">
+                <strong>4. Sell vs Hold Evaluation</strong>
+                <span>Mandi momentum + 3-day freshness rule</span>
+              </button>
+            </div>
 
-          <article class="loop-card reveal">
-            <div class="loop-step">2</div>
-            <h3>Get Verified Dosage</h3>
-            <p>
-              Exact ml/acre and g/L formulas load directly from curated treatment data—plus one-tap packs in the Agri-Store cart.
-            </p>
-            <span class="loop-tag">Zero LLM Dosage Guess</span>
-          </article>
-
-          <article class="loop-card reveal">
-            <div class="loop-step">3</div>
-            <h3>Schedule Safe Spray</h3>
-            <p>
-              SprayScheduler checks live Open-Meteo wind, rain, and heat windows, shifting spray tasks automatically if rain arrives.
-            </p>
-            <span class="loop-tag">Evening + 30m Alerts</span>
-          </article>
-
-          <article class="loop-card reveal">
-            <div class="loop-step">4</div>
-            <h3>Sell at Right Mandi</h3>
-            <p>
-              Compare prices per 40 kg across 10 Pakistani cities with distance sorting, price alerts, and deterministic Sell vs Hold logic.
-            </p>
-            <span class="loop-tag">10 Ghalla Mandis</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive 6-Tab App Screen Showcase -->
-    <section class="section section-warm" id="showcase">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker">Interactive Product Walkthrough</span>
-          <h2>Explore every core FasalGuard workflow</h2>
-          <p>
-            Select a module below to inspect how field usability, Pakistani market honesty, and interactive confirmations work inside the app.
-          </p>
-        </div>
-
-        <div class="showcase-tabs" role="tablist" aria-label="App feature screens">
-          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="home">
-            Home &amp; Weather
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="doctor">
-            Crop Doctor
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="voice">
-            Urdu Voice Agent
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="scheduler">
-            Spray Scheduler
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mandi">
-            Mandi &amp; Sell Advisor
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="store">
-            Agri-Store &amp; Checkout
-          </button>
-        </div>
-
-        <div class="showcase-box reveal">
-          <div class="showcase-info">
-            <span class="showcase-badge" id="showcaseBadge">Screen 1 · Smart Daily Dashboard</span>
-            <h3 id="showcaseTitle">Loading...</h3>
-            <p id="showcaseDesc"></p>
-            <ul class="spec-list" id="showcaseBullets"></ul>
-            <div class="guard-note" id="showcaseGuard"></div>
+            <div class="trace-panel" id="tracePanel" aria-live="polite"></div>
           </div>
 
-          <div class="preview-stage">
-            <div class="preview-device" id="showcaseDevice" aria-live="polite"></div>
+          <div class="sim-phone-wrap">
+            <div class="sim-phone-frame">
+              <img id="simScreenImg" src="assets/screens/scheduler.webp" alt="Simulated Scenario App Screen" />
+            </div>
+            <div class="sim-screen-caption" id="simScreenCap">SpraySchedulerScreen — Rain auto-reschedule active</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- AI Safety & Guardrails -->
-    <section class="section" id="safety">
+    <!-- 4-Stage Farmer Seasonal Loop -->
+    <section class="section section-warm" id="cycle">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="safetyKicker">Deterministic Safety Architecture</span>
-          <h2 data-i18n="safetyHeading">AI never guesses numbers, dosages, or sell decisions</h2>
+        <div class="section-head centered reveal">
+          <span class="kicker-pill">4-Stage Farmer Loop</span>
+          <h2>From symptom photo to safe spray &amp; harvest decision</h2>
           <p>
-            Agriculture demands precision. FasalGuard restricts generative AI to understanding language and leaf photos while hard-coded domain rules handle math, safety, and database writes.
+            Every stage operates reliably on patchy village 3G via 100 MB Cloud Firestore persistence and 6-hour Open-Meteo caching.
           </p>
         </div>
 
-        <div class="safety-grid">
-          <article class="safety-card reveal">
-            <div class="icon-badge" aria-hidden="true">🛡️</div>
-            <div>
-              <h3>NumberGuard Output Validation</h3>
-              <p>
-                Every numerical value spoken or written by the AI assistant—crop rates, weights, per-acre amounts, and pack costs—is cross-checked against real tool results before appearing on screen.
-              </p>
-            </div>
-          </article>
-
-          <article class="safety-card reveal">
-            <div class="icon-badge icon-badge-gold" aria-hidden="true">✋</div>
-            <div>
-              <h3>VoiceConfirmationGate for Writes</h3>
-              <p>
-                Read queries execute immediately, but any database mutation—creating a spray reminder, setting a price alert, or adding products to cart—requires an explicit farmer tap confirmation card.
-              </p>
-            </div>
-          </article>
-
-          <article class="safety-card reveal">
-            <div class="icon-badge" aria-hidden="true">⚖️</div>
-            <div>
-              <h3>Deterministic Advisors Only</h3>
-              <p>
-                <strong>DiagnosisRules</strong> blocks low-confidence scans; <strong>SprayAdvisor</strong> computes weather safety windows; <strong>SellAdvisor</strong> evaluates fresh mandi quotes and pauses automatically on stale data.
-              </p>
-            </div>
-          </article>
-
-          <article class="safety-card reveal">
-            <div class="icon-badge icon-badge-gold" aria-hidden="true">📄</div>
-            <div>
-              <h3>Honest Data Origin Transparency</h3>
-              <p>
-                An entire <em>About App Data</em> screen and inline origin badges tell farmers exactly what comes from live Open-Meteo forecasts, AMIS Punjab / Admin market updates, curated product catalogues, or verified experts.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trilingual + Rural Field Bento Grid -->
-    <section class="section section-warm" id="features">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="bentoKicker">Complete Platform</span>
-          <h2 data-i18n="bentoHeading">Designed for real Pakistani field conditions</h2>
-          <p>
-            From full Nastaliq-friendly RTL Urdu rendering to offline-first Firestore persistence, every detail is engineered for practical village usage.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card bento-card-emerald reveal">
-            <h3>Native Urdu, Roman Urdu &amp; English</h3>
+        <div class="cycle-grid">
+          <article class="cycle-card reveal">
+            <div class="cycle-num">1</div>
+            <h3>Closed-Set Diagnosis</h3>
             <p>
-              Full RTL layout mirroring, Noto Naskh Arabic script legibility, 1.3x font-scale testing, and pause-tolerant Urdu voice recognition.
-            </p>
-            <div class="ur-sample-box ur-text">
-              "کل صبح 6 بجے گندم پر اسپرے کرنا محفوظ ہے۔"
-            </div>
-          </article>
-
-          <article class="bento-card reveal">
-            <h3>3-Tier Offline-First Caching</h3>
-            <p>
-              Combines 100 MB Firebase Firestore persistence, a 6-hour Open-Meteo SQL/local forecast cache, and bundled JSON catalogues for 13 diseases and 24 products.
+              Gemini Vision chooses only from 13 catalogued diseases across 5 crops, Healthy, or Not Sure—protecting farmers from guessed prescriptions.
             </p>
           </article>
 
-          <article class="bento-card reveal">
-            <h3>2.0s Silence-Tolerant Voice</h3>
+          <article class="cycle-card reveal">
+            <div class="cycle-num">2</div>
+            <h3>Verified Acre Dosage</h3>
             <p>
-              Tailored for farmers who pause mid-sentence while thinking. Powered by Speech-to-Text, Gemini 3.5 Flash Lite (6 max tool rounds), and Gemini 3.8 Flash TTS.
+              DosagePlanner multiplies curated ml/acre and water volumes against farm acres, transparently showing expert verification state.
             </p>
           </article>
 
-          <article class="bento-card reveal">
-            <h3>Instant Anonymous + Google Sign-In</h3>
+          <article class="cycle-card reveal">
+            <div class="cycle-num">3</div>
+            <h3>Rain-Resilient Alarms</h3>
             <p>
-              Farmers start immediately without signup friction, then link Google Auth cleanly at any time to keep tasks, carts, and admin roles across phone changes.
+              Tasks schedule into safe 6–10 AM or evening windows, automatically shift around rain (3-move cap), and fire 18:00 &amp; 30m boot-safe alerts.
             </p>
           </article>
 
-          <article class="bento-card reveal">
-            <h3>Reliable Background Reminders</h3>
+          <article class="cycle-card reveal">
+            <div class="cycle-num">4</div>
+            <h3>Mandi &amp; Cart Approval</h3>
             <p>
-              Device-local scheduled reminders (evening 18:00 &amp; 30 minutes pre-window) survive device reboots via Android WorkManager and boot receivers.
-            </p>
-          </article>
-
-          <article class="bento-card reveal">
-            <h3>10 Validated Tool Contracts</h3>
-            <p>
-              Search products, inspect weather/spray advisories, retrieve mandi prices by Haversine distance, inspect order/cart totals, and propose reminders under strict 10s tool timeouts.
+              Compare 10 Pakistani grain markets by Haversine distance, review deterministic Hold/Sell advice, and confirm recommended products in Cart.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Free vs Pro + Business Model -->
+    <!-- Categorized Interactive Screen Explorer + Lightbox -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <span class="kicker-pill">Interactive Screen Explorer</span>
+          <h2>Explore every screen — click any phone to inspect</h2>
+          <p>
+            Switch categories below to view actual screenshots across trilingual onboarding, AI tools, market charts, and data honesty views.
+          </p>
+        </div>
+
+        <div class="gallery-tabs" role="tablist" aria-label="Screen gallery categories">
+          <button type="button" class="gal-tab active" data-gal="onboarding">Onboarding &amp; Setup</button>
+          <button type="button" class="gal-tab" data-gal="ai">Crop Doctor &amp; Voice</button>
+          <button type="button" class="gal-tab" data-gal="mandi">Urdu RTL, Scheduler &amp; Mandi</button>
+          <button type="button" class="gal-tab" data-gal="store">Store, Checkout &amp; Data Audit</button>
+        </div>
+
+        <div class="gallery-grid reveal" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Real Bundled Agri-Store & Local Pakistani Payments -->
+    <section class="section section-warm" id="store">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker-pill">Agri-Store &amp; Checkout</span>
+          <h2>24 crop inputs paired with local Pakistani payments</h2>
+          <p>
+            Treatments link straight into the farmer's Cart with Rs. 5,000+ free delivery, Cash on Delivery preview, and JazzCash / EasyPaisa WhatsApp screenshot verification.
+          </p>
+        </div>
+
+        <div class="store-showcase-row reveal">
+          <article class="prod-card">
+            <div class="prod-img-wrap">
+              <img src="assets/prod_propiconazole_25ec.webp" alt="Propiconazole 25% EC Fungicide" />
+            </div>
+            <span class="prod-tag">Verified Partner · 250 ml</span>
+            <h4>Propiconazole 25% EC</h4>
+            <div class="prod-price">Rs. 1,450</div>
+          </article>
+
+          <article class="prod-card">
+            <div class="prod-img-wrap">
+              <img src="assets/prod_azoxy_difen_sc.webp" alt="Azoxystrobin + Difenoconazole SC" />
+            </div>
+            <span class="prod-tag">Verified Partner · 200 ml</span>
+            <h4>Azoxystrobin + Difen SC</h4>
+            <div class="prod-price">Rs. 1,850</div>
+          </article>
+
+          <article class="prod-card">
+            <div class="prod-img-wrap">
+              <img src="assets/prod_tebuconazole_25ew.webp" alt="Tebuconazole 25% EW Fungicide" />
+            </div>
+            <span class="prod-tag">Fungicide · 250 ml</span>
+            <h4>Tebuconazole 25% EW</h4>
+            <div class="prod-price">Rs. 1,320</div>
+          </article>
+
+          <article class="prod-card">
+            <div class="prod-img-wrap">
+              <img src="assets/prod_sulfur_80wg.webp" alt="Wettable Sulfur 80% WG" />
+            </div>
+            <span class="prod-tag">Fungicide · 1 kg</span>
+            <h4>Wettable Sulfur 80% WG</h4>
+            <div class="prod-price">Rs. 780</div>
+          </article>
+        </div>
+
+        <div class="checkout-strip reveal">
+          <div>
+            <strong>Supported Checkout &amp; Pro Upgrade Rails</strong>
+            <div style="font-size:0.84rem;color:var(--ink-muted);">
+              Orders track Admin payment verification status transparently (`Pending`, `Approved`, `Rejected`).
+            </div>
+          </div>
+          <div class="pay-logos">
+            <span class="pay-pill"><img src="assets/jazzcash.png" alt="JazzCash" />JazzCash</span>
+            <span class="pay-pill"><img src="assets/easypaisa.jpg" alt="EasyPaisa" />EasyPaisa</span>
+            <span class="pay-pill">💵 Cash on Delivery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trilingual Capabilities + Plans + Business Model -->
     <section class="section" id="pricing">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="pricingKicker">Plans &amp; Business Model</span>
-          <h2 data-i18n="pricingHeading">Accessible to smallholders, built for ecosystem scale</h2>
+        <div class="section-head centered reveal">
+          <span class="kicker-pill">Plans &amp; Sustainable Model</span>
+          <h2>Free core tools for smallholders, honest Pro tier</h2>
           <p>
-            Core market prices, weather safety, scheduling, and voice assistance remain free for every farmer—paired with sustainable agri-commerce and Pro tiers.
+            Server-enforced scan quotas inside Firestore security rules guarantee fair access without locking away daily weather or mandi tools.
           </p>
         </div>
 
         <div class="pricing-grid">
           <article class="plan-card reveal">
-            <div class="plan-header">
-              <h3 style="margin:0;font-size:1.35rem;">Farmer Free Tier</h3>
-              <span class="p-chip">Always Free</span>
-            </div>
+            <h3 style="margin:0;font-size:1.3rem;">Farmer Free Tier</h3>
             <div class="plan-price">Rs. 0 <span>/ forever</span></div>
-            <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">
-              Essential tools to diagnose seasonal outbreaks, time sprays safely, and check nearby mandi prices.
-            </p>
             <ul class="plan-list">
-              <li><span class="spec-check">✓</span><span><strong>5 Crop Doctor AI scans / month</strong> (server-enforced quota)</span></li>
-              <li><span class="spec-check">✓</span><span>Full live weather + rule-based spray safety windows</span></li>
-              <li><span class="spec-check">✓</span><span>10-city mandi rates, target alerts &amp; SellAdvisor</span></li>
-              <li><span class="spec-check">✓</span><span>Urdu &amp; English Voice Assistant + Spray Scheduler</span></li>
+              <li>✓ <strong>5 Crop Doctor scans / Karachi month</strong> (Firestore quota)</li>
+              <li>✓ Full live Open-Meteo weather &amp; SprayAdvisor</li>
+              <li>✓ 10-city Mandi rates, price alerts &amp; SellAdvisor</li>
+              <li>✓ Urdu RTL / Roman / English UI + Voice Assistant</li>
             </ul>
           </article>
 
-          <article class="plan-card plan-card-pro reveal">
-            <div class="plan-header">
-              <h3 style="margin:0;font-size:1.35rem;">FasalGuard Pro</h3>
-              <span class="p-chip p-chip-gold">Planned Subscription</span>
-            </div>
+          <article class="plan-card plan-pro reveal">
+            <h3 style="margin:0;font-size:1.3rem;">FasalGuard Pro</h3>
             <div class="plan-price">Rs. 299 <span>/ month (planned)</span></div>
-            <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">
-              Built for commercial orchards, progressive growers, and field extension workers needing unrestricted diagnostics.
-            </p>
             <ul class="plan-list">
-              <li><span class="spec-check">✓</span><span><strong>Unlimited Crop Doctor leaf scans</strong> every month</span></li>
-              <li><span class="spec-check">✓</span><span>All Free tier weather, scheduler &amp; mandi features included</span></li>
-              <li><span class="spec-check">✓</span><span>Supports <strong>JazzCash, EasyPaisa</strong>, and WhatsApp verification flow</span></li>
-              <li><span class="spec-check">✓</span><span>Synced safely per Google account UID across reinstalls</span></li>
+              <li>✓ <strong>Unlimited Crop Doctor leaf scans</strong> every month</li>
+              <li>✓ JazzCash / EasyPaisa upgrade + WhatsApp admin approval</li>
+              <li>✓ Local evaluation toggle alongside Cloud UID plan</li>
+              <li>✓ Seamless Google Account backup across reinstalls</li>
             </ul>
           </article>
         </div>
 
-        <div class="biz-grid">
-          <div class="biz-card reveal">
-            <h4>1. Agri-Input Marketplace</h4>
+        <div class="bento-grid reveal" style="margin-bottom:1.4rem;">
+          <article class="bento-card bento-emerald">
+            <h3>Native Urdu RTL + Naskh Font</h3>
             <p>
-              Direct treatment-to-cart fulfillment across 24 verified crop inputs with free shipping above Rs. 5,000 and local Pakistani payment methods.
+              Full mirrored navigation, offline Noto Naskh Arabic fonts, and pause-tolerant Urdu voice pipeline.
             </p>
+            <div class="ur-pill ur-text">"کل صبح 6 بجے گندم پر اسپرے کرنا محفوظ ہے۔"</div>
+          </article>
+
+          <article class="bento-card">
+            <h3>Live vs Sample Honesty Screen</h3>
+            <p>
+              Dedicated About App Data view exposes weather cache time, mandi data origins, catalog verification, and simulated flags.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <h3>Owner Admin Console (/admin)</h3>
+            <p>
+              Role-gated via Firestore `admins/{uid}` for daily mandi rates, bulk AMIS paste, payment verification, and treatment certification.
+            </p>
+          </article>
+        </div>
+
+        <div class="biz-grid reveal">
+          <div class="biz-card">
+            <h4>1. Agri-Input Fulfillment</h4>
+            <p>Commission model across curated crop inputs linked straight from diagnosis treatment plans.</p>
           </div>
-          <div class="biz-card reveal">
+          <div class="biz-card">
             <h4>2. Verified Partner Placement</h4>
-            <p>
-              Transparently labeled <em>Sponsored</em> and <em>Verified Partner</em> agricultural input brands inside Agri-Store search and Crop Doctor match cards.
-            </p>
+            <p>Transparently labeled Verified Partner rows inside Store search and Crop Doctor matches.</p>
           </div>
-          <div class="biz-card reveal">
-            <h4>3. Farmer Pro SaaS</h4>
-            <p>
-              Low-cost monthly Rs. 299 unlimited scanning tier plus admin AMIS import tooling engineered for agri-coop and institutional deployments.
-            </p>
+          <div class="biz-card">
+            <h4>3. Farmer Pro Subscription</h4>
+            <p>Affordable Rs. 299/month unlimited scanning tier with admin approval &amp; Google UID sync.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Engineering Architecture -->
-    <section class="section section-warm" id="architecture">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="archKicker">Engineering Stack</span>
-          <h2 data-i18n="archHeading">Reliable offline architecture with server-enforced rules</h2>
-          <p>
-            Engineered cleanly in Flutter with feature-first Riverpod isolation, Firebase backend protection, and audited tool schemas.
-          </p>
-        </div>
-
-        <div class="arch-grid">
-          <article class="arch-card reveal">
-            <div class="arch-layer">Frontend &amp; State</div>
-            <h3>Flutter Mobile</h3>
-            <div class="tech-tags">
-              <span class="tech-tag">Flutter Material 3</span>
-              <span class="tech-tag">Riverpod</span>
-              <span class="tech-tag">GoRouter</span>
-              <span class="tech-tag">CustomPainter</span>
-              <span class="tech-tag">3 Locales (RTL)</span>
-            </div>
-          </article>
-
-          <article class="arch-card reveal">
-            <div class="arch-layer">AI &amp; Voice Pipeline</div>
-            <h3>Firebase AI Logic</h3>
-            <div class="tech-tags">
-              <span class="tech-tag">Gemini 3.5 Flash Lite</span>
-              <span class="tech-tag">Gemini 3.8 Flash TTS</span>
-              <span class="tech-tag">10 Typed Tools</span>
-              <span class="tech-tag">NumberGuard</span>
-              <span class="tech-tag">SilenceDetector</span>
-            </div>
-          </article>
-
-          <article class="arch-card reveal">
-            <div class="arch-layer">Cloud &amp; Security</div>
-            <h3>Firebase Backend</h3>
-            <div class="tech-tags">
-              <span class="tech-tag">Cloud Firestore</span>
-              <span class="tech-tag">UID Security Rules</span>
-              <span class="tech-tag">Google Sign-In</span>
-              <span class="tech-tag">App Check</span>
-              <span class="tech-tag">Server Scan Quotas</span>
-            </div>
-          </article>
-
-          <article class="arch-card reveal">
-            <div class="arch-layer">Weather &amp; Device</div>
-            <h3>Field Resilience</h3>
-            <div class="tech-tags">
-              <span class="tech-tag">Open-Meteo API</span>
-              <span class="tech-tag">100 MB Cache</span>
-              <span class="tech-tag">Local Notifications</span>
-              <span class="tech-tag">WorkManager</span>
-              <span class="tech-tag">Asia/Karachi TZ</span>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq">
+    <section class="section section-warm" id="faq">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="faqKicker">Questions &amp; Answers</span>
-          <h2 data-i18n="faqHeading">Frequently Asked Questions</h2>
+        <div class="section-head centered reveal">
+          <span class="kicker-pill">FAQ</span>
+          <h2>Common Questions</h2>
         </div>
 
         <div class="faq-list">
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
-              <span>Does FasalGuard work in villages with weak or no internet?</span>
+              <span>Does FasalGuard work when village mobile internet drops?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-a">
-              Yes. Disease catalogues, 24 store items, 10 mandi profiles, 100 MB of personal Firestore data, and 6-hour cached weather remain readable offline. Live AI vision scans and voice tool queries resume automatically when connected.
+              Yes. Bundled disease/product catalogues, 100 MB Cloud Firestore persistence, scheduled spray tasks, notification inbox, and 6-hour cached weather stay usable offline.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
-              <span>How do you prevent the AI from giving unsafe pesticide dosages?</span>
+              <span>How do you stop AI from inventing unsafe chemical doses?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-a">
-              Dosage instructions are never generated freehand by the LLM. TreatmentDatabase stores curated ml/acre and PHI numbers, NumberGuard validates all digits in replies, and spray safety windows are calculated deterministically.
+              Gemini Vision only selects catalogued disease IDs. Exact dosage figures load strictly from curated TreatmentDatabase records, verified by NumberGuard, and require tap confirmation before saving tasks or cart items.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
-              <span>Do farmers need an email address before trying the app?</span>
+              <span>How is the Android APK installed and tested?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-a">
-              No. New installs start immediately via seamless Firebase anonymous authentication so farmers can test Crop Doctor, Mandi Rates, and Voice right away, and later link Google Sign-In to protect their saved history across reinstalls.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>What payment methods are supported for Agri-Store &amp; Pro?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              FasalGuard supports JazzCash, EasyPaisa (with clean account detail copy and WhatsApp receipt verification), and Cash on Delivery for physical crop inputs, with free shipping unlocked at Rs. 5,000 and above.
+              Click Download Android APK above to inspect package details (`com.fasalguard.app`, minSdk 24, Android 7.0+). Install the APK via your phone's File Manager and allow microphone/notification prompts inside the app.
             </div>
           </div>
         </div>
@@ -579,73 +429,82 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Crisp Emerald Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-row">
         <div>
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-            <img src="assets/ic_launcher.png" alt="FasalGuard Logo" style="width:36px;height:36px;border-radius:10px;" />
-            <strong style="font-size:1.15rem;color:#FFFFFF;">FasalGuard</strong>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <img src="assets/ic_launcher.png" alt="FasalGuard Logo" style="width:34px;height:34px;border-radius:9px;" />
+            <strong style="font-size:1.12rem;color:#FFFFFF;">FasalGuard</strong>
           </div>
-          <p style="margin:0;max-width:44ch;font-size:0.88rem;color:rgba(255,255,255,0.78);">
-            Smart Pakistani Farmer Crop Advisor — AI leaf diagnosis, deterministic weather spray scheduling, trilingual Urdu voice, and honest mandi intelligence.
+          <p style="margin:0;font-size:0.86rem;color:rgba(255,255,255,0.78);max-width:44ch;">
+            Offline-first Urdu Voice &amp; AI Crop Advisor for Pakistani smallholders — built with Flutter, Riverpod, Open-Meteo &amp; Firebase.
           </p>
         </div>
 
         <div class="footer-links">
-          <a href="#loop">Workflow</a>
-          <a href="#showcase">App Screens</a>
-          <a href="#safety">AI Guardrails</a>
+          <a href="#simulator">AI Simulator</a>
+          <a href="#cycle">Farmer Loop</a>
+          <a href="#gallery">Screens</a>
+          <a href="#store">Agri-Store</a>
           <a href="#pricing">Plans</a>
-          <a href="#architecture">Tech Stack</a>
           <a href="#faq">FAQ</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>FasalGuard · Android MVP v1.0.0 · Developer: Waji-ul-Hassan (SP24-BSE-053)</span>
-        <span>Built with Flutter, Riverpod &amp; Firebase AI Logic</span>
+        <span>FasalGuard · Android MVP v1.0.0+1 · Waji-ul-Hassan (SP24-BSE-053)</span>
+        <span>49 Automated Test Suites · Reliable Offline Architecture</span>
       </div>
     </div>
   </footer>
 
-  <!-- Android APK Information Modal -->
+  <!-- Screen Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <div class="modal-card lightbox-card">
+      <div class="modal-head">
+        <strong id="lbTitle">Screen Preview</strong>
+        <button type="button" class="modal-close" id="lbCloseBtn" aria-label="Close preview">×</button>
+      </div>
+      <img id="lbImg" src="assets/screens/home_en.webp" alt="Full screen preview" />
+    </div>
+  </div>
+
+  <!-- Android APK Modal -->
   <div class="modal-backdrop" id="apkModal" role="dialog" aria-modal="true" aria-labelledby="apkModalTitle" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
         <div style="display:flex;align-items:center;gap:10px;">
           <img src="assets/ic_launcher.png" alt="FasalGuard App Icon" style="width:38px;height:38px;border-radius:10px;" />
           <div>
-            <h3 id="apkModalTitle" style="margin:0;font-size:1.15rem;">FasalGuard Android APK</h3>
+            <h3 id="apkModalTitle" style="margin:0;font-size:1.12rem;">FasalGuard Android APK</h3>
             <div style="font-size:0.78rem;color:var(--ink-muted);">Package: com.fasalguard.app · v1.0.0+1</div>
           </div>
         </div>
         <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close dialog">×</button>
       </div>
 
-      <p style="margin:0 0 0.9rem;font-size:0.92rem;color:var(--ink-secondary);">
-        Install FasalGuard directly on Android 7.0+ (minSdk 24) smartphones. Built for low-bandwidth Pakistani field conditions with full Urdu RTL &amp; offline caching.
+      <p style="margin:0 0 0.85rem;font-size:0.9rem;color:var(--ink-secondary);">
+        Install FasalGuard directly on Android 7.0+ (minSdk 24) smartphones. Includes bundled Noto Urdu fonts, 100 MB offline Firestore cache, and trilingual voice support.
       </p>
 
-      <div class="p-card" style="background:var(--bg-cream);margin-bottom:1rem;">
-        <div style="display:grid;gap:6px;font-size:0.84rem;">
-          <div><strong>Build Target:</strong> Android Release APK (69.1 MB)</div>
-          <div><strong>Supported Languages:</strong> English, اردو (RTL), Roman Urdu</div>
-          <div><strong>Permissions Needed:</strong> Internet, Microphone (for Voice Assistant), Notifications</div>
-        </div>
+      <div style="background:var(--bg-warm);border:1px solid var(--border);border-radius:14px;padding:0.85rem 1rem;margin-bottom:1rem;font-size:0.84rem;display:grid;gap:5px;">
+        <div><strong>Release Size:</strong> 69.1 MB APK</div>
+        <div><strong>Languages:</strong> English, اردو (RTL), Roman Urdu</div>
+        <div><strong>Permissions:</strong> Internet, Microphone, Notifications</div>
       </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;">
-        <a href="../Deliverables/FasalGuard.apk" download="FasalGuard.apk" class="btn btn-primary" style="flex:1;">
+        <a href="../Deliverables/FasalGuard.apk" download="FasalGuard.apk" class="btn btn-emerald" style="flex:1;">
           Download FasalGuard.apk
         </a>
-        <button type="button" class="btn btn-secondary" onclick="document.getElementById('modalCloseBtn').click()">
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('modalCloseBtn').click()">
           Close
         </button>
       </div>
-      <p style="margin:0.75rem 0 0;font-size:0.75rem;color:var(--ink-muted);">
-        Note: When opening locally alongside the project workspace, the download button points to <code>Deliverables/FasalGuard.apk</code>. For hosted web deployment, upload the APK release artifact to your download host.
+      <p style="margin:0.75rem 0 0;font-size:0.74rem;color:var(--ink-muted);">
+        Note: Locally points to <code>Deliverables/FasalGuard.apk</code>. Share a public GitHub Release or Google Drive direct link to wire public web downloads.
       </p>
     </div>
   </div>
